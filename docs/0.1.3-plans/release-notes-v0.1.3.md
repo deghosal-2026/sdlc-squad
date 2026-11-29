@@ -6,21 +6,27 @@
 
 ## What's new
 
-- Four roles join PMT, TPM, SDM and SDE: **UXD, SRE, SEC, DAT**. Four of their nine skills are
-  built (SLOs, postmortems, threat models, instrumentation specs).
+- Four roles join PMT, TPM, SDM and SDE: **UXD, SRE, SEC, DAT**. All 30 skills are built.
+- **One-paste first run:** `sdlc-squad prompt --role <role> --skill <skill> --example` gives the
+  session load plus a sample request. `sdlc-squad example` prints the sample alone.
+- **Propose, don't blank:** where your input lacks a design choice, a skill proposes one, labelled
+  `Proposed:`, for you to accept or reject. `[CONFIRM: …]` is now for facts only, asked once.
 - Every session loads the skill's output schema; every artifact carries a version stamp, a
-  `## Handoff` line and one import target.
-- One ID registry (`MS-n` milestones, `DEP-n`, `R-n`, …), minted once and referenced downstream.
-- Checks you can run: artifact lint, `[CONFIRM]` ledger, cross-artifact trace with a ready set and
-  diagrams, an input scrubber, and RICE, date, capacity and throughput calculators.
-- CLI: `list`, `init`, `pack`, `--org`, `--out`.
+  `## Handoff` line and one import target. One ID registry (`MS-n`, `DEP-n`, `R-n`, …).
+- "Who decides what" (RACI) explained in the README and user guide.
+- Checks you can run from a clone: artifact lint, `[CONFIRM]` ledger, cross-artifact trace, an
+  input scrubber, and RICE, date, capacity and throughput calculators. `sdlc-squad pack` refuses
+  common secret formats.
 
 ## Evidence
 
-- All 30 skills run on Claude Haiku: 470 of 552 fixture checks, 2 of 30 skills passing every check
-  (`tests/results/run-2026-11-29-v0.1.3-full-haiku.md`). Six rule fixes from that run were rerun
-  and changed as intended. Read `docs/LIMITATIONS.md` before relying on an artifact.
-- No head-to-head benchmark yet; it is planned for the next release.
+- **Field test, all 30 skills:** real open-source material (Kubernetes KEP-1287, Grafana #77704)
+  and 13 synthetic cases with 101 planted traps, judged against held-back answer keys. Every skill
+  worked as claimed on Claude Sonnet and on Claude Haiku (Haiku after five rule fixes).
+  `tests/results/run-2026-11-29-v0.1.3-field-final.md`, `…-field-haiku.md`.
+- Limits: one run per skill per model; on thin input, designs propose the core mechanism but not
+  every detail; no real team has used 0.1.3 on its own work yet; no head-to-head benchmark.
+  Read `docs/LIMITATIONS.md` before relying on an artifact.
 
 ## Corrections
 
