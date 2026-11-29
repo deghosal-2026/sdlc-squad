@@ -35,8 +35,10 @@ win — named here rather than smoothed over (the kit's own rule, applied to the
 > fixtures are being rebuilt and **re-run in 0.1.3** — in paste mode, with the emitted
 > artifacts stored beside the log ([`0.1.3-plans/`](0.1.3-plans/README.md)). The first such
 > run is [`run-2026-11-28-v0.1.3`](../tests/results/run-2026-11-28-v0.1.3.md): 420 of 488
-> checks pass, 2 of 29 skills pass every check. Read the table above as the v0.1.0 evidence,
-> and that run as the check of today's schemas.
+> checks pass, 2 of 29 skills pass every check. After a fix pass,
+> [round 2](../tests/results/run-2026-11-28-v0.1.3-r2.md): 451 of 483, 12 of 29. Read the
+> table above as the v0.1.0 evidence and round 2 as the latest run; skills and schemas have
+> changed again since it.
 
 ## Caught in the field test (X2)
 

@@ -8,6 +8,11 @@ v0.1.0.
 
 Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/0.1.3-plans/README.md).
 
+### Changed
+
+- `docs/LIMITATIONS.md` and `docs/EVIDENCE.md` report the round-2 results in place of round 1,
+  and the schema-coverage count is corrected (9 skills have no schema, not 12).
+
 ### Fixed (round-2 residue; not re-run)
 
 - `tpm/program-status-review` and its schema: the "stays Yellow" rule covers risks only; an

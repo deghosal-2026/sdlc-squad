@@ -18,7 +18,7 @@ judge truth: a plausible invented value in a cell passes it.
 
 **Schema coverage.** 21 of the 30 skills bind to a schema file — 11 of the 20 built skills
 and all 10 planned skills — and since 0.1.3 that schema is part of every
-session load (load step 5). The other 12 declare `metadata.output-schema: none`:
+session load (load step 5). The other 9 declare `metadata.output-schema: none`:
 their table shapes live only in the skill's own steps, so a chat session has no canonical
 columns to hold them to yet.
 
@@ -68,22 +68,31 @@ bundle, schema included) and records the mode and model of every run
 ([`0.1.3-plans/12-release-plan.md`](0.1.3-plans/12-release-plan.md) R1, X2). **Mitigation:**
 the one-session self-check certifies *your* model, in *your* harness, before you trust it.
 
-## Nine skills are planned, not built
+## Ten skills are planned, not built
 
-The four roles added in 0.1.3 (UXD, SRE, SEC, DAT) ship nine skills at `metadata.status:
-planned`: each has its steps, schema, prompt and fixture. Their first recorded run
-([`run-2026-11-28-v0.1.3`](../tests/results/run-2026-11-28-v0.1.3.md)) passed none of the nine
-on every check. **Mitigation:** none until a run passes; treat their output as a draft to
-review with
+Nine skills of the four roles added in 0.1.3 (UXD, SRE, SEC, DAT) and `sde/record-decision`
+ship at `metadata.status: planned`: each has its steps, schema, prompt and fixture. In the
+latest recorded run ([`run-2026-11-28-v0.1.3-r2`](../tests/results/run-2026-11-28-v0.1.3-r2.md))
+four of the nine passed every check (`dat/instrumentation-and-dashboard-spec`,
+`sec/threat-model-and-security-review`, `sre/define-slos-and-error-budgets`,
+`sre/incident-postmortem`) and five did not. `sde/record-decision` has no recorded run. None
+has been promoted. **Mitigation:** treat their output as a draft to review with
 [`REVIEWING-OUTPUT.md`](REVIEWING-OUTPUT.md).
 
-## Replies carry chat text around the artifact
+## Most skills do not yet pass every check
 
-In the 2026-11-28 run, all 29 replies put chat text (reminders, assumptions, questions) before
-the artifact, and about half put notes after its Import target block. Paste only the part from
-the artifact's `#` title down to its Import target block. Several replies also filled
-`[CONFIRM]` cells with plausible text or stamped the run date as "Last updated"; check those
-cells before importing. Details: [`run-2026-11-28-v0.1.3`](../tests/results/run-2026-11-28-v0.1.3.md).
+The latest recorded run passed 451 of 483 applicable checks, and 12 of 29 skills passed every
+one ([`run-2026-11-28-v0.1.3-r2`](../tests/results/run-2026-11-28-v0.1.3-r2.md)). It was one
+run per skill, on one model, scored by model checkers; the owner's spot-check and a
+local-model run are still open. Skills, schemas and fixtures have changed since (among them
+the Handoff section), and no run covers those changes. What failed included an overdue
+dependency rated Yellow, ID numbers that differ between one skill's output and the next
+skill's fixture, and one arithmetic slip in a sample size. **Mitigation:** check statuses,
+carried IDs and every calculation before importing.
+
+An earlier run the same day found chat text around all 29 replies. After the reply-shape rule
+the linter found none in the second run. A chat session can still ignore the rule, so paste
+only from the artifact's `#` title to its Import target block.
 
 ## English only
 
