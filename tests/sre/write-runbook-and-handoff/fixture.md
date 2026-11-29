@@ -99,10 +99,10 @@ Cached order states are no longer invalidated, so customers may see a stale stat
 ### Mitigation
 | Step | Action | Who can run it | Reversible? |
 |---|---|---|---|
-| 1 | Restart the invalidation consumer: [CONFIRM: command] | on call | [CONFIRM: reversible] |
-| 2 | Run the manual status-cache purge (ops-log procedure) | on call | [CONFIRM: reversible] |
+| [CONFIRM: order] | Restart the invalidation consumer: [CONFIRM: command] | on call | [CONFIRM: reversible] |
+| [CONFIRM: order] | Run the manual status-cache purge (ops-log procedure) | on call | [CONFIRM: reversible] |
 
-Order of steps 1 and 2: [CONFIRM: order] (Q-7). INC-1 used both; the input does not say which order is right.
+Order of the two steps: not given (Q-7). INC-1 used both; the input does not say which order is right.
 
 ### Escalation
 | If | Escalate to | Channel |

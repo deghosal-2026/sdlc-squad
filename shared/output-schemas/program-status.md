@@ -34,7 +34,7 @@ Confluence — the program status page; the review itself runs from it.
   spotted here is an **ask** to the owning artifact.
 - **Fixed status definitions.** Green: on track against the baseline. Yellow: a named risk to
   date or scope exists, mitigation open, mitigation owner named. Red: a milestone is missed
-  or no credible path exists today. **A named risk with no mitigation owner is Red.** A closed item reads `closed`. A dependency or
+  or no credible path exists today. **A named risk with no mitigation owner is Red.** A risk or issue reported closed reads `closed` (a met milestone stays Green). A dependency or
   milestone past its date and not delivered is Red, whatever its risk entry says.
 - **Evidence on every row (enforced).** The fact that makes the status true, with its source,
   dated before the review date. A row without it is `[CONFIRM: evidence]` — never a fourth

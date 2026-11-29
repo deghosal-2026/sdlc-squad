@@ -378,3 +378,11 @@ or two sentences.
   fixture checks moved (retro, technical design). Not re-run.
 - **Lesson:** a failed check is not always a failed output. Read the skill step beside the
   check before editing either.
+
+**L-36 · 2026-11-29 · verification**
+- **Found:** a rule added to the runbook skill the same morning contradicted that skill's
+  expected artifact, and `make gate` stayed green.
+- **How:** reading each new rule beside the fixture it governs, when asked to verify.
+- **Fix:** the fixture's step cells now read `[CONFIRM: order]`.
+- **Lesson:** the gate checks shape, not whether a rule and its fixture agree. After adding a
+  rule, read the expected artifact under it before committing.

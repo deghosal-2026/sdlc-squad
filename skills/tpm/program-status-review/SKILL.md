@@ -61,8 +61,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
    to the RAID log, not a re-rating. This never covers a dependency or milestone: a `DEP-n`
    past its needed-by date and not delivered, or an `MS-n` past its target and not met, is
    Red, and so is a milestone blocked by such a dependency with no other path in the input.
-   An item the input reports closed has the Status `closed`, not a colour; its delta reads
-   "[previous] → closed". An item absent from the last report reads "new since last review".
+   A risk or issue the input reports closed has the Status `closed`, not a colour, and its
+   delta reads "[previous] → closed"; a milestone met or a dependency delivered is Green. An item absent from the last report reads "new since last review".
 3. **Table every item.** Per item: `MS-n` / epic / `DEP-n` / `R-n` / `I-n` · objective · owner (or
    `[CONFIRM: owner]`) · status · **evidence** (the fact that makes the status true, with its
    source — "`MS-n` done `[ISO date]`, tagged `[release tag]` [Jira paste]") · delta since

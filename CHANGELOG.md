@@ -19,6 +19,9 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
   overdue dependency or milestone is Red; a closed item reads `closed`.
 - Four places where a skill and its fixture check disagreed (design review, sprint retro, MVP
   slicing, technical design).
+- Found while verifying: the new runbook order rule contradicted that skill's own fixture
+  (fixture updated), and "closed" could be read to cover a met milestone (now risks and issues
+  only).
 - Rules for three round-2 slips: sample size computed from the stated z-values; runbook step
   order `[CONFIRM: order]` when none is given; no unsupplied value in a task's DoD.
 
