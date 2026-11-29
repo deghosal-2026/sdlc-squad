@@ -19,7 +19,7 @@
 
 ## Status
 
-**v0.1.3 is the current release** ([changelog](CHANGELOG.md); plan in the repo: [`docs/0.1.3-plans/`](docs/0.1.3-plans/README.md)). Latest full run, on Claude Haiku: 470 of 552 checks, and 28 of 30 skills missed at least one
+**v0.1.3 is the current release** ([changelog](CHANGELOG.md); plan, in the GitHub repo only: [`docs/0.1.3-plans/`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/0.1.3-plans/README.md)). Latest full run, on Claude Haiku: 470 of 552 checks, and 28 of 30 skills missed at least one
 ([record](tests/results/run-2026-11-29-v0.1.3-full-haiku.md)). **Review every artifact before
 you use it** ([`docs/REVIEWING-OUTPUT.md`](docs/REVIEWING-OUTPUT.md)).
 Thirty skills, all built. Each was tested on 2026-11-29 on real open-source material (Kubernetes,
@@ -41,7 +41,7 @@ into a hosted chat is governed by that provider (see [SECURITY.md §Data path](S
 | Role | Owns | Reads | Hands off |
 |---|---|---|---|
 | **PMT** — Product Manager, Technical | user problem clarity, business outcomes, non-goals, acceptance criteria, phasing | customer intent, support signal, market context | PRD → TPM milestones, SDE feasibility |
-| **TPM** — Technical Program Manager | cross-team dependencies, critical path, launch readiness, RAID | PRDs, design docs, team plans | program page → SDM sprint commitments |
+| **TPM** — Technical Program Manager | cross-team dependencies, critical path, launch readiness, RAID (risks, assumptions, issues, dependencies) | PRDs, design docs, team plans | program page → SDM sprint commitments |
 | **SDM** — Software Development Manager | sustainable throughput, engineer capacity, scope trade-offs, operational health | roster, backlog, incident/toil history | sprint plan → committed tickets |
 | **SDE** — Software Development Engineer | architecture, data/API contracts, edge cases, observability, rollback safety | PRD, designs, the actual repository code | RFC + sub-tasks + test plan + PR description |
 | **UXD** — UX / Product Designer | flows, interaction specs, usability evidence, accessibility requirements | PRD, stories, the design's contract, session notes | flow spec → SDE design and tests; usability read-back → PMT |
@@ -62,8 +62,8 @@ into a hosted chat is governed by that provider (see [SECURITY.md §Data path](S
 
 ## Who decides what (RACI)
 
-Every artifact has one role that writes it and recommends (**A/R**), roles it must ask first
-(**C**, consulted) and roles it keeps informed (**I**). Examples:
+Every artifact has one role that writes it and recommends (**A/R**, accountable and responsible), roles it must ask first
+(**C**, consulted) and roles it keeps informed (**I**, informed). Examples:
 
 | Artifact | Writes and recommends (A/R) | Asks first (C) |
 |---|---|---|

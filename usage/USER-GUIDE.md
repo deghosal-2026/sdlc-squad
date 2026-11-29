@@ -16,6 +16,9 @@ use `pipx` or a venv. The package is a file distribution — it only puts the Ma
 ([PyPI](https://pypi.org/project/sdlc-squad/)); there is no server, no runner, no telemetry.
 To read or change the kit as a repo instead: `git clone https://github.com/deghosal-2026/sdlc-squad`.
 
+Paths in these docs (`roles/sde.md`, `usage/bundles/…`) are inside the kit folder that
+`sdlc-squad` prints, or the repo if you cloned it.
+
 ## Your org file, once
 
 Every load includes an org glossary — Jira key, sprint length, on-call, service names. For a
@@ -48,7 +51,9 @@ The sample is fictional (Meridian Outfitters is invented), so a first run needs 
 
    (the same text as [`prompts-sdm.md`](prompts-sdm.md) §1). Delete its `[PASTE: …]` line —
    the sample is self-contained.
-4. Answer the questions (see [Clarifying questions](#clarifying-questions)). You get one
+4. Answer the questions (see [Clarifying questions](#clarifying-questions)). On a first run the
+   model may also ask once for your org facts (Jira key, sprint length); for the sample, say
+   "use the sample". You get one
    sprint-plan artifact, ending with an **Import target** block.
 5. Resolve its `[CONFIRM]`s with real facts, then paste it where the Import target names.
 
@@ -65,7 +70,7 @@ place of the template glossary · inputs redacted (recipe:
 |---|---|---|
 | `sdlc-squad prompt` (primary) | `sdlc-squad prompt --role <role> --skill <skill> \| pbcopy`, then paste once | Any install; always matches the installed kit |
 | Bundle | `usage/bundles/<role>-<skill>.md` — the same load as one pre-built file | No CLI handy; pip users get bundles pre-built (`make bundles` regenerates them in a clone) |
-| Hand paste | Four files plus the bound schema, in order: `shared/system-conventions.md` → the glossary → `roles/<role>.md` → `skills/<role>/<skill>/SKILL.md` → `shared/output-schemas/<schema>.md` (named in the skill's frontmatter, `metadata.output-schema`; skills that declare `none` skip this file) | You want to see each file go in |
+| Hand paste | Five files (four plus the bound schema), in order: `shared/system-conventions.md` → the glossary → `roles/<role>.md` → `skills/<role>/<skill>/SKILL.md` → `shared/output-schemas/<schema>.md` (named in the skill's frontmatter, `metadata.output-schema`; skills that declare `none` skip this file) | You want to see each file go in |
 | Repo-reading agent | Open the cloned repo in an agent and ask; `.github/copilot-instructions.md` → `AGENTS.md` carry the load order | `git clone` only — `.github/` is not in the pip package |
 
 ## Clarifying questions

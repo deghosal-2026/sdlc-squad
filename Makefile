@@ -19,7 +19,7 @@ test:
 	python3 tests/calc/test_calc.py
 
 # gate: the release gate — bundles fresh, links resolve, frontmatter valid, tests pass.
-gate: check-bundles check-links check-frontmatter check-kit test
+gate: check-bundles check-links check-frontmatter check-kit check-sync test
 
 # check-kit: built skills have evidence; every schema is bound (L5).
 check-kit:
@@ -69,6 +69,16 @@ sync:
 		CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md SUPPORT.md LICENSE \
 		usage docs roles skills shared tests \
 		sdlc_squad/kit/
+
+# check-sync: fail if a local sdlc_squad/kit copy is older than the kit sources (a pip install of
+# the checkout would ship it). Absent copy is fine; `make sync` makes one.
+check-sync:
+	@if [ -d sdlc_squad/kit ]; then \
+	  for d in usage docs roles skills shared tests; do \
+	    diff -rq --exclude '*-plans' --exclude '__pycache__' --exclude '.DS_Store' $$d sdlc_squad/kit/$$d >/dev/null || { echo "check-sync: sdlc_squad/kit/$$d is stale — run 'make sync'"; exit 1; }; \
+	  done; \
+	  for f in README.md WHAT-THIS-IS.md AGENTS.md CHANGELOG.md; do cmp -s $$f sdlc_squad/kit/$$f || { echo "check-sync: sdlc_squad/kit/$$f is stale — run 'make sync'"; exit 1; }; done; \
+	fi; echo "check-sync: fresh"
 
 # build: sync, then sdist + wheel
 build: sync

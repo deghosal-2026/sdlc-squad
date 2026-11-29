@@ -542,3 +542,10 @@ or two sentences.
 - **How:** reruns on the same real and synthetic inputs, judged against held-back answer keys.
 - **Lesson:** each remaining failure was a rule that named the general case but not the exact
   one the model hit. The judge's quote of the failing line was the whole fix spec.
+
+**L-54 · 2026-11-29 · packaging**
+- **Found:** a clean `pip install` of the checkout showed 7 skills `planned` and "24 built": it
+  shipped the gitignored `sdlc_squad/kit/` copy, last synced hours earlier. The gate was green.
+- **How:** a newcomer test that installed and ran the CLI instead of reading the repo.
+- **Fix:** `make check-sync` in the gate fails when the copy is stale.
+- **Lesson:** test what the user installs, not the source tree.

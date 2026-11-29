@@ -21,6 +21,10 @@ metrics `Tier` header, and a response table in the survey read-back.
 
 ### Changed
 
+- **`make check-sync` in the gate:** fails when the local `sdlc_squad/kit/` copy is older than the
+  sources, so a pip install of the checkout (or a build) cannot ship a stale kit. Found by a
+  newcomer test: the installed kit still said 24 built. Doc fixes from the same test: kit-path
+  sentence, first-run org questions, RACI letters and RAID spelled out, plans link marked GitHub-only.
 - **Usable on first try:** `sdlc-squad example --role R --skill S` prints any skill's sample input
   (works for all 30); the quickstart uses it. `python -m sdlc_squad` runs the CLI. The CLI reports
   file and encoding errors as `sdlc-squad: …` with exit 2, not a traceback.
