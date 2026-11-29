@@ -37,6 +37,8 @@ Red rule, the status-code rule and the rounding rule showed no difference. Learn
 
 ### Added
 
+- `scripts/calc-rice.py`, `calc-dates.py` (L9) and `calc-throughput.py` (L14), and
+  `trace.py --mermaid` (L13; not yet pasted into GitHub to check it renders) (`tests/calc/`).
 - `scripts/trace.py` (L3, K9): checks that requirement, story, task and dependency IDs agree across a
   folder of one feature's artifacts, and lists the tasks that are ready. It catches the recorded
   field-test ID collision (R-3) and missing traceability (R-4).

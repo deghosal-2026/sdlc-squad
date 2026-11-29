@@ -44,3 +44,20 @@ first `N` lines per file and adds a truncation note.
 - **roadmap-to-ics.** Rows whose Target is `[CONFIRM]` or not a valid ISO date are skipped
   and listed on stderr. They never get a date.
 - `--out` never overwrites an existing file.
+
+## Calculators and checks (clone of the kit only)
+
+These are not in the installed package.
+
+| Command | What it does |
+|---|---|
+| `python3 scripts/calc-capacity.py ROSTER.md` | net focus days per engineer and the team total |
+| `python3 scripts/calc-rice.py ASKS.md` | RICE scores from your reach, impact, confidence and effort |
+| `python3 scripts/calc-dates.py --start YYYY-MM-DD --days 14 --sprints 3` | sprint boundaries and business days |
+| `python3 scripts/calc-throughput.py HISTORY.md` | median and range of done work, carry-over rate |
+| `python3 scripts/lint-artifact.py FILE --skill ROLE/SKILL` | artifact shape |
+| `python3 scripts/confirm-ledger.py FOLDER` | every open `[CONFIRM]` |
+| `python3 scripts/trace.py FOLDER --ready --mermaid` | ID consistency, ready tasks, a diagram |
+| `python3 scripts/scrub.py INPUT --deny names.txt` | what to remove before pasting |
+
+Each script's `--help` states its input format. A `[CONFIRM]` input never yields a number.

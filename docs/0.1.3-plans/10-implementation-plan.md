@@ -25,12 +25,12 @@ test this plan adds.
   `sde/record-decision` (planned); K8 `## Handoff` in every schema, skeleton and fixture; K2
   design-led mode (docs); CLI `list`, `--org`, `--out`, `init`, `pack`; `calc-capacity.py`,
   `stories-to-csv.py`, `roadmap-to-ics.py`. Open: USER-GUIDE `--help` match, one real Jira CSV
-  import (25c), RICE/date calculators, L11–L15, distribution (U1 etc.), proof (P1–P9),
+  import (25c), L11, L12, L15, distribution (U1 etc.), proof (P1–P9),
   release.
 - **Immediately next (owner to choose order):** (1) round-2 residue: the status-review
   over-correction, four fixture/skill disagreements and three smaller slips are fixed
   (2026-11-29; targeted Haiku check, four of seven shown); ID numbering across hops stays open; (2) the rest of
-  CP2 (L3 trace, L11–L15); (3) distribution (U1 Agent Skills
+  CP2 (L3 trace, L11, L12, L15); (3) distribution (U1 Agent Skills
   generator, U5 docs diet, P8 lite bundles); (4) proof (P1 benchmark, P9 dogfood, local-model run (harness `[CONFIRM: owner]`),
   owner spot-check of 8); (5) release, each step owner-approved.
 
@@ -120,7 +120,7 @@ and end at CP4 with the release-readiness check.
 | 10x | 1d New roles | NR7: existing skills gain the new roles; re-run each | [13](13-new-roles.md) | listed in 13 §NR7 | re-runs recorded | ⚠️ edits landed 2026-11-28; re-runs come with F3 |
 | 10y | 1d New roles | NR8–NR10: CLI, tooling, usage, root docs | [13](13-new-roles.md) | `sdlc_squad/cli.py`, `usage/`, `docs/`, `README.md` | `make gate`; no hard-coded counts | ✅ 2026-11-28 |
 | 10t | 1c Pulled in | K2: design-led mode (docs only) | [05](05-coverage.md) | `usage/RELAY.md`, `roles/sde.md` input note | link check | ✅ 2026-11-28: design-led mode section in `usage/RELAY.md`; RACI question left to the owner |
-| 23g | 3 Enforce | L14: `calc-throughput.py` | [02](02-enforcement.md) | `scripts/calc-throughput.py` *(new)* | **new test**: median; <3 sprints; mixed-scale refusal | ❌ |
+| 23g | 3 Enforce | L14: `calc-throughput.py` | [02](02-enforcement.md) | `scripts/calc-throughput.py` *(new)* | **new test**: median; <3 sprints; mixed-scale refusal | ✅ 2026-11-29: `scripts/calc-throughput.py` + `tests/calc/` |
 | 23h | 3 Enforce | L15: provenance footer | [02](02-enforcement.md) | `shared/output-schemas/*.md`, `scripts/lint-artifact.py` | **new test**: footer present + matches stamp; one paste observation per destination | ❌ |
 | 25a | 4 Distribute | U2: `list`, `--org`, `init` | [04](04-distribution.md) | `sdlc_squad/cli.py`, `tests/cli/` | **new tests** per verb | ✅ `list`, `prompt --org`, `--out`, `init` (tests/cli/test_verbs.py) |
 | 25b | 4 Distribute | U11: `pack` | [04](04-distribution.md) | `sdlc_squad/cli.py` (or `scripts/pack.py`), `tests/cli/` | **new tests**: markers, scrubber gate, symlink refusal | ✅ `pack` with a secrets gate (tests/cli/test_pack.py); minimal `sdlc_squad/scrub.py` until L10 |
@@ -139,11 +139,11 @@ and end at CP4 with the release-readiness check.
 | 21 | 3 Enforce | L6: lint fixtures in `make gate` | [02](02-enforcement.md) | `Makefile` | `make gate` | ✅ every fixture expected artifact linted in `make gate` (`tests/lint/test_lint.py`) |
 | 22 | 3 Enforce | L7: pre-commit recipe | [02](02-enforcement.md) | `docs/REVIEWING-OUTPUT.md` | link check | ✅ 2026-11-29: recipe in `docs/REVIEWING-OUTPUT.md` (not run in a real repo) |
 | 23 | 3 Enforce | Update the stated limit | [02](02-enforcement.md) | `docs/LIMITATIONS.md` | link check | ❌ |
-| 23a | 3 Enforce | L9: `calc-capacity.py` (then RICE, dates) | [02](02-enforcement.md) | `scripts/calc-*.py` *(new)*, worked-example notes in the SDM/PMT skills' docs | **new** `tests/calc/`: reproduces fixture arithmetic; `[CONFIRM]` input yields no number | ✅ `scripts/calc-capacity.py` reproduces 45.0 exactly; RICE and dates still to do |
+| 23a | 3 Enforce | L9: `calc-capacity.py` (then RICE, dates) | [02](02-enforcement.md) | `scripts/calc-*.py` *(new)*, worked-example notes in the SDM/PMT skills' docs | **new** `tests/calc/`: reproduces fixture arithmetic; `[CONFIRM]` input yields no number | ✅ 2026-11-29: capacity (reproduces 45.0), RICE, dates; tests in `tests/calc/` and `tests/cli/test_tools.py`. Worked-example notes in the skills not added |
 | 23b | 3 Enforce | L10: input scrubber | [02](02-enforcement.md) | `scripts/scrub.py` *(new)*, `docs/EXPORTS.md`, `docs/REVIEWING-OUTPUT.md` | **new** `tests/scrub/`: seeded corpus all caught; fixtures clean | ✅ 2026-11-29: `scripts/scrub.py` + `tests/scrub/`; deny-list is its own file, not a `my-org.md` slot (L-42, owner to confirm) |
 | 23c | 3 Enforce | L11: schema version stamp *(if D17-a)* | [02](02-enforcement.md) | `shared/output-schemas/*.md`, `scripts/lint-artifact.py`, L5 bump check | **new test**: old-stamp artifact reported as older | ❌ |
 | 23d | 3 Enforce | L12: `trace.py --stale` | [02](02-enforcement.md) | `scripts/trace.py` | **new test**: edited + removed REQ reported | ❌ |
-| 23e | 3 Enforce | L13: `trace.py --mermaid` | [02](02-enforcement.md) | `scripts/trace.py` | **new test** + one GitHub render observation | ❌ |
+| 23e | 3 Enforce | L13: `trace.py --mermaid` | [02](02-enforcement.md) | `scripts/trace.py` | **new test** + one GitHub render observation | ⚠️ 2026-11-29: `trace.py --mermaid` + longest chain; GitHub render observation open |
 | 23f | 3 Enforce | U7: `make new-skill` | [04](04-distribution.md) | `scripts/new-skill.sh` *(new)*, `Makefile` | **new test**: gate fails on placeholders, passes when filled | ❌ |
 | 24 | 3 Enforce | Phase verify | — | — | `make gate` · `make test` | ❌ |
 | 25 | 4 Distribute | U1: Agent Skills generator *(if D11)* | [04](04-distribution.md) | `scripts/build-agent-skills.sh` *(new)*, `Makefile` (`agent-skills`, `check-agent-skills`) | freshness check in `make gate` | ❌ |

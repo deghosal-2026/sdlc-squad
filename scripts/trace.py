@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """trace.py — check that IDs agree across one feature's artifacts (L3).
 
-    python3 scripts/trace.py DIR [--ready] [--done T-1,T-2]
+    python3 scripts/trace.py DIR [--ready] [--done T-1,T-2] [--mermaid]
     → FILE:LINE: RULE message        exit 0 clean · 1 findings · 2 usage
 
   T-SERVES      a story or task table has no Serves column, or a row's Serves is empty
@@ -150,10 +150,37 @@ def ready(d: dict, done: set) -> list:
             and "CONFIRM" not in r["deps"]]
 
 
+def mermaid(d: dict) -> str:
+    """A Mermaid flowchart of requirement -> story -> task and task dependencies."""
+    edges = []
+    for kind in ("us", "task"):
+        for key, row in d[kind].items():
+            edges += [(m.group(0), key) for m in ID.finditer(row["serves"]) if m.group(1) in ("REQ", "US")]
+            edges += [(m.group(0), key) for m in ID.finditer(row["deps"])]
+    node = lambda x: f'{x.replace("-", "_")}["{x}"]'
+    return "\n".join(["flowchart LR"] + [f"  {node(a)} --> {node(b)}" for a, b in sorted(set(edges))])
+
+
+def longest_chain(d: dict) -> list:
+    """The longest dependency chain among tasks and stories, counted in links; no durations."""
+    graph = {k: [m.group(0) for m in ID.finditer(r["deps"])] for kind in ("task", "us") for k, r in d[kind].items()}
+
+    def walk(node, seen):
+        best = []
+        for dep in graph.get(node, []):
+            if dep not in seen:
+                chain = walk(dep, seen | {dep})
+                best = chain if len(chain) > len(best) else best
+        return best + [node]
+
+    return max((walk(k, {k}) for k in graph), key=len, default=[])
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("directory")
     ap.add_argument("--ready", action="store_true", help="list tasks whose dependencies are done")
+    ap.add_argument("--mermaid", action="store_true", help="print a Mermaid diagram of the IDs")
     ap.add_argument("--done", default="", help="comma-separated IDs already done")
     a = ap.parse_args(argv)
     root = Path(a.directory)
@@ -168,6 +195,9 @@ def main(argv=None) -> int:
           f"{len(findings)} finding(s)")
     if a.ready:
         print("ready: " + (", ".join(ready(d, {x.strip() for x in a.done.split(",") if x.strip()})) or "none"))
+    if a.mermaid:
+        print("longest chain: " + (" -> ".join(longest_chain(d)) or "none"))
+        print(f"```mermaid\n{mermaid(d)}\n```")
     return 1 if findings else 0
 
 
