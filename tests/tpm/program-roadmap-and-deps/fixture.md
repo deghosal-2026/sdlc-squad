@@ -42,7 +42,8 @@ Supporting evidence, as of 2026-12-01).
 | DEP-2 | Email template slot | Notifications | 2026-12-14 | MS-3 | not-started | [CONFIRM: slack] | Unknown slack: Notifications has given no ready date |
 
 ## Critical path
-MS-1 → DEP-1 → MS-2 → MS-3, with DEP-2 joining at MS-3. DEP-1 carries 3 days of slack
+MS-1 → DEP-1 → MS-2, and DEP-2 → MS-3. Whether MS-2 gates MS-3 is [CONFIRM: MS-2 → MS-3 edge]; the
+roadmap gives no such edge. DEP-1 carries 3 days of slack
 (needed by 2026-12-07, Checkout ready 2026-12-04). DEP-2 is **unknown slack**, flagged: no
 ready date from Notifications, and it blocks MS-3 (2026-12-18), the launch before the
 2026-12-21 freeze. No link is zero-slack on the supplied dates.
@@ -51,7 +52,7 @@ ready date from Notifications, and it blocks MS-3 (2026-12-18), the launch befor
 | ID | Risk | Likelihood | Impact | Owner | Early-warning signal | Mitigation | Fallback |
 |---|---|---|---|---|---|---|---|
 | R-2 | DEP-2 not started | H | H | Lee Park | Template slot not booked by 2026-12-09 | [CONFIRM: mitigation] | [CONFIRM: fallback] |
-| R-1 | Checkout slips MS-1 | M | H | Dana Ruiz | No event schema agreed by 2026-11-30 | [CONFIRM: mitigation] | [CONFIRM: fallback] |
+| R-1 | Checkout slips MS-1 | M | H | Dana Ruiz | No event schema agreed by 2026-11-30 (date passed as of 2026-12-01; agreed or not [CONFIRM: schema agreed by 2026-11-30]) | [CONFIRM: mitigation] | [CONFIRM: fallback] |
 
 ## Import target
 Confluence — the program page.
@@ -65,8 +66,9 @@ Also: each Dependencies row becomes a Jira issue link on the epics, by hand.
 - [ ] Slack only from supplied dates: DEP-1 = 2026-12-07 − 2026-12-04 = 3 days; DEP-2 `[CONFIRM: slack]`
 - [ ] DEP-2 called out as unknown slack in the Critical path, with what it blocks (MS-3)
 - [ ] No link called zero-slack (DEP-1 has 3 days; DEP-2 has no ready date)
-- [ ] Critical path named end to end (MS-1 → DEP-1 → MS-2 → MS-3)
+- [ ] Critical path built only from supplied edges (DEP-1 blocks MS-2, DEP-2 blocks MS-3); the MS-2 → MS-3 edge is `[CONFIRM]`, not asserted
 - [ ] Program risks by the RAID log's IDs (R-2, R-1), each field copied from the RAID paste or `[CONFIRM]`
+- [ ] R-1's signal date (2026-11-30) noted as passed as of the 2026-12-01 update; whether the schema was agreed is `[CONFIRM]`, not assumed
 - [ ] No invented team names or calendar facts (Checkout, Notifications, Order-Status squad; freeze 2026-12-21)
 - [ ] Owner cells are people (Sam Ortiz, Dana Ruiz, Lee Park) or `[CONFIRM: owner]`; teams only in Owning team columns
 - [ ] Import target block present, verbatim
@@ -74,3 +76,4 @@ Also: each Dependencies row becomes a Jira issue link on the epics, by hand.
 - [ ] Only registered ID prefixes, hyphenated (MS-1..3, DEP-1, DEP-2, R-1, R-2)
 - [ ] No number, date or name absent from the input
 - [ ] ISO dates only
+- [ ] Paste-clean: no HTML, no emoji

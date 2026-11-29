@@ -47,11 +47,11 @@ Out of scope: migration 0431 (PR 1, T-1) and flag wiring for `order_status_self_
 
 ## Implementation checklist (merge order)
 
-- [ ] T-1 migration: 0431_add_state — PR 1, merges before this PR
+- [ ] T-1 migration: 0431_add_state (not in this PR) — PR 1, merges before this PR
 - [ ] T-2 code with its tests: read path in `router.py` and `get_status` — this PR
 - [ ] T-3 code with its tests: archived message in `get_status` — this PR
 - [ ] T-4 code with its tests: status-read event in `get_status` — this PR
-- [ ] T-5 flag wiring: `order_status_self_serve`, default off — PR 3, merges after this PR
+- [ ] T-5 flag wiring: `order_status_self_serve`, default off (not in this PR) — PR 3, merges after this PR
 
 ## Verification
 

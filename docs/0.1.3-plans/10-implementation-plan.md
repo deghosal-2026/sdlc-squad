@@ -14,12 +14,8 @@ test this plan adds.
 
 - **Branch:** `vfeat-0.1.3`. Commits are local only; push once, before the release steps,
   when the owner says so (R5).
-- **Done in CP1:** S-3, S-6, E3, E4, E7, E8, E9, E10, F1, F5–F19 (see ✅ rows below). F4
-  fixtures are rebuilt and under independent check; they are committed once the check's
-  blocking items are fixed.
-- **Immediately next:** fix the 20 fixtures per [16](16-fixture-check.md) (7 blocking + should-fix),
-  against the corrected canonical page; gate; recompute sums; commit F4.
-- **Next:** F3 + E2, the paste-mode re-runs of all 20 skills with each emitted artifact
+- **Done in CP1:** S-3, S-6, E3, E4, E7, E8, E9, E10, F1, F4–F19 (see ✅ rows below).
+- **Immediately next:** F3 + E2, the paste-mode re-runs of all 20 skills with each emitted artifact
   stored under `tests/results/run-<date>-v0.1.3/`.
   - Proposed defaults, not yet confirmed by the owner: fresh subagent sessions given only the
     bundle and the fixture input; a separate subagent as checker; the owner spot-checks 8.
@@ -98,7 +94,7 @@ and end at CP4 with the release-readiness check.
 | 10g | 1b Full review | F12: RACI + role-file fixes | [11](11-full-review.md) | `shared/raci.md`, `roles/*.md`, `skills/sdm/sprint-retro/SKILL.md` | L5 RACI check incl. SKILL rows | ✅ |
 | 10h | 1b Full review | F13 + F14: charter, conventions, agent files, destinations | [11](11-full-review.md) | `WHAT-THIS-IS.md`, `CONVENTIONS.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `shared/destinations/*` | link check | ✅ |
 | 10i | 1b Full review | F2: capacity arithmetic (fixture, walkthrough, SKILL, prompts, scope-cut) | [11](11-full-review.md) | listed in F2 | L9 `calc-capacity.py` reproduces it | ❌ |
-| 10j | 1b Full review | F4: rebuild all 20 fixtures from one story (supersedes E1 scope) | [11](11-full-review.md) | `tests/*/*/fixture.md` | L5 fixture↔schema; L1 on expected artifacts | ❌ |
+| 10j | 1b Full review | F4: rebuild all 20 fixtures from one story (supersedes E1 scope) | [11](11-full-review.md) | `tests/*/*/fixture.md` | L5 fixture↔schema; L1 on expected artifacts | ✅ 2026-11-28 (two independent checks, [16](16-fixture-check.md)) |
 | 10k | 1b Full review | F3: run evidence (store artifacts; fix v0.1.0/v0.1.1/X2/v0.1.2 logs) | [11](11-full-review.md) | `tests/results/` | E2 re-run of **all 20**, paste mode, model named | ❌ |
 | 10l | 1b Full review | F15: usage guides + prompt books + my-org rule | [11](11-full-review.md) | `usage/*.md`, `sdlc_squad/cli.py:51`, `scripts/build-bundles.sh` | link check; walkthrough re-run | ✅ |
 | 10m | 1b Full review | F16: docs + root files | [11](11-full-review.md) | listed in F16 | link check · docs-index test | ✅ |

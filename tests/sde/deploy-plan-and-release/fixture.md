@@ -19,13 +19,13 @@ alone.
 >
 > It does **not** undo: status emails already sent.
 >
-> Design failure modes (paste): FM-1 unrecognised-ref requests · detection: unrecognised-ref
-> rate. FM-2 unauthenticated response carries a field other than `state`, `eta` · detection:
+> Design failure modes (paste): FM-1 request for an `order_ref` the requester was not sent ·
+> detection: unrecognised-ref rate. FM-2 unauthenticated response carries a field other than `state`, `eta` · detection:
 > response-field check log. FM-3 DEP-1 status events missing or late · detection:
 > newest-event age per order. FM-5 migration 0431 fails or applies partially · detection:
 > migration log, route error rate.
 >
-> Test plan rows (paste): TC-6 flag off → prior behavior · TC-7 migration 0431 apply, then
+> Test plan rows (paste): TC-6 flag off → [CONFIRM: flag-off behavior], `get_status` not called · TC-7 migration 0431 apply, then
 > reverse · TC-8 unauthenticated response keys are exactly `state`, `eta` · TC-10 guest opens
 > a status link, flag on → status shown without login, no personal data · TC-11 unrecognised
 > ref, flag on → no personal data.
@@ -34,9 +34,12 @@ alone.
 > events · Checkout · blocks MS-2. DEP-2 Email template slot · Notifications · blocks MS-3 ·
 > status not-started.
 >
+> Launch guardrail: M-3 (personal data shown without authentication). Threshold 0, given by
+> Rina Shah.
+>
 > Not supplied: TPM go/no-go checklist, deploy window, approvers, ramp percentages, bake
-> times, thresholds, dashboards, flag-platform automation, on-call names, comms channels,
-> flag owner, removal date.
+> times, thresholds other than M-3's, dashboards, flag-platform automation, on-call names,
+> comms channels, flag owner, removal date.
 
 ## Expected artifact
 
@@ -73,7 +76,7 @@ alone.
 ## Rollback triggers
 | Metric | FM-n | Threshold | Action | Automatic? | Executor |
 |---|---|---|---|---|---|
-| Response-field check log entry | FM-2 | any entry | Flag `order_status_self_serve` to 0% | [CONFIRM: flag platform can act] | On-call, [CONFIRM: name] |
+| Response-field check log entry (M-3 guardrail) | FM-2 | 0 (M-3, given by Rina Shah): any entry triggers | Flag `order_status_self_serve` to 0% | [CONFIRM: flag platform can act] | On-call, [CONFIRM: name] |
 | Unrecognised-ref rate | FM-1 | [CONFIRM: threshold] | Flag to 0% | [CONFIRM: flag platform can act] | On-call, [CONFIRM: name] |
 | Newest status-event age | FM-3 | [CONFIRM: tolerance] | Flag to 0%; tell Checkout (DEP-1) | [CONFIRM: flag platform can act] | On-call, [CONFIRM: name] |
 | Route error rate | FM-5 | [CONFIRM: threshold] | Flag to 0% | [CONFIRM: flag platform can act] | On-call, [CONFIRM: name] |
@@ -113,10 +116,12 @@ Also: the runbook-order section pastes into the Confluence runbook page.
 - [ ] Smoke rows are TC-n from the input, named by risk
 - [ ] Every stage has measurable promote criteria and an approver; ramp %, bake and thresholds `[CONFIRM]`
 - [ ] Bake matched to the slowest signal named (FM-3)
+- [ ] The FM-2 trigger cites the M-3 guardrail, threshold 0 (Rina Shah), from the input
 - [ ] Every trigger has an FM-n (or `[CONFIRM: FM-n]`), a threshold, an action and an executor
 - [ ] Triggers flip the flag to 0%; none auto-reverses the migrated deploy
 - [ ] Flag ledger: owner and removal date `[CONFIRM]`, flagged as debt; both-states evidence by TC-n
 - [ ] Runbook executable by on-call without the author
+- [ ] Paste-clean: no HTML, no emoji
 - [ ] Import target block present (one destination + one Also line)
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated

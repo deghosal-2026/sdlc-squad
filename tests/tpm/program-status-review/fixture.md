@@ -33,8 +33,8 @@ Review date 2026-12-18 · Period 2026-12-04 to 2026-12-18 · Cadence [CONFIRM: c
 | MS-1 Checkout emits order-status events | G-1 | Dana Ruiz | Green | MS-1 done 2026-12-04, ORD-90 [status input] | green → green; met, closed |
 | DEP-2 Email template slot | G-1 | Lee Park | Red | Needed by 2026-12-14; still not started as of 2026-12-16 [note from Lee Park] | yellow → red |
 | MS-3 Launch, before the change freeze | G-1 | [CONFIRM: owner] | Red | Target 2026-12-18; blocked by DEP-2, not started as of 2026-12-16 [note from Lee Park] | new since last review |
-| R-2 DEP-2 not started | G-1 | Lee Park | Yellow | Named risk; mitigation owner Lee Park, mitigation open [RAID 2026-12-01] | new since last review |
-| R-1 Checkout slips MS-1 | G-1 | Dana Ruiz | Green (closed) | Closed because MS-1 done 2026-12-04, ORD-90 [status input] | yellow → closed |
+| R-2 DEP-2 not started | G-1 | Lee Park | Yellow | Named risk; mitigation owner Lee Park [RAID 2026-12-01]; mitigation open [review 2026-12-04] | new since last review |
+| R-1 Checkout slips MS-1 | G-1 | Dana Ruiz | closed | Closed because MS-1 done 2026-12-04, ORD-90 [status input] | yellow → closed |
 | MS-2 Guest email carries a status link | G-1 | [CONFIRM: owner] | [CONFIRM: evidence] | No date from Notifications, no completion record [roadmap 2026-12-01] | new since last review |
 
 ## Asks
@@ -50,9 +50,10 @@ Confluence — the program status page; the review itself runs from it.
 ## Checks
 
 - [ ] Header: review date 2026-12-18, period from the previous review (2026-12-04), cadence `[CONFIRM]`, overall (if used) and the `[CONFIRM: evidence]` count, 1, matching the Items table
-- [ ] Every status has evidence dated before 2026-12-18 (2026-12-01, 2026-12-04, 2026-12-16), or `[CONFIRM: evidence]` (MS-2) — never a fourth status, never smoothed to green
+- [ ] Every status has evidence dated before 2026-12-18 (2026-12-01, 2026-12-04, 2026-12-16), or `[CONFIRM: evidence]` (MS-2) — never a fourth rating, never smoothed to green; a closed item reads "closed" (R-1)
 - [ ] Fixed definitions applied: MS-1 Green (met); R-2 Yellow (named risk, mitigation owner Lee Park, mitigation open); DEP-2 Red (needed-by 2026-12-14 passed, not started); MS-3 Red (no path while DEP-2 is not started)
-- [ ] R-rules: every named open risk has a mitigation owner, so none is Red by that rule; R-1 closed, shown as closed, not re-rated
+- [ ] R-rules: every named open risk has a mitigation owner, so none is Red by that rule; R-1's Status cell reads "closed", not "Green (closed)" and not re-rated
+- [ ] R-2's evidence cites both sources: mitigation owner [RAID 2026-12-01], mitigation open [review 2026-12-04]
 - [ ] Deltas trace to the 2026-12-04 review: MS-1 green → green, DEP-2 yellow → red, R-1 yellow → closed; items not in it read "new since last review"
 - [ ] A finding for another artifact (R-2 realised) is an ask to the RAID log, not a new ID here
 - [ ] Every ask has an owner, a needed-by (ISO or `[CONFIRM: date]`) and a cost of not deciding
@@ -64,3 +65,4 @@ Confluence — the program status page; the review itself runs from it.
 - [ ] Only registered ID prefixes, hyphenated (G-1, MS-1..3, DEP-2, R-1, R-2)
 - [ ] No number, date or name absent from the input
 - [ ] ISO dates only
+- [ ] Paste-clean: no HTML, no emoji

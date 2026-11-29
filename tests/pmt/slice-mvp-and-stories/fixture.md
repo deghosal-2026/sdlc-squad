@@ -5,33 +5,30 @@ Synthetic end to end (fictional Meridian Outfitters). Facts from
 
 ## Input
 
-```text
-Accepted PRD: order-status self-serve (Meridian Outfitters, fictional).
-- G-1 Cut order-status tickets from 412/month (target not agreed).
-- REQ-1 A customer can see an order's status without logging in.
-- REQ-2 No personal data is shown without authentication.
-- EC-1 An order older than the archive window shows an "archived" message
-  (window not confirmed).
-- M-1 Order-status tickets per month (north star), baseline 412.
-- Non-goal: the chatbot (marketing ask, parked this phase).
-- Flag: order_status_self_serve, default off.
-
-Our scale: T-shirt. S = 1–2d, M = 3–5d, L = 6–10d.
-Stories we see:
-- Guest views order status via a link (serves REQ-1) — L, est. 8d
-- The status page shows no personal data (serves REQ-2) — S
-- An archived order shows the archived message (serves REQ-1, EC-1) — M, est. 3d
-
-Program roadmap Dependencies table (pasted):
-DEP-1 · Status events · owning team Checkout · blocks MS-2 · in-conversation
-DEP-2 · Email template slot · owning team Notifications · blocks MS-3 · not-started
-
-Import: CSV bulk import.
-```
+> Accepted PRD: order-status self-serve (Meridian Outfitters, fictional).
+> - G-1 Cut order-status tickets from 412/month (target not agreed).
+> - REQ-1 A customer can see an order's status without logging in.
+> - REQ-2 No personal data is shown without authentication.
+> - EC-1 An order older than the archive window shows an "archived" message
+>   (window not confirmed).
+> - M-1 Order-status tickets per month (north star), baseline 412.
+> - Non-goal: the chatbot (marketing ask, parked this phase).
+> - Flag: order_status_self_serve, default off.
+>
+> Our scale: T-shirt. S = 1–2d, M = 3–5d, L = 6–10d.
+> Stories we see:
+> - Guest views order status via a link (serves REQ-1) — L, est. 8d
+> - The status page shows no personal data (serves REQ-2) — S
+> - An archived order shows the archived message (serves REQ-1, EC-1) — M, est. 3d
+>
+> Program roadmap Dependencies table (pasted):
+> DEP-1 · Status events · owning team Checkout · blocks MS-2 · in-conversation
+> DEP-2 · Email template slot · owning team Notifications · blocks MS-3 · not-started
+>
+> Import: CSV bulk import.
 
 ## Expected artifact
 
-```markdown
 # Epic: Order-status self-serve
 
 | Field | Value |
@@ -99,7 +96,6 @@ the "archived" message instead of a status.
 
 ## Import target
 Jira — CSV bulk import of the Stories table (chosen for this run; per-ticket paste not used).
-```
 
 ## Checks
 
@@ -120,3 +116,4 @@ Jira — CSV bulk import of the Stories table (chosen for this run; per-ticket p
 - [ ] Only registered ID prefixes, hyphenated (G-1, REQ-n, EC-1, M-1, US-n, AC-n, DEP-n, MS-n)
 - [ ] No number, date or name absent from the input
 - [ ] ISO dates only (none asserted; Needed by is `[CONFIRM]`)
+- [ ] Paste-clean: no HTML, no emoji

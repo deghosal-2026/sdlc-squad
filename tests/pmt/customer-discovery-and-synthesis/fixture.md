@@ -8,41 +8,36 @@ Synthetic end to end (fictional Meridian Outfitters). Facts from
 
 ### Run A — guide
 
-```text
-Run: interview guide. Meridian Outfitters is a fictional online outdoor-gear retailer.
-
-Decision: whether to let customers see an order's status without logging in.
-Why: support received 412 "where is my order" tickets last month (queue export).
-65% of order-tracking page visits are logged out (tracking analytics export).
-
-Reachable: support-ticket submitters from the last 30 days (queue export).
-Five interviews planned. Recent window: the last 30 days.
-```
+> Run: interview guide. Meridian Outfitters is a fictional online outdoor-gear retailer.
+>
+> Decision: whether to let customers see an order's status without logging in.
+> Why: support received 412 "where is my order" tickets last month (queue export).
+> 65% of order-tracking page visits are logged out (tracking analytics export).
+>
+> Reachable: support-ticket submitters from the last 30 days (queue export).
+> Five interviews planned. Recent window: the last 30 days.
 
 ### Run B — synthesis
 
-```text
-Run: synthesis.
-
-Five interviews, P-1 to P-5, held 2026-11-16 to 2026-11-20. Interviewees are
-support-ticket submitters from the last 30 days. Recent window: 30 days.
-Signal threshold: at least 2 independent sources.
-
-Verbatims:
-- P-1: "I had to log in just to see if it shipped."
-- P-2: "I don't want to chat, I want the tracking number."
-- P-3: "The email link sent me to a login page."
-- P-4: "I called because the page showed nothing without an account."
-
-Mentions: 4 of 5 mention the login wall (P-1, P-3, P-4, P-5); 2 of 5 mention
-the email link (P-3, P-5).
-```
+> Run: synthesis.
+>
+> Five interviews, P-1 to P-5, held 2026-11-16 to 2026-11-20. Interviewees are
+> support-ticket submitters from the last 30 days. Recent window: 30 days.
+> Signal threshold: at least 2 independent sources.
+>
+> Verbatims:
+> - P-1: "I had to log in just to see if it shipped."
+> - P-2: "I don't want to chat, I want the tracking number."
+> - P-3: "The email link sent me to a login page."
+> - P-4: "I called because the page showed nothing without an account."
+>
+> Mentions: 4 of 5 mention the login wall (P-1, P-3, P-4, P-5); 2 of 5 mention
+> the email link (P-3, P-5).
 
 ## Expected artifact
 
 ### Run A — guide
 
-```markdown
 # Discovery guide: seeing order status without logging in
 
 Decision this informs: whether to let customers see an order's status without logging in.
@@ -72,11 +67,9 @@ question appears in the guide.
 
 ## Import target
 Confluence — the research page for this initiative.
-```
 
 ### Run B — synthesis
 
-```markdown
 # Synthesis: order-status visibility
 
 Sources: 5 interviews (P-1 … P-5), held 2026-11-16 to 2026-11-20; M = 5. Signal = at least
@@ -87,8 +80,8 @@ definition).
 
 | ID | Theme | Underlying need | N of M (by type) | Signal / anecdote | Quote IDs |
 |---|---|---|---|---|---|
-| TH-1 | The login wall stops customers seeing their order | See an order's status without logging in | 4 of 5 (interview: 4; P-1, P-3, P-4, P-5) | Signal: 4 ≥ 2 sources, past episodes, inside the 30-day window | QT-1, QT-3, QT-4 |
-| TH-2 | The email link leads to a login page | Reach the status from the email without logging in | 2 of 5 (interview: 2; P-3, P-5) | Signal: 2 ≥ 2 sources, inside the 30-day window | QT-3 |
+| TH-1 | The login wall stops customers seeing their order | See an order's status without logging in | 4 of 5 (interview: 4; P-1, P-3, P-4, P-5) | Signal: 4 ≥ 2 sources (P-5 episode [CONFIRM]), past episodes, inside the 30-day window; holds at 3 ≥ 2 without P-5 | QT-1, QT-3, QT-4 |
+| TH-2 | The email link leads to a login page | Reach the status from the email without logging in | 2 of 5 (interview: 2; P-3, P-5) | [CONFIRM: P-5 verbatim] — signal (2 ≥ 2, inside the 30-day window) only if P-5's episode is confirmed; on P-3 alone it is an anecdote (1 < 2) | QT-3 |
 | TH-3 | "I want the tracking number", not a chat | Know where the shipment is; the tracking number is P-2's own proposed answer, recorded as their words, not adopted | 1 of 5 (interview: 1; P-2) | Anecdote: single source | QT-2 |
 
 ## Quotes
@@ -107,7 +100,6 @@ by ID.
 
 ## Import target
 Confluence — the research page for this initiative.
-```
 
 ## Checks
 
@@ -127,8 +119,10 @@ Run B — synthesis:
       per-interview dates `[CONFIRM]` (the paste gives only the range)
 - [ ] Each theme names a need, not a solution; P-2's "tracking number" recorded as their words,
       not adopted
-- [ ] Signal vs. anecdote against the stated definition: TH-1 (4 ≥ 2) and TH-2 (2 ≥ 2) signal;
-      TH-3 (1 < 2) anecdote
+- [ ] Signal vs. anecdote against the stated definition: TH-1 (4 ≥ 2) signal, marked
+      "(P-5 episode [CONFIRM])" and holding at 3 ≥ 2 without P-5; TH-2 signal only if P-5's
+      episode is confirmed, written `[CONFIRM: P-5 verbatim]` (P-3 alone is 1 < 2); TH-3
+      (1 < 2) anecdote
 - [ ] No REQ-n, goal or ranking written
 
 Both runs:
@@ -137,3 +131,4 @@ Both runs:
 - [ ] Only registered ID prefixes, hyphenated (P-n, TH-n, QT-n)
 - [ ] No number, date or name absent from the input
 - [ ] ISO dates only (2026-11-16, 2026-11-20)
+- [ ] Paste-clean: no HTML, no emoji

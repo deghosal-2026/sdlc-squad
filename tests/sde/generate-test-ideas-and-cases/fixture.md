@@ -17,6 +17,9 @@ and the design fixture's FM rows, pasted here so the fixture stands alone.
 > `migrations/0431_add_state.py`, reversible; flag `order_status_self_serve`, default off.
 > Response fields: `{state, eta}` and nothing else. Status events come from Checkout (DEP-1).
 >
+> Program roadmap row (paste): DEP-2 Email template slot · owning team Notifications · blocks
+> MS-3 · status not-started.
+>
 > Failure modes (paste from the design):
 > - FM-1 request for an `order_ref` the requester was not sent · detection: unrecognised-ref rate
 > - FM-2 unauthenticated response carries a field other than `state`, `eta` · detection: response-field check log
@@ -54,10 +57,10 @@ and the design fixture's FM rows, pasted here so the fixture stands alone.
 
 ## Coverage notes
 - Shadows: TC-1 → TC-2 · TC-4 → TC-3 · TC-5 → TC-6 · TC-7 → TC-13 · TC-8 → TC-9 · TC-10 → TC-11.
-- Every input ID maps: REQ-1, REQ-2, EC-1, FM-1..FM-6. No AC-n was supplied; nothing traces to one.
+- Every input ID maps: REQ-1, REQ-2, EC-1, FM-1..FM-6; DEP-1 through FM-3 (TC-12); DEP-2 is listed as not covered below. No AC-n was supplied; nothing traces to one.
 - Frameworks, CI jobs and the E2E environment were not supplied: each is `[CONFIRM]`, not guessed.
 - Load and latency: not covered — no perf environment or threshold in the input ([CONFIRM: perf environment]).
-- Email delivery of the link (DEP-2, Notifications): not covered here — owned outside this feature's code.
+- Email delivery of the link (DEP-2, Email template slot, Notifications, not-started): not covered here — owned outside this feature's code.
 
 ## Import target
 Jira — the QA / test checklist.
@@ -74,6 +77,7 @@ Also: the Test matrix pastes into the PR's test-plan section.
 - [ ] No case asserts a threshold, status code or count the input lacks (`[CONFIRM]`)
 - [ ] Response fields are `{state, eta}` only
 - [ ] Coverage notes state what is not covered and why
+- [ ] Paste-clean: no HTML, no emoji
 - [ ] Import target block present (one destination + one Also line)
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated

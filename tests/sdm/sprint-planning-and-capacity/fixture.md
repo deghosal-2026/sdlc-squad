@@ -69,3 +69,4 @@ Also: the committed items move into the Jira sprint, by hand.
 - [ ] Only registered ID prefixes, hyphenated (US-1, US-2, US-3)
 - [ ] No number, date or name absent from the input
 - [ ] ISO dates only
+- [ ] Paste-clean: no HTML, no emoji

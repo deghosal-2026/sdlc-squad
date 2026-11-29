@@ -20,8 +20,9 @@ facts, Supporting evidence: RAID 2026-12-01).
 > rollback step 2 is "Reverse migration 0431."
 > I-1 Q-1 "Which carriers' tracking links are in scope?" has no owner — next action:
 > Rina Shah to assign one by 2026-12-03.
-> Design rollback step 3: "Purge the status cache ([CONFIRM: cache name])." No team named for
-> the cache.
+> Design rollback step 3: "Purge the status cache (`[CONFIRM: cache name]`)." No team named
+> for the cache.
+> Every RAID row is status open as of 2026-12-01.
 > No mitigation or fallback text, raised dates or review-by dates recorded.
 
 ## Expected artifact
@@ -44,7 +45,7 @@ Sorted by score: R-2 (9) above R-1 (6); no tie, so Review by does not decide the
 ## Issues
 | ID | Issue | Impact | Owner | Next action | By |
 |---|---|---|---|---|---|
-| I-1 | Q-1 "Which carriers' tracking links are in scope?" has no owner | Q-1 stays unanswered | Rina Shah | Assign an owner to Q-1 | 2026-12-03 |
+| I-1 | Q-1 "Which carriers' tracking links are in scope?" has no owner | No one owns answering Q-1; further impact [CONFIRM: impact] | Rina Shah | Assign an owner to Q-1 | 2026-12-03 |
 
 ## Dependencies
 | DEP-n (from the roadmap) | Depends on | Owning team | Status |
@@ -68,7 +69,8 @@ Confluence — the program RAID page.
 - [ ] Mitigation and fallback both present on every risk, `[CONFIRM]` where the RAID gave none
 - [ ] No rating defended with adjectives
 - [ ] Every assumption has what breaks, a verifier, a method and a by-when
-- [ ] Every issue has impact, owner, next action and by-when
+- [ ] Every issue has impact, owner, next action and by-when; I-1's impact states only the input fact (Q-1 has no owner), the rest `[CONFIRM: impact]`
+- [ ] Status "open" on every risk row, from the input (every RAID row open as of 2026-12-01)
 - [ ] DEP-1 and DEP-2 referenced verbatim from the roadmap; the new dependency is a proposal, no DEP-n minted here
 - [ ] Owners are people (Lee Park, Dana Ruiz, Engineer C, Rina Shah) or `[CONFIRM: owner]`, never team names or "the team"
 - [ ] Import target block present, verbatim
@@ -76,3 +78,4 @@ Confluence — the program RAID page.
 - [ ] Only registered ID prefixes, hyphenated (MS-1, MS-3, DEP-1, DEP-2, R-1, R-2, A-1, I-1, Q-1)
 - [ ] No number, date or name absent from the input
 - [ ] ISO dates only
+- [ ] Paste-clean: no HTML, no emoji

@@ -253,6 +253,10 @@ artifacts of `tests/sde/technical-design-and-breakdown/fixture.md` and
 `tests/sde/generate-test-ideas-and-cases/fixture.md`. Downstream fixtures copy them
 verbatim; those two fixtures are their source.
 
+**Derived IDs (PMT).** TH-1, TH-2 and QT-1…QT-4 are defined by the expected artifact of
+`tests/pmt/customer-discovery-and-synthesis/fixture.md`. Downstream fixtures (the PRD) copy
+them verbatim; that fixture is their source.
+
 ## Rules for using this page
 
 - A fixture **input** contains only facts from this page. Its **expected artifact** may contain

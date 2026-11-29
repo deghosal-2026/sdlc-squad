@@ -31,7 +31,8 @@ anything the input lacks is `[CONFIRM]` in the artifact.
 > status not-started.
 >
 > Undo mechanics: the flag above; migration 0431 is reversible; rollback purges the status
-> cache (cache name not supplied). Constraints (performance, compliance, cost): not supplied.
+> cache (cache name not supplied). Rollback does not undo status emails already sent.
+> Constraints (performance, compliance, cost): not supplied.
 
 ## Expected artifact
 
@@ -130,10 +131,11 @@ Also: the Sub-tasks table imports as Jira sub-tasks; link the page from the GitH
 - [ ] Breaking/additive not asserted without the existing-clients read (`[CONFIRM]`)
 - [ ] Every FM has a detection path (metric, condition, log or event; never `—`, never a test)
 - [ ] External dependencies reference DEP-1 and DEP-2 verbatim; no DEP minted
-- [ ] Rollback is the input's text verbatim, ordered, with what it does **not** undo
+- [ ] Rollback matches canonical §Rollback verbatim: three ordered steps, then what it does **not** undo (status emails already sent)
 - [ ] A T-n exists for the migration, the read path, the flag wiring and the emitted event
 - [ ] Every T has a DoD someone else can check, a Serves (US-n / REQ-n) and Owner `[CONFIRM: owner]`
 - [ ] Response fields are `{state, eta}` only
+- [ ] Paste-clean: no HTML, no emoji
 - [ ] Import target block present (one destination + one Also line)
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated

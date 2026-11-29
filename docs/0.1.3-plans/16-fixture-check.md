@@ -1,6 +1,7 @@
 # 16 — Independent check of the 20 rebuilt fixtures (2026-11-28)
 
-> **Status:** findings recorded; **fixes pending**. The canonical page
+> **Status:** **all blocking and should-fix items fixed** (2026-11-28); see §Second check
+> below. Original note: The canonical page
 > ([14](14-canonical-story.md)) was updated 2026-11-28 with the missing facts and a consistent
 > story: US-1 carries over, the standup blocker is DEP-2, there is a launch-week re-plan, and
 > a Squad evidence section. Next step: correct the fixtures below against it, gate,
@@ -73,3 +74,29 @@ row and a constant column count.
 - Roadmap: note that R-1's signal date has passed.
 - PR plan: mark T-1 and T-5 "(not in this PR)".
 - Fence convention: the PMT fixtures use ```markdown, the others don't. Pick one.
+
+## Second check (2026-11-28, after the fixes)
+
+A fresh checker, given the files and not the editors' reports, re-read all 20 fixtures with
+the canonical page. Result: every blocking and should-fix item above is closed; all
+arithmetic, weekdays and working-day ages recompute; no cross-fixture contradiction; no
+blocking item. Six should-fix items were found and fixed before the F4 commit:
+
+1. Standup: "A" as owner of the DEP-2 blocker was inferred from the assignee; now
+   `[CONFIRM: blocker owner]`. The malformed `[slot: CONFIRM]` tag is corrected.
+2. Success metrics: the status-read event's trigger was not in the input; now
+   `[CONFIRM: trigger]`. M-2's source names the event as numerator and the analytics export
+   as denominator.
+3. PRD: TH-1, TH-2 and QT-1…QT-4 come from the discovery fixture; the canonical page now
+   records this under "Derived IDs (PMT)".
+4. Deploy: the pasted TC-6 row had turned `[CONFIRM: flag-off behavior]` into "prior
+   behavior", and FM-1 was paraphrased. Both are now copied verbatim from their sources.
+5. Design review: the file:line check now exempts finding 4 (absent tests).
+6. Roadmap: the critical path asserted an MS-2 → MS-3 edge no input gives; it is now
+   `[CONFIRM]`.
+
+Open nits, left for the F3 re-runs or later: Q-n and P-n reused per artifact (allowed by the
+registry, reads as a collision); MS-1 "Green" next to "met, closed" in the status review;
+DEP-1's 3 days of slack are calendar days (1 working day), unit unstated; the launch-week
+wanted list omits ORD-110 / US-1; "for the initiative" vs "for this initiative" is a
+skill/schema wording mismatch, not a fixture fix.

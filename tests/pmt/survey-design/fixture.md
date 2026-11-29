@@ -8,37 +8,33 @@ Synthetic end to end (fictional Meridian Outfitters). Facts from
 
 ### Run A — instrument
 
-```text
-Run: instrument. Meridian Outfitters is a fictional online outdoor-gear retailer.
-
-Decision: whether to let customers see an order's status without logging in.
-Context: 65% of order-tracking page visits are logged out (tracking analytics export).
-
-Two questions:
-- SQ-1: "Did you try to check an order's status without logging in last month?"
-  yes / no
-- SQ-2: trust in a no-login status page, 1–5.
-Plus one open end for comments.
-Invites: 600. Data-use terms: not supplied.
-```
+> Run: instrument. Meridian Outfitters is a fictional online outdoor-gear retailer.
+>
+> Decision: whether to let customers see an order's status without logging in.
+> Context: 65% of order-tracking page visits are logged out (tracking analytics export).
+>
+> Two questions:
+> - SQ-1: "Did you try to check an order's status without logging in last month?"
+>   yes / no
+> - SQ-2: trust in a no-login status page, 1–5.
+>
+> Plus one open end for comments.
+> Invites: 600. Data-use terms: not supplied.
 
 ### Run B — read-back
 
-```text
-Run: read-back of the Run A instrument (SQ-1 to SQ-2).
-600 invited, 137 responded.
-SQ-1: yes 96, no 41.
-SQ-2 (1–5): 1: 9, 2: 14, 3: 38, 4: 46, 5: 30.
-Open end: "looks like a phish" × 3.
-Cross-tab: trust 4–5 is 58 of 96 among SQ-1 yes and 18 of 41 among SQ-1 no.
-Population size and sampling method: not supplied.
-```
+> Run: read-back of the Run A instrument (SQ-1 to SQ-2).
+> 600 invited, 137 responded.
+> SQ-1: yes 96, no 41.
+> SQ-2 (1–5): 1: 9, 2: 14, 3: 38, 4: 46, 5: 30.
+> Open end: "looks like a phish" × 3.
+> Cross-tab: trust 4–5 is 58 of 96 among SQ-1 yes and 18 of 41 among SQ-1 no.
+> Population size and sampling method: not supplied.
 
 ## Expected artifact
 
 ### Run A — instrument
 
-```markdown
 # Survey instrument: trust in a no-login status page
 
 ## Objective (singular)
@@ -61,12 +57,12 @@ is kept. Estimated completion time: [CONFIRM: timed in pilot].
 
 | ID | Type | Wording | Options / endpoints | Bias check | Maps to objective |
 |---|---|---|---|---|---|
-| SQ-1 | Single-select | Did you try to check an order's status without logging in last month? | Yes / No | Screener; past behavior; neutral wording | Splits those who have met the problem from those who have not |
+| SQ-1 | Single-select | Did you try to check an order's status without logging in last month? | Yes / No | Segmenting question (screens no one out); past behavior; neutral wording; recall-bias risk: "last month" asks respondents to recall a month back, so answers may be misremembered; read them as recalled behavior | Splits those who have met the problem from those who have not |
 | SQ-2 | Rating scale | [CONFIRM: exact wording] — trust in a no-login status page | 1 = [CONFIRM: low endpoint], 5 = [CONFIRM: high endpoint] | Rates a page the respondent may not have seen: hypothetical, flagged; one attribute (trust) only, not double-barrelled; both endpoints to be stated | The objective itself |
 | [CONFIRM: SQ-n for the open end] | Open text | [CONFIRM: open-end wording] | — | Must not suggest an answer | Reasons behind SQ-2 |
 
 ## Order
-SQ-1 (screener) → SQ-2 → open end. No demographic questions.
+SQ-1 (segmenting question) → SQ-2 → open end. No screener and no demographic questions.
 
 ## Pilot
 Field to [CONFIRM: pilot size] respondents first; check completion time, confusing wording
@@ -84,11 +80,9 @@ and drop-off; revise before full launch.
 ## Import target
 Confluence — the research page for this initiative.
 Also (instrument run): the instrument's question table is paste-ready for the survey tool.
-```
 
 ### Run B — read-back
 
-```markdown
 # Survey read-back: trust in a no-login status page
 
 Responses: 137 of 600 invited (22.8%) [source: results paste]. Respondents are P-1 … P-n;
@@ -119,6 +113,8 @@ none is quoted by name.
 - Survivorship: who the 600 are is [CONFIRM: invitee list]; anyone not invited is not
   represented.
 - SQ-2 asks about a page respondents may not have used: a stated attitude, not behavior.
+- Recall: SQ-1 asks about "last month", so the 96 / 41 split rests on recalled behavior and may
+  be misremembered.
 
 ## What the data cannot say
 - Nothing about customers outside these 137 respondents: no extrapolation to all customers.
@@ -128,7 +124,6 @@ none is quoted by name.
 
 ## Import target
 Confluence — the research page for this initiative.
-```
 
 ## Checks
 
@@ -140,7 +135,9 @@ Run A — instrument:
       `[CONFIRM: timed in pilot]` present; pilot step present
 - [ ] Every question typed and carrying a bias-check line; SQ-2's hypothetical framing
       flagged; SQ-2 endpoints `[CONFIRM]`; open end's SQ-n `[CONFIRM]`, not minted beyond the input
-- [ ] Screener first (SQ-1); order stated
+- [ ] SQ-1's bias check flags the "last month" recall window as a recall-bias risk
+- [ ] Segmenting question first (SQ-1, called a segmenting question, not a screener: it screens
+      no one out); order stated
 - [ ] Analysis plan written before fielding, naming the cross-tab, with a missing-data rule
 - [ ] Import target block present, with the instrument-run `Also:` line
 
@@ -152,7 +149,8 @@ Run B — read-back:
       plan named
 - [ ] Open end quoted verbatim with its count (3)
 - [ ] No significance or margin-of-error claim; no extrapolation beyond the 137
-- [ ] Biases and "What the data cannot say" are labeled sections, not footnotes
+- [ ] Biases and "What the data cannot say" are labeled sections, not footnotes; Biases names
+      the "last month" recall risk on SQ-1
 - [ ] Import target block present
 
 Both runs:
@@ -161,3 +159,4 @@ Both runs:
 - [ ] No number, date or name absent from the input (derived numbers 38, 23, 463 and 22.8%
       are shown as arithmetic on input numbers)
 - [ ] ISO dates only (none asserted)
+- [ ] Paste-clean: no HTML, no emoji

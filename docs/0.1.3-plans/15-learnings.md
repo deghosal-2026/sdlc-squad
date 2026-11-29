@@ -219,3 +219,19 @@ or two sentences.
 - **Lesson:** per-file checks cannot see cross-file contradictions. A shared story needs a
   check that reads it whole.
 
+**L-20 · 2026-11-28 · fixtures**
+- **Found:** a second independent check, after the first check's items were fixed, found six
+  new defects of one kind: an editor turned an unknown into a fact while copying or
+  inferring. Examples:
+  - a pasted test row dropped its `[CONFIRM: flag-off behavior]` and asserted "prior
+    behavior";
+  - a blocker owner was taken from the ticket's assignee;
+  - a critical path gained an MS-2 → MS-3 edge that no input gives;
+  - an event trigger appeared that no input describes.
+- **How:** a fresh checker given the files, not the editors' reports. All four editors had
+  reported that nothing was invented.
+- **Evidence:** [16](16-fixture-check.md) §Second check.
+- **Fix:** each fact reverted to `[CONFIRM]`, or recorded on the canonical page (Derived IDs
+  (PMT)), in the F4 commit.
+- **Lesson:** invention hides in copies and in "obvious" inferences, not in new content. Check
+  that every `[CONFIRM]` in a source survives every downstream paste.

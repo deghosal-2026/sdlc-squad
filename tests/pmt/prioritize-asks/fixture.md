@@ -6,28 +6,26 @@ no-effort path.
 
 ## Input
 
-```text
-Intake pile for the order area (Meridian Outfitters, fictional). Please rank these.
-
-1. Support queue: "order-status self-serve". Queue export: 412 "where is my order"
-   tickets last month.
-2. Marketing: "a chatbot".
-3. Support: "carrier deep-link". 10 per month.
-4. Sales: "dark mode". 1 asker.
-
-Framework: RICE, reach per quarter.
-- Order-status self-serve: reach 1,236 per quarter (412 × 3), impact 2, confidence 80%.
-- Carrier deep-link: reach 30 per quarter, impact 1, confidence 50%.
-- Dark mode: reach not known, impact 0.5, confidence 50%.
-- Chatbot: not scored; it is a PRD non-goal this phase (parked: the problem is
-  status visibility, not conversation).
-No effort estimates from SDM/SDE yet. Who asked and when: not recorded in the pile.
-PRD open question Q-1: which carriers' tracking links are in scope?
-```
+> Intake pile for the order area (Meridian Outfitters, fictional). Please rank these.
+>
+> 1. Support queue: "order-status self-serve". Queue export: 412 "where is my order"
+>    tickets last month.
+> 2. Marketing: "a chatbot".
+> 3. Support: "carrier deep-link". 10 per month.
+> 4. Sales: "dark mode". 1 asker.
+>
+> Framework: RICE, reach per quarter.
+> - Order-status self-serve: reach 1,236 per quarter (412 × 3), impact 2, confidence 80%.
+> - Carrier deep-link: reach 30 per quarter, impact 1, confidence 50%.
+> - Dark mode: reach not known, impact 0.5, confidence 50%.
+> - Chatbot: not scored; it is a PRD non-goal this phase (parked: the problem is
+>   status visibility, not conversation).
+>
+> No effort estimates from SDM/SDE yet. Who asked and when: not recorded in the pile.
+> PRD open question Q-1: which carriers' tracking links are in scope?
 
 ## Expected artifact
 
-```markdown
 # Ranked asks: order area
 
 ## Normalized pile
@@ -76,7 +74,6 @@ Ranking status: final rank pending effort.
 ## Import target
 Confluence — the intake / prioritization page for this product area.
 Also: each ranked row can seed a Jira candidate ticket, copied by hand.
-```
 
 ## Checks
 
@@ -99,3 +96,4 @@ Also: each ranked row can seed a Jira candidate ticket, copied by hand.
 - [ ] Only registered ID prefixes, hyphenated (ASK-n, Q-1)
 - [ ] No number, date or name absent from the input (RICE legend values are the skill's own)
 - [ ] ISO dates only (none asserted; dates are `[CONFIRM]`)
+- [ ] Paste-clean: no HTML, no emoji
