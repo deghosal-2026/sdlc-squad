@@ -92,8 +92,10 @@ How these were checked: [`../docs/EVIDENCE.md`](../docs/EVIDENCE.md).
 ## Copy-paste prompts for every task
 
 [`prompts-pmt.md`](prompts-pmt.md) · [`prompts-tpm.md`](prompts-tpm.md) ·
-[`prompts-sdm.md`](prompts-sdm.md) · [`prompts-sde.md`](prompts-sde.md) — one ready-to-paste
-prompt per skill (all 20), with sample input and the import target. Start from the sample,
+[`prompts-sdm.md`](prompts-sdm.md) · [`prompts-sde.md`](prompts-sde.md) ·
+[`prompts-uxd.md`](prompts-uxd.md) · [`prompts-sre.md`](prompts-sre.md) ·
+[`prompts-sec.md`](prompts-sec.md) · [`prompts-dat.md`](prompts-dat.md) — one ready-to-paste
+prompt per skill (all 30; 6 are planned), with sample input and the import target. Start from the sample,
 swap in your real (redacted) facts.
 
 ## Choosing a role
@@ -131,7 +133,8 @@ of this repo, use the git-ignored `output/` folder — its contents are never co
 
 ## Skill status
 
-Every `SKILL.md` says `status` in its frontmatter. All twenty are `built`.
+Thirty skills: 24 are `built`, 6 are `planned`. Each `SKILL.md` says which in its frontmatter
+(`metadata.status`), and `sdlc-squad list` shows them all.
 
 ## Extending and customizing
 

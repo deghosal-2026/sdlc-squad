@@ -31,7 +31,7 @@ Do not open a public issue with the details.
 
 ## Data path
 
-The kit makes no network calls, sends no telemetry, and writes no files — it is Markdown
+The kit makes no network calls, sends no telemetry, and writes no files unless you ask (`--out`, `init`, `pack --out`) — it is Markdown
 you paste. Your **chat provider's** handling of what you paste is separate, and yours to
 verify; the kit cannot promise anything about a hosted model's data use. Full statement:
 [`usage/USER-GUIDE.md`](usage/USER-GUIDE.md) §"Data path" — kept in one place on purpose.

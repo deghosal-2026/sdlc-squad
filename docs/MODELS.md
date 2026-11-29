@@ -5,9 +5,15 @@ model is **unverified** until you certify it below. This page says what is actua
 
 ## The observed record
 
-The recorded runs (`../tests/results/run-2026-11-22-v0.1.0.md`) were executed with the
-**`GLM-5.3` session model**. That is the only model statement with evidence today; the
-record grows only as runs are recorded. The **X2 field test** (`../field-test/`) does not
+Models named in the recorded runs:
+
+| Run | Model |
+|---|---|
+| [`run-2026-11-22-v0.1.0`](../tests/results/run-2026-11-22-v0.1.0.md) | `GLM-5.3` session model |
+| [`run-2026-11-28-v0.1.3`](../tests/results/run-2026-11-28-v0.1.3.md), [`-r2`](../tests/results/run-2026-11-28-v0.1.3-r2.md) | `claude-opus-5-5` |
+| [`run-2026-11-29-v0.1.3-full-haiku`](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md), [`-fix-verify`](../tests/results/run-2026-11-29-v0.1.3-fix-verify.md), [`-fix2-haiku`](../tests/results/run-2026-11-29-v0.1.3-fix2-haiku.md) | Claude Haiku (exact version not recorded) |
+
+The record grows only as runs are recorded. The **X2 field test** (`../field-test/`) does not
 record the model that generated its artifacts — its runner model is **unrecorded**, so it
 adds no model evidence. There are no performance or quality scores here —
 this is provenance, not a benchmark.
@@ -15,7 +21,7 @@ this is provenance, not a benchmark.
 ## Structural requirements (a fact about the prompt's shape)
 
 A session load is a multi-file, table-heavy prompt (four files plus the bound schema when the
-skill declares one: ≈ 455–630 lines, or one bundle of 463–637; measured 2026-11-28). The model must hold that context and emit **clean Markdown tables** bound to the
+skill declares one: one bundle of 548–743 lines; measured 2026-11-29). The model must hold that context and emit **clean Markdown tables** bound to the
 schema. That is a requirement of the input, not a claim about any model.
 
 If the load plus your input exceeds the model's context, see the long-load recipe in
@@ -61,7 +67,8 @@ as working (or failing) without evidence.
 
 | Model | Failure observed | Evidence |
 |---|---|---|
-| `[CONFIRM: run per model]` | `[CONFIRM]` | `[CONFIRM: recorded run or field-feedback issue]` |
+| Claude Haiku | Template text left in the reply; a freeze date from the input left out; "not supplied" written as "has no"; a rollback step with data effects given no condition. Fixed by rule changes and rerun | [`full-haiku`](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md), [`fix2-haiku`](../tests/results/run-2026-11-29-v0.1.3-fix2-haiku.md) |
+| `claude-opus-5-5` | An overdue dependency rated Yellow; one arithmetic slip in a sample size | [`r2`](../tests/results/run-2026-11-28-v0.1.3-r2.md) |
 
 ## Report what you observed
 

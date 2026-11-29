@@ -57,6 +57,9 @@ Sorted by score: R-2 (9) above R-1 (6); no tie, so Review by does not decide the
 
 Proposed for the roadmap: status cache purge for rollback step 3 — cache [CONFIRM: cache name], owning team [CONFIRM: team], needed by [CONFIRM: date]; unnumbered, `program-roadmap-and-deps` mints its DEP-n.
 
+## Handoff
+To: tpm/program-status-review (top risks) · Carries: R-2, DEP-2, R-1, A-1, I-1, DEP-1 · Open: [CONFIRM: mitigation] · [CONFIRM: fallback] · [CONFIRM: date] · [CONFIRM: impact] · [CONFIRM: cache name] · [CONFIRM: team]
+
 ## Import target
 Confluence — the program RAID page.
 
@@ -76,6 +79,7 @@ Confluence — the program RAID page.
 - [ ] Status "open" on every risk row, from the input (every RAID row open as of 2026-12-01)
 - [ ] DEP-1 and DEP-2 referenced verbatim from the roadmap; the new dependency is a proposal, no DEP-n minted here
 - [ ] Owners are people (Lee Park, Dana Ruiz, Engineer C, Rina Shah) or `[CONFIRM: owner]`, never team names or "the team"
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Import target block present, verbatim
 - [ ] Every table has a header and alignment row, columns per the Output skeleton
 - [ ] Only registered ID prefixes, hyphenated (MS-1, MS-3, DEP-1, DEP-2, R-1, R-2, A-1, I-1, Q-1)

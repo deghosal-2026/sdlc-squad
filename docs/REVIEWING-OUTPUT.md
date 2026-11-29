@@ -125,8 +125,9 @@ The artifact may carry facts that should not travel. Scan it before it goes anyw
 | Customer / account identifiers | `CUST-1`, `CUST-2`, … |
 | Internal hostnames / URLs | `[INTERNAL-URL]` |
 
-Full recipe: [`EXPORTS.md`](EXPORTS.md#redaction--make-it-mechanical) §Redaction. This is a **human** check — the kit
-detects nothing automatically (no scanner, no network). Redact, don't drop: a missing row
+Full recipe: [`EXPORTS.md`](EXPORTS.md#redaction--make-it-mechanical) §Redaction. `scripts/scrub.py` flags common
+shapes (emails, phone numbers, keys, your deny-list), but a clean result is not proof: this
+check stays yours. Redact, don't drop: a missing row
 becomes a `[CONFIRM]` about the plan, not about a person.
 
 ## 7. Why every playbook ends with a read-back

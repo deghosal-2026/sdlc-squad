@@ -31,7 +31,7 @@ Squad evidence standup board and team norms, DEP-2, R-2 and the People table).
 
 Kit 0.1.3 · Skill sdm/standup-execution · Schema none
 
-Timebox: 15 minutes · Order: board order · Escalation threshold: 2 working days
+Timebox: 15 minutes · Order: board order, in-progress first · Escalation threshold: 2 working days
 
 ## Round
 | Item | Assignee | Today | Blocker | Carry-risk |

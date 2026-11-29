@@ -55,7 +55,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 2. **Header.** Status · Owner (the user's name or `[CONFIRM: name]`) · Last updated (the input's ISO
    date, or `[CONFIRM: date]`) · Serves (the `REQ-n` / `US-n` the spec covers).
 3. **Flows.** One `FL-n` per journey the brief names; a flow or state the brief does not
-   name is a `Q-n`, not an `FL-n` or `ST-n` (a branch of a named flow stays in that flow).
+   name is a `Q-n`, not an `FL-n` or `ST-n` (a branch of a named flow stays in that flow, unless an `EC-n` in the input gives it its
+   own trigger; then it is its own `FL-n`).
    Start at the user's trigger; every step is a user
    action and what the screen then shows. End each flow at an `ST-n`. Fill *Serves* from the
    inputs. A system-only step goes in the System flow paragraph.

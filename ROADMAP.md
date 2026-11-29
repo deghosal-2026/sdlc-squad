@@ -84,7 +84,7 @@ per-skill notes record 14):
 
 - [x] The full review's fixes (bound schema in every load, ID registry, one primary import
       target, rebuilt fixtures re-run in paste mode) and four new roles: **eight roles, 30
-      skills planned** (20 existing + the ADR skill + 9 for the new roles). Plan, tracker and
+      skills in scope** (20 existing + the ADR skill + 9 for the new roles). Plan, tracker and
       release criteria: [`docs/0.1.3-plans/`](docs/0.1.3-plans/README.md).
 - [x] Nine skills for the new roles — **four built** (owner, 2026-11-29, on the 2026-11-28
       round-2 run), five `status: planned`:

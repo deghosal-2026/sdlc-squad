@@ -52,7 +52,7 @@ Out of scope: migration 0431 (PR 1, T-1) and flag wiring for `order_status_self_
 - [ ] T-1 migration: 0431_add_state (not in this PR) — PR 1, merges before this PR
 - [ ] T-2 code with its tests: read path in `router.py` and `get_status` — this PR
 - [ ] T-3 code with its tests: archived message in `get_status` — this PR
-- [ ] T-4 code with its tests: status-read event in `get_status` — this PR
+- [ ] T-4 code: status-read event in `get_status` — this PR
 - [ ] T-5 flag wiring: `order_status_self_serve`, default off (not in this PR) — PR 3, merges after this PR
 
 ## Verification
@@ -93,6 +93,9 @@ No data movement in this PR. Migration 0431 (reversible) ships in PR 1 and merge
 - [ ] No secrets, no real customer data
 - [ ] `nit:` used for non-blocking comments
 
+## Handoff
+To: sde/deploy-plan-and-release · Carries: T-2, T-3, T-4, T-1, T-5, TC-1, TC-2, TC-3, TC-4, TC-5, TC-8, TC-9 · Open: [CONFIRM: issue] · [CONFIRM: command] · [CONFIRM: local / CI] · [CONFIRM: CI job] · [CONFIRM: cache name] · [CONFIRM: one-way or two-way door] · [CONFIRM: from the deploy plan] · [CONFIRM: owner] · [CONFIRM: removal date]
+
 ## Import target
 GitHub — the Pull Request description.
 
@@ -108,6 +111,7 @@ GitHub — the Pull Request description.
 - [ ] Review boxes unticked (no evidence pasted)
 - [ ] Headings per the Output skeleton; no H1 in the body
 - [ ] Paste-clean: no HTML, no emoji
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Import target block present
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated

@@ -32,7 +32,7 @@ Review date 2026-12-18 · Period 2026-12-04 to 2026-12-18 · Cadence [CONFIRM: c
 ## Items
 | Item (MS-n / epic / DEP-n / R-n / I-n) | Objective | Owner | Status | Evidence (source) | Δ since last |
 |---|---|---|---|---|---|
-| MS-1 Checkout emits order-status events | G-1 | Dana Ruiz | Green | MS-1 done 2026-12-04, ORD-90 [status input] | green → green; met, closed |
+| MS-1 Checkout emits order-status events | G-1 | Dana Ruiz | Green | MS-1 done 2026-12-04, ORD-90 [status input] | no change; met |
 | DEP-2 Email template slot | G-1 | Lee Park | Red | Needed by 2026-12-14; still not started as of 2026-12-16 [note from Lee Park] | yellow → red |
 | MS-3 Launch, before the change freeze | G-1 | [CONFIRM: owner] | Red | Target 2026-12-18; blocked by DEP-2, not started as of 2026-12-16 [note from Lee Park] | new since last review |
 | R-2 DEP-2 not started | G-1 | Lee Park | Yellow | Named risk; mitigation owner Lee Park [RAID 2026-12-01]; mitigation open [review 2026-12-04] | new since last review |
@@ -46,6 +46,9 @@ Review date 2026-12-18 · Period 2026-12-04 to 2026-12-18 · Cadence [CONFIRM: c
 | RAID log: R-2 has happened (DEP-2 past its 2026-12-14 needed-by); record it as an issue | Sam Ortiz | [CONFIRM: date] | R-2 stays Yellow while DEP-2 is Red |
 | Notifications gives a date for MS-2 | Lee Park | [CONFIRM: date] | MS-2 stays unrated |
 
+## Handoff
+To: tpm/risk-raid-and-mitigations for R-2 as an issue · Carries: DEP-2, MS-3, MS-1, R-2, R-1, MS-2 · Open: [CONFIRM: cadence] · [CONFIRM: does the org use one] · [CONFIRM: evidence] · [CONFIRM: owner] · [CONFIRM: date]
+
 ## Import target
 Confluence — the program status page; the review itself runs from it.
 
@@ -57,12 +60,13 @@ Confluence — the program status page; the review itself runs from it.
 - [ ] Fixed definitions applied: MS-1 Green (met); R-2 Yellow (named risk, mitigation owner Lee Park, mitigation open); DEP-2 Red (needed-by 2026-12-14 passed, not started); MS-3 Red (no path while DEP-2 is not started)
 - [ ] R-rules: every named open risk has a mitigation owner, so none is Red by that rule; R-1's Status cell reads "closed", not "Green (closed)" and not re-rated
 - [ ] R-2's evidence cites both sources: mitigation owner [RAID 2026-12-01], mitigation open [review 2026-12-04]
-- [ ] Deltas trace to the 2026-12-04 review: MS-1 green → green, DEP-2 yellow → red, R-1 yellow → closed; items not in it read "new since last review"
+- [ ] Deltas trace to the 2026-12-04 review: MS-1 no change (met), DEP-2 yellow → red, R-1 yellow → closed; items not in it read "new since last review"
 - [ ] A finding for another artifact (R-2 realised) is an ask to the RAID log, not a new ID here
 - [ ] Every ask has an owner, a needed-by (ISO or `[CONFIRM: date]`) and a cost of not deciding
 - [ ] Overall, if used, is no greener than the reddest critical-path item (Red)
 - [ ] No ID minted; MS-n, DEP-n and R-n referenced verbatim
 - [ ] Owners are people or `[CONFIRM: owner]`, never team names
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Import target block present, verbatim
 - [ ] Every table has a header and alignment row, columns per the Output skeleton
 - [ ] Only registered ID prefixes, hyphenated (G-1, MS-1..3, DEP-2, R-1, R-2)

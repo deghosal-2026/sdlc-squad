@@ -67,7 +67,7 @@ Also: each `T-n` remediation row becomes a Jira ticket, copied by hand.
 - [ ] Sum: computable capacity stolen 1.5 + 1.0 + 0.5 = 3.0 days
 - [ ] Sum: median turnaround of 4, 8, 26, 30 h = (8 + 26) ÷ 2 = 17 h
 - [ ] Every cost names who counted it; rows without a cost marked `[CONFIRM: cost input]` and ranked last
-- [ ] Bug cluster is "duplicate status emails", cost not counted, ranked last (#5)
+- [ ] Bug cluster is "duplicate status emails", cost not counted, ranked in the uncosted tail (#4 or #5)
 - [ ] Ranked by capacity stolen, descending
 - [ ] T-1 … T-5 in the design T-table columns; Serves = Hotspot #n; owner + DoD + outcome signal each; DoD and outcome signal not merged
 - [ ] Flaky row names failure count, cost per failure and last blocked merge

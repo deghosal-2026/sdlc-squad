@@ -34,7 +34,8 @@ with the standing rules (mirror rule, one canonical copy, honest statuses) baked
 - A `CHANGELOG.md` entry in the same PR as the change.
 - Run `make gate` before opening the PR — it bundles the checks: bundles fresh
   (`check-bundles`) · relative links resolve (`check-links`) · frontmatter valid
-  (`check-frontmatter`) · tests (`test`). CI runs the same target. If you changed a skill, role,
+  (`check-frontmatter`) · built skills have evidence and every schema is bound (`check-kit`) ·
+  tests (`test`). CI runs the same target. If you changed a skill, role,
   or shared file, run `make bundles` first.
 - Artifact formatting follows [`shared/system-conventions.md`](shared/system-conventions.md)
   (Markdown standards: no HTML in tables, no emoji-as-icons, ISO dates).

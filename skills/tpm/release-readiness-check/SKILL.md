@@ -90,7 +90,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
    how it is verified. A smoke check with no `TC-n` is `[CONFIRM: TC-n from the test plan]`.
    Every `TC-n` the input names for the launch gets a Verification row, even when it also
    appears as flag evidence.
-10. **Recommend.** Mark each row blocking or not. The line reads
+10. **Recommend.** Mark each checklist row blocking or not. The line reads
     `Recommendation: GO / NO-GO / GO-WITH-CONDITIONS`: NO-GO while any blocking row —
     rollback, a monitoring alert, a required sign-off (the SRE and SEC rows included) — is
     `[CONFIRM]` or a named gap;

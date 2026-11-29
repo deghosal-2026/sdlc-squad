@@ -109,7 +109,7 @@ Ranked list:
 | Rank | Cluster | R | I | C | E | Score | Basis per factor |
 |---|---|---|---|---|---|---|---|
 
-Out-of-order trade-offs: … · Ranking status: final / pending effort
+Out-of-order trade-offs: … · Ranking status: [final / final rank pending effort]
 
 Tail:
 

@@ -102,7 +102,6 @@ It does **not** undo: status emails already sent.
 ## Alternatives considered
 | Option | Why not |
 |---|---|
-| Show status only after login | Fails REQ-1 |
 | The chatbot | Non-goal, parked this phase |
 | Ship as one PR | The input splits it into three PRs: migration, read path, flag wiring |
 

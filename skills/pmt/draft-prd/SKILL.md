@@ -73,7 +73,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
    with what an observer sees ("opening the link logged out shows the status, no login
    prompt"); never a process gate. Non-functional — performance, privacy, cost, compliance —
    each with its source or `[CONFIRM]`; a privacy requirement goes here, not under
-   Functional. One `REQ-n` per need the input lists, numbered in the input's order; nothing
+   Functional. One `REQ-n` per need the input lists, numbered in the input's order, except a need
+   that only describes behaviour for an exception, which becomes an `EC-n`; nothing
    beyond them (a candidate is a `Q-n`). "Seamless" is not a requirement.
 9. **Edge cases.** `EC-n` rows. Required section: write the "none identified yet" row only
    after asking, never by skipping the section.

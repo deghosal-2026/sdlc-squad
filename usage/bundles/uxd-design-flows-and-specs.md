@@ -33,7 +33,8 @@ artifacts, run separately.
 
 The reply **is** the artifact, so the user can paste it whole:
 
-1. The first line of the reply is the artifact's `#` title. No greeting, summary, reminder,
+1. The first non-blank line of the reply is the artifact's `#` title (a PR description, which has
+   no H1, starts at `## What this changes`). No greeting, summary, reminder,
    list of assumptions or "here is your draft" before it.
 2. The last block of the reply is the artifact's `## Import target` block. Nothing after it:
    no read-back, next steps, offers or notes.
@@ -51,7 +52,7 @@ The reply **is** the artifact, so the user can paste it whole:
    acceptance criteria, states or sections. A useful extra is a `Q-n` proposal, not content.
 8. Number minted IDs in the order the skill and schema give. When the input already names an
    item (a guardrail, a requirement), keep the order and wording it gives.
-9. The second line of the reply is the **stamp**, copied with your skill and schema filled in:
+9. The next non-blank line after the title is the **stamp**, copied with your skill and schema filled in:
    `Kit 0.1.3 · Skill role/skill · Schema name@version`, where the schema is the one bound in
    the skill's frontmatter and its version is that schema's `Version:` line, or
    `Schema none` for a skill with no schema. It tells a later reader which rules the artifact
@@ -462,7 +463,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 2. **Header.** Status · Owner (the user's name or `[CONFIRM: name]`) · Last updated (the input's ISO
    date, or `[CONFIRM: date]`) · Serves (the `REQ-n` / `US-n` the spec covers).
 3. **Flows.** One `FL-n` per journey the brief names; a flow or state the brief does not
-   name is a `Q-n`, not an `FL-n` or `ST-n` (a branch of a named flow stays in that flow).
+   name is a `Q-n`, not an `FL-n` or `ST-n` (a branch of a named flow stays in that flow, unless an `EC-n` in the input gives it its
+   own trigger; then it is its own `FL-n`).
    Start at the user's trigger; every step is a user
    action and what the screen then shows. End each flow at an `ST-n`. Fill *Serves* from the
    inputs. A system-only step goes in the System flow paragraph.

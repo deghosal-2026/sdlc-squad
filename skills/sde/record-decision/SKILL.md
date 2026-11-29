@@ -91,7 +91,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
    number sourced or `[CONFIRM]`; ISO dates; owners are people or `[CONFIRM: owner]`; only the
    registered ID prefixes (`shared/system-conventions.md` §ID prefixes); every table per the
    Output skeleton.
-9. **Hand over.** Emit the record ending with its Import-target block. Answer questions.
+9. **Hand over.** Write the `## Handoff` line (To · Carries · Open, every `[CONFIRM]` once), then
+   emit the record ending with its Import-target block. Answer questions.
    Wait. Never auto-run the next role's skill.
 
 ## Output binding
@@ -120,6 +121,9 @@ Kit 0.1.3 · Skill sde/record-decision · Schema decision-record@0.1.3
 ## Alternatives considered
 | Option | Why not |
 |---|---|
+
+## Handoff
+To: [role/skill — the deciding role, or the skill that acts on the choice] · Carries: [the IDs the decision moves] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
 
 ## Import target
 Confluence — the decision log.

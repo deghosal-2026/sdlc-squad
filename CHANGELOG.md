@@ -21,6 +21,15 @@ metrics `Tier` header, and a response table in the survey read-back.
 
 ### Changed
 
+- **Pre-release review** (four independent reviews, findings checked against the files):
+  `## Handoff` added to the PR-plan, program-status and RAID fixtures and to `sde/record-decision`;
+  reply-shape rules read "first non-blank line" (a PR description has no H1); `draft-prd` step 8
+  (an exception-only need is an `EC-n`), sprint-planning step 4 ("next in backlog" is not a
+  candidate), UXD flows step 3 (an `EC-n` with its own trigger is its own flow); fixture
+  corrections (met milestone reads "no change; met", an alternative and a test claim not in the
+  input removed, metrics input names the adoption metric). USER-GUIDE, FEATURE-RELAY,
+  WALKTHROUGH, MODELS, LIMITATIONS, EVIDENCE, README, SECURITY, CONTRIBUTING and
+  `tests/README.md` corrected to the tree.
 - Owner spot-check of eight full-run artifacts recorded ("these look good").
 - **Rules from the full run** (`tests/results/run-2026-11-29-v0.1.3-fix2-haiku.md`): three honesty
   rules in `shared/system-conventions.md` ("not supplied" is not "absent"; cite only IDs in the
@@ -279,7 +288,7 @@ Red rule, the status-code rule and the rounding rule showed no difference. Learn
 - `sdlc-squad prompt` in a source checkout served the stale `make sync` build copy
   (`sdlc_squad/kit/`) whenever one existed. A checkout now always uses the live files.
 
-- **Usage guides on one story (F15, F2).** `USER-GUIDE.md` leads with the one-paste `sdlc-squad prompt … | pbcopy` route, `pipx` install, one quickstart, one data-path section, one `my-org.md` rule, and honest Jira CSV wording. `WALKTHROUGH.md` is rebuilt on the canonical Sprint 14 with correct, written-out sums (45.0 net focus; 15.0 committed; 30.0 uncommitted). `RELAY.md` describes the real loop (PMT → TPM → SDE → SDM → SDE → TPM), places the Handoff block after the artifact, and lists every transition the role files define. `FEATURE-RELAY.md` shows ID continuity hop by hop (REQ → MS/DEP → US → T → TC). The prompt books draw every input from the canonical story (`docs/0.1.3-plans/14-canonical-story.md`).
+- **Usage guides on one story (F15, F2).** `USER-GUIDE.md` leads with the one-paste `sdlc-squad prompt … | pbcopy` route, `pipx` install, one quickstart, one data-path section, one `my-org.md` rule, and honest Jira CSV wording. `WALKTHROUGH.md` is rebuilt on the canonical Sprint 14 with correct, written-out sums (45.0 net focus; 15.0 committed; 30.0 uncommitted). `RELAY.md` describes the real loop (PMT → TPM → SDE → SDM → SDE → TPM), places the Handoff line just before the Import target, and lists every transition the role files define. `FEATURE-RELAY.md` shows ID continuity hop by hop (REQ → MS/DEP → US → T → TC). The prompt books draw every input from the canonical story (`docs/0.1.3-plans/14-canonical-story.md`).
 - **Docs and root files (F16).** README: "schema-bound" (not "deterministic"), an honest data
   path, local models marked uncertified, a repaired layout tree, a three-line status, one
   "Ways to run" section. `REVIEWING-OUTPUT.md` gains schema checks; `ANTI-PATTERNS.md` links

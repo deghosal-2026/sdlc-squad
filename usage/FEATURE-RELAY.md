@@ -10,8 +10,8 @@ anything it does not fix is `[CONFIRM: …]`. Each hop is a **fresh session**, o
 [`RELAY.md`](RELAY.md).
 
 The artifact blocks below are **excerpts** — the sections that carry IDs forward (`…` marks the sections left out). A real run
-emits every section of the bound schema. Each artifact ends with its `## Import target`; the
-`## Handoff` block sits **after** it, outside what you paste into the destination.
+emits every section of the bound schema. Each artifact's `## Handoff` line sits just before its `## Import target`, which ends the
+artifact; below, each hop's Handoff is shown on its own after the excerpt.
 
 ## The chain
 
@@ -94,9 +94,7 @@ Confluence — the PRD page for this initiative.
 
 ```
 ## Handoff
-- **From:** pmt/draft-prd — the order-status self-serve PRD
-- **Carried open:** [CONFIRM: MS-n from the program roadmap] · [CONFIRM: target] · [CONFIRM: archive cutoff] · Q-1 owner
-- **Next:** tpm/program-roadmap-and-deps — paste this PRD + Jira project key, Confluence space, milestone cadence
+To: tpm/program-roadmap-and-deps — with the Jira project key, Confluence space and milestone cadence · Carries: G-1, REQ-1, REQ-2, EC-1 · Open: [CONFIRM: MS-n from the program roadmap] · [CONFIRM: target] · [CONFIRM: archive cutoff] · [CONFIRM: owner] (Q-1)
 ```
 
 The freeze date was **resolved** on the way (2026-12-21 is in the input); the milestone IDs
@@ -135,9 +133,7 @@ Also: each Dependencies row becomes a Jira issue link on the epics, by hand.
 
 ```
 ## Handoff
-- **From:** tpm/program-roadmap-and-deps — the order-status program plan
-- **Carried open:** [CONFIRM: date from Checkout] (MS-1, blocks the critical path) · [CONFIRM: date from Notifications] · DEP-1/DEP-2 slack
-- **Next:** pmt/slice-mvp-and-stories — paste the accepted PRD + this Dependencies table + the estimate scale
+To: pmt/slice-mvp-and-stories — with the accepted PRD and the estimate scale · Carries: MS-1, MS-2, MS-3, DEP-1, DEP-2 · Open: [CONFIRM: date from Checkout] (MS-1, on the critical path) · [CONFIRM: date from Notifications] · [CONFIRM: slack] (DEP-1, DEP-2)
 ```
 
 `R-1` is the RAID log's ID, carried here — the roadmap does not mint risks.
@@ -225,9 +221,7 @@ Also: the Sub-tasks table imports as Jira sub-tasks; link the page from the GitH
 
 ```
 ## Handoff
-- **From:** sde/technical-design-and-breakdown — the order-status self-serve design
-- **Carried open:** [CONFIRM: owner] for T-1..T-5 · [CONFIRM: cache name] · [CONFIRM: guest-access mechanism] (Q-1) · [CONFIRM: threshold] / [CONFIRM: tolerance] for the FM-1, FM-3, FM-5 detections
-- **Next:** sdm/sprint-planning-and-capacity — paste the stories with sizes + these sub-tasks + roster, sprint length, PTO, on-call, ceremony hours
+To: sdm/sprint-planning-and-capacity — with the sized stories, roster, sprint length, PTO, on-call and ceremony hours · Carries: FM-1, FM-2, FM-3, FM-4, FM-5, FM-6, T-1, T-2, T-3, T-4, T-5 · Open: [CONFIRM: owner] (T-1 to T-5) · [CONFIRM: cache name] · [CONFIRM: guest-access mechanism] (Q-1) · [CONFIRM: threshold] · [CONFIRM: tolerance] (FM-1, FM-3, FM-5)
 ```
 
 The rollback is the design's own text; the PR plan, deploy plan and launch checklist copy it

@@ -4,9 +4,8 @@ One skill, end to end: the raw input → the load → the questions → the arti
 `[CONFIRM]`s resolved → where it lands. The company (**Meridian Outfitters**) and every value
 below are **fictional**, taken from the kit's one canonical story
 ([`../docs/0.1.3-plans/14-canonical-story.md`](../docs/0.1.3-plans/14-canonical-story.md),
-Sprint 14). The committed fixture
-[`../tests/sdm/sprint-planning-and-capacity/fixture.md`](../tests/sdm/sprint-planning-and-capacity/fixture.md)
-is being rebuilt to this story (0.1.3); until then, this page and the fixture may differ.
+Sprint 14), the same story as the fixture
+[`../tests/sdm/sprint-planning-and-capacity/fixture.md`](../tests/sdm/sprint-planning-and-capacity/fixture.md).
 
 ## 0. Before you start
 
@@ -63,6 +62,7 @@ thinner input, the skill asks these (its §Clarifying questions, up to 3), then 
 
 ```markdown
 # Sprint 14 plan — Order-Status squad, 2026-12-07 to 2026-12-18
+Kit 0.1.3 · Skill sdm/sprint-planning-and-capacity · Schema sprint-plan-and-capacity@0.1.3
 
 ## Capacity
 | Engineer | Gross days | − PTO | − Meetings & ceremonies | − On-call / support / toil | = Net focus days |
@@ -96,6 +96,9 @@ next, in backlog order; the rest stays open for [CONFIRM: next backlog items].
 - Dark mode: no estimate supplied (size unknown) — listed here, not committed.
 - Allocation %: no assignee supplied for any of the 5 committed items — over-allocation
   cannot be checked; [CONFIRM: assignment].
+
+## Handoff
+To: tpm/program-status-review · Carries: US-1, US-2, US-3 (referenced) · Open: [CONFIRM: US-2 estimate] · [CONFIRM: next backlog items] · [CONFIRM: assignment]
 
 ## Import target
 Confluence — the sprint planning note.

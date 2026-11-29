@@ -64,40 +64,37 @@ fresh exports; a diff-aware update mode is future work (0.2.0).
 
 ## One recorded runner, and the paste path is unevidenced
 
-The recorded runs were produced with the model named in
-[`MODELS.md`](MODELS.md) — the only model statement with evidence. The run log names the
-runner as "the kit's target harness (any AI chat)" but does **not** record what was in the
-session: whether the bound schema files were loaded alongside the skill. Until 0.1.3 the
-paste load (bundles and `sdlc-squad prompt`) did not include any schema, so a paste chat
-could not have followed one — the paste path most users take is therefore not what the
-recorded checks show. 0.1.3 re-runs the skills **in paste mode** (a fresh chat with the
-bundle, schema included) and records the mode and model of every run
-([`0.1.3-plans/12-release-plan.md`](0.1.3-plans/12-release-plan.md) R1, X2). **Mitigation:**
+Each recorded run names its model ([`MODELS.md`](MODELS.md)). Before 0.1.3 the paste load did
+not include the schema, so the v0.1.0 checks do not show the paste path. The 0.1.3 runs fed
+each model the bundle (schema included) plus the fixture input, one fresh subagent per skill.
+That is close to a paste session but is not a real chat product: no chat UI, no attachments,
+no earlier turns. **Mitigation:**
 the one-session self-check certifies *your* model, in *your* harness, before you trust it.
 
 ## Six skills are planned, not built
 
 `uxd/design-flows-and-specs`, `uxd/plan-usability-test`, `sre/write-runbook-and-handoff`,
 `sec/privacy-review`, `dat/design-experiment-and-readback` and `sde/record-decision` ship at
-`metadata.status: planned`. The first five did not pass every check in the latest recorded run
-([`run-2026-11-28-v0.1.3-r2`](../tests/results/run-2026-11-28-v0.1.3-r2.md));
-`sde/record-decision` has no recorded run. **Mitigation:** treat their output as a draft to
+`metadata.status: planned`. None of the six passed every check in the
+[full Haiku run](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md), and the first five did not
+in [round 2](../tests/results/run-2026-11-28-v0.1.3-r2.md) either. **Mitigation:** treat their output as a draft to
 review with [`REVIEWING-OUTPUT.md`](REVIEWING-OUTPUT.md).
 
 **The four newest built skills rest on one run.** `dat/instrumentation-and-dashboard-spec`,
 `sec/threat-model-and-security-review`, `sre/define-slos-and-error-budgets` and
 `sre/incident-postmortem` were promoted on one passing run each, on one model, before the
-Handoff section was added to their schemas. **Mitigation:** review their output the same way.
+Handoff section was added to their schemas. None of the four passed every check in the later
+[full Haiku run](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md). **Mitigation:** review their output the same way.
 
 ## Most skills do not yet pass every check
 
-The latest recorded run passed 451 of 483 applicable checks, and 12 of 29 skills passed every
-one ([`run-2026-11-28-v0.1.3-r2`](../tests/results/run-2026-11-28-v0.1.3-r2.md)). It was one
-run per skill, on one model, scored by model checkers; the owner's spot-check and a
-local-model run are still open. Skills, schemas and fixtures have changed since (among them
-the Handoff section), and no full run covers those changes (a
-[targeted check](../tests/results/run-2026-11-29-v0.1.3-fix-verify.md) of seven fixes could
-show an effect for four). What failed included an overdue
+The latest full run, on Claude Haiku, passed 470 of 552 checks, and 2 of 30 skills passed every
+one ([`run-2026-11-29-v0.1.3-full-haiku`](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md)).
+The best run on `claude-opus-5-5`, before the Handoff section, passed 451 of 483, 12 of 29
+([`round 2`](../tests/results/run-2026-11-28-v0.1.3-r2.md)). Each was one run per skill, scored
+by model checkers; the owner spot-checked eight Haiku artifacts. Rules changed after the Haiku
+run were rerun for the seven skills they target only
+([`fix2-haiku`](../tests/results/run-2026-11-29-v0.1.3-fix2-haiku.md)). What failed in round 2 included an overdue
 dependency rated Yellow, ID numbers that differ between one skill's output and the next
 skill's fixture, and one arithmetic slip in a sample size. **Mitigation:** check statuses,
 carried IDs and every calculation before importing.

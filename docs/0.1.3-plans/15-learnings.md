@@ -504,3 +504,18 @@ or two sentences.
   blank line after the title, and the check read line 2 literally.
 - **How:** rechecked on the second non-blank line, as the full-run check did, before reporting.
 - **Lesson:** a quick recheck should reuse the original check, not a shortened copy of it.
+
+**L-51 · 2026-11-29 · evidence (pre-release review)**
+- **Found:** four independent Sonnet reviewers found about 35 real defects after the gate was
+  green and the release was built: three fixtures and one skill without the `## Handoff` the
+  kit says every artifact has; guides saying "all twenty are built" and listing four of eight
+  prompt books; FEATURE-RELAY's Handoff in the wrong shape and place; MODELS and LIMITATIONS
+  naming the wrong model and run; fixtures contradicting their own skills (draft-prd REQ count,
+  sprint-planning commitment, a met milestone read `closed`).
+- **How:** each reviewer had one narrow scope and was told to quote the primary record; every
+  finding was opened against the files before it was fixed. One reviewer claim (a CHANGELOG
+  count in a dated entry) was not verified and was left as it was.
+- **Fix:** all verified findings fixed in one commit.
+- **Lesson:** the gate checks shape, so a green gate says nothing about whether a sentence is
+  still true. Docs drift every time a count or status changes; review them as a reader before
+  each release, not only by script.

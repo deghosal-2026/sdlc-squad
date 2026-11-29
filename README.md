@@ -90,8 +90,8 @@ A general chat will helpfully guess. The kit won't:
 - **One role per session** — no persona blending.
 - **Ends with an import-target block** — where the artifact is meant to land.
 - **Backed by evidence** — 20 fixtures and 97 recorded checks from the v0.1.0 run, and the
-  defects it caught ([`docs/EVIDENCE.md`](docs/EVIDENCE.md)). Those fixtures predate the 0.1.3
-  schemas and are being rebuilt and re-run in 0.1.3.
+  defects it caught ([`docs/EVIDENCE.md`](docs/EVIDENCE.md)). Those fixtures were rebuilt
+  for the 0.1.3 schemas and re-run (see [Status](#status)).
 
 ## The loop
 
@@ -170,7 +170,7 @@ sdlc-squad/
 │   ├── prompts-sre.md               # Ready-to-paste prompts, all 3 SRE skills
 │   ├── prompts-sec.md               # Ready-to-paste prompts, both SEC skills
 │   ├── prompts-dat.md               # Ready-to-paste prompts, both DAT skills
-│   └── bundles/                     # Generated session bundles, one per skill (29; make bundles) — do not edit
+│   └── bundles/                     # Generated session bundles, one per skill (30; make bundles) — do not edit
 ├── docs/
 │   ├── README.md                    # Index of every docs/ page
 │   ├── START-HERE.md                # Find your skill by task + scenario recipes
@@ -191,7 +191,7 @@ sdlc-squad/
 │   ├── EXTENDING.md                 # How to expand/customize: org, skill, role, schema
 │   ├── 0.1.1-plans/                 # v0.1.1 patch plan, split by theme
 │   ├── 0.1.2-plans/                 # v0.1.2 plan + implementation tracker
-│   ├── 0.1.3-plans/                 # v0.1.3 plan (in progress): review, release plan, new roles
+│   ├── 0.1.3-plans/                 # v0.1.3 plan: review, release plan, new roles
 │   └── assets/                      # Repo social-preview card (social-preview.png + .svg)
 ├── field-test/                      # X2 validation: 4 real OSS repos run through the kit
 │   ├── README.md                    # What was run and how
@@ -301,7 +301,11 @@ sdlc-squad/
         ├── run-2026-11-23-v0.1.1.md
         ├── run-2026-11-25-v0.1.2.md
         ├── run-2026-11-25-x2-real-paste.md
-        └── run-2026-11-28-v0.1.3-baseline.md   # the pre-0.1.3 baseline
+        ├── run-2026-11-28-v0.1.3-baseline.md   # the pre-0.1.3 baseline
+        ├── run-2026-11-28-v0.1.3.md / -r2.md   # 0.1.3 runs on claude-opus-5-5
+        ├── run-2026-11-29-v0.1.3-fix-verify.md # fix checks on Claude Haiku
+        ├── run-2026-11-29-v0.1.3-full-haiku.md # all 30 skills on Claude Haiku
+        └── run-2026-11-29-v0.1.3-fix2-haiku.md # rule fixes rerun
 ```
 
 ## Skills

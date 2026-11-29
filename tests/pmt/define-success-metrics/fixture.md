@@ -18,7 +18,8 @@ Synthetic end to end (fictional Meridian Outfitters). Facts from
 > New event: the design calls it the "status-read event"; the name and its
 > properties are not final.
 >
-> Metric owner: Rina Shah (PMT).
+> Metric owner: Rina Shah (PMT). She also wants one adoption metric: how many logged-out
+> tracking visits reach the new self-serve status page.
 > Launch guardrail: personal data shown without authentication, threshold 0
 > (given by Rina Shah).
 > No other thresholds, no review date and no decider agreed yet.

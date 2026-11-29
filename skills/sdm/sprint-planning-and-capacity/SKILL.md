@@ -66,7 +66,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
    explicitly re-estimated — stated either way, never silently resized.
 4. **Fit the candidates.** Largest agreed value first (the backlog's own order, or PMT's
    `prioritize-asks` output). Skip any item that would breach the ceiling and continue down
-   the order; list skipped items under Flagged risks. Committed total never exceeds net
+   the order; list skipped items under Flagged risks. Items the input labels "next in backlog" are not
+   candidates: name them under Uncommitted capacity as what to pull next. Committed total never exceeds net
    focus — padding capacity to fit a wish is the classic drift. A points estimate becomes
    days only from the team's supplied history, otherwise `[CONFIRM: points-to-days]`.
 5. **Flag the unestimated.** Any candidate without a size appears in Flagged risks, not in

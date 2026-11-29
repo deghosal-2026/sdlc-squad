@@ -96,7 +96,7 @@ candidates for `tpm/risk-raid-and-mitigations`, which alone mints `R-n`.
 
 Kit 0.1.3 · Skill sdm/standup-execution · Schema none
 
-Timebox: [team norm, or CONFIRM: minutes] · Order: board order · Escalation threshold: [team norm, or CONFIRM: working days]
+Timebox: [team norm, or CONFIRM: minutes] · Order: board order, in-progress first · Escalation threshold: [team norm, or CONFIRM: working days]
 
 ## Round
 | Item | Assignee | Today | Blocker | Carry-risk |
