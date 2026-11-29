@@ -10,6 +10,22 @@ The themed files ([01](01-evidence-repair.md)–[05](05-coverage.md)) say **what
 be done**. **Done** flips to ✅ only when the item's Acceptance line is met. **new** marks a
 test this plan adds.
 
+## Resume here (updated 2026-11-28)
+
+- **Branch:** `vfeat-0.1.3`. Commits are local only; push once, before the release steps,
+  when the owner says so (R5).
+- **Done in CP1:** S-3, S-6, E3, E4, E7, E8, E9, E10, F1, F5–F19 (see ✅ rows below). F4
+  fixtures are rebuilt and under independent check; they are committed once the check's
+  blocking items are fixed.
+- **Next:** F3 + E2, the paste-mode re-runs of all 20 skills with each emitted artifact
+  stored under `tests/results/run-<date>-v0.1.3/`.
+  - Proposed defaults, not yet confirmed by the owner: fresh subagent sessions given only the
+    bundle and the fixture input; a separate subagent as checker; the owner spot-checks 8.
+  - Local-model runs: pending the owner (is Ollama available?).
+- **Then:** CP2 (the linter, L1–L15), then CP3 (the pulled-in items, the four new roles per
+  [13](13-new-roles.md), and distribution).
+- **Every step:** a learnings entry in [15](15-learnings.md) when the step taught something.
+
 ## Before implementation starts
 
 | # | Start condition | Done |

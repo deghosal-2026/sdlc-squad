@@ -172,3 +172,38 @@ or two sentences.
 - **How:** inspecting the built wheel's file list instead of trusting the Makefile.
 - **Fix:** `2ee97c7` regenerates the copy from scratch.
 - **Lesson:** verify the artifact, not the recipe.
+
+**L-16 · 2026-11-28 · fixtures**
+- **Found:** after the canonical page gained a "supporting evidence" section (people, dates,
+  ratings, interview notes, survey results), the redone fixtures exercise the skills' logic:
+  - DEP-1 slack computed (3 days), with DEP-2 flagged as unknown slack;
+  - status deltas such as yellow → red;
+  - a numeric RAID sort (9 before 6);
+  - RICE pre-scores (1,977.6 and 15.0);
+  - survey cross-tabs (58 of 96 vs 18 of 41).
+
+  One rule is still unexercised: no canonical risk lacks an early-warning signal.
+- **How:** the TPM and PMT fixture editors re-ran against the richer page; every sum was
+  re-verified by script.
+- **Evidence:** `tests/tpm/*/fixture.md`, `tests/pmt/*/fixture.md`; `14-canonical-story.md`
+  §Supporting evidence.
+- **Lesson:** a test fixture proves a rule only if its input gives the rule something to
+  decide. Write the data first, then the expected outputs.
+
+**L-17 · 2026-11-28 · docs**
+- **Found:** the START-HERE and EXAMPLES tables listed two or three destinations per skill,
+  contradicting the one-primary-target rule the skills had just adopted.
+- **How:** the docs editor flagged it as outside its brief.
+- **Fix:** both tables are regenerated from each skill's own `## Import target` line by
+  script (commit `48a8468`).
+- **Lesson:** a summary table that restates per-file facts should be derived from those files,
+  or it will drift the next time they change.
+
+**L-18 · 2026-11-28 · process**
+- **Found:** running several editing sessions at once worked only because each owned a
+  disjoint set of files.
+- **How:** commits staged only one item's own paths, so each plan step stayed a separate,
+  revertible commit even with other work uncommitted in the tree (`2ee97c7`, `2e8bd53`,
+  `48a8468`, `cd58f8c`).
+- **Lesson:** split parallel AI work by file ownership, not by topic, and commit by path.
+
