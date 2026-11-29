@@ -116,6 +116,13 @@ The reply **is** the artifact, so the user can paste it whole:
 - Estimates are arithmetic shown from inputs, never verdicts. A story-point figure appears only
   if the user supplied the scale.
 - What a skill cannot verify, it says it did not verify.
+- "Not supplied" is not "absent": when the input does not state a value, write
+  `[CONFIRM: …]` or "not supplied" — never "there is no …" or "has no …".
+- Cite only IDs that appear in the input or that this artifact mints. An ID the input does not
+  carry is `[CONFIRM: ID]`. Naming a gap in a range the input lists (TC-1..TC-5, TC-8: "TC-6 and
+  TC-7 are not listed") is allowed.
+- No skeleton placeholder text (`[topic]`, `[slot: …]`, `[CONFIRM items, …]`) survives into the
+  reply: fill it, write `[CONFIRM: what is missing]`, or drop the line.
 
 ## Privacy and safety
 
@@ -474,7 +481,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 1. **Pin the scope and the data window.** The service or route, its users, the export's dates
    and source. State what the window does not represent (traffic not yet live).
 2. **Define each SLI as a ratio.** Good event and valid event, both named; the query or
-   export it is counted from, or `[CONFIRM: query]`. Mint `SLI-n`.
+   export it is counted from, or `[CONFIRM: query]`. Mint `SLI-n`. Every indicator the input
+   names (availability, latency, freshness…) gets an SLI row even with no data or target, and
+   its SLO row reads `[CONFIRM: target]`.
 3. **Measure each SLI over the window.** Arithmetic from the export only. An SLI with no data
    is measured `[CONFIRM: data]`.
 4. **Set each SLO.** Target and window as the user chose them, with the *Target source*

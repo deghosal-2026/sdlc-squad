@@ -116,6 +116,13 @@ The reply **is** the artifact, so the user can paste it whole:
 - Estimates are arithmetic shown from inputs, never verdicts. A story-point figure appears only
   if the user supplied the scale.
 - What a skill cannot verify, it says it did not verify.
+- "Not supplied" is not "absent": when the input does not state a value, write
+  `[CONFIRM: …]` or "not supplied" — never "there is no …" or "has no …".
+- Cite only IDs that appear in the input or that this artifact mints. An ID the input does not
+  carry is `[CONFIRM: ID]`. Naming a gap in a range the input lists (TC-1..TC-5, TC-8: "TC-6 and
+  TC-7 are not listed") is allowed.
+- No skeleton placeholder text (`[topic]`, `[slot: …]`, `[CONFIRM items, …]`) survives into the
+  reply: fill it, write `[CONFIRM: what is missing]`, or drop the line.
 
 ## Privacy and safety
 
@@ -525,7 +532,7 @@ Kit 0.1.3 · Skill tpm/risk-raid-and-mitigations · Schema raid-log@0.1.3
 Proposed for the roadmap: [new dependency — unnumbered; `program-roadmap-and-deps` mints its DEP-n]
 
 ## Handoff
-To: tpm/program-status-review (top risks) · Carries: [R-n / A-n / I-n / DEP-n] · Open: [CONFIRM items, blocking first]
+To: tpm/program-status-review (top risks) · Carries: [R-n / A-n / I-n / DEP-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
 
 ## Import target
 ```
@@ -579,7 +586,7 @@ Kit 0.1.3 · Skill [role/skill] · Schema raid-log@0.1.3
 Proposed for the roadmap: [new dependency — unnumbered; `program-roadmap-and-deps` mints its DEP-n]
 
 ## Handoff
-To: tpm/program-status-review (top risks) · Carries: [R-n / A-n / I-n / DEP-n] · Open: [CONFIRM items, blocking first]
+To: tpm/program-status-review (top risks) · Carries: [R-n / A-n / I-n / DEP-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
 
 ## Import target
 Confluence — the program RAID page.

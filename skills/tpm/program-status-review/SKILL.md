@@ -112,7 +112,7 @@ Review date · Period · Cadence · Overall (if the org uses one) · [CONFIRM: e
 |---|---|---|---|
 
 ## Handoff
-To: [role/skill — e.g. sdm/sprint-planning-and-capacity for items needing capacity] · Carries: [MS-n / DEP-n / R-n / I-n] · Open: [CONFIRM items, blocking first]
+To: [role/skill — e.g. sdm/sprint-planning-and-capacity for items needing capacity] · Carries: [MS-n / DEP-n / R-n / I-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
 
 ## Import target
 ```

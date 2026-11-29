@@ -93,7 +93,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
    file:line, a category and a label; nits never block; the verdict matches the findings.
    Plus: every number sourced or `[CONFIRM]`; ISO dates; owners are people or
    `[CONFIRM: owner]`; only the registered ID prefixes (`shared/system-conventions.md`
-   §ID prefixes); every table per the Output skeleton.
+   §ID prefixes); every ID cited appears in the input; every table per the Output skeleton.
 10. **Hand over.** Emit the review ending with its Import-target block. Answer questions.
     Wait. Never auto-run the next role's skill.
 

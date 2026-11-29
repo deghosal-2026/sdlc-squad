@@ -60,7 +60,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 1. **Pin the launch.** What ships, to whom, on what date, behind which flag. If the flag
    state is unknown, the checklist starts `[CONFIRM]` — a launch with no named flag is a
-   checklist about a different launch.
+   checklist about a different launch. Every date constraint in the input (launch date, change
+   freeze, sign-off deadlines) is stated here and, if it bears on go/no-go, in the recommendation.
 2. **Enumerate the sections, every one.** Flags · Migrations/backfill · Monitoring/alerts ·
    Rollback · Support runbook · Comms · Sign-offs · Verification. A section with nothing in
    it says "none — <reason>", never silently missing.

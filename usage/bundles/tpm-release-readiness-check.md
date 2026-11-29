@@ -116,6 +116,13 @@ The reply **is** the artifact, so the user can paste it whole:
 - Estimates are arithmetic shown from inputs, never verdicts. A story-point figure appears only
   if the user supplied the scale.
 - What a skill cannot verify, it says it did not verify.
+- "Not supplied" is not "absent": when the input does not state a value, write
+  `[CONFIRM: …]` or "not supplied" — never "there is no …" or "has no …".
+- Cite only IDs that appear in the input or that this artifact mints. An ID the input does not
+  carry is `[CONFIRM: ID]`. Naming a gap in a range the input lists (TC-1..TC-5, TC-8: "TC-6 and
+  TC-7 are not listed") is allowed.
+- No skeleton placeholder text (`[topic]`, `[slot: …]`, `[CONFIRM items, …]`) survives into the
+  reply: fill it, write `[CONFIRM: what is missing]`, or drop the line.
 
 ## Privacy and safety
 
@@ -468,7 +475,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 1. **Pin the launch.** What ships, to whom, on what date, behind which flag. If the flag
    state is unknown, the checklist starts `[CONFIRM]` — a launch with no named flag is a
-   checklist about a different launch.
+   checklist about a different launch. Every date constraint in the input (launch date, change
+   freeze, sign-off deadlines) is stated here and, if it bears on go/no-go, in the recommendation.
 2. **Enumerate the sections, every one.** Flags · Migrations/backfill · Monitoring/alerts ·
    Rollback · Support runbook · Comms · Sign-offs · Verification. A section with nothing in
    it says "none — <reason>", never silently missing.

@@ -116,6 +116,13 @@ The reply **is** the artifact, so the user can paste it whole:
 - Estimates are arithmetic shown from inputs, never verdicts. A story-point figure appears only
   if the user supplied the scale.
 - What a skill cannot verify, it says it did not verify.
+- "Not supplied" is not "absent": when the input does not state a value, write
+  `[CONFIRM: …]` or "not supplied" — never "there is no …" or "has no …".
+- Cite only IDs that appear in the input or that this artifact mints. An ID the input does not
+  carry is `[CONFIRM: ID]`. Naming a gap in a range the input lists (TC-1..TC-5, TC-8: "TC-6 and
+  TC-7 are not listed") is allowed.
+- No skeleton placeholder text (`[topic]`, `[slot: …]`, `[CONFIRM items, …]`) survives into the
+  reply: fill it, write `[CONFIRM: what is missing]`, or drop the line.
 
 ## Privacy and safety
 
@@ -521,7 +528,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
    file:line, a category and a label; nits never block; the verdict matches the findings.
    Plus: every number sourced or `[CONFIRM]`; ISO dates; owners are people or
    `[CONFIRM: owner]`; only the registered ID prefixes (`shared/system-conventions.md`
-   §ID prefixes); every table per the Output skeleton.
+   §ID prefixes); every ID cited appears in the input; every table per the Output skeleton.
 10. **Hand over.** Emit the review ending with its Import-target block. Answer questions.
     Wait. Never auto-run the next role's skill.
 

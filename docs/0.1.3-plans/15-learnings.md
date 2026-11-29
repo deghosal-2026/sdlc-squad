@@ -457,3 +457,27 @@ or two sentences.
 - **How:** the serious claims were opened against the artifacts before being written down.
 - **Fix:** the run record states what the files show.
 - **Lesson:** a grader's one-line summary is a lead, like any reviewer's.
+
+**L-45 · 2026-11-29 · method (my own check)**
+- **Found:** I recorded "TC-6 and TC-7 are not in the input" as a confirmed failure of the code
+  review. The input lists verification as "TC-1..TC-5, TC-8, TC-9"; the model named the gap.
+- **How:** the rerun produced the same finding, so I opened the input line itself.
+- **Fix:** removed from the confirmed-failures table; the run record says the grader and I were
+  wrong. The new ID rule allows naming a gap in a listed range.
+- **Lesson:** `grep` for a literal ID misses ranges. Read the input line, not a search count,
+  before calling something invented.
+
+**L-46 · 2026-11-29 · process**
+- **Found:** the owner felt stuck ("linter hell"): lint and gate ran between every step, and
+  progress was reported in fragments.
+- **Fix:** lint runs go to a Haiku subagent; the gate runs once per commit; fixes are made in one
+  pass and rerun once.
+- **Lesson:** checks are for the end of a step, not for between every edit.
+
+**L-47 · 2026-11-29 · evidence (fix pass 2)**
+- **Found:** all six real failures from the full run changed after one short rule each, on the
+  same Haiku model and input.
+- **How:** seven reruns, each checked for its one target behaviour
+  (`tests/results/run-2026-11-29-v0.1.3-fix2-haiku.md`).
+- **Lesson:** small models follow a rule that names the exact case ("reverse a migration, purge
+  a cache"); they skip a rule that only implies it.

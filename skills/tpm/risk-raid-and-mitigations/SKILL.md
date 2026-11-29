@@ -117,7 +117,7 @@ Kit 0.1.3 · Skill tpm/risk-raid-and-mitigations · Schema raid-log@0.1.3
 Proposed for the roadmap: [new dependency — unnumbered; `program-roadmap-and-deps` mints its DEP-n]
 
 ## Handoff
-To: tpm/program-status-review (top risks) · Carries: [R-n / A-n / I-n / DEP-n] · Open: [CONFIRM items, blocking first]
+To: tpm/program-status-review (top risks) · Carries: [R-n / A-n / I-n / DEP-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
 
 ## Import target
 ```

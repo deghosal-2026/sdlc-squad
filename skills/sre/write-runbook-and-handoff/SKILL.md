@@ -68,7 +68,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 4. **Write the mitigation.** Restore users first. Each step: the action, who can run it,
    reversible or not — as the input states it, else `[CONFIRM: reversible?]`. When the input
    names several steps but no order, the step number cell reads `[CONFIRM: order]`. Rollback copied verbatim from the design or deploy plan. Unknown
-   commands are `[CONFIRM: command]`.
+   commands are `[CONFIRM: command]`. A step with data effects (reverse a migration, purge a
+   cache) names the diagnosis finding that calls for it in the Action cell, or reads
+   "only if [CONFIRM: condition]" — never run unconditionally for every firing.
 5. **Write the escalation.** Condition, person or `[CONFIRM: name]`, channel or
    `[CONFIRM: channel]`.
 6. **Write the verification.** What shows recovery, and for how long it is watched — from the

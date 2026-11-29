@@ -10,6 +10,12 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
 
 ### Changed
 
+- **Rules from the full run** (`tests/results/run-2026-11-29-v0.1.3-fix2-haiku.md`): three honesty
+  rules in `shared/system-conventions.md` ("not supplied" is not "absent"; cite only IDs in the
+  input; no skeleton text in the reply); runbook steps with data effects name their condition;
+  release readiness states every date constraint; SLOs keep every named indicator; Handoff
+  placeholders in `raid-log`, `pr-description`, `program-status` and two skills match the others.
+  Six of seven reruns on Haiku changed as intended; the seventh was not a failure (L-45).
 - **Full run recorded** (all 30 skills, Claude Haiku): 470 of 552 checks, 2 of 30 skills in full;
   `tests/results/run-2026-11-29-v0.1.3-full-haiku.md`. `docs/EVIDENCE.md` and
   `docs/LIMITATIONS.md` report it.

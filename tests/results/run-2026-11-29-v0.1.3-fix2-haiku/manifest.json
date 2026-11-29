@@ -1,0 +1,13 @@
+{
+ "base_commit": "ee6b9d8",
+ "note": "bundles rebuilt from the working tree with this commit's fixes",
+ "packets": {
+  "sde-design-and-code-reviews.md": "343b8dec608a56d3a1584370c476e48c8cedcc4f8021d19f8d7f1b9801fc859f",
+  "sdm-standup-execution.md": "7eab2dc3678b9e219c0938f5aa75f1ec2d615cda47ae0368fa022f9b1b970833",
+  "sec-privacy-review.md": "7e7dd083854fec5e0bebebb6e643090a62b052e612322ac169ae3f34a5178a87",
+  "sre-define-slos-and-error-budgets.md": "3aa988cac491a3bfac5f67799cb2be2ddde7a3d729fac18ab58e92ef184bd086",
+  "sre-write-runbook-and-handoff.md": "785294cd527ff7bd78661d6f6af0a6de0743eae37f2dcfdf3cf4048472821a40",
+  "tpm-release-readiness-check.md": "fe38b7a254d893954ad77a46c3f234acb81f67a64f8c33626f6aa9cf07a6a5f7",
+  "tpm-risk-raid-and-mitigations.md": "49c196fe8827061312f3fee151e5491347f494216136284cbdec2de35c4ac722"
+ }
+}

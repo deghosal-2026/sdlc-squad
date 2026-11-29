@@ -110,7 +110,7 @@ Timebox: [team norm, or CONFIRM: minutes] · Order: board order · Escalation th
 - [escalated blocker] — [item] — [why it is program-visible]
 
 ## Parking lot
-- [topic] — [people] — [slot: CONFIRM]
+- [topic] — [people] — [when, or `[CONFIRM: when]`]
 
 ## Handoff
 To: [role/skill — e.g. tpm/risk-raid-and-mitigations for escalations as RAID candidates; the TPM mints the R-n] · Carries: [the ticket keys / DEP-n / MS-n / R-n it references, verbatim] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]

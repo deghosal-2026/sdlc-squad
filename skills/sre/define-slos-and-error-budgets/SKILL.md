@@ -59,7 +59,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 1. **Pin the scope and the data window.** The service or route, its users, the export's dates
    and source. State what the window does not represent (traffic not yet live).
 2. **Define each SLI as a ratio.** Good event and valid event, both named; the query or
-   export it is counted from, or `[CONFIRM: query]`. Mint `SLI-n`.
+   export it is counted from, or `[CONFIRM: query]`. Mint `SLI-n`. Every indicator the input
+   names (availability, latency, freshness…) gets an SLI row even with no data or target, and
+   its SLO row reads `[CONFIRM: target]`.
 3. **Measure each SLI over the window.** Arithmetic from the export only. An SLI with no data
    is measured `[CONFIRM: data]`.
 4. **Set each SLO.** Target and window as the user chose them, with the *Target source*
