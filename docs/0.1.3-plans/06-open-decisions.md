@@ -17,7 +17,7 @@
 | D11 | Yes: a generated Agent Skills tree + a Claude Code plugin manifest; other targets documented in `TOOLS.md`. The tree ships in the repo; registry publication is a later owner call |
 | D12 | K1 top 3 (RAID, program status, PR description), K3, K8, K2 (docs), plus U4, pulled in |
 | D13 | Mapping page `docs/INTEROP.md` only; transforms 0.2.0 |
-| D14 | No fifth role |
+| D14 | ~~No fifth role~~ — **superseded by D23** |
 | D15 | The wheel ships kit content only: no `docs/0.1.x-plans/`, no `field-test/` |
 | D16 | The owner's daily chat model + one local model; exact versions recorded at run time |
 | D17 | Schema version stamp (L11) in 0.1.3 |
@@ -26,6 +26,9 @@
 | D20 | Keep `built`; README/EVIDENCE note names what is stale and the 0.1.3 re-run that closes it |
 | D21 | Agent Skills frontmatter shape (`metadata:` nesting), after a `[CONFIRM]` of the current spec field list; `check-frontmatter.py` updated in the same change |
 | D22 | Yes: the bound schema becomes load step 5 in CLI, bundles and docs, in 0.1.3 |
+| D23 | **Expand to eight roles in 0.1.3** (owner, 2026-11-28; reverses D14): UX / Product Designer, SRE / Reliability, Security & Privacy, Data & Analytics — [13](13-new-roles.md) |
+| D24 | Role codes `uxd`, `sre`, `sec`, `dat` (proposed in [13](13-new-roles.md); the owner may rename before NR3 lands) |
+| D25 | Ownership moves: postmortem, runbook and on-call handoff → SRE; threat model → SEC; the proposed RACI cells in [13](13-new-roles.md) are ratified cell by cell in NR2 |
 
 The option-by-option sections below are kept as the record of what was weighed.
 

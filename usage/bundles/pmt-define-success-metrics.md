@@ -32,7 +32,8 @@ artifacts, run separately.
 ## Markdown standards
 
 - One artifact per skill run. The artifact ends with an `## Import target` block.
-- Tables: header row + alignment row, no HTML, no emoji.
+- Tables: header row + alignment row.
+- No HTML anywhere, no emoji, no collapsible sections — Confluence and Jira paste must be clean.
 - IDs: only the prefixes in **ID prefixes** below, always hyphenated (`R-1`, never `R1`).
   Each kind is **minted** (numbered) in one artifact type; every other artifact **references**
   the upstream ID verbatim, never re-numbers it.
@@ -64,6 +65,7 @@ artifacts, run separately.
 | `ASK-n` | raw ask | `pmt/prioritize-asks` | — |
 | `TH-n` · `QT-n` | theme · verbatim quote | `pmt/customer-discovery-and-synthesis` | PRD problem & context |
 | `SQ-n` | survey question | `pmt/survey-design` | the survey read-back |
+| `P-n` | a pseudonymised person (customer, interviewee, reporter) | the artifact that quotes them (numbered within it) | — |
 
 - An artifact that needs an upstream ID it was not given writes `[CONFIRM: DEP-n from the
   program roadmap]` (or the matching kind), never a locally invented number.
@@ -220,6 +222,8 @@ feasibility questions; it does not answer them.
 | Metric baselines for the outcome | user | no — Rollout & metrics rows become `[CONFIRM]` |
 | Pasted interview notes / call transcripts / support threads | user (or the customer) | yes for a synthesis run — no synthesis without notes |
 | The raw pile of asks (tickets, sales requests, exec asks) | user | yes for a prioritization run |
+| RAID log | TPM | no — requirement risks and assumptions the PRD should state |
+| Scope-cut options with costs | SDM | no — the PMT decides the value trade-off |
 
 ## Produces
 
@@ -227,11 +231,11 @@ feasibility questions; it does not answer them.
 |---|---|---|
 | PRD (problem, goals & non-goals, journeys, requirements, edge cases) | `shared/output-schemas/confluence-prd-or-rfc.md` | TPM — milestones; SDE — feasibility; SDM — informed |
 | Epic + vertically sliced stories | `shared/output-schemas/jira-epic-and-stories.md` | SDM — candidate backlog |
-| Success metrics block (north star, guardrails, instrumentation) | PRD §Rollout & metrics | TPM — launch readiness; PMT — post-launch review |
-| Customer-discovery interview guide | `shared/system-conventions.md` table rules | the user — run the interviews |
-| Feedback synthesis (themes, verbatim quotes, needs) | same | PMT — the PRD; TPM — roadmap context |
-| Survey instrument + results read-back | same | the user — field it; PMT — the PRD |
-| Ranked ask list (scored, with the not-ranked tail) | same | SDM — candidate backlog; TPM — roadmap conflicts |
+| Success metrics block (north star, guardrails, instrumentation) | PRD §Rollout & metrics | TPM — launch checklist guardrails; the PRD's Rollout section |
+| Customer-discovery interview guide | none yet — columns in the skill's Output skeleton | the user — run the interviews |
+| Feedback synthesis (themes, verbatim quotes, needs) | none yet — columns in the skill's Output skeleton | PMT — the PRD |
+| Survey instrument + results read-back | none yet — columns in the skill's Output skeleton | the user — field it; PMT — the PRD |
+| Ranked ask list (scored, with the not-ranked tail) | none yet — columns in the skill's Output skeleton | SDM — candidate backlog; TPM — roadmap conflicts |
 
 ## Depends on
 
@@ -280,9 +284,12 @@ after. The user ratifies every A (charter: the user decides everything).
 | Their artifact | PMT checks |
 |---|---|
 | TPM's program roadmap | "Does the phasing match the PRD's risk order — is the scariest assumption in the earliest milestone?" |
+| TPM's RAID log | "Which risk is really a requirement question — and which assumption should the PRD state outright?" |
 | TPM's launch checklist | "Which metric does this launch move, and is it the one the PRD promised?" |
 | SDM's scope-cut options | "Which cut costs the least user value — and does the surviving slice still deliver the outcome?" |
 | SDE's technical design | "Does this satisfy REQ-n as written — and if it satisfies it a different way, is that a requirement change?" |
+
+One row per artifact where PMT is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 
 ## Failure modes & corrections
 
@@ -357,49 +364,89 @@ metadata:
 
 ## What it produces
 
-A metrics block bound to `shared/output-schemas/confluence-prd-or-rfc.md` §Rollout & metrics:
-north star metric, supporting metrics, guardrail metrics (what must not degrade), the
-instrumentation events each needs, and post-launch evaluation criteria.
+One metrics block bound to `shared/output-schemas/confluence-prd-or-rfc.md` §Rollout &
+metrics: `M-n` metrics (a north star, up to three supporting, product guardrails), the
+instrumentation events each needs, and a dated post-launch decision rule. Engineering
+guardrails are named and handed to the design, not thresholded here.
 
 ## RACI row
 
 `Success metrics & guardrails` — **PMT A/R** (`shared/raci.md`); TPM C · SDM I · SDE C.
 
+## Boundaries
+
+- Writes the PRD's §Rollout & metrics block only; the rest of the PRD is `pmt/draft-prd`.
+- Engineering guardrails (latency, error rate) are named and handed to the design's
+  §Observability (`sde/technical-design-and-breakdown`, `technical-design-doc.md`); their
+  thresholds are set there, not here.
+- Never proposes a target or a release date. Milestones are the TPM's `MS-n`
+  (`tpm/program-roadmap-and-deps`).
+
 ## Inputs required
 
-- The outcome the feature serves (from the PRD)
-- Existing dashboards/metrics the org already tracks
-- Known guardrails: latency, cost, support load, trust
+- The PRD goal (`G-n`) the metrics serve (paste or link)
+- Metrics and dashboards the org already tracks, with baselines (user's own facts)
+- Targets and guardrail thresholds (user-supplied, or `[CONFIRM]`)
+- Events emitted today (paste-shaped: event list or tracking plan)
+- The review date and who decides at it (user's own facts)
 
 ## Clarifying questions when inputs are missing
 
-1. If this shipped and nothing changed in any metric, which would you look at first?
-2. What must measurably *not* get worse?
-3. Which of these can you instrument from events you already emit?
+Ask up to 3, then draft with `[CONFIRM]`:
+
+1. Which PRD goal (`G-n`) is this for, and which metrics does the org already track for it,
+   with baselines?
+2. What target do you want on the north star, and what threshold must each product guardrail
+   stay within? I do not propose targets.
+3. Which events do you emit today — and when is the review, and who decides at it?
 
 ## Steps
 
-1. **Pin the outcome.** Restate the PRD goal the metric serves — a metric without an outcome
-   behind it is a vanity number waiting to happen.
-2. **Pick the north star.** One metric, its denominator stated ("status tickets per 1,000
-   orders", not bare counts), its baseline `[CONFIRM: baseline]` if not supplied.
-3. **Supporting metrics.** ≤ 3, each named with the north-star relationship it explains
-   (adoption → volume → outcome). Same denominators rule.
-4. **Guardrails.** What must not degrade: latency, error rate, cost, support load, trust
-   signals. Each with a threshold the user supplies or `[CONFIRM: threshold]` — a guardrail
-   with no threshold is a hope.
-5. **Instrumentation events.** Per metric: the event name, when it fires, what it carries,
-   whether it exists today or needs emitting. This table is the SDE handoff — the design doc's
-   observability section starts here.
-6. **Post-launch criteria.** The review date, the decision rule ("if status tickets < 30%
-   below baseline after 8 weeks → iterate on the self-serve flow"), and who calls it.
-7. **Read-back pass.** No metric without its denominator; no guardrail without a threshold;
-   no invented baselines; events named for existence-check.
-8. **Hand over.** Emit the block ending with its Import-target block. Answer questions. Wait.
+1. **Pin the outcome.** Restate the PRD goal (`G-n`) the metrics serve — a metric without an
+   outcome behind it is a vanity number waiting to happen.
+2. **Pick the north star.** One metric, `M-1`, its denominator stated ("[event] per
+   [denominator]", not bare counts), baseline from the user or `[CONFIRM: baseline]`, target
+   from the user or `[CONFIRM: target]`.
+3. **Supporting metrics.** Up to three, `M-n`, each named with the north-star relationship it
+   explains (adoption → volume → outcome). Same denominator rule; same target rule.
+4. **Product guardrails.** What must not degrade for the user or the business: support load,
+   trust signals, cost-to-serve. Each an `M-n` with a threshold the user supplies or
+   `[CONFIRM: threshold]` — a guardrail with no threshold is a hope.
+5. **Engineering guardrails — name and hand off.** List latency, error rate and the like by
+   name on one line for the design's §Observability. No thresholds here; no `M-n`.
+6. **Instrumentation events.** Per metric: the event name, when it fires, what it carries,
+   whether it exists today or needs emitting, and who emits it. This table is the SDE handoff.
+7. **Post-launch decision rule.** Per rule: "if M-n has not moved ≥ [user's target] from
+   baseline by [ISO review date] → [action]", with target and date user-supplied or
+   `[CONFIRM]`, and the decider named or `[CONFIRM: owner]`.
+8. **Read-back pass.** No metric without its denominator; no product guardrail without a
+   threshold; no target or baseline invented; engineering guardrails named, not thresholded;
+   every event existence-checked; plus: every number sourced or `[CONFIRM]`; ISO dates; owners
+   named or `[CONFIRM: owner]`; only the registered ID prefixes
+   (`shared/system-conventions.md` §ID prefixes); every table per the Output skeleton.
+9. **Hand over.** Emit the block ending with its Import-target block. Answer questions. Wait.
+   Never auto-run the next role's skill.
 
 ## Output binding
 
-`shared/output-schemas/confluence-prd-or-rfc.md` §Rollout & metrics.
+`shared/output-schemas/confluence-prd-or-rfc.md` §Rollout & metrics. This skill mints `M-n`;
+`pmt/draft-prd` and downstream artifacts reference them verbatim. The tables below are this
+skill's; the schema fixes only the section.
+
+## Output skeleton
+
+Inside the PRD's `## Rollout & metrics` section:
+
+| ID | Tier (north star / supporting / guardrail) | Name | Numerator / denominator | Baseline | Target or threshold | Source | Owner |
+|---|---|---|---|---|---|---|---|
+
+Engineering guardrails for the design's §Observability: [names only].
+
+| Event | Fires when | Properties | Exists today? | Serves (M-n) | Emitting owner |
+|---|---|---|---|---|---|
+
+| Review date | Decision rule | Decider |
+|---|---|---|
 
 ## Import target
 

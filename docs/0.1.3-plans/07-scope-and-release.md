@@ -13,6 +13,7 @@
 | **0.1.3: docs** | L7, U5, U6 (optional), U3 phase 1 mapping page (D13-a), `LIMITATIONS.md` update when L1 lands |
 | **0.1.3: evidence** | P1, P2, P4, P3 (TPM status/RAID + SDE PR/deploy), P5 (owner-run), P6 draft, P7 red-team fixtures |
 | **0.1.3: generated** | U1 Agent Skills tree (if D11); P8 lite bundles; U9 gallery build (publish per D18) |
+| **New roles (D23)** | NR1–NR11: four roles, nine skills, nine schemas, RACI to eight columns ([13](13-new-roles.md)) |
 | **Pulled in (owner direction 2026-11-28; release name per D8)** | U2 `list` / `--org` / `init` · U11 `pack` · U4 Jira CSV exporter · U12 calendar export · K1 RAID + program-status + PR-description schemas · K3 ADR skill · K8 handoff section · K2 design-led mode (docs) · L14 throughput calculator · L15 provenance footer |
 | **0.2.0 forward-pointers** | U2 `--copy` / `--context` / `doctor` / `lint`-`trace` wrappers (D1/D10) · U3 transforms · L8 regression harness · K1 remaining 9 schemas · K4 + K13 new skills · K14 OKR skill · K15 org intake mode · K5 EARS · K6 delta mode · K7 operating modes · K12 peer-review mode · U8 team pack (D18) · U10 output-language slot · L9 skills requiring calculators (D19) · machine-readable schema rules · P3 remainder |
 | **Refused (charter)** | K10 numeric complexity scores · running or calling external tools (Spec Kit, OpenSpec, Kiro, Task Master) · IDE/runtime hooks shipped by the kit · multi-role "team" bundles in one session (BMAD-style) · research/web modes inside skills · code implementation commands · MCP servers or API clients · telemetry |

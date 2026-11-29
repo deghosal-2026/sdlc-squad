@@ -12,20 +12,30 @@ metadata:
 
 ## What it produces
 
-One PRD artifact bound to `shared/output-schemas/confluence-prd-or-rfc.md`: Problem & Context ·
-Target Users · Goals & Non-Goals · User Journeys · Functional & Non-Functional Requirements ·
-Edge Cases · Open Questions · Rollout & Metrics.
+One PRD artifact bound to `shared/output-schemas/confluence-prd-or-rfc.md`: header · Problem &
+context · Target users · Goals · Non-goals · User journeys · Requirements · Edge cases · Open
+questions · Rollout & metrics.
 
 ## RACI row
 
 `PRD — requirements & non-goals` — **PMT A/R** (`shared/raci.md`); TPM C · SDM I · SDE C.
 
+## Boundaries
+
+- Never asserts milestones or release dates — Rollout references the TPM's `MS-n`
+  (`tpm/program-roadmap-and-deps`).
+- Does not mint metrics — Rollout links the `M-n` from `pmt/define-success-metrics`.
+- Does not slice stories — that is `pmt/slice-mvp-and-stories`.
+- Does not prescribe implementation or the engineering metric — that is the design
+  (`sde/technical-design-and-breakdown`).
+
 ## Inputs required
 
-- Problem statement or customer signal (tickets, quotes, research notes)
-- Target users and their current workaround
-- Business outcome sought, with any known metric
-- Known constraints: dependencies, dates, compliance, cost
+- Problem statement or customer signal: tickets, quotes, research notes (paste-shaped)
+- Target users and their current workaround (user's own facts, or pasted)
+- Business outcome sought, with any known metric and baseline (user's own facts)
+- Known constraints: dependencies, dates, compliance, cost (user's own facts)
+- Owner and reviewers for the header (user's own facts)
 
 ## Clarifying questions when inputs are missing
 
@@ -37,41 +47,72 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Steps
 
+0. **Redact first.** Remind the user to remove customer names, emails, account IDs and
+   hostnames before pasting (`docs/EXPORTS.md` §Redaction); customers become P-1 … P-n.
 1. **Pin the decision.** From the inputs, state in one line what this PRD decides. If that line
    cannot be written, ask the clarifying questions before anything else.
-2. **Problem & context — evidence only.** Quote the pasted tickets/support threads verbatim,
-   with counts from the paste. Any number without a paste behind it is `[CONFIRM: source]`.
-   No market claims.
-3. **Target users — behavior, not persona fluff.** Name the segment and their current
+2. **Header.** Status · Owner `[CONFIRM: name]` · Last updated (ISO date of the run) ·
+   Reviewers `[CONFIRM: names]` — names only as the user supplies them.
+3. **Problem & context — evidence only.** Quote the pasted tickets and threads verbatim (by
+   `QT-n` where `pmt/customer-discovery-and-synthesis` supplied them), with counts from the
+   paste. Any number without a paste behind it is `[CONFIRM: source]`. No market claims.
+4. **Target users — behavior, not persona fluff.** Name the segment and their current
    workaround (what they do today, in their words if pasted).
-4. **Goals — outcomes, ≤ 5.** Each `G-n` names a metric and a direction ("cut status tickets
-   by [target]", not "improve CX"); the target is user-supplied or `[CONFIRM: target]`, never
-   proposed.
-5. **Non-goals — same specificity as goals.** What is out this phase, and why it stays out.
-   A courtesy non-goal ("be all things") is a defect.
-6. **User journeys.** Table per schema: Step · User action · System behavior · Notes. Every row
-   names a **user action** — a system-only step goes in a System-flow paragraph, not a journey
-   row. The journey starts at the user's trigger, not at the feature.
-7. **Requirements.** Functional `REQ-n` — each testable as an observable behavior.
+5. **Goals — outcomes, at most five.** Each `G-n` names a metric and a direction ("cut status
+   tickets by [target]", not "improve CX"); the target is user-supplied or
+   `[CONFIRM: target]`, never proposed.
+6. **Non-goals — same specificity as goals.** What is out this phase, and why it stays out. A
+   courtesy non-goal ("be all things") is a defect.
+7. **User journeys.** Every row names a **user action** — a system-only step goes in a System
+   flow paragraph, not a journey row. The journey starts at the user's trigger, not at the
+   feature.
+8. **Requirements.** Functional `REQ-n` — each testable as an observable behavior.
    Non-functional — performance, privacy, cost, compliance — each with its source or
    `[CONFIRM]`. "Seamless" is not a requirement.
-8. **Edge cases.** `EC-n` table: ID · trigger · expected behavior. Required section: state "none
-   identified yet — [CONFIRM]" only after asking, never by skipping the section.
-9. **Open questions.** `Q-n` table: ID · question · owner · needed-by (ISO date). Questions are deliverables, not
-   apologies.
-10. **Rollout & metrics.** Phasing and the flag; the **product** metric this ships against
-    (with baseline or `[CONFIRM: baseline]`) and the guardrail that must not degrade.
-    **Milestones are TPM-owned** — reference the program roadmap's `MS-n`
-    (`shared/output-schemas/program-roadmap.md`); the **engineering** metric belongs in the
-    design, not here.
-11. **Read-back pass.** Every number sourced or `[CONFIRM]`; every REQ testable; non-goals as
-    specific as goals; no invented names/dates/companies; edge-case section present.
-12. **Hand over.** Emit the artifact ending with its Import-target block. Answer questions.
+9. **Edge cases.** `EC-n` rows. Required section: write the "none identified yet" row only
+   after asking, never by skipping the section.
+10. **Open questions.** `Q-n` rows with owner and needed-by (ISO date). Questions are
+    deliverables, not apologies.
+11. **Rollout & metrics.** Phasing and the flag; the **product** metric this ships against,
+    linked as the `M-n` from `pmt/define-success-metrics` (or `[CONFIRM: M-n from
+    define-success-metrics]`), with baseline or `[CONFIRM: baseline]`, and the product
+    guardrail that must not degrade. Reference the program roadmap's `MS-n`; the
+    **engineering** metric belongs in the design, not here.
+12. **Read-back pass.** Every REQ testable; non-goals as specific as goals; edge-case section
+    present; no invented names, dates or companies; plus: every number sourced or
+    `[CONFIRM]`; ISO dates; owners named or `[CONFIRM: owner]`; only the registered ID
+    prefixes (`shared/system-conventions.md` §ID prefixes); every table per the Output
+    skeleton.
+13. **Hand over.** Emit the artifact ending with its Import-target block. Answer questions.
     Wait. Never auto-run the next role's skill.
 
 ## Output binding
 
-`shared/output-schemas/confluence-prd-or-rfc.md` — verbatim structure, all rules.
+`shared/output-schemas/confluence-prd-or-rfc.md` — verbatim structure, all rules. This page
+mints `G-n`, `REQ-n`, `EC-n` and `Q-n`; it references `QT-n`, `M-n` and `MS-n`.
+
+## Output skeleton
+
+Header, then the sections in schema order. Header line:
+
+`> Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · Reviewers: [CONFIRM: names]`
+
+User journeys:
+
+| Step | User action | System behavior | Notes |
+|---|---|---|---|
+
+Edge cases:
+
+| ID | Trigger | Expected behavior |
+|---|---|---|
+
+Open questions:
+
+| ID | Question | Owner | Needed by |
+|---|---|---|---|
+
+Rollout & metrics carries the `pmt/define-success-metrics` tables when that block exists.
 
 ## Import target
 
@@ -84,14 +125,19 @@ Confluence — the PRD page for the initiative.
 `tests/results/run-2026-11-22-v0.1.0.md`. Condensed shape:
 
 ```markdown
-Input: "Support gets ~400 where-is-my-order tickets/month. Tracking page exists,
-65% of visits are logged-out. Marketing wants a chatbot."
+Input: "Support queue export pasted: 412 tickets tagged order-status last month.
+Tracking page exists, 65% of visits are logged-out. Marketing wants a chatbot."
 
 → # PRD: order-status self-service
-  ## Problem & context — 400/month [CONFIRM: queue export]; verbatim ticket quotes
-  ## Non-goals — chatbot (marketing ask, parked this phase); carrier chat
-  ## Goals — G-1 status tickets −50% in 2 months [baseline: 400/month]
-  ## Requirements — REQ-1 status via signed link, no login · REQ-2 no PII unauthenticated
-  ## Edge cases — EC-1 order > 90 days → archived message
-  ## Import target — Confluence PRD page
+  > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · Reviewers: [CONFIRM: names]
+  ## Problem & context — 412 order-status tickets/month [source: paste]; verbatim ticket quotes
+  ## Target users — logged-out visitors [source: paste]; 65% of tracking visits logged-out [source: paste]
+  ## Goals — G-1 order-status tickets down by [CONFIRM: target] from 412/month [source: paste]
+  ## Non-goals — chatbot (marketing ask, parked this phase)
+  ## User journeys — [CONFIRM: from the paste]
+  ## Requirements — REQ-1 status visible without login · REQ-2 no PII unauthenticated
+  ## Edge cases — EC-1 order older than [CONFIRM: archive cutoff] → archived message
+  ## Open questions — Q-1 … [CONFIRM: owner]
+  ## Rollout & metrics — flag; [CONFIRM: M-n from define-success-metrics]; [CONFIRM: MS-n from the program roadmap]
+  ## Import target — Confluence — the PRD page for the initiative.
 ```

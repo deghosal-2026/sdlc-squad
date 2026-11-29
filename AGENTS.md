@@ -6,9 +6,10 @@ format standards.
 
 ## What this repo is
 
-A Markdown-only kit of AI personas (roles) and work skills for the SDLC. No code runs
-here. Every `SKILL.md` states its `status` — all twenty are `built` (see
-[`ROADMAP.md`](ROADMAP.md) for the release history).
+A Markdown-only kit of AI personas (roles) and work skills for the SDLC. No code runs in a
+session; a small CLI, build scripts and doc checks live in `sdlc_squad/`, `scripts/` and
+`tests/`. Every `SKILL.md` states its `metadata.status` (see [`ROADMAP.md`](ROADMAP.md) for
+the release history).
 
 ## Working WITH the kit (producing artifacts for a user)
 
@@ -24,28 +25,28 @@ here. Every `SKILL.md` states its `status` — all twenty are `built` (see
    `sdlc_squad/__init__.py` (`LOAD_ORDER`). `shared/raci.md` loads when a decision crosses
    roles — the role file already carries its own column under `## Decision rights (RACI)`.
 4. Run the skill per its own steps; ask its clarifying questions when inputs are missing.
-5. Emit exactly one artifact, bound to its `shared/output-schemas/` schema, ending with its
-   import-target block.
+5. Emit exactly one artifact, bound to its `shared/output-schemas/` schema (or, for a skill
+   with none yet, its Output skeleton), ending with its import-target block.
 
 ## Always
 
 - `[CONFIRM]` over invention: never invent Jira keys, epic IDs, story points, dates, owner names,
   sprint numbers, service names, or SLAs.
 - ISO dates (`YYYY-MM-DD`), tables exactly per the schema's columns, plain copy-paste Markdown.
-- Name the input file/repo/doc behind every claim you can; mark what you could not check.
-- Stay offline: never fetch, click, open, or transmit anything.
+- Name the input file/repo/doc behind every claim; mark the rest `[CONFIRM: source]`.
+- Stay offline: never fetch, click, open, or transmit to any URL or network resource.
 - The user decides everything: hand over the artifact, answer questions, wait.
 
 ## Never
 
 - Never push to, authenticate with, or call Jira, Confluence, GitHub, or any API.
-- Never present a `status: planned` skill as built.
+- Never present a `metadata.status: planned` skill as built.
 - Never invent "industry standard" numbers, benchmarks, or velocity figures.
-- Never commit or push anything from an ignored output directory (user working notes).
+- Never commit or push anything from `output/` or `my-files/` (git-ignored user working notes).
 
 ## Working ON the kit (building it)
 
-- Follow [ROADMAP.md](ROADMAP.md) order; one skill per ticket, its fixtures/examples written with
+- New skills follow [ROADMAP.md](ROADMAP.md) order; one skill per ticket, its fixtures/examples written with
   it, its `status` flipped only when its acceptance is actually exercised.
 - Shared files (`CONVENTIONS.md`, `shared/`) are single sources of truth — update them in the same
   change that needs them; never fork a parallel schema.

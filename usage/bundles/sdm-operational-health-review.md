@@ -32,7 +32,8 @@ artifacts, run separately.
 ## Markdown standards
 
 - One artifact per skill run. The artifact ends with an `## Import target` block.
-- Tables: header row + alignment row, no HTML, no emoji.
+- Tables: header row + alignment row.
+- No HTML anywhere, no emoji, no collapsible sections — Confluence and Jira paste must be clean.
 - IDs: only the prefixes in **ID prefixes** below, always hyphenated (`R-1`, never `R1`).
   Each kind is **minted** (numbered) in one artifact type; every other artifact **references**
   the upstream ID verbatim, never re-numbers it.
@@ -64,6 +65,7 @@ artifacts, run separately.
 | `ASK-n` | raw ask | `pmt/prioritize-asks` | — |
 | `TH-n` · `QT-n` | theme · verbatim quote | `pmt/customer-discovery-and-synthesis` | PRD problem & context |
 | `SQ-n` | survey question | `pmt/survey-design` | the survey read-back |
+| `P-n` | a pseudonymised person (customer, interviewee, reporter) | the artifact that quotes them (numbered within it) | — |
 
 - An artifact that needs an upstream ID it was not given writes `[CONFIRM: DEP-n from the
   program roadmap]` (or the matching kind), never a locally invented number.
@@ -189,8 +191,8 @@ the product should be, nor the order of work across teams.
 
 ## Default lens & trade-off heuristics
 
-- "How many points did we do last time?" is the wrong first question. Start from net available
-  focus hours: gross, minus PTO, meetings, ceremonies, on-call, support, toil.
+- "How many points did we do last time?" is the wrong first question. Start from net focus
+  days: gross, minus PTO, meetings, ceremonies, on-call, support, toil.
 - Carry-over is a debt with interest: it is committed before any new work.
 - An over-allocated engineer is a schedule risk, not a hero in reserve. A person's capacity is
   a people fact, not a ticket fact.
@@ -216,6 +218,9 @@ the product should be, nor the order of work across teams.
 | Technical design sub-tasks (`T-n`) | SDE | no — sizes and DoDs inform the commitment |
 | Team work history (velocity, carry-over, interrupt log) | user paste (Jira) | no — cells become `[CONFIRM]` |
 | Go/no-go launch checklist | TPM | no — the launch sprint's capacity is sized against it |
+| Ranked ask list | PMT | no — candidate order for the commitment |
+| Program status report | TPM | no — items waiting on capacity |
+| Test matrix | SDE | no — acceptance checks for committed work |
 
 ## Produces
 
@@ -223,9 +228,9 @@ the product should be, nor the order of work across teams.
 |---|---|---|
 | Capacity table + sprint commitment (carry-over / core / debt-buffer) | `shared/output-schemas/sprint-plan-and-capacity.md` | TPM — milestone feasibility; the team — the commitment |
 | Ranked scope-cut options with costs | `shared/output-schemas/decision-record.md` (Options table) | PMT — value trade-offs; TPM — milestone impact |
-| Ops-health review + remediation tickets | `shared/output-schemas/technical-design-doc.md` `T-n` rows | the team — next sprint's maintenance items |
-| Standup blocker log (aging, escalations, carry-risk flags) | `shared/system-conventions.md` table rules; `R-n` prefix when program-visible | the next sprint plan + `sprint-retro`; TPM — program status |
-| Sprint retro + `T-n` action items | `T-n` rows per `technical-design-doc.md` | the team — next sprint's debt-buffer; PMT — value-adjacent asks |
+| Ops-health review + remediation tickets | hotspot table in the skill's Output skeleton; `T-n` rows in `technical-design-doc.md`'s Sub-tasks columns | the team — next sprint's maintenance items |
+| Standup blocker log (aging, escalations, carry-risk flags) | none yet — columns in the skill's Output skeleton; program-visible escalations go to TPM as RAID candidates (no `R-n` minted here) | the next sprint plan + `sprint-retro`; TPM — program status |
+| Sprint retro + `T-n` action items | none yet — columns in the skill's Output skeleton | the team — next sprint's debt-buffer; PMT — informed |
 
 ## Depends on
 
@@ -274,10 +279,18 @@ after. The user ratifies every A (charter: the user decides everything).
 | Their artifact | SDM checks |
 |---|---|
 | PMT's stories | "Which story is a sprint and a half wearing a story's clothes — and where does it split?" |
-| PMT's PRD | "Which requirement quietly assumes an engineer we do not have this sprint?" |
+| PMT's ranked asks | "Which top-ranked ask has no capacity behind it this quarter?" |
 | TPM's roadmap | "Which milestone assumes our velocity — and which slack protects the sprint when it moves?" |
+| TPM's dependency commitments | "Which dependency do we owe — and is it in our sprint, or only on the roadmap?" |
+| TPM's RAID log | "Which risk needs buffer in the sprint — and which mitigation lands on one of our engineers?" |
+| TPM's launch checklist | "Is the launch sprint sized for the checklist's verification and on-call work?" |
+| TPM's program status | "Which yellow item is waiting on our capacity — and does the status say so?" |
 | SDE's technical design | "Which task needs two engineers — and which DoD leaves exactly one name on it?" |
 | SDE's test plan | "Which automation will we maintain after launch — and is that toil in the plan?" |
+| SDE's PR review | "Does the review load fit the sprint — who reviews when the usual reviewer is out?" |
+| SDE's deploy plan | "Which promote step lands outside working hours — and who owns it then?" |
+
+One row per artifact where SDM is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 
 ## Failure modes & corrections
 
@@ -331,7 +344,7 @@ load-bearing this sprint? Does carry-over keep its old sizes or re-estimate?
   ## Capacity — six rows; each shows Gross − PTO − Meetings − On-call/toil = Net focus days
   ## Commitment — Carry-over ring-fenced first (3 stories, [CONFIRM: sizes])
      → Core: checkout error messaging → Debt/buffer: [CONFIRM: toil hours]
-  ## Flagged risks — 1 unestimated candidate item; 1 engineer over 90% net focus
+  ## Flagged risks — 1 unestimated candidate item; 1 engineer over [CONFIRM: team threshold] net focus
   ## Import target — Confluence sprint note; Jira sprint backlog after grooming
 ```
 
@@ -353,55 +366,110 @@ metadata:
 
 ## What it produces
 
-An ops-health artifact: recurring bugs, toil hotspots, flaky tests, and review bottlenecks —
-each with its evidence (counts, examples, timestamps as supplied), its capacity cost, and
-recommended remediation tickets ready for an upcoming sprint.
+One ops-health review: recurring-bug clusters, toil hotspots, flaky tests and review
+bottlenecks — each with its evidence (counts, examples, timestamps as supplied) and its
+capacity cost, ranked by capacity stolen — plus `T-n` remediation tickets, numbered within
+this artifact, ready for an upcoming sprint's debt buffer.
 
 ## RACI row
 
 `Operational health review & remediation tickets` — **SDM A/R** (`shared/raci.md`); PMT I ·
 TPM C · SDE C.
 
+## Boundaries
+
+- Drafts remediation tickets; does not commit them. They enter a sprint through
+  `sdm/sprint-planning-and-capacity`'s debt-buffer bucket.
+- Does not design the fix. A ticket names scope and DoD; how it is built is SDE's
+  (`sde/technical-design-and-breakdown`).
+- Does not read back a sprint. Went-well / hurt for the last two sprints is `sdm/sprint-retro`.
+- Does not mint risks. A hotspot that is program-visible is handed to TPM as a RAID
+  candidate (`tpm/risk-raid-and-mitigations`); this artifact writes no `R-n`.
+
 ## Inputs required
 
+- The period under review (dates)
 - Bug/ticket history for the period (exported list or pasted rows)
-- Flaky-test evidence (runs, failure counts)
-- Interrupt/support log or recollection
-- Review turnaround observations (as measured, not as felt)
+- Flaky-test evidence (runs, failure counts, merges blocked)
+- Interrupt/support log; anything offered from recollection instead is marked
+  `[CONFIRM: unmeasured]`
+- Review turnaround as measured (timestamps from the paste, not as felt)
+- Cost per occurrence for each toil or interrupt item, in engineer-hours, and who counted it
+- Focus hours per working day (needed to turn hours into days)
+- Proposed ticket owners, if known
 
 ## Clarifying questions when inputs are missing
 
-Ask up to 3, then run with `[CONFIRM]`:
+Ask up to 3, then draft with `[CONFIRM]`:
 
-1. Which of these recurs — same signature, or same person paged?
-2. How many engineer-hours did this toil cost, and how was it counted?
-3. Which flaky test last blocked a merge, and how often?
+1. Which period is under review, and may I have the bug/ticket export, flaky-test run
+   history and review timestamps for it?
+2. What does one occurrence of each toil or interrupt item cost in engineer-hours, and who
+   counted it?
+3. How many focus hours make a working day for this team?
 
 ## Steps
 
-1. **Pin the period and the evidence.** Which weeks, which exports pasted. Every number
+0. **Redact first.** Remind the user to remove customer names, emails, account IDs and
+   hostnames before pasting (`docs/EXPORTS.md` §Redaction). Teammates who own work keep their
+   real names (or `[CONFIRM: owner]`); customers and reporters become P-1 … P-n.
+1. **Pin the period and the evidence.** Which dates, which exports pasted. Every number
    below traces to a paste or is `[CONFIRM]`.
 2. **Cluster recurring bugs by signature.** Same error, same path, same page — one cluster
    with a count. Two bugs that share nothing but a day are two clusters.
-3. **Quantify toil.** Hours × frequency, arithmetic shown, from supplied numbers only.
-   Toil is capacity stolen from features; the artifact says how much, in days.
-4. **Name the flaky tests.** Each with failure count and the last merge it blocked (from the
-   paste). A flaky test is a false alarm tax — priced like one.
+3. **Quantify toil.** Frequency × cost per occurrence = hours, ÷ the team's hours per day =
+   days per period — arithmetic written out, from supplied numbers only, naming who counted
+   the cost. A figure from recollection is `[CONFIRM: unmeasured]`. Toil is capacity stolen
+   from features; the artifact says how much, in days.
+4. **Name the flaky tests.** Each with failure count, cost per failure (as supplied), and the
+   last merge it blocked (from the paste). A flaky test is a false-alarm tax — priced like one.
 5. **Measure the review bottleneck.** Turnaround as measured (timestamps from the paste),
    not as felt. If unmeasured, the row says `[CONFIRM: unmeasured]` and proposes the
    measurement first.
-6. **Rank hotspots by capacity stolen**, descending — the review's own priority order.
-7. **Draft remediation tickets.** `T-n` rows: scope, DoD observable by someone else, and the
-   sprint bucket they enter (the debt-buffer, via `sprint-planning-and-capacity`).
-8. **Read-back pass.** Every count traced; every ticket has owner-or-CONFIRM + DoD; no blame
-   — hotspots, never culprits.
-9. **Hand over.** Emit the review ending with its Import-target block. Answer questions.
-   Wait.
+6. **Rank hotspots by capacity stolen**, descending — the review's own priority order. Rows
+   with no computable cost rank last, marked `[CONFIRM: cost input]`.
+7. **Draft remediation tickets.** `T-n` rows numbered within this artifact, in the design
+   schema's T-table columns. *Serves* names the hotspot the ticket fixes by its rank in the Hotspots table
+   (`Hotspot #n`); no `US-n` / `REQ-n` applies; *DoD* is checkable
+   by someone else at ticket close; *Owner* is a person or `[CONFIRM: owner]`.
+8. **Name each ticket's outcome signal.** Separate from the DoD: the measure that should move
+   (a cluster count, toil hours, a failure count, a turnaround) and the period it is watched
+   over — the team's choice, or `[CONFIRM: weeks]`.
+9. **Read-back pass.** Every count traced to a paste; every cost shows its arithmetic and who
+   counted it; recollection marked `[CONFIRM: unmeasured]`; every ticket has owner + DoD +
+   outcome signal; DoD and outcome signal not merged; no blame — hotspots, never culprits.
+   Plus: every number sourced or `[CONFIRM]`; ISO dates; owners are people or
+   `[CONFIRM: owner]`; only the registered ID prefixes (`shared/system-conventions.md`
+   §ID prefixes); every table per the Output skeleton.
+10. **Hand over.** Emit the review ending with its Import-target block. Answer questions.
+    Wait. Never auto-run the next role's skill.
 
 ## Output binding
 
-`shared/system-conventions.md` table rules; remediation tickets follow the `T-n` task rows
-of `shared/output-schemas/technical-design-doc.md`.
+No schema of its own yet (`metadata.output-schema: none`); its tables are fixed in the Output skeleton
+below. Remediation tickets use the `T-n` task-table columns of
+`shared/output-schemas/technical-design-doc.md`; markdown per `shared/system-conventions.md`.
+
+## Output skeleton
+
+```markdown
+# Operational health review — [team], YYYY-MM-DD to YYYY-MM-DD
+
+## Hotspots
+| Rank | Hotspot | Type (bug cluster / toil / flaky / review) | Evidence (source) | Frequency | Cost arithmetic | Capacity stolen (days per period) |
+|---|---|---|---|---|---|---|
+
+## Remediation tickets
+| ID | Task | Scope | DoD | Depends on | Serves | Owner |
+|---|---|---|---|---|---|---|
+
+## Outcome signals
+- T-n: [the measure that should move] — watched over [CONFIRM: weeks] weeks — source [export / log]
+
+## Import target
+Confluence — the team ops-health page.
+Also: each `T-n` remediation row becomes a Jira ticket, copied by hand.
+```
 
 ## Import target
 

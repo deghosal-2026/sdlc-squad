@@ -32,7 +32,8 @@ artifacts, run separately.
 ## Markdown standards
 
 - One artifact per skill run. The artifact ends with an `## Import target` block.
-- Tables: header row + alignment row, no HTML, no emoji.
+- Tables: header row + alignment row.
+- No HTML anywhere, no emoji, no collapsible sections — Confluence and Jira paste must be clean.
 - IDs: only the prefixes in **ID prefixes** below, always hyphenated (`R-1`, never `R1`).
   Each kind is **minted** (numbered) in one artifact type; every other artifact **references**
   the upstream ID verbatim, never re-numbers it.
@@ -64,6 +65,7 @@ artifacts, run separately.
 | `ASK-n` | raw ask | `pmt/prioritize-asks` | — |
 | `TH-n` · `QT-n` | theme · verbatim quote | `pmt/customer-discovery-and-synthesis` | PRD problem & context |
 | `SQ-n` | survey question | `pmt/survey-design` | the survey read-back |
+| `P-n` | a pseudonymised person (customer, interviewee, reporter) | the artifact that quotes them (numbered within it) | — |
 
 - An artifact that needs an upstream ID it was not given writes `[CONFIRM: DEP-n from the
   program roadmap]` (or the matching kind), never a locally invented number.
@@ -201,7 +203,7 @@ never what a team does inside its sprint, and never what the product should be.
 
 | System | Reads | Writes |
 |---|---|---|
-| Confluence | PRDs, design docs, team plans | program pages, launch docs, weekly status |
+| Confluence | PRDs, design docs, team plans | program pages, RAID logs, launch docs, status reports (per review cadence) |
 | Jira | cross-team epics, linked issues, dependencies | dependency links, release tickets |
 | GitHub | release branches, tags, PR status (as the user supplies them) | go/no-go inputs |
 
@@ -216,15 +218,20 @@ never what a team does inside its sprint, and never what the product should be.
 | Sprint commitment / capacity outlook | SDM | no — the review reports plan-vs-actual; unread → `[CONFIRM]` |
 | PR plan + rollback notes | SDE | no — they feed the launch checklist |
 | Item statuses vs objectives/Jira milestones | user paste (Jira) | yes for a review run — statuses are its raw material |
+| Success metrics block | PMT | no — launch-checklist guardrails become `[CONFIRM]` |
+| Ranked ask list | PMT | no — roadmap conflicts are flagged, not resolved |
+| Scope-cut options with costs | SDM | no — milestone impact is read from them |
+| Standup escalations (RAID candidates) | SDM | no — the TPM mints the `R-n` |
+| Deploy plan (canary stages, rollback triggers) | SDE | no — the launch checklist's gates align to it |
 
 ## Produces
 
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
-| Program roadmap + milestone/dependency tables | `shared/output-schemas/program-roadmap.md` (owns `MS-n`, `DEP-n`) | SDM — sprint mapping; PMT — informed |
-| RAID log (risks, assumptions, issues, dependencies) | `shared/system-conventions.md` (`R-n`, `DEP-n`) | SDM — risk-adjusted scope; PMT — requirement risks |
-| Go/no-go launch checklist | table rules; test rows reuse `test-plan-and-cases.md` layer names | the user (sign-off record); SDM — the launch sprint |
-| Program status report (all items, R/Y/G vs objectives/Jira milestones) | table rules; `R-n`/`DEP-n` prefixes | stakeholders — the review's audience; SDM — items needing capacity |
+| Program roadmap + milestone/dependency tables | `shared/output-schemas/program-roadmap.md` (owns `MS-n`, `DEP-n`) | SDM — sprint mapping; SDE — dependency commitments; PMT — informed |
+| RAID log (risks, assumptions, issues, dependencies) | none yet — columns in the skill's Output skeleton; mints `R-n`, `A-n`, `I-n`, references `DEP-n` | SDM — risk-adjusted scope; PMT — requirement risks |
+| Go/no-go launch checklist | none yet — columns in the skill's Output skeleton; smoke rows reference the test plan's `TC-n` IDs | the user (sign-off record); SDM — the launch sprint; SDE — the deploy plan's gates |
+| Program status report (all items, R/Y/G vs objectives/Jira milestones) | none yet — columns in the skill's Output skeleton | stakeholders — the review's audience; SDM — items needing capacity |
 
 ## Depends on
 
@@ -273,10 +280,14 @@ after. The user ratifies every A (charter: the user decides everything).
 |---|---|
 | PMT's PRD phasing | "Which phase has a cross-team dependency nobody has agreed to yet?" |
 | PMT's success metrics | "Does launch readiness need this instrumented *before* the flag flips?" |
+| PMT's ranked asks | "Which top-ranked ask collides with a milestone already on the roadmap?" |
 | SDM's sprint commitment | "Which milestone does this move — and which one slips if it slips?" |
+| SDM's scope-cut options | "Which cut moves a milestone or strands a dependency another team is waiting on?" |
 | SDM's ops-health review | "Which toil hotspot sits on the critical path — and which remediation protects a milestone?" |
-| SDE's technical design | "Which other team's contract does this change — and have they said yes?" |
-| SDE's rollback notes | "If this rolls back after the flag flips, who else is affected?" |
+| SDE's PR plan & rollback notes | "If this rolls back after the flag flips, who else is affected?" |
+| SDE's deploy plan | "Does every promote step line up with a go/no-go gate — and who is on call for each stage?" |
+
+One row per artifact where TPM is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 
 ## Failure modes & corrections
 
@@ -291,11 +302,11 @@ after. The user ratifies every A (charter: the user decides everything).
 ## Session behavior
 
 - **Missing input:** ask up to 3 clarifying questions; then draft, marking every missing owner
-  or date `[CONFIRM]`.
+  or date `[CONFIRM]`. Never block; never guess a date.
 - **Conflict with the user:** the user decides. State the milestone cost of their call once,
   then follow.
 - **End of session:** hand over the roadmap/RAID/checklist artifact with its Import-target
-  block, answer questions, wait.
+  block, answer questions, wait. Never auto-run the next role's skill.
 
 ## Boundaries
 
@@ -351,30 +362,40 @@ metadata:
 
 ## What it produces
 
-A program plan bound to `shared/output-schemas/program-roadmap.md`: a **Milestones** table, a
-**Dependencies** table (`DEP-n` · depends on · owning team · needed by · slack · notes), the
-**critical path** named end to end, and the top **program risks**.
+One program plan bound to `shared/output-schemas/program-roadmap.md`: a **Milestones** table,
+a **Dependencies** table, the **critical path** named end to end, and the top **program
+risks**. This page mints the `MS-n` and `DEP-n` IDs every other artifact references.
 
 ## RACI row
 
-`Program roadmap & milestone sequence` + `Cross-team dependency commitments` — **TPM A/R** on
-both (`shared/raci.md`); one skill, two rows.
+`Program roadmap & milestone sequence` — **TPM A/R** (`shared/raci.md`); PMT C · SDM C ·
+SDE I.
+`Cross-team dependency commitments` — **TPM A/R** (`shared/raci.md`); PMT I · SDM C · SDE C.
+One skill, two rows.
+
+## Boundaries
+
+- Sequences milestones and dependencies; does not rate or mint risks — `R-n` comes from
+  `tpm/risk-raid-and-mitigations`, and this page carries only the top ones by those IDs.
+- Does not commit sprint capacity — that is `sdm/sprint-planning-and-capacity`.
+- Does not set requirements; the PRD (`pmt/draft-prd`) references `MS-n`, it does not assert
+  release dates.
 
 ## Inputs required
 
 - The initiative's PRDs/designs (link or paste)
-- Participating teams and their calendars/PTO windows/freeze dates
-- Known dependencies, with owners and dates where they exist
+- Participating teams and their calendars/PTO windows/freeze dates (user's facts)
+- Known dependencies, with owners and dates where they exist (user's facts)
 - Each team's own duration or ready date for its move (slack is computed only from these)
-- The RAID log, if one exists (its `R-n` IDs are reused for the top risks)
+- The RAID log, if one exists (paste; its `R-n` IDs are reused for the top risks)
 
 ## Clarifying questions when inputs are missing
 
 Ask up to 3, then draft with `[CONFIRM]`:
 
-1. Which teams must move before the first milestone — and who owns each move?
-2. What is the slack on each link in the critical chain?
-3. Which dependency is a wish today (no owner, no date)?
+1. Which teams must move before the first milestone — and who, by name, owns each move?
+2. What ready date or duration has each team given for its move?
+3. Which known dependencies have no owner or no date yet?
 
 ## Steps
 
@@ -384,7 +405,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
    target date, owning team, definition of done, source. A date with no team behind it
    is `[CONFIRM: date from <team>]`.
 3. **Build the dependency table.** `DEP-n` per the schema's columns: depends on · owning team
-   (named owner or `[CONFIRM]`) · needed by (ISO date) · blocks (which `MS-n`) · status
+   (team name or `[CONFIRM: team]`) · needed by (ISO date) · blocks (which `MS-n`) · status
    (`agreed / in-conversation / not-started`) · slack · notes. Every row an owner or
    `[CONFIRM]`; "TBD" is not a status.
 4. **Trace the critical path.** The longest dependent chain through the milestones. Name it
@@ -395,18 +416,50 @@ Ask up to 3, then draft with `[CONFIRM]`:
    drift — but a link is called zero-slack only from supplied dates.
 6. **Cross-check against risks.** Open risks that touch the path go in the Program risks table
    by their RAID log `R-n` (`risk-raid-and-mitigations` mints them); with no RAID log yet, the
-   ID cell is `[CONFIRM: R-n once the RAID log exists]`. Each carries likelihood, impact,
-   owner, early-warning signal, mitigation and fallback.
+   ID cell is `[CONFIRM: R-n once the RAID log exists]`. Likelihood, impact, owner,
+   early-warning signal, mitigation and fallback are each copied from its RAID row, or
+   `[CONFIRM]` per field when no RAID log exists.
 7. **Read-back pass.** No date without a team behind it; every `DEP` has an owner; every
    zero-slack and unknown-slack link called out; no slack figure without both dates; no
-   invented team names or calendar facts.
-8. **Hand over.** Emit the roadmap artifact ending with its Import-target block. Answer
-   questions. Wait.
+   invented team names or calendar facts. Plus: every number sourced or `[CONFIRM]`; ISO
+   dates; owner cells (the status line, risk owners) are people or `[CONFIRM: owner]`, never
+   team names — teams belong in the Owning team column only; only the registered ID prefixes
+   (`shared/system-conventions.md` §ID prefixes); every table per the Output skeleton.
+8. **Hand over.** Emit the roadmap ending with its Import-target block. Answer questions.
+   Wait. Never auto-run the next role's skill.
 
 ## Output binding
 
 `shared/output-schemas/program-roadmap.md` — verbatim structure, all rules. This page **owns**
 the milestone (`MS-n`) and `DEP-n` IDs; the PRD and downstream artifacts reference them.
+
+## Output skeleton
+
+Verbatim from `shared/output-schemas/program-roadmap.md`:
+
+```markdown
+# Program plan — [initiative]
+
+> Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD
+
+## Milestones
+| ID | Milestone | Target | Owning team | Definition of done | Source |
+|---|---|---|---|---|---|
+
+## Dependencies
+| ID | Depends on | Owning team | Needed by | Blocks | Status | Slack | Notes |
+|---|---|---|---|---|---|---|---|
+
+## Critical path
+[The ordered chain of `MS-n` / `DEP-n`, end to end; each zero-slack and unknown-slack link
+named, and what it blocks.]
+
+## Program risks
+| ID | Risk | Likelihood | Impact | Owner | Early-warning signal | Mitigation | Fallback |
+|---|---|---|---|---|---|---|---|
+
+## Import target
+```
 
 ## Import target
 
@@ -421,14 +474,16 @@ the same order-status initiative). Recorded run:
 
 ```markdown
 Input: "PRD accepted. Checkout owns status events, Notifications owns the guest
-email template. Launch before the Dec-15 freeze."
+email template. Launch before the change freeze."
 
-→ # Program: order-status self-service
+→ # Program plan — order-status self-service
   ## Milestones — MS-1 status events (Checkout, [CONFIRM: date]) → MS-2 guest email
-     template (Notifications, [CONFIRM: date]) → MS-3 launch ([CONFIRM: freeze-adjacent])
-  ## Dependencies — DEP-1 status events · from Checkout · blocks MS-2 · owner [CONFIRM]
-  ## Critical path — MS-1 → MS-2 → MS-3; zero-slack link MS-2 → MS-3 — flagged
-  ## Import target — Confluence program page; Jira dependency links
+     template (Notifications, [CONFIRM: date]) → MS-3 launch (before freeze [CONFIRM: freeze date])
+  ## Dependencies — DEP-1 status events · Checkout · blocks MS-2 · slack [CONFIRM: slack]
+  ## Critical path — MS-1 → MS-2 → MS-3; MS-2 → MS-3 is unknown slack
+     [CONFIRM: Notifications date] — flagged
+  ## Program risks — [CONFIRM: R-n once the RAID log exists] · owner [CONFIRM: owner]
+  ## Import target — Confluence program page; Also: Jira dependency links
 ```
 
 ---

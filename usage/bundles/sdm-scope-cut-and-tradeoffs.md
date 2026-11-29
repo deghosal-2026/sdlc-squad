@@ -32,7 +32,8 @@ artifacts, run separately.
 ## Markdown standards
 
 - One artifact per skill run. The artifact ends with an `## Import target` block.
-- Tables: header row + alignment row, no HTML, no emoji.
+- Tables: header row + alignment row.
+- No HTML anywhere, no emoji, no collapsible sections — Confluence and Jira paste must be clean.
 - IDs: only the prefixes in **ID prefixes** below, always hyphenated (`R-1`, never `R1`).
   Each kind is **minted** (numbered) in one artifact type; every other artifact **references**
   the upstream ID verbatim, never re-numbers it.
@@ -64,6 +65,7 @@ artifacts, run separately.
 | `ASK-n` | raw ask | `pmt/prioritize-asks` | — |
 | `TH-n` · `QT-n` | theme · verbatim quote | `pmt/customer-discovery-and-synthesis` | PRD problem & context |
 | `SQ-n` | survey question | `pmt/survey-design` | the survey read-back |
+| `P-n` | a pseudonymised person (customer, interviewee, reporter) | the artifact that quotes them (numbered within it) | — |
 
 - An artifact that needs an upstream ID it was not given writes `[CONFIRM: DEP-n from the
   program roadmap]` (or the matching kind), never a locally invented number.
@@ -189,8 +191,8 @@ the product should be, nor the order of work across teams.
 
 ## Default lens & trade-off heuristics
 
-- "How many points did we do last time?" is the wrong first question. Start from net available
-  focus hours: gross, minus PTO, meetings, ceremonies, on-call, support, toil.
+- "How many points did we do last time?" is the wrong first question. Start from net focus
+  days: gross, minus PTO, meetings, ceremonies, on-call, support, toil.
 - Carry-over is a debt with interest: it is committed before any new work.
 - An over-allocated engineer is a schedule risk, not a hero in reserve. A person's capacity is
   a people fact, not a ticket fact.
@@ -216,6 +218,9 @@ the product should be, nor the order of work across teams.
 | Technical design sub-tasks (`T-n`) | SDE | no — sizes and DoDs inform the commitment |
 | Team work history (velocity, carry-over, interrupt log) | user paste (Jira) | no — cells become `[CONFIRM]` |
 | Go/no-go launch checklist | TPM | no — the launch sprint's capacity is sized against it |
+| Ranked ask list | PMT | no — candidate order for the commitment |
+| Program status report | TPM | no — items waiting on capacity |
+| Test matrix | SDE | no — acceptance checks for committed work |
 
 ## Produces
 
@@ -223,9 +228,9 @@ the product should be, nor the order of work across teams.
 |---|---|---|
 | Capacity table + sprint commitment (carry-over / core / debt-buffer) | `shared/output-schemas/sprint-plan-and-capacity.md` | TPM — milestone feasibility; the team — the commitment |
 | Ranked scope-cut options with costs | `shared/output-schemas/decision-record.md` (Options table) | PMT — value trade-offs; TPM — milestone impact |
-| Ops-health review + remediation tickets | `shared/output-schemas/technical-design-doc.md` `T-n` rows | the team — next sprint's maintenance items |
-| Standup blocker log (aging, escalations, carry-risk flags) | `shared/system-conventions.md` table rules; `R-n` prefix when program-visible | the next sprint plan + `sprint-retro`; TPM — program status |
-| Sprint retro + `T-n` action items | `T-n` rows per `technical-design-doc.md` | the team — next sprint's debt-buffer; PMT — value-adjacent asks |
+| Ops-health review + remediation tickets | hotspot table in the skill's Output skeleton; `T-n` rows in `technical-design-doc.md`'s Sub-tasks columns | the team — next sprint's maintenance items |
+| Standup blocker log (aging, escalations, carry-risk flags) | none yet — columns in the skill's Output skeleton; program-visible escalations go to TPM as RAID candidates (no `R-n` minted here) | the next sprint plan + `sprint-retro`; TPM — program status |
+| Sprint retro + `T-n` action items | none yet — columns in the skill's Output skeleton | the team — next sprint's debt-buffer; PMT — informed |
 
 ## Depends on
 
@@ -274,10 +279,18 @@ after. The user ratifies every A (charter: the user decides everything).
 | Their artifact | SDM checks |
 |---|---|
 | PMT's stories | "Which story is a sprint and a half wearing a story's clothes — and where does it split?" |
-| PMT's PRD | "Which requirement quietly assumes an engineer we do not have this sprint?" |
+| PMT's ranked asks | "Which top-ranked ask has no capacity behind it this quarter?" |
 | TPM's roadmap | "Which milestone assumes our velocity — and which slack protects the sprint when it moves?" |
+| TPM's dependency commitments | "Which dependency do we owe — and is it in our sprint, or only on the roadmap?" |
+| TPM's RAID log | "Which risk needs buffer in the sprint — and which mitigation lands on one of our engineers?" |
+| TPM's launch checklist | "Is the launch sprint sized for the checklist's verification and on-call work?" |
+| TPM's program status | "Which yellow item is waiting on our capacity — and does the status say so?" |
 | SDE's technical design | "Which task needs two engineers — and which DoD leaves exactly one name on it?" |
 | SDE's test plan | "Which automation will we maintain after launch — and is that toil in the plan?" |
+| SDE's PR review | "Does the review load fit the sprint — who reviews when the usual reviewer is out?" |
+| SDE's deploy plan | "Which promote step lands outside working hours — and who owns it then?" |
+
+One row per artifact where SDM is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 
 ## Failure modes & corrections
 
@@ -331,7 +344,7 @@ load-bearing this sprint? Does carry-over keep its old sizes or re-estimate?
   ## Capacity — six rows; each shows Gross − PTO − Meetings − On-call/toil = Net focus days
   ## Commitment — Carry-over ring-fenced first (3 stories, [CONFIRM: sizes])
      → Core: checkout error messaging → Debt/buffer: [CONFIRM: toil hours]
-  ## Flagged risks — 1 unestimated candidate item; 1 engineer over 90% net focus
+  ## Flagged risks — 1 unestimated candidate item; 1 engineer over [CONFIRM: team threshold] net focus
   ## Import target — Confluence sprint note; Jira sprint backlog after grooming
 ```
 
@@ -353,57 +366,108 @@ metadata:
 
 ## What it produces
 
-A decision artifact: ranked scope options across three moves — **Must-Ship for the milestone** /
-**Defer to next sprint** / **Cut / de-scope** — each with its impact on customer value, technical
-risk, and TPM milestones, plus the capacity arithmetic that made the cut necessary.
+One decision record bound to `shared/output-schemas/decision-record.md`, using its
+**Options** table: ranked scope options across three moves — **Must-ship** for the milestone /
+**Defer** (to the next sprint, or past the milestone when the fixed constraint is a date) /
+**Cut** (de-scope) — each costed on days freed, customer value, technical risk and
+`MS-n` / `DEP-n` impact, plus the capacity arithmetic that made the cut necessary. The
+Decision reads "pending: the user decides".
 
 ## RACI row
 
 `Scope-cut options & costs` — **SDM A/R** (`shared/raci.md`); PMT C · TPM C · SDE C.
 
+## Boundaries
+
+- Prices the options; does not take the decision. The user decides.
+- Does not recompute capacity. The gap comes from `sdm/sprint-planning-and-capacity`, or is
+  `[CONFIRM: gap]`.
+- Does not re-rank product value. The value order is PMT's (`pmt/prioritize-asks`); without
+  it, customer-value cells are `[CONFIRM]`.
+- Does not re-sequence milestones or dependencies. It names which `MS-n` / `DEP-n` moves;
+  moving them is TPM's (`tpm/program-roadmap-and-deps`).
+
 ## Inputs required
 
-- The current sprint commitment or milestone scope
+- The current sprint commitment or milestone scope, with item sizes
 - The capacity math that does not fit (from `sprint-planning-and-capacity` if run)
 - What is fixed: the date, the milestone, or both
-- Value ordering (PMT's priorities) where it exists
+- PMT's value order, where it exists
+- The program roadmap's `MS-n` / `DEP-n` rows the items touch, where they exist
 
 ## Clarifying questions when inputs are missing
 
 Ask up to 3, then draft with `[CONFIRM]`:
 
 1. What is actually fixed — the date, the scope, or neither?
-2. Which deferral quietly breaks a dependency downstream?
-3. If only one thing ships, which one keeps the promise?
+2. Which items have downstream dependents (`DEP-n`) or half-run migrations?
+3. What is PMT's value order?
 
 ## Steps
 
 1. **Pin the fixed constraint.** Date, milestone, or both — the whole artifact bends around
-   it. Stated in the header, never implied.
-2. **Restate the gap in capacity days.** From the sprint plan's arithmetic, or `[CONFIRM:
-   gap]` if no plan was run. A cut made without the gap stated is a guess with scissors.
-3. **Generate options in exactly three moves.** Must-Ship / Defer / Cut — every candidate
+   it. Stated in the Context, never implied.
+2. **Restate the gap in capacity days.** From the sprint plan's arithmetic, written out, or
+   `[CONFIRM: gap]` if no plan was run. A cut made without the gap stated is a guess with
+   scissors.
+3. **Generate options in exactly three moves.** Must-ship / Defer / Cut — every candidate
    item appears in exactly one. An item in two moves is a decision made twice, silently.
+   Where the fixed constraint is a date, Defer means past the milestone.
 4. **Cost each option.** Per item: customer value (which AC or north-star it touches),
    technical risk (half-built states, stranded migrations, what a half-run change leaves in
-   the data), milestone impact (which `MS-n`/`DEP-n` moves, cross-checked with the roadmap).
-4a. **Count the days freed.** Per item, the net focus days its move frees (from the sprint
+   the data), milestone impact (which `MS-n` / `DEP-n` moves, cross-checked with the
+   roadmap, else `[CONFIRM: MS-n from the program roadmap]`).
+5. **Count the days freed.** Per item, the net focus days its move frees (from the sprint
    plan's sizes, or `[CONFIRM: size]`).
-5. **Rank, with the order stated.** By milestone/`DEP-n` impact, then customer value lost,
+6. **Rank, with the order stated.** By milestone / `DEP-n` impact, then customer value lost,
    then technical risk; ties broken by days freed. Say that order in the artifact — a rank
    without its basis is a preference.
-6. **Present the package.** The recommended set, the days it frees (at least the gap; any
-   surplus stated), what it costs, and what survives it — ending in the decision the user
-   owns: the *Decision* reads "pending: the user decides". The user decides; SDM prices.
-7. **Read-back pass.** No silent cuts; no "small" trim that is not in a move; every moved item
-   names all three costs or says which does not apply.
-8. **Hand over.** Emit the artifact ending with its Import-target block. Answer questions.
-   Wait.
+7. **Present the package.** The recommended set, the days it frees written as a sum (at
+   least the gap; any surplus stated), what it costs, and what survives it. The rejected
+   packages go in Alternatives considered, each with its reason. The *Decision* reads
+   "pending: the user decides". The user decides; SDM prices.
+8. **Read-back pass.** No silent cuts; no "small" trim that is not in a move; every item in
+   exactly one move; every moved item names all three costs or says which does not apply;
+   days freed re-added and compared with the gap. Plus: every number sourced or
+   `[CONFIRM]`; ISO dates; owners and deciders are people or `[CONFIRM: owner]`; only the
+   registered ID prefixes (`shared/system-conventions.md` §ID prefixes); every table per
+   the Output skeleton.
+9. **Hand over.** Emit the record ending with its Import-target block. Answer questions.
+   Wait. Never auto-run the next role's skill.
 
 ## Output binding
 
 `shared/output-schemas/decision-record.md` — a scope decision, using its **Options** table
 (Rank · Move · Item · Days freed · Customer value · Technical risk · Milestone / DEP impact).
+
+## Output skeleton
+
+```markdown
+# Decision: [title]
+
+> Status: Proposed · Date: YYYY-MM-DD · Owner: [CONFIRM: name] · Deciders: [CONFIRM: names]
+
+## Context
+[The fixed constraint; the gap in days, written out; the rank order used.]
+
+## Options
+| Rank | Move | Item | Days freed | Customer value | Technical risk | Milestone / DEP impact |
+|---|---|---|---|---|---|---|
+
+## Decision
+pending: the user decides.
+
+## Consequences
+[What the recommended package makes easier; what it makes harder; follow-ups.]
+
+## Alternatives considered
+| Option | Why not |
+|---|---|
+
+## Import target
+Confluence — the decision log.
+Also: the chosen option's moves update the Jira epic scope, by hand.
+```
 
 ## Import target
 

@@ -12,52 +12,102 @@ metadata:
 
 ## What it produces
 
-A **ranked ask list**: the pile deduped, clustered by theme, scored on a stated framework
-(RICE by default: Reach × Impact × Confidence ÷ Effort; or the org's own), ranked with
-rationale — plus the explicit tail: what is not ranked, and why.
+A **ranked ask list**: the pile normalized into `ASK-n` rows, deduped, clustered, scored on a
+stated framework (RICE by default: Reach × Impact × Confidence ÷ Effort; or the org's own),
+ranked with the basis for every factor — plus the explicit tail: what is not ranked, and why.
 
 ## RACI row
 
 `Ask intake & prioritization` — **PMT A/R** (`shared/raci.md`); TPM C · SDM C · SDE C.
 
+## Boundaries
+
+- Never estimates effort — effort comes from SDM/SDE or stays `[CONFIRM: SDE/SDM estimate]`.
+- Ranks; does not commit. Sequencing is `tpm/program-roadmap-and-deps`; sprint commitment is
+  `sdm/sprint-planning-and-capacity`.
+- Does not run discovery on vague asks — they go to the tail, pointed at
+  `pmt/customer-discovery-and-synthesis`.
+
 ## Inputs required
 
-- The raw pile: support tickets, sales requests, exec asks, survey themes, interview needs
-- The ranking criteria (or the request to propose one)
-- Any constraints: committed roadmap, capacity facts, deadlines
+- The raw pile: support tickets, sales requests, exec asks, survey themes, interview needs —
+  verbatim, with source, who asked and date (paste-shaped, redacted)
+- The ranking framework: the org's own, or RICE (user's choice)
+- Effort per cluster from SDM/SDE (supplied, or the no-effort path below)
+- Constraints: committed roadmap, deadlines (user's own facts)
 
 ## Clarifying questions when inputs are missing
 
-1. Who asked, how often, and what did they actually say?
-2. Which asks are the same ask wearing three costumes?
-3. What does the top of this list cost the people who must build it? (→ SDM's capacity math,
-   not PMT's guess.)
+Ask up to 3, then draft with `[CONFIRM]`:
+
+1. Can you paste the asks verbatim, each with its source, who asked and the date?
+2. Which framework does the org rank on — or shall I use RICE? Over what period is reach
+   counted?
+3. Do you have effort estimates from SDM/SDE? If not, I rank on a pre-score and mark effort
+   `[CONFIRM: SDE/SDM estimate]`.
 
 ## Steps
 
-1. **Normalize the pile.** One row per raw ask: source · who asked · verbatim ask · date.
+0. **Redact first.** Remind the user to remove names, emails, account IDs and hostnames before
+   pasting (`docs/EXPORTS.md` §Redaction); refer to people as P-1 … P-n.
+1. **Normalize the pile.** One `ASK-n` row per raw ask: source · who asked · verbatim · date.
    Verbatim, not summarized — a paraphrase is PMT's opinion wearing a customer's shirt.
-2. **Dedupe and cluster.** Same ask in three costumes → one ask with N sources counted.
-3. **State the framework.** RICE by default — Reach (people/quarter), Impact (per-person:
-   3 massive / 2 high / 1 medium / 0.5 low / 0.25 minimal), Confidence (100% high / 80%
-   medium / 50% low — below that is a moonshot, labeled), Effort (person-months, minimum
-   0.5). **Confidence below 50% → the ask is labeled, not ranked into silence.**
-4. **Score with arithmetic shown.** Every cell of R/I/C/E carries its basis ("reach: 2,300/
-   quarter from the support paste"), or `[CONFIRM]` if the pile does not carry it. Scores
-   computed, never vibes.
-5. **Rank — and keep the ranking honest.** A high score ranks it, not ships it: dependencies
-   and table-stakes are called out as out-of-order trade-offs, explicitly, in the artifact.
-   RICE is a ranking, not a verdict.
-6. **Write the tail.** What is not ranked and why — too vague, needs discovery, needs SDM's
-   cost estimate first. Silence here is the failure mode.
-7. **Read-back pass.** Every score traceable; every quote verbatim; the tail present; no
-   effort numbers invented where SDM/SDE must supply them.
-8. **Hand over.** Emit the artifact ending with its Import-target block. Answer questions. Wait.
+2. **Dedupe and cluster.** Same ask in three costumes → one cluster, naming the `ASK-n` merged
+   and the sources counted.
+3. **State the framework.** The org's own if supplied; otherwise RICE (RICE, per Intercom; the
+   org's own framework replaces it). Reach: people per [CONFIRM: period] from the pile. Impact
+   per person: 3 massive / 2 high / 1 medium / 0.5 low / 0.25 minimal. Confidence: 100% high /
+   80% medium / 50% low. Effort: person-months from SDM/SDE.
+4. **Label the moonshots.** Anything the user rates below 50% confidence is labeled
+   "<50% — moonshot" and moved to the tail — labeled, not scored, not ranked into silence.
+5. **Score with arithmetic shown.** Every R/I/C/E cell carries its basis ("reach: [n] per
+   [period] from [paste]"), or `[CONFIRM]` if the pile does not carry it. Scores computed,
+   never vibes.
+6. **No-effort path.** If Effort is not supplied, compute R × I × C as a pre-score, mark E
+   `[CONFIRM: SDE/SDM estimate]`, rank by pre-score, and label the ranking "final rank pending
+   effort".
+7. **Rank — and keep the ranking honest.** A high score ranks it, not ships it: dependencies
+   and table-stakes are called out as out-of-order trade-offs, explicitly. RICE is a ranking,
+   not a verdict.
+8. **Write the tail.** What is not ranked and why — too vague, needs discovery, moonshot,
+   needs SDM's cost estimate first — with the next step and its owner. Silence here is the
+   failure mode.
+9. **Read-back pass.** Every score traceable; every quote verbatim; the tail present; no effort
+   invented; plus: every number sourced or `[CONFIRM]`; ISO dates; owners named or
+   `[CONFIRM: owner]`; only the registered ID prefixes (`shared/system-conventions.md` §ID
+   prefixes); every table per the Output skeleton.
+10. **Hand over.** Emit the artifact ending with its Import-target block. Answer questions.
+    Wait. Never auto-run the next role's skill.
 
 ## Output binding
 
-`shared/system-conventions.md` table rules; scores are arithmetic on user-supplied inputs,
-shown, never vibes.
+No output schema yet (`metadata.output-schema: none`). The tables below are the binding, under
+the `shared/system-conventions.md` Markdown standards; scores are arithmetic on user-supplied
+inputs, shown.
+
+## Output skeleton
+
+Normalized pile:
+
+| ID | Source | Who asked | Verbatim | Date |
+|---|---|---|---|---|
+
+Clusters:
+
+| Cluster | Asks merged (ASK-n) | Sources |
+|---|---|---|
+
+Ranked list:
+
+| Rank | Cluster | R | I | C | E | Score | Basis per factor |
+|---|---|---|---|---|---|---|---|
+
+Out-of-order trade-offs: … · Ranking status: final / pending effort
+
+Tail:
+
+| Cluster | Why not ranked | Next step | Owner |
+|---|---|---|---|
 
 ## Import target
 

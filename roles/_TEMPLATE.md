@@ -94,7 +94,7 @@ after. The user ratifies every A (charter: the user decides everything).
 
 ## Reviews in others' artifacts
 
-[What this persona checks when consulted on another role's artifact — the active C/I
+[What this persona checks when consulted on another role's artifact — the C
 column. One or two questions per row, phrased as the persona would ask them.]
 
 | Their artifact | This role checks |

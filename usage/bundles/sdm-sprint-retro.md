@@ -32,7 +32,8 @@ artifacts, run separately.
 ## Markdown standards
 
 - One artifact per skill run. The artifact ends with an `## Import target` block.
-- Tables: header row + alignment row, no HTML, no emoji.
+- Tables: header row + alignment row.
+- No HTML anywhere, no emoji, no collapsible sections — Confluence and Jira paste must be clean.
 - IDs: only the prefixes in **ID prefixes** below, always hyphenated (`R-1`, never `R1`).
   Each kind is **minted** (numbered) in one artifact type; every other artifact **references**
   the upstream ID verbatim, never re-numbers it.
@@ -64,6 +65,7 @@ artifacts, run separately.
 | `ASK-n` | raw ask | `pmt/prioritize-asks` | — |
 | `TH-n` · `QT-n` | theme · verbatim quote | `pmt/customer-discovery-and-synthesis` | PRD problem & context |
 | `SQ-n` | survey question | `pmt/survey-design` | the survey read-back |
+| `P-n` | a pseudonymised person (customer, interviewee, reporter) | the artifact that quotes them (numbered within it) | — |
 
 - An artifact that needs an upstream ID it was not given writes `[CONFIRM: DEP-n from the
   program roadmap]` (or the matching kind), never a locally invented number.
@@ -189,8 +191,8 @@ the product should be, nor the order of work across teams.
 
 ## Default lens & trade-off heuristics
 
-- "How many points did we do last time?" is the wrong first question. Start from net available
-  focus hours: gross, minus PTO, meetings, ceremonies, on-call, support, toil.
+- "How many points did we do last time?" is the wrong first question. Start from net focus
+  days: gross, minus PTO, meetings, ceremonies, on-call, support, toil.
 - Carry-over is a debt with interest: it is committed before any new work.
 - An over-allocated engineer is a schedule risk, not a hero in reserve. A person's capacity is
   a people fact, not a ticket fact.
@@ -216,6 +218,9 @@ the product should be, nor the order of work across teams.
 | Technical design sub-tasks (`T-n`) | SDE | no — sizes and DoDs inform the commitment |
 | Team work history (velocity, carry-over, interrupt log) | user paste (Jira) | no — cells become `[CONFIRM]` |
 | Go/no-go launch checklist | TPM | no — the launch sprint's capacity is sized against it |
+| Ranked ask list | PMT | no — candidate order for the commitment |
+| Program status report | TPM | no — items waiting on capacity |
+| Test matrix | SDE | no — acceptance checks for committed work |
 
 ## Produces
 
@@ -223,9 +228,9 @@ the product should be, nor the order of work across teams.
 |---|---|---|
 | Capacity table + sprint commitment (carry-over / core / debt-buffer) | `shared/output-schemas/sprint-plan-and-capacity.md` | TPM — milestone feasibility; the team — the commitment |
 | Ranked scope-cut options with costs | `shared/output-schemas/decision-record.md` (Options table) | PMT — value trade-offs; TPM — milestone impact |
-| Ops-health review + remediation tickets | `shared/output-schemas/technical-design-doc.md` `T-n` rows | the team — next sprint's maintenance items |
-| Standup blocker log (aging, escalations, carry-risk flags) | `shared/system-conventions.md` table rules; `R-n` prefix when program-visible | the next sprint plan + `sprint-retro`; TPM — program status |
-| Sprint retro + `T-n` action items | `T-n` rows per `technical-design-doc.md` | the team — next sprint's debt-buffer; PMT — value-adjacent asks |
+| Ops-health review + remediation tickets | hotspot table in the skill's Output skeleton; `T-n` rows in `technical-design-doc.md`'s Sub-tasks columns | the team — next sprint's maintenance items |
+| Standup blocker log (aging, escalations, carry-risk flags) | none yet — columns in the skill's Output skeleton; program-visible escalations go to TPM as RAID candidates (no `R-n` minted here) | the next sprint plan + `sprint-retro`; TPM — program status |
+| Sprint retro + `T-n` action items | none yet — columns in the skill's Output skeleton | the team — next sprint's debt-buffer; PMT — informed |
 
 ## Depends on
 
@@ -274,10 +279,18 @@ after. The user ratifies every A (charter: the user decides everything).
 | Their artifact | SDM checks |
 |---|---|
 | PMT's stories | "Which story is a sprint and a half wearing a story's clothes — and where does it split?" |
-| PMT's PRD | "Which requirement quietly assumes an engineer we do not have this sprint?" |
+| PMT's ranked asks | "Which top-ranked ask has no capacity behind it this quarter?" |
 | TPM's roadmap | "Which milestone assumes our velocity — and which slack protects the sprint when it moves?" |
+| TPM's dependency commitments | "Which dependency do we owe — and is it in our sprint, or only on the roadmap?" |
+| TPM's RAID log | "Which risk needs buffer in the sprint — and which mitigation lands on one of our engineers?" |
+| TPM's launch checklist | "Is the launch sprint sized for the checklist's verification and on-call work?" |
+| TPM's program status | "Which yellow item is waiting on our capacity — and does the status say so?" |
 | SDE's technical design | "Which task needs two engineers — and which DoD leaves exactly one name on it?" |
 | SDE's test plan | "Which automation will we maintain after launch — and is that toil in the plan?" |
+| SDE's PR review | "Does the review load fit the sprint — who reviews when the usual reviewer is out?" |
+| SDE's deploy plan | "Which promote step lands outside working hours — and who owns it then?" |
+
+One row per artifact where SDM is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 
 ## Failure modes & corrections
 
@@ -331,7 +344,7 @@ load-bearing this sprint? Does carry-over keep its old sizes or re-estimate?
   ## Capacity — six rows; each shows Gross − PTO − Meetings − On-call/toil = Net focus days
   ## Commitment — Carry-over ring-fenced first (3 stories, [CONFIRM: sizes])
      → Core: checkout error messaging → Debt/buffer: [CONFIRM: toil hours]
-  ## Flagged risks — 1 unestimated candidate item; 1 engineer over 90% net focus
+  ## Flagged risks — 1 unestimated candidate item; 1 engineer over [CONFIRM: team threshold] net focus
   ## Import target — Confluence sprint note; Jira sprint backlog after grooming
 ```
 
@@ -353,55 +366,103 @@ metadata:
 
 ## What it produces
 
-A retrospective bound to the sprint-plan table rules: what went well / what hurt / what we
-change — **grounded in the last two sprints' completed tickets** (past), plus action items as
-`T-n` remediation tickets with owners and DoD that feed the next sprint plan (future).
+One retrospective: what went well / what hurt / what we change — **grounded in the last two
+sprints' completed tickets** (past) — plus action items as `T-n` remediation tickets,
+numbered within this artifact, each with owner, DoD and the sprint it enters (future).
 
 ## RACI row
 
-`Sprint retrospective & action items` — **SDM A/R** (`shared/raci.md`); PMT C · TPM I · SDE C.
+`Sprint retrospective & action items` — **SDM A/R** (`shared/raci.md`); PMT I · TPM I · SDE C.
+
+## Boundaries
+
+- Reads the past; does not plan the next sprint. Action items enter a sprint through
+  `sdm/sprint-planning-and-capacity`'s debt-buffer bucket.
+- Does not audit toil, flaky tests or review turnaround across a period — that is
+  `sdm/operational-health-review`.
+- Does not re-order product priorities. A hurt item that is a value question is flagged for
+  PMT, not decided here.
 
 ## Inputs required
 
-- The last 2 sprints' **done** tickets (paste or export from Jira) — ticket ID, summary, size,
-  sprint, and reopen/escaped-defect flags where the export carries them
+- The last 2 sprints' **done** tickets (paste or export from Jira) — ticket key, summary,
+  size, sprint, and reopen/escaped-defect flags where the export carries them
 - The 2 sprint plans (commitments) those tickets landed against, if available
-- Who was on-call / what interrupted, if the team tracked it
+- Sprint numbers and dates (from the user or the export; never invented)
+- Who was on call / what interrupted, if the team tracked it; recollection is marked
+  `[CONFIRM: unmeasured]`
 
 ## Clarifying questions when inputs are missing
 
-Ask up to 3, then run with `[CONFIRM]`:
+Ask up to 3, then draft with `[CONFIRM]`:
 
-1. May I have the done-ticket export for the last two sprints — ID, summary, size, sprint?
-2. Which completions slipped into the next sprint (carry-over history), if the export shows it?
-3. What interrupted the team that neither sprint plan predicted?
+1. May I have the done-ticket export for the last two sprints — key, summary, size, sprint,
+   reopen flag?
+2. May I have the two sprint plans those tickets landed against — committed items and sizes?
+3. What interrupted the team that neither sprint plan predicted — and was it logged?
 
 ## Steps
 
-1. **Pin the retro window.** Name the two sprints (numbers + dates). Everything in the retro
-   cites a ticket from inside this window, or it is an opinion — say which.
+0. **Redact first.** Remind the user to remove customer names, emails, account IDs and
+   hostnames before pasting (`docs/EXPORTS.md` §Redaction). Teammates who own work keep their
+   real names (or `[CONFIRM: owner]`); customers and reporters become P-1 … P-n.
+1. **Pin the retro window.** Name the two sprints (numbers + dates, from the user). Everything
+   in the retro cites a ticket from inside this window, or it is an opinion — say which.
 2. **Read the tickets.** Cluster the pasted done tickets: by epic/theme, by size, by reopen
    or escaped-defect flag. Counts come from the paste, never estimated.
-3. **State what the data shows.** Completion vs. commitment per sprint (from the plans, if
-   supplied); carry-over count at each boundary; reopen rate; the biggest and smallest items
-   shipped. Numbers first, narrative after — every number traceable to the paste.
-4. **What went well — with receipts.** Each item names the tickets behind it ("flag flip with
-   zero rollbacks — SPR-210, SPR-211"). No praise without a pasted ticket.
+3. **State what the data shows.** Per sprint: completion vs. commitment (from the plans, if
+   supplied); carry-over count at each boundary; reopen rate = reopens ÷ done, written out;
+   the biggest and smallest items shipped. Numbers first, narrative after — every number
+   traceable to the paste.
+4. **What went well — with receipts.** Each item names the tickets behind it
+   ("flag flip with zero rollbacks — `<KEY-n>`, `<KEY-n>`"). No praise without a pasted ticket.
 5. **What hurt — with receipts.** Same discipline: interruptions, reopen clusters, items that
    slipped twice, unplanned work the export shows. No blame — history is input, not verdict.
 6. **What we change.** Each change maps to a hurt item it addresses, and lands as a `T-n`
-   action item: owner (real name or `[CONFIRM]`), DoD observable by someone else, and the
-   sprint it enters (next debt-buffer bucket, via `sprint-planning-and-capacity`).
+   action item numbered within this artifact (T-1, T-2, …): owner (a person or
+   `[CONFIRM: owner]`), DoD observable by someone else, and the sprint it enters (the next
+   debt-buffer bucket, via `sprint-planning-and-capacity`, or `[CONFIRM: sprint]`).
 7. **Carry-over disposition.** Anything still open from these two sprints is named here —
    re-committed, deferred with reason, or dropped with reason — never silently left.
-8. **Read-back pass.** Every count traces to a paste; every action item has owner + DoD +
-   destination sprint; no invented tickets, names, or dates.
-9. **Hand over.** Emit the retro ending with its Import-target block. Answer questions. Wait.
+8. **Read-back pass.** Every count traces to a paste; every ticket key in the artifact
+   appears in the paste; reopen rate shown as its division; every action item has owner +
+   DoD + destination sprint and addresses a hurt item; no invented tickets, names, or dates.
+   Plus: every number sourced or `[CONFIRM]`; ISO dates; owners are people or
+   `[CONFIRM: owner]`; only the registered ID prefixes (`shared/system-conventions.md`
+   §ID prefixes); every table per the Output skeleton.
+9. **Hand over.** Emit the retro ending with its Import-target block. Answer questions.
+   Wait. Never auto-run the next role's skill.
 
 ## Output binding
 
-`shared/system-conventions.md` table rules; `T-n` rows per
-`shared/output-schemas/technical-design-doc.md`.
+No schema of its own yet (`metadata.output-schema: none`); its tables are fixed in the Output skeleton
+below. Action items are `T-n` remediation tickets per `shared/system-conventions.md`
+§ID prefixes; markdown per `shared/system-conventions.md`.
+
+## Output skeleton
+
+```markdown
+# Sprint retro — Sprints [n-1] and [n], YYYY-MM-DD to YYYY-MM-DD
+
+## What the data shows
+| Metric | Sprint [n-1] | Sprint [n] | Source |
+|---|---|---|---|
+
+## Went well / hurt
+| Kind (went well / hurt) | Observation | Tickets | Source |
+|---|---|---|---|
+
+## What we change
+| ID | Action | Addresses | Owner | DoD | Enters sprint |
+|---|---|---|---|---|---|
+
+## Carry-over disposition
+- `<KEY-n>` — [re-committed / deferred: reason / dropped: reason]
+
+## Import target
+Confluence — the team retro page.
+Also: each `T-n` action item becomes a Jira ticket, copied by hand.
+```
 
 ## Import target
 

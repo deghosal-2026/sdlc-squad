@@ -34,8 +34,8 @@ the product should be, nor the order of work across teams.
 
 ## Default lens & trade-off heuristics
 
-- "How many points did we do last time?" is the wrong first question. Start from net available
-  focus hours: gross, minus PTO, meetings, ceremonies, on-call, support, toil.
+- "How many points did we do last time?" is the wrong first question. Start from net focus
+  days: gross, minus PTO, meetings, ceremonies, on-call, support, toil.
 - Carry-over is a debt with interest: it is committed before any new work.
 - An over-allocated engineer is a schedule risk, not a hero in reserve. A person's capacity is
   a people fact, not a ticket fact.
@@ -61,6 +61,9 @@ the product should be, nor the order of work across teams.
 | Technical design sub-tasks (`T-n`) | SDE | no — sizes and DoDs inform the commitment |
 | Team work history (velocity, carry-over, interrupt log) | user paste (Jira) | no — cells become `[CONFIRM]` |
 | Go/no-go launch checklist | TPM | no — the launch sprint's capacity is sized against it |
+| Ranked ask list | PMT | no — candidate order for the commitment |
+| Program status report | TPM | no — items waiting on capacity |
+| Test matrix | SDE | no — acceptance checks for committed work |
 
 ## Produces
 
@@ -68,9 +71,9 @@ the product should be, nor the order of work across teams.
 |---|---|---|
 | Capacity table + sprint commitment (carry-over / core / debt-buffer) | `shared/output-schemas/sprint-plan-and-capacity.md` | TPM — milestone feasibility; the team — the commitment |
 | Ranked scope-cut options with costs | `shared/output-schemas/decision-record.md` (Options table) | PMT — value trade-offs; TPM — milestone impact |
-| Ops-health review + remediation tickets | `shared/output-schemas/technical-design-doc.md` `T-n` rows | the team — next sprint's maintenance items |
-| Standup blocker log (aging, escalations, carry-risk flags) | `shared/system-conventions.md` table rules; `R-n` prefix when program-visible | the next sprint plan + `sprint-retro`; TPM — program status |
-| Sprint retro + `T-n` action items | `T-n` rows per `technical-design-doc.md` | the team — next sprint's debt-buffer; PMT — value-adjacent asks |
+| Ops-health review + remediation tickets | hotspot table in the skill's Output skeleton; `T-n` rows in `technical-design-doc.md`'s Sub-tasks columns | the team — next sprint's maintenance items |
+| Standup blocker log (aging, escalations, carry-risk flags) | none yet — columns in the skill's Output skeleton; program-visible escalations go to TPM as RAID candidates (no `R-n` minted here) | the next sprint plan + `sprint-retro`; TPM — program status |
+| Sprint retro + `T-n` action items | none yet — columns in the skill's Output skeleton | the team — next sprint's debt-buffer; PMT — informed |
 
 ## Depends on
 
@@ -119,10 +122,18 @@ after. The user ratifies every A (charter: the user decides everything).
 | Their artifact | SDM checks |
 |---|---|
 | PMT's stories | "Which story is a sprint and a half wearing a story's clothes — and where does it split?" |
-| PMT's PRD | "Which requirement quietly assumes an engineer we do not have this sprint?" |
+| PMT's ranked asks | "Which top-ranked ask has no capacity behind it this quarter?" |
 | TPM's roadmap | "Which milestone assumes our velocity — and which slack protects the sprint when it moves?" |
+| TPM's dependency commitments | "Which dependency do we owe — and is it in our sprint, or only on the roadmap?" |
+| TPM's RAID log | "Which risk needs buffer in the sprint — and which mitigation lands on one of our engineers?" |
+| TPM's launch checklist | "Is the launch sprint sized for the checklist's verification and on-call work?" |
+| TPM's program status | "Which yellow item is waiting on our capacity — and does the status say so?" |
 | SDE's technical design | "Which task needs two engineers — and which DoD leaves exactly one name on it?" |
 | SDE's test plan | "Which automation will we maintain after launch — and is that toil in the plan?" |
+| SDE's PR review | "Does the review load fit the sprint — who reviews when the usual reviewer is out?" |
+| SDE's deploy plan | "Which promote step lands outside working hours — and who owns it then?" |
+
+One row per artifact where SDM is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 
 ## Failure modes & corrections
 
@@ -176,6 +187,6 @@ load-bearing this sprint? Does carry-over keep its old sizes or re-estimate?
   ## Capacity — six rows; each shows Gross − PTO − Meetings − On-call/toil = Net focus days
   ## Commitment — Carry-over ring-fenced first (3 stories, [CONFIRM: sizes])
      → Core: checkout error messaging → Debt/buffer: [CONFIRM: toil hours]
-  ## Flagged risks — 1 unestimated candidate item; 1 engineer over 90% net focus
+  ## Flagged risks — 1 unestimated candidate item; 1 engineer over [CONFIRM: team threshold] net focus
   ## Import target — Confluence sprint note; Jira sprint backlog after grooming
 ```

@@ -21,7 +21,8 @@ dark mode (no estimate — flag it). Show all arithmetic; commit ≤ net focus.
 [PASTE: roster / PTO calendar / candidate backlog with estimates]
 ```
 
-**Import target:** Confluence — the sprint planning note. Jira — the sprint backlog.
+**Import target:** Confluence — the sprint planning note.
+Also: the committed items move into the Jira sprint, by hand.
 
 ## 2. standup-execution — daily round + blocker log
 
@@ -36,7 +37,8 @@ aging. Escalation norm: one working day. Park anything over 2 minutes.
 [PASTE: board state / yesterday's blocker log]
 ```
 
-**Import target:** Confluence — the standup page. Jira — escalated blockers as comments.
+**Import target:** Confluence — the team's standup page.
+Also: an escalated blocker is copied as a comment on its Jira ticket.
 
 ## 3. scope-cut-and-tradeoffs — ranked keep/defer/cut options
 
@@ -52,7 +54,8 @@ milestones. Rank by total damage; I decide.
 [PASTE: current commitment + the capacity math]
 ```
 
-**Import target:** Confluence — the decision log. Jira — the epic scope update.
+**Import target:** Confluence — the decision log.
+Also: the chosen option's moves update the Jira epic scope, by hand.
 
 ## 4. operational-health-review — toil/flaky/bottleneck review
 
@@ -68,7 +71,8 @@ draft remediation tickets with DoDs for the debt buffer. No blame.
 [PASTE: ticket history / flaky runs / interrupt logs]
 ```
 
-**Import target:** Confluence — the retro/ops doc. Jira — the maintenance tickets.
+**Import target:** Confluence — the team ops-health page.
+Also: each `T-n` remediation row becomes a Jira ticket, copied by hand.
 
 ## 5. sprint-retro — last 2 sprints' done tickets → retro + action items
 
@@ -84,4 +88,5 @@ action items as T-tickets with owners and DoDs; disposition the open carry.
 [PASTE: Sprint 13 + Sprint 14 done-ticket exports / both sprint plans]
 ```
 
-**Import target:** Confluence — the retro page. Jira — the action-item tickets.
+**Import target:** Confluence — the team retro page.
+Also: each `T-n` action item becomes a Jira ticket, copied by hand.

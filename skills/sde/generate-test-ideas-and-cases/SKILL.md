@@ -12,9 +12,9 @@ metadata:
 
 ## What it produces
 
-A test plan bound to `shared/output-schemas/test-plan-and-cases.md`: a test matrix by layer —
-Unit · Integration · Contract / API · End-to-end / smoke · Non-functional / failure
-injection — with Scenario, Preconditions/Input, Expected Result, Verification type and the
+One test plan bound to `shared/output-schemas/test-plan-and-cases.md`: a test matrix by
+layer — Unit · Integration · Contract / API · End-to-end / smoke · Non-functional / failure
+injection — with Scenario, Preconditions / input, Expected result, Verification and the
 `REQ-n`/`AC-n`/`FM-n` it serves per case, plus coverage notes stating what is deliberately
 not covered.
 
@@ -22,23 +22,37 @@ not covered.
 
 `Test plan & cases` — **SDE A/R** (`shared/raci.md`); PMT I · TPM I · SDM C.
 
+## Boundaries
+
+- Does not mint failure modes: `FM-n` come from `sde/technical-design-and-breakdown`; a new
+  failure mode spotted here is listed as a proposal for the design, not numbered.
+- Does not write the PR's verification table (`sde/pr-plan-and-rollback-notes`) or the
+  deploy smoke gates (`sde/deploy-plan-and-release`); both reuse the `TC-n` minted here.
+- Does not run the tests or report results; it plans them.
+
 ## Inputs required
 
-- The feature/design being tested (paste or link)
-- The failure modes worth inducing (from the design's §Failure Modes if run)
-- The automation surface that exists: test frameworks, CI jobs
-- Environment constraints (what cannot be tested end-to-end, and why)
+- The feature/design being tested, with its `REQ-n` / `AC-n` (paste or link)
+- The failure modes worth inducing — the design's §Failure modes & edge cases `FM-n` rows,
+  if a design was run (paste)
+- The automation surface that exists: test frameworks, CI jobs, per layer (user's facts)
+- Environment constraints: what cannot be tested end-to-end, and why (user's facts)
 
 ## Clarifying questions when inputs are missing
 
 Ask up to 3, then draft with `[CONFIRM]`:
 
-1. Which layer does your team trust for regression today?
-2. What breaks loudly — and what breaks silently, and which layer catches silence?
-3. What is too expensive/flaky to automate — and may it be listed as manual?
+1. May I have the design (or its §Failure modes) and the `REQ-n` / `AC-n` list — or shall
+   cases trace to `[CONFIRM: source]`?
+2. Which test frameworks and CI jobs exist today, per layer?
+3. What cannot run end-to-end here — environment, cost, flake — so it goes in coverage
+   notes instead of being guessed?
 
 ## Steps
 
+0. **Redact first.** Remind the user to remove customer data, credentials and internal
+   hostnames from pasted designs, fixtures and logs before pasting (`docs/EXPORTS.md`
+   §Redaction).
 1. **Pin the scope.** Feature + design revision + what is explicitly out of test (with the
    reason — cost, flake, environment).
 2. **Enumerate per layer.** Rows in the fixed layers, spelled as the schema spells them —
@@ -52,18 +66,41 @@ Ask up to 3, then draft with `[CONFIRM]`:
 5. **Assign verification.** One of `automated: <framework or job>` / `manual: <steps>` /
    `review: <who>`. Each case states its type — "hopefully" is not a type.
 6. **Trace to requirements.** Each case's *Serves* cell names the `REQ-n`/`AC-n`/`FM-n` it
-   checks. Every `REQ-n`/`AC-n` from the input maps to ≥ 1 `TC-n`, or is listed in coverage
-   notes as uncovered (with the reason). Never trace to an ID the input does not contain.
+   checks. Every `REQ-n`/`AC-n` from the input maps to at least one `TC-n`, or is listed in
+   coverage notes as uncovered (with the reason). Never trace to an ID the input does not
+   contain.
 7. **Coverage notes.** What is not covered and why: cost, flake risk, environment. Silence
    here is the failure mode.
-8. **Read-back pass.** Layers all present and spelled exactly; every happy path shadowed or
-   excused (contract cases included); every case typed from the allowed set; every *Serves*
-   cell an ID from the input; no case asserting a number the inputs never supplied.
-9. **Hand over.** Emit the matrix ending with its Import-target block. Answer questions. Wait.
+8. **Read-back pass.** Layers all present and spelled exactly; a negative shadow for every
+   happy path, contract cases included (or the stated reason); every case typed from the
+   allowed set; every *Serves* cell an ID from the input; no case asserting a number or threshold
+   the inputs never supplied. Plus: every number sourced or `[CONFIRM]`; ISO dates; owners are
+   people or `[CONFIRM: owner]`; only the registered ID prefixes (`shared/system-conventions.md`
+   §ID prefixes); every table per the Output skeleton.
+9. **Hand over.** Emit the matrix ending with its Import-target block. Answer questions.
+   Wait. Never auto-run the next role's skill.
 
 ## Output binding
 
 `shared/output-schemas/test-plan-and-cases.md`.
+
+## Output skeleton
+
+Header row verbatim from the schema.
+
+```markdown
+# Test plan — [Feature]
+
+> Scope: [what is in test] · Out of scope: [what is not, and why]
+
+## Test matrix
+| ID | Layer | Scenario | Preconditions / input | Expected result | Verification | Serves |
+|---|---|---|---|---|---|---|
+
+## Coverage notes
+
+## Import target
+```
 
 ## Import target
 
@@ -76,14 +113,22 @@ Also: the Test matrix pastes into the PR's test-plan section.
 (synthetic). Recorded run: `tests/results/run-2026-11-22-v0.1.0.md`. Condensed shape:
 
 ```markdown
-Input: "Design: GET /status/{order_ref}, signed link, no PII unauthenticated.
-Unit: pytest. Contract: schema tests in CI. E2E: playwright. Alerts: Grafana."
+Input: "Design: GET /status/{order_ref}, signed link, no PII unauthenticated (REQ-1;
+FM-1 forged sig; FM-2 PII in unauthenticated render). Unit: pytest. Contract: schema
+tests in CI. E2E: playwright, staging only. Alerts: Grafana."
 
 → # Test plan — order-status self-service
-  ## Matrix — TC-1 Unit: ref parse rejects malformed → 400 [automated]
-     TC-4 Contract: response matches schema, PII absent [automated]
-     TC-7 E2E: guest link → status renders [playwright]
-     TC-9 Failure injection: outbox poison → stale-state alert fires [manual+alert]
-  ## Coverage notes — no prod E2E (env): carrier stub in CI instead
-  ## Import target — Jira QA checklist; PR test plan; Confluence spec
+  ## Test matrix
+     TC-1 Unit: valid ref parses · automated: pytest · REQ-1
+     TC-2 Unit: malformed ref → [CONFIRM: error code] · automated: pytest · REQ-1
+     TC-3 Unit: forged sig rejected → [CONFIRM: error code] · automated: pytest · FM-1
+     TC-4 Integration: router → handler, no session → redacted view · automated: pytest · FM-2
+     TC-5 Contract / API: response matches schema, PII fields absent · automated: CI schema test · REQ-1
+     TC-6 Contract / API: response carrying a PII field fails the schema test · automated: CI schema test · FM-2
+     TC-7 End-to-end / smoke: guest link renders status (staging) · automated: playwright · REQ-1
+     TC-8 Non-functional / failure injection: inject forged-sig burst → [CONFIRM: alert from design FM-1] fires ·
+          manual: replay script, watch Grafana · FM-1
+  ## Coverage notes — no production E2E (environment): staging only;
+     load: not covered [CONFIRM: perf environment]
+  ## Import target — Jira QA checklist · Also: Test matrix into the PR's test-plan section
 ```

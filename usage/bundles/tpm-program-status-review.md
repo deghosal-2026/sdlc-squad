@@ -32,7 +32,8 @@ artifacts, run separately.
 ## Markdown standards
 
 - One artifact per skill run. The artifact ends with an `## Import target` block.
-- Tables: header row + alignment row, no HTML, no emoji.
+- Tables: header row + alignment row.
+- No HTML anywhere, no emoji, no collapsible sections — Confluence and Jira paste must be clean.
 - IDs: only the prefixes in **ID prefixes** below, always hyphenated (`R-1`, never `R1`).
   Each kind is **minted** (numbered) in one artifact type; every other artifact **references**
   the upstream ID verbatim, never re-numbers it.
@@ -64,6 +65,7 @@ artifacts, run separately.
 | `ASK-n` | raw ask | `pmt/prioritize-asks` | — |
 | `TH-n` · `QT-n` | theme · verbatim quote | `pmt/customer-discovery-and-synthesis` | PRD problem & context |
 | `SQ-n` | survey question | `pmt/survey-design` | the survey read-back |
+| `P-n` | a pseudonymised person (customer, interviewee, reporter) | the artifact that quotes them (numbered within it) | — |
 
 - An artifact that needs an upstream ID it was not given writes `[CONFIRM: DEP-n from the
   program roadmap]` (or the matching kind), never a locally invented number.
@@ -201,7 +203,7 @@ never what a team does inside its sprint, and never what the product should be.
 
 | System | Reads | Writes |
 |---|---|---|
-| Confluence | PRDs, design docs, team plans | program pages, launch docs, weekly status |
+| Confluence | PRDs, design docs, team plans | program pages, RAID logs, launch docs, status reports (per review cadence) |
 | Jira | cross-team epics, linked issues, dependencies | dependency links, release tickets |
 | GitHub | release branches, tags, PR status (as the user supplies them) | go/no-go inputs |
 
@@ -216,15 +218,20 @@ never what a team does inside its sprint, and never what the product should be.
 | Sprint commitment / capacity outlook | SDM | no — the review reports plan-vs-actual; unread → `[CONFIRM]` |
 | PR plan + rollback notes | SDE | no — they feed the launch checklist |
 | Item statuses vs objectives/Jira milestones | user paste (Jira) | yes for a review run — statuses are its raw material |
+| Success metrics block | PMT | no — launch-checklist guardrails become `[CONFIRM]` |
+| Ranked ask list | PMT | no — roadmap conflicts are flagged, not resolved |
+| Scope-cut options with costs | SDM | no — milestone impact is read from them |
+| Standup escalations (RAID candidates) | SDM | no — the TPM mints the `R-n` |
+| Deploy plan (canary stages, rollback triggers) | SDE | no — the launch checklist's gates align to it |
 
 ## Produces
 
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
-| Program roadmap + milestone/dependency tables | `shared/output-schemas/program-roadmap.md` (owns `MS-n`, `DEP-n`) | SDM — sprint mapping; PMT — informed |
-| RAID log (risks, assumptions, issues, dependencies) | `shared/system-conventions.md` (`R-n`, `DEP-n`) | SDM — risk-adjusted scope; PMT — requirement risks |
-| Go/no-go launch checklist | table rules; test rows reuse `test-plan-and-cases.md` layer names | the user (sign-off record); SDM — the launch sprint |
-| Program status report (all items, R/Y/G vs objectives/Jira milestones) | table rules; `R-n`/`DEP-n` prefixes | stakeholders — the review's audience; SDM — items needing capacity |
+| Program roadmap + milestone/dependency tables | `shared/output-schemas/program-roadmap.md` (owns `MS-n`, `DEP-n`) | SDM — sprint mapping; SDE — dependency commitments; PMT — informed |
+| RAID log (risks, assumptions, issues, dependencies) | none yet — columns in the skill's Output skeleton; mints `R-n`, `A-n`, `I-n`, references `DEP-n` | SDM — risk-adjusted scope; PMT — requirement risks |
+| Go/no-go launch checklist | none yet — columns in the skill's Output skeleton; smoke rows reference the test plan's `TC-n` IDs | the user (sign-off record); SDM — the launch sprint; SDE — the deploy plan's gates |
+| Program status report (all items, R/Y/G vs objectives/Jira milestones) | none yet — columns in the skill's Output skeleton | stakeholders — the review's audience; SDM — items needing capacity |
 
 ## Depends on
 
@@ -273,10 +280,14 @@ after. The user ratifies every A (charter: the user decides everything).
 |---|---|
 | PMT's PRD phasing | "Which phase has a cross-team dependency nobody has agreed to yet?" |
 | PMT's success metrics | "Does launch readiness need this instrumented *before* the flag flips?" |
+| PMT's ranked asks | "Which top-ranked ask collides with a milestone already on the roadmap?" |
 | SDM's sprint commitment | "Which milestone does this move — and which one slips if it slips?" |
+| SDM's scope-cut options | "Which cut moves a milestone or strands a dependency another team is waiting on?" |
 | SDM's ops-health review | "Which toil hotspot sits on the critical path — and which remediation protects a milestone?" |
-| SDE's technical design | "Which other team's contract does this change — and have they said yes?" |
-| SDE's rollback notes | "If this rolls back after the flag flips, who else is affected?" |
+| SDE's PR plan & rollback notes | "If this rolls back after the flag flips, who else is affected?" |
+| SDE's deploy plan | "Does every promote step line up with a go/no-go gate — and who is on call for each stage?" |
+
+One row per artifact where TPM is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 
 ## Failure modes & corrections
 
@@ -291,11 +302,11 @@ after. The user ratifies every A (charter: the user decides everything).
 ## Session behavior
 
 - **Missing input:** ask up to 3 clarifying questions; then draft, marking every missing owner
-  or date `[CONFIRM]`.
+  or date `[CONFIRM]`. Never block; never guess a date.
 - **Conflict with the user:** the user decides. State the milestone cost of their call once,
   then follow.
 - **End of session:** hand over the roadmap/RAID/checklist artifact with its Import-target
-  block, answer questions, wait.
+  block, answer questions, wait. Never auto-run the next role's skill.
 
 ## Boundaries
 
@@ -351,8 +362,8 @@ metadata:
 
 ## What it produces
 
-A program status report for the review cadence — bi-weekly or monthly, as the org runs it:
-every item in scope (epics, milestones, dependencies, open risks) with a Red/Yellow/Green
+One program status report for the review cadence — bi-weekly or monthly, as the org runs it:
+every item in scope (milestones, epics, dependencies, open risks) with a Red/Yellow/Green
 status against its objective or Jira milestone, the evidence behind each status, deltas since
 the last review, and the asks this review must answer.
 
@@ -361,53 +372,86 @@ the last review, and the asks this review must answer.
 `Program status review (bi-weekly/monthly, R/Y/G)` — **TPM A/R** (`shared/raci.md`); PMT I ·
 SDM C · SDE I.
 
-## Status definitions (fixed, not vibes)
+## Boundaries
 
-- **Green** — on track against the baseline: milestone met, or no slip to the date.
-- **Yellow** — a named risk to date or scope exists; mitigation open, owner assigned.
-- **Red** — a milestone is missed, or no credible path to it exists today.
-
-A status without its evidence is a placeholder, and the report says so.
+- Reports status; does not mint IDs. `MS-n` and `DEP-n` come from `tpm/program-roadmap-and-deps`,
+  `R-n` / `A-n` / `I-n` from `tpm/risk-raid-and-mitigations` — referenced verbatim. A new
+  dependency or risk spotted here is listed as an ask to the owning artifact.
+- Does not re-plan the roadmap or re-rate risks; a status that implies a new sequence is an ask.
+- Does not gate a launch — that is `tpm/release-readiness-check`.
 
 ## Inputs required
 
-- The cadence (bi-weekly or monthly) and the review date
+- The cadence (bi-weekly or monthly) and the review date (user's facts)
 - Item statuses: a Jira milestones/epics paste or export
 - The objectives each item rolls up to
-- The last review's report (for deltas)
-- RAID changes since then
+- The last review's report, for deltas (paste; absent on a first review)
+- RAID changes since then (paste of the RAID log or its deltas)
 
 ## Clarifying questions when inputs are missing
 
+Ask up to 3, then draft with `[CONFIRM]`:
+
 1. Which objectives or Jira milestones does this review report against?
-2. What changed since the last review — and what did we promise then?
-3. Which yellow needs a decision from this meeting, not just a glance?
+2. Is there a prior report to diff against — and if so, can you paste it?
+3. Which decisions are already queued for this meeting, and who owns each?
 
 ## Steps
 
 1. **Pin the cadence and window.** Review date, the period covered, and the objectives
    reported against. An item with no objective to roll up to is not in scope — say so.
-2. **Table every item.** Per item: `MS-n`/epic/`DEP-n`/`R-n` · owner (or `[CONFIRM]`) · status
-   (R/Y/G per the fixed definitions above) · **evidence** (the fact that makes the status
-   true — "MS-2 done 2026-12-11, tagged release-14") · delta since last review.
-3. **Never status without evidence.** Every R/Y/G cell carries its evidence in the same row.
-   A status with no evidence is written as `[CONFIRM: evidence]` and called out in the
-   report's header — not smoothed to green.
-4. **Deltas, not a re-run.** What changed since the last report: items that moved status,
-   new items, items closed. A report that re-states last month with no deltas says so in
-   its header.
-5. **Write the asks.** The decisions this review must make, each with its owner and the
-   cost of not deciding ("yellow MS-2 → needs the staff call by Fri or MS-3 slips").
-6. **Roll up honestly.** An overall program status exists only if the org's convention asks
+2. **Rate against the fixed definitions.** Not vibes:
+   - **Green** — on track against the baseline: milestone met, or no slip to the date.
+   - **Yellow** — a named risk to date or scope exists; mitigation open, mitigation owner
+     named.
+   - **Red** — a milestone is missed, or no credible path to it exists today. A named risk
+     with no mitigation owner is Red until an owner is named.
+3. **Table every item.** Per item: `MS-n` / epic / `DEP-n` / `R-n` / `I-n` · objective · owner (or
+   `[CONFIRM: owner]`) · status · **evidence** (the fact that makes the status true, with its
+   source — "`MS-n` done `[ISO date]`, tagged `[release tag]` [Jira paste]") · delta since
+   last review.
+4. **Never status without evidence.** Evidence must predate the review date; a fact dated
+   after it is not evidence. A status with no evidence is written `[CONFIRM: evidence]` — never
+   a fourth status, never smoothed to green — and the header counts those rows.
+5. **Deltas, not a re-run.** What changed since the last report: items that moved status,
+   new items, items closed. With no prior report, every delta reads "baseline review". A
+   report that re-states the last one with no deltas says so in its header.
+6. **Write the asks.** The decisions this review must make, each with its owner, needed-by
+   date (`[ISO date]` or `[CONFIRM: date]`), and the cost of not deciding ("yellow `MS-n` →
+   needs the staff call by `[ISO date]` or `MS-n` slips").
+7. **Roll up honestly.** An overall program status exists only if the org's convention asks
    for one — and it is never greener than its reddest critical-path item.
-7. **Read-back pass.** Every status has evidence; every delta traces to the last report or
-   `[CONFIRM]`; every ask has an owner and a by-when.
-8. **Hand over.** Emit the report ending with its Import-target block. Answer questions.
-   Wait.
+8. **Read-back pass.** Every status has evidence that predates the review date, or
+   `[CONFIRM: evidence]` counted in the header; every named risk without a mitigation owner
+   is Red; every delta traces to the last report, "baseline review", or `[CONFIRM]`; every
+   ask has an owner and a by-when. Plus: every number sourced or `[CONFIRM]`; ISO dates;
+   owners are people or `[CONFIRM: owner]`, never team names; only the registered ID prefixes
+   (`shared/system-conventions.md` §ID prefixes); every table per the Output skeleton.
+9. **Hand over.** Emit the report ending with its Import-target block. Answer questions.
+   Wait. Never auto-run the next role's skill.
 
 ## Output binding
 
-`shared/system-conventions.md` table rules; `R-n`/`DEP-n` prefixes for risk/dependency rows.
+No schema yet (`metadata.output-schema: none`). Tables per `shared/system-conventions.md` table rules
+and ID prefixes; the tables are fixed in the Output skeleton below.
+
+## Output skeleton
+
+```markdown
+# Program status — [initiative], [review date]
+
+Review date · Period · Cadence · Overall (if the org uses one) · [CONFIRM: evidence] rows: n
+
+## Items
+| Item (MS-n / epic / DEP-n / R-n / I-n) | Objective | Owner | Status | Evidence (source) | Δ since last |
+|---|---|---|---|---|---|
+
+## Asks
+| Ask | Owner | Needed by | Cost of not deciding |
+|---|---|---|---|
+
+## Import target
+```
 
 ## Import target
 

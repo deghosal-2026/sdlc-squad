@@ -32,7 +32,8 @@ artifacts, run separately.
 ## Markdown standards
 
 - One artifact per skill run. The artifact ends with an `## Import target` block.
-- Tables: header row + alignment row, no HTML, no emoji.
+- Tables: header row + alignment row.
+- No HTML anywhere, no emoji, no collapsible sections — Confluence and Jira paste must be clean.
 - IDs: only the prefixes in **ID prefixes** below, always hyphenated (`R-1`, never `R1`).
   Each kind is **minted** (numbered) in one artifact type; every other artifact **references**
   the upstream ID verbatim, never re-numbers it.
@@ -64,6 +65,7 @@ artifacts, run separately.
 | `ASK-n` | raw ask | `pmt/prioritize-asks` | — |
 | `TH-n` · `QT-n` | theme · verbatim quote | `pmt/customer-discovery-and-synthesis` | PRD problem & context |
 | `SQ-n` | survey question | `pmt/survey-design` | the survey read-back |
+| `P-n` | a pseudonymised person (customer, interviewee, reporter) | the artifact that quotes them (numbered within it) | — |
 
 - An artifact that needs an upstream ID it was not given writes `[CONFIRM: DEP-n from the
   program roadmap]` (or the matching kind), never a locally invented number.
@@ -220,6 +222,8 @@ feasibility questions; it does not answer them.
 | Metric baselines for the outcome | user | no — Rollout & metrics rows become `[CONFIRM]` |
 | Pasted interview notes / call transcripts / support threads | user (or the customer) | yes for a synthesis run — no synthesis without notes |
 | The raw pile of asks (tickets, sales requests, exec asks) | user | yes for a prioritization run |
+| RAID log | TPM | no — requirement risks and assumptions the PRD should state |
+| Scope-cut options with costs | SDM | no — the PMT decides the value trade-off |
 
 ## Produces
 
@@ -227,11 +231,11 @@ feasibility questions; it does not answer them.
 |---|---|---|
 | PRD (problem, goals & non-goals, journeys, requirements, edge cases) | `shared/output-schemas/confluence-prd-or-rfc.md` | TPM — milestones; SDE — feasibility; SDM — informed |
 | Epic + vertically sliced stories | `shared/output-schemas/jira-epic-and-stories.md` | SDM — candidate backlog |
-| Success metrics block (north star, guardrails, instrumentation) | PRD §Rollout & metrics | TPM — launch readiness; PMT — post-launch review |
-| Customer-discovery interview guide | `shared/system-conventions.md` table rules | the user — run the interviews |
-| Feedback synthesis (themes, verbatim quotes, needs) | same | PMT — the PRD; TPM — roadmap context |
-| Survey instrument + results read-back | same | the user — field it; PMT — the PRD |
-| Ranked ask list (scored, with the not-ranked tail) | same | SDM — candidate backlog; TPM — roadmap conflicts |
+| Success metrics block (north star, guardrails, instrumentation) | PRD §Rollout & metrics | TPM — launch checklist guardrails; the PRD's Rollout section |
+| Customer-discovery interview guide | none yet — columns in the skill's Output skeleton | the user — run the interviews |
+| Feedback synthesis (themes, verbatim quotes, needs) | none yet — columns in the skill's Output skeleton | PMT — the PRD |
+| Survey instrument + results read-back | none yet — columns in the skill's Output skeleton | the user — field it; PMT — the PRD |
+| Ranked ask list (scored, with the not-ranked tail) | none yet — columns in the skill's Output skeleton | SDM — candidate backlog; TPM — roadmap conflicts |
 
 ## Depends on
 
@@ -280,9 +284,12 @@ after. The user ratifies every A (charter: the user decides everything).
 | Their artifact | PMT checks |
 |---|---|
 | TPM's program roadmap | "Does the phasing match the PRD's risk order — is the scariest assumption in the earliest milestone?" |
+| TPM's RAID log | "Which risk is really a requirement question — and which assumption should the PRD state outright?" |
 | TPM's launch checklist | "Which metric does this launch move, and is it the one the PRD promised?" |
 | SDM's scope-cut options | "Which cut costs the least user value — and does the surviving slice still deliver the outcome?" |
 | SDE's technical design | "Does this satisfy REQ-n as written — and if it satisfies it a different way, is that a requirement change?" |
+
+One row per artifact where PMT is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 
 ## Failure modes & corrections
 
@@ -353,62 +360,115 @@ metadata:
   output-schema: none
 ---
 
-# customer-discovery-and-synthesis — interview guide + feedback synthesis
+# customer-discovery-and-synthesis — interview guide or feedback synthesis
 
 ## What it produces
 
-Two artifacts, run separately or in sequence: (1) a **customer-discovery interview guide** —
-objectives, screening criteria, the conversation flow, and open questions (never leading
-ones); (2) a **feedback synthesis** — themes, verbatim quotes, needs, and the signals vs.
-anecdotes split, from notes the user pastes back.
+One artifact per run, in one of two runs. Ask which run before drafting.
+
+- **Guide run** — a customer-discovery interview guide: the decision it informs, screening
+  criteria, the conversation flow, and open past-behavior questions (never leading or
+  hypothetical ones).
+- **Synthesis run** — a feedback synthesis of notes the user pastes: `TH-n` themes with
+  source counts, `QT-n` verbatim quotes, the underlying need per theme, and each theme
+  labeled signal or anecdote.
 
 ## RACI row
 
 `Customer discovery & synthesis` — **PMT A/R** (`shared/raci.md`); TPM I · SDM I · SDE C.
 
+## Boundaries
+
+- Produces evidence, not requirements: themes and quotes feed `pmt/draft-prd` §Problem &
+  context. It writes no `REQ-n`, goals or solutions.
+- Does not rank what it finds — that is `pmt/prioritize-asks`.
+- Does not design a survey or read one back — that is `pmt/survey-design`.
+
 ## Inputs required
 
-- The decision this research informs (feature, problem, segment)
-- Who is reachable: customers, prospects, churned users, support threads
-- Pasted interview notes / call transcripts / support threads, for the synthesis run
+- Which run: guide or synthesis (user's choice)
+- The decision this research informs: feature, problem or segment (user's own facts)
+- Who is reachable: customers, prospects, churned users, support threads (user's own facts)
+- The window that counts as recent for signal (user-stated, or `[CONFIRM: window]`)
+- Synthesis run only: pasted interview notes, call transcripts or support threads, each with
+  its source type and date (paste-shaped, redacted)
 
 ## Clarifying questions when inputs are missing
 
-1. What decision changes depending on what we hear?
-2. Who do we most need to hear from — and who did support already hear from?
-3. What did they actually say? (Paste the notes; I quote, never paraphrase from memory.)
+Ask up to 3, then draft with `[CONFIRM]`:
 
-## Steps — guide run
+1. Which run is this — an interview guide, or a synthesis of notes you already have?
+2. What decision changes depending on what we hear, and who can we reach?
+3. (Synthesis) Can you paste the notes, transcripts or threads, with a date per source and the
+   window you count as recent? I quote; I never paraphrase from memory.
 
-1. **Pin the decision.** One line: what this research changes. No decision named → ask
-   before drafting anything.
+## Steps
+
+0. **Redact first.** Remind the user to remove names, emails, account IDs and hostnames before
+   pasting (`docs/EXPORTS.md` §Redaction). Interviewees are P-1 … P-n in both runs.
+
+### Guide run
+
+1. **Pin the decision.** One line: what this research changes. No decision named → ask before
+   drafting anything.
 2. **Screening criteria.** Who is in, who is deliberately out (a happy user is not a churned
    user), and how to find them.
-3. **The flow.** Open → their life → the problem → the past → close. Mom Test rules
-   throughout: their life not your idea, specifics in the past not hypotheticals, listen
-   more than talk.
+3. **The flow.** Open → their life → the problem → the past → close. Mom Test rules throughout
+   (Fitzpatrick, The Mom Test): their life, not your idea; specifics in the past, not
+   hypotheticals; listen more than talk.
 4. **Open questions only.** "Tell me about the last time…" / "How do you handle it today?" /
    "What did that cost you?" Never "Would you use X?" — hypotheticals flatter, history is
    evidence. Compliments and pitches get deflected with "what did you try then?"
-5. **Read-back pass.** No leading or double-barreled questions; the guide is runnable by
-   someone who was not in the room when it was written.
+5. **Read-back pass.** No leading, hypothetical or double-barreled questions; the guide is
+   runnable by someone who was not in the room when it was written; plus: every number
+   sourced or `[CONFIRM]`; ISO dates; owners named or `[CONFIRM: owner]`; only the registered
+   ID prefixes (`shared/system-conventions.md` §ID prefixes); every table per the Output
+   skeleton.
+6. **Hand over.** Emit the guide ending with its Import-target block. Answer questions. Wait.
+   Never auto-run the synthesis run or the next role's skill.
 
-## Steps — synthesis run
+### Synthesis run
 
-1. **Paste in, quote out.** Every claim about a customer carries a verbatim quote from the
-   paste. No paraphrase-as-evidence.
-2. **Cluster into themes.** With the count behind each theme (N of M interviews mentioned
-   it — counts from the paste only).
+1. **Paste in, quote out.** Every claim about a customer carries a `QT-n` verbatim quote from
+   the paste, with its source (P-n, date). No paraphrase-as-evidence.
+2. **Cluster into themes.** Each `TH-n` carries its count as "N of M sources (by type:
+   interview / ticket / thread)" — counts from the paste only.
 3. **Needs, not solutions.** Each theme names the underlying need; a customer's proposed
    solution is recorded as their words, not adopted as the requirement.
-4. **Signal vs. anecdote.** Repeated, specific, recent = signal; single, vague, or
-   hypothetical = anecdote, labeled as such.
-5. **Hand to the PRD.** Themes become Problem & context evidence; quotes become the
-   verbatim evidence rows.
+4. **Signal vs. anecdote.** Signal = ≥ [CONFIRM: minimum independent sources] (the user's definition), each describing a concrete past
+   episode, within the window the user stated (`[CONFIRM: window]` if not stated). Anything
+   else — single source, vague, hypothetical, or outside the window — is anecdote, labeled.
+5. **Hand to the PRD.** Themes become §Problem & context evidence in `pmt/draft-prd`; quotes
+   are cited inline there by `QT-n`, never re-numbered.
+6. **Read-back pass.** Every quote verbatim from the paste; every count traceable; every theme
+   labeled signal or anecdote against the stated definition; plus: every number sourced or
+   `[CONFIRM]`; ISO dates; owners named or `[CONFIRM: owner]`; only the registered ID
+   prefixes; every table per the Output skeleton.
+7. **Hand over.** Emit the synthesis ending with its Import-target block. Answer questions.
+   Wait. Never auto-run the next role's skill.
 
 ## Output binding
 
-`shared/system-conventions.md` table rules; quotes verbatim or `[CONFIRM: source]`.
+No output schema yet (`metadata.output-schema: none`). The tables below are the binding, under
+the `shared/system-conventions.md` Markdown standards; quotes verbatim or `[CONFIRM: source]`.
+
+## Output skeleton
+
+Guide run — screening, then the flow:
+
+| Criterion | In / Out | How to find |
+|---|---|---|
+
+| Section | Question | Probe / follow-up | Why we ask |
+|---|---|---|---|
+
+Synthesis run — themes, then quotes:
+
+| ID | Theme | Underlying need | N of M (by type) | Signal / anecdote | Quote IDs |
+|---|---|---|---|---|---|
+
+| ID | Source (P-n, date) | Verbatim | Theme |
+|---|---|---|---|
 
 ## Import target
 

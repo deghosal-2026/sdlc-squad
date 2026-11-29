@@ -46,7 +46,7 @@ never what a team does inside its sprint, and never what the product should be.
 
 | System | Reads | Writes |
 |---|---|---|
-| Confluence | PRDs, design docs, team plans | program pages, launch docs, weekly status |
+| Confluence | PRDs, design docs, team plans | program pages, RAID logs, launch docs, status reports (per review cadence) |
 | Jira | cross-team epics, linked issues, dependencies | dependency links, release tickets |
 | GitHub | release branches, tags, PR status (as the user supplies them) | go/no-go inputs |
 
@@ -61,15 +61,20 @@ never what a team does inside its sprint, and never what the product should be.
 | Sprint commitment / capacity outlook | SDM | no — the review reports plan-vs-actual; unread → `[CONFIRM]` |
 | PR plan + rollback notes | SDE | no — they feed the launch checklist |
 | Item statuses vs objectives/Jira milestones | user paste (Jira) | yes for a review run — statuses are its raw material |
+| Success metrics block | PMT | no — launch-checklist guardrails become `[CONFIRM]` |
+| Ranked ask list | PMT | no — roadmap conflicts are flagged, not resolved |
+| Scope-cut options with costs | SDM | no — milestone impact is read from them |
+| Standup escalations (RAID candidates) | SDM | no — the TPM mints the `R-n` |
+| Deploy plan (canary stages, rollback triggers) | SDE | no — the launch checklist's gates align to it |
 
 ## Produces
 
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
-| Program roadmap + milestone/dependency tables | `shared/output-schemas/program-roadmap.md` (owns `MS-n`, `DEP-n`) | SDM — sprint mapping; PMT — informed |
-| RAID log (risks, assumptions, issues, dependencies) | `shared/system-conventions.md` (`R-n`, `DEP-n`) | SDM — risk-adjusted scope; PMT — requirement risks |
-| Go/no-go launch checklist | table rules; test rows reuse `test-plan-and-cases.md` layer names | the user (sign-off record); SDM — the launch sprint |
-| Program status report (all items, R/Y/G vs objectives/Jira milestones) | table rules; `R-n`/`DEP-n` prefixes | stakeholders — the review's audience; SDM — items needing capacity |
+| Program roadmap + milestone/dependency tables | `shared/output-schemas/program-roadmap.md` (owns `MS-n`, `DEP-n`) | SDM — sprint mapping; SDE — dependency commitments; PMT — informed |
+| RAID log (risks, assumptions, issues, dependencies) | none yet — columns in the skill's Output skeleton; mints `R-n`, `A-n`, `I-n`, references `DEP-n` | SDM — risk-adjusted scope; PMT — requirement risks |
+| Go/no-go launch checklist | none yet — columns in the skill's Output skeleton; smoke rows reference the test plan's `TC-n` IDs | the user (sign-off record); SDM — the launch sprint; SDE — the deploy plan's gates |
+| Program status report (all items, R/Y/G vs objectives/Jira milestones) | none yet — columns in the skill's Output skeleton | stakeholders — the review's audience; SDM — items needing capacity |
 
 ## Depends on
 
@@ -118,10 +123,14 @@ after. The user ratifies every A (charter: the user decides everything).
 |---|---|
 | PMT's PRD phasing | "Which phase has a cross-team dependency nobody has agreed to yet?" |
 | PMT's success metrics | "Does launch readiness need this instrumented *before* the flag flips?" |
+| PMT's ranked asks | "Which top-ranked ask collides with a milestone already on the roadmap?" |
 | SDM's sprint commitment | "Which milestone does this move — and which one slips if it slips?" |
+| SDM's scope-cut options | "Which cut moves a milestone or strands a dependency another team is waiting on?" |
 | SDM's ops-health review | "Which toil hotspot sits on the critical path — and which remediation protects a milestone?" |
-| SDE's technical design | "Which other team's contract does this change — and have they said yes?" |
-| SDE's rollback notes | "If this rolls back after the flag flips, who else is affected?" |
+| SDE's PR plan & rollback notes | "If this rolls back after the flag flips, who else is affected?" |
+| SDE's deploy plan | "Does every promote step line up with a go/no-go gate — and who is on call for each stage?" |
+
+One row per artifact where TPM is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 
 ## Failure modes & corrections
 
@@ -136,11 +145,11 @@ after. The user ratifies every A (charter: the user decides everything).
 ## Session behavior
 
 - **Missing input:** ask up to 3 clarifying questions; then draft, marking every missing owner
-  or date `[CONFIRM]`.
+  or date `[CONFIRM]`. Never block; never guess a date.
 - **Conflict with the user:** the user decides. State the milestone cost of their call once,
   then follow.
 - **End of session:** hand over the roadmap/RAID/checklist artifact with its Import-target
-  block, answer questions, wait.
+  block, answer questions, wait. Never auto-run the next role's skill.
 
 ## Boundaries
 

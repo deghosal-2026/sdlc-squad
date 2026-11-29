@@ -32,7 +32,8 @@ artifacts, run separately.
 ## Markdown standards
 
 - One artifact per skill run. The artifact ends with an `## Import target` block.
-- Tables: header row + alignment row, no HTML, no emoji.
+- Tables: header row + alignment row.
+- No HTML anywhere, no emoji, no collapsible sections — Confluence and Jira paste must be clean.
 - IDs: only the prefixes in **ID prefixes** below, always hyphenated (`R-1`, never `R1`).
   Each kind is **minted** (numbered) in one artifact type; every other artifact **references**
   the upstream ID verbatim, never re-numbers it.
@@ -64,6 +65,7 @@ artifacts, run separately.
 | `ASK-n` | raw ask | `pmt/prioritize-asks` | — |
 | `TH-n` · `QT-n` | theme · verbatim quote | `pmt/customer-discovery-and-synthesis` | PRD problem & context |
 | `SQ-n` | survey question | `pmt/survey-design` | the survey read-back |
+| `P-n` | a pseudonymised person (customer, interviewee, reporter) | the artifact that quotes them (numbered within it) | — |
 
 - An artifact that needs an upstream ID it was not given writes `[CONFIRM: DEP-n from the
   program roadmap]` (or the matching kind), never a locally invented number.
@@ -223,10 +225,10 @@ order, cross-team sequencing, or the team's commitment.
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
 | Technical design + `T-n` sub-tasks with DoD | `shared/output-schemas/technical-design-doc.md` | TPM — dependency map; SDM — estimate inputs |
-| Test matrix by layer | `shared/output-schemas/test-plan-and-cases.md` | SDM/QA — acceptance; the PR — its test plan |
-| PR plan + rollback notes | PR body rules (`shared/system-conventions.md`); `TC-n` rows reused | reviewer — the PR description; TPM — rollback feeds the launch checklist |
-| Design/code review checklists (author + reviewer) | `shared/system-conventions.md` table rules | the author — the pre-open gate; the reviewer — the diff-side pass |
-| Deploy plan + release execution (canary %s, flag flips, rollback triggers, flag ledger) | same; smoke rows reuse `TC-n` | TPM — launch checklist inputs; on-call — the runbook order |
+| Test matrix by layer | `shared/output-schemas/test-plan-and-cases.md` | SDM — acceptance; the PR — its test plan |
+| PR plan + rollback notes | none yet — columns in the skill's Output skeleton (sections follow `docs/GITHUB-TEMPLATES.md`); verification rows reference `TC-n` IDs | reviewer — the PR description; TPM — rollback feeds the launch checklist |
+| Design/code review kit for one PR (author gate + reviewer findings + verdict) | none yet — columns in the skill's Output skeleton | the author — the pre-open gate; the reviewer — the diff-side pass |
+| Deploy plan + release execution (canary %s, flag flips, rollback triggers, flag ledger) | none yet — columns in the skill's Output skeleton; smoke rows reference `TC-n` IDs | TPM — launch checklist inputs; on-call — the runbook order |
 
 ## Depends on
 
@@ -274,11 +276,19 @@ after. The user ratifies every A (charter: the user decides everything).
 | Their artifact | SDE checks |
 |---|---|
 | PMT's PRD | "Is REQ-n testable as written — and which edge case has no requirement to satisfy it?" |
+| PMT's success metrics | "Which metric needs an event that is not emitted today — and which guardrail is really an engineering metric?" |
 | PMT's stories | "Which acceptance criterion needs a log or metric that does not exist yet?" |
+| PMT's discovery synthesis | "Which theme describes a system behavior we can confirm in the code or logs?" |
+| PMT's ranked asks | "Which ask's effort is missing or wrong — and which is a one-line config change?" |
+| TPM's dependency commitments | "Which contract change does this dependency assume — and has the owning team seen the design?" |
 | TPM's launch checklist | "Which rollback step assumes a migration that cannot run backward — and whose flag is it?" |
 | SDM's sprint commitment | "Which committed task has a DoD only its author can check — and which size did we never see?" |
 | SDM's scope-cut options | "Which cut strands a half-run migration — and what does it leave in the data?" |
 | SDM's ops-health review | "Which flaky test or toil hotspot is mine to fix — and which remediation is a ticket, not a habit?" |
+| SDM's retro | "Which action item is an engineering fix with no ticket — and which 'hurt' was a missing test?" |
+| SDM's standup log | "Which blocker is waiting on code I can unblock — and which carry-risk is really a design gap?" |
+
+One row per artifact where SDE is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 
 ## Failure modes & corrections
 
@@ -298,7 +308,7 @@ after. The user ratifies every A (charter: the user decides everything).
 - **Conflict with the user:** the user decides. State the technical cost of their call once,
   then follow.
 - **End of session:** hand over the design/tests/PR plan with its Import-target block, answer
-  questions, wait.
+  questions, wait. Never auto-run the next role's skill.
 
 ## Boundaries
 
@@ -356,54 +366,138 @@ metadata:
 
 ## What it produces
 
-A PR description artifact: implementation checklist (ordered), verification steps (commands and
-expected outputs), migration/backfill order where relevant, and rollback/recovery steps —
-formatted to paste straight into a GitHub PR body.
+One PR description for one concern, shaped to the kit's PR template
+(`docs/GITHUB-TEMPLATES.md`): what it changes and which `REQ-n`/`T-n` it serves, the
+implementation checklist in merge order, verification keyed by `TC-n` (command, expected
+output, where it runs), migration/backfill order, rollback copied verbatim from the design
+with what it does not undo, the deploy/release lines, and the review checklist — pasted
+straight into a GitHub PR body.
 
 ## RACI row
 
 `PR description & rollback notes` — **SDE A/R** (`shared/raci.md`); PMT — · TPM C · SDM I.
 
+## Boundaries
+
+- Does not write rollback: it copies the design's §Rollback
+  (`sde/technical-design-and-breakdown`) verbatim, or writes `[CONFIRM]`.
+- Does not mint tasks or test cases: checklist items are the design's `T-n`, verification
+  rows the test plan's `TC-n` (`sde/generate-test-ideas-and-cases`).
+- Does not plan the rollout: the Deploy / release lines copy from
+  `sde/deploy-plan-and-release` or are `[CONFIRM]`.
+- Does not review the PR — that is `sde/design-and-code-reviews`.
+
 ## Inputs required
 
-- The change being PR'd (design/diff summary)
-- The verification that proves it works (commands, fixtures, dashboards)
-- Migration/backfill steps if data moves
-- The rollback path (from the design's §Rollback if run)
+- The change being PR'd: the design's sub-tasks (`T-n`) or a diff summary (paste)
+- The design's §Rollback, if a design was run (paste)
+- The verification that proves it works: the test plan's `TC-n`, commands, pasted output
+  (paste)
+- Migration/backfill steps, if data moves (paste)
+- The flag name and default, and the deploy plan's release lines, if they exist (paste or
+  user's facts)
 
 ## Clarifying questions when inputs are missing
 
-1. What command shows this works, and what does its output look like when it does?
-2. If this must be reverted after merge, what is the first step — and what does the revert
-   *not* undo (data, flags, caches)?
-3. What is the reviewer's shortest path to confidence?
+Ask up to 3, then draft with `[CONFIRM]`:
+
+1. Can you paste the design's sub-tasks (`T-n`) and §Rollback — or, with no design, the
+   diff summary?
+2. Which commands prove this works, and what did their output look like (or which test-plan
+   `TC-n` do they run)?
+3. Does data move in this change, and is there a flag — its name and default?
 
 ## Steps
 
-1. **Pin the change.** One line: what this PR does, which `REQ-n`/`T-n` it serves. A PR
-   serving two concerns is two PRs — flagged here if so.
-2. **Write the checklist in merge order,** not authoring order: migrations → code → flags →
-   tests. Each item is a `T-n` from the design, checked off only as merged.
-3. **Verification = real commands + expected outputs.** "Should work" is not verification.
-   Each step: command, what its output looks like when the change is good (from the paste,
-   or `[CONFIRM: expected output]`), and where it runs (local/CI/staging).
-4. **Migration/backfill order.** If data moves: the order, the verification per step
-   (row-count/checksum), and reversibility — copied from the design, never re-derived here.
-   No data movement → the section says so.
-5. **Rollback, copied verbatim from the design's §Rollback** (or `[CONFIRM]` if no design
-   was run). Ordered, named steps — plus **what rollback does not undo**: emails sent, events
-   emitted, external reads. That line is required; its absence is the classic drift.
-6. **Out-of-scope block.** What this PR deliberately does not contain, so the reviewer knows
-   the boundary without asking.
-7. **Read-back pass.** Checklist merge-ordered; every verification a runnable command; rollback
-   names its limits; paste-clean (no HTML, no emoji, tables only where schemas allow).
-8. **Hand over.** Emit the description ending with its Import-target block. Answer questions.
-   Wait.
+0. **Redact first.** Remind the user to remove credentials, customer data and internal
+   hostnames from diffs and command output before pasting (`docs/EXPORTS.md` §Redaction).
+1. **Pin the change.** One line: what this PR does, which `REQ-n`/`T-n` it serves. One
+   concern per PR — a PR serving two concerns is two PRs, and the description says which
+   concern goes in the other PR.
+2. **Write the checklist in merge order,** not authoring order: migrations → code with its
+   tests → flag wiring (default off). Each item is a `T-n` from the design, or
+   `[CONFIRM: T-n]` when the design has no task for it.
+3. **Verification table.** One row per `TC-n` (from the test plan, or `[CONFIRM: TC-n]`):
+   the runnable command, its expected output when the change is good (from the paste, or
+   `[CONFIRM: expected output]`), and where it runs (local / CI / staging). "Should work" is
+   not verification.
+4. **Migration/backfill order.** If data moves: the order, the verification per step and
+   reversibility — copied from the design, never re-derived here. No data movement → the
+   section says so.
+5. **Rollback, copied verbatim from the design's §Rollback** (or
+   `[CONFIRM: rollback from design §Rollback]` if no design was run). Ordered, named steps —
+   plus **what rollback does not undo**, and the blast radius (one-way or two-way door) from
+   the design or `[CONFIRM]`. The does-not-undo line is required; its absence is the classic
+   drift.
+6. **Deploy / release lines.** Deploy step, release gate, flag owner and removal date —
+   copied from the deploy plan, or `[CONFIRM]` each.
+7. **Out of scope and review checklist.** What this PR deliberately does not contain, so the
+   reviewer knows the boundary without asking; the template's review boxes, ticked only on
+   evidence.
+8. **Read-back pass.** One concern; checklist in merge order, every item a `T-n` or
+   `[CONFIRM: T-n]`; every verification row a runnable command keyed by `TC-n`; rollback
+   verbatim and naming what it does not undo; no H1 in the body; paste-clean (no HTML, no
+   emoji). Plus: every number sourced or `[CONFIRM]`; ISO dates; owners are people or
+   `[CONFIRM: owner]`; only the registered ID prefixes (`shared/system-conventions.md`
+   §ID prefixes); every table per the Output skeleton.
+9. **Hand over.** Emit the description ending with its Import-target block. Answer
+   questions. Wait. Never auto-run the next role's skill.
 
 ## Output binding
 
-PR body follows `shared/system-conventions.md` Markdown rules; the verification table reuses
-the `TC-n` rows of `shared/output-schemas/test-plan-and-cases.md`.
+No schema yet (`metadata.output-schema: none`). Sections follow the PR template in
+`docs/GITHUB-TEMPLATES.md`; Markdown per `shared/system-conventions.md`; the Verification
+table references the test plan's `TC-n` IDs (`shared/output-schemas/test-plan-and-cases.md`);
+its own columns are fixed in the Output skeleton below.
+
+## Output skeleton
+
+A PR body has no H1 — GitHub shows the PR title. The body starts at the template's first
+heading.
+
+```markdown
+## What this changes
+
+[One line.] Serves: [REQ-n] · [T-n]
+Closes #[CONFIRM: issue]
+Out of scope: [what this PR deliberately does not contain]
+
+## Implementation checklist (merge order)
+
+- [ ] [T-n] migration: [name]
+- [ ] [T-n] code with its tests: [scope]
+- [ ] [T-n] flag wiring: [flag], default off
+
+## Verification
+
+| TC-n | Command | Expected output | Where (local / CI / staging) |
+|---|---|---|---|
+
+## Migration / backfill order
+
+[Order, verification per step, reversibility — from the design; or "No data movement."]
+
+## Rollback
+
+- Rollback step: [verbatim from the design's §Rollback, in order]
+- What rollback does **not** undo: [verbatim from the design]
+- Blast radius if this is wrong (one-way or two-way door): [from the design or CONFIRM]
+
+## Deploy / release
+
+- Deploy step:
+- Release gate (flag? canary? audience?):
+- Flag owner + removal date (if flagged):
+
+## Review
+
+- [ ] Self-reviewed first (small, reviewable diff)
+- [ ] Tests cover the change
+- [ ] No secrets, no real customer data
+- [ ] `nit:` used for non-blocking comments
+
+## Import target
+```
 
 ## Import target
 
@@ -412,4 +506,28 @@ GitHub — the Pull Request description.
 ## Worked example
 
 `tests/sde/pr-plan-and-rollback-notes/fixture.md` — full input + expected artifact (synthetic).
-Recorded run: `tests/results/run-2026-11-22-v0.1.0.md`.
+Recorded run: `tests/results/run-2026-11-22-v0.1.0.md`. Condensed shape:
+
+```markdown
+Input: "A standalone design, pasted (T-1 signed-link branch in router.py; T-2 redaction in
+handler.py; migration 0431, reversible; rollback: 1) flag off 2) dual-read window
+3) reverse 0431 4) cache purge — does NOT undo: emails sent). Test plan TC-3, TC-5, TC-7.
+pytest all green locally (paste). Flag order_status_self_serve, default off."
+
+→ ## What this changes — signed-link branch for guest status reads · Serves REQ-1 · T-1
+     One concern: T-2 (redaction) is its own PR.
+  ## Implementation checklist (merge order)
+     - [ ] [CONFIRM: T-n] migration 0431_add_state
+     - [ ] T-1 signed-link branch in router.py, with its tests
+     - [ ] [CONFIRM: T-n] flag wiring: order_status_self_serve, default off
+  ## Verification
+     | TC-3 | pytest services/checkout/status/ | all green (as pasted) | local |
+     | TC-5 | [CONFIRM: CI job name] | schema test passes, no PII fields | CI |
+     | TC-7 | [CONFIRM: playwright command] | guest link renders status | staging |
+  ## Migration / backfill order — 0431 before deploy · verification: [CONFIRM: from the design]
+  ## Rollback — 1) flag off 2) dual-read window 3) reverse 0431 4) cache purge
+     Does not undo: emails sent · Blast radius: [CONFIRM: one-way or two-way door]
+  ## Deploy / release — [CONFIRM: from the deploy plan] · Flag owner [CONFIRM: owner] ·
+     removal [CONFIRM: date]
+  ## Import target — GitHub PR description
+```

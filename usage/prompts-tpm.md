@@ -20,7 +20,8 @@ path end to end; flag zero-slack links.
 [PASTE: the PRD / team commitments you already have]
 ```
 
-**Import target:** Confluence — the program page. Jira — dependency links on the epic.
+**Import target:** Confluence — the program page.
+Also: each Dependencies row becomes a Jira issue link on the epics, by hand.
 
 ## 2. risk-raid-and-mitigations — RAID log
 
@@ -35,7 +36,7 @@ risk needs an early-warning signal, a mitigation, AND a fallback.
 [PASTE: prior RAID entries / open issues]
 ```
 
-**Import target:** Confluence — the weekly program status page.
+**Import target:** Confluence — the program RAID page.
 
 ## 3. release-readiness-check — go/no-go checklist
 
@@ -51,7 +52,8 @@ PMT, SDM, legal. Name the last safe abort moment.
 [PASTE: launch checklist inputs / design rollback section]
 ```
 
-**Import target:** Confluence — the launch doc. Jira — the release ticket.
+**Import target:** Confluence — the launch doc.
+Also: the decision line and open blockers are copied to the Jira release ticket.
 
 ## 4. program-status-review — R/Y/G status of all items (bi-weekly/monthly)
 
@@ -67,4 +69,4 @@ No status without its evidence; every ask needs an owner and a by-when.
 [PASTE: Jira milestones/epics export + last review's report + RAID changes]
 ```
 
-**Import target:** Confluence — the program status page; the review runs from it.
+**Import target:** Confluence — the program status page; the review itself runs from it.

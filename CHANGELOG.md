@@ -82,6 +82,40 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
   skeleton section listing every table header; one primary import target; "table rules"
   alone no longer counts as a binding. The unused `> **Status:**` banner is dropped. The 20
   skills adopt these sections in step F10.
+- **All 20 skills rebuilt on the new template (F7, F10, F11).** Every skill now has, in order:
+  What it produces · RACI row (checked cell by cell) · **Boundaries** · Inputs · Clarifying
+  questions that ask for inputs, never the skill's own conclusions · Steps ending in a
+  **Read-back pass** and **Hand over** · Output binding · **Output skeleton** (every table
+  header; copied verbatim from the schema where one is bound) · Import target · Worked
+  example. Numbers in step text and invented facts in the condensed examples (targets,
+  ramps, bake times, thresholds, Jira keys, payload fields, status codes) are replaced with
+  `[CONFIRM: …]`. Step 0 redaction where inputs carry customer data; teammates who own work
+  keep their real names.
+  - Split into explicit runs: `customer-discovery-and-synthesis` (guide **or** synthesis),
+    `survey-design` (instrument **or** read-back), `design-and-code-reviews` (one PR, with an
+    optional design-doc review run).
+  - Per-skill fixes from the full review, among them: a no-effort pre-score path for RICE;
+    a GO / NO-GO / GO-WITH-CONDITIONS decision line and verification section in the launch
+    checklist; "a named risk with no mitigation owner is red" in status reviews; a numeric
+    RAID sort with the RAID minting `R-n`/`A-n`/`I-n`; flag-first rollback on migrated
+    deploys (never auto-reverse); merge order "migrations → code with its tests → flag
+    wiring" in PR plans; on-call charged per week and both sums re-added in sprint plans;
+    standups hand escalations to TPM instead of minting `R-n`; `sprint-retro` RACI corrected
+    to PMT **I**.
+- **Role files and RACI (F12).** Every Produces row has a matching Consumes row in the role
+  that receives it; schema-less outputs say "none yet — columns in the skill's Output
+  skeleton"; each role's "Reviews in others' artifacts" has exactly one row per cell where it
+  is **C** in `shared/raci.md`; the RACI legend's two definitions of **A** are reconciled;
+  `roles/sdm.md` uses net focus days and no invented 90% threshold.
+- **Charter, conventions, agent files (F13).** `WHAT-THIS-IS.md` gains contract point 7 (the
+  user decides everything — previously cited by the RACI and every role but absent); point 4
+  now forbids network resources only (it literally forbade opening the kit's own files); the
+  skills bullet admits schema-less skills. `CONVENTIONS.md` stops duplicating the output rules
+  (`shared/system-conventions.md` is their single home, now with "no HTML anywhere, no emoji,
+  no collapsible sections" and the `P-n` prefix) and its layout lists the real tree.
+  `AGENTS.md` and `.github/copilot-instructions.md` match.
+- **Prompt books** carry each skill's own import target; the PMT discovery and survey
+  prompts ask for one run each.
 - `scripts/build-bundles.sh` now delegates to `scripts/build_bundles.py`, which reads the
   same load order as the CLI, and refuses to clean an output directory holding anything it
   did not generate (it used to `rm -rf` any directory passed in).
@@ -102,7 +136,8 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
   frontmatter tests use the new shape and add top-level-key, missing-schema and
   leading-comment cases. New `tests/docs/test_frontmatter_yaml.py`: every skill's
   frontmatter loads as real YAML and matches the kit's parser (CI installs PyYAML for it).
-  `make test` runs 27 tests (was 11).
+  New `tests/docs/test_raci_mirror.py`: role columns, review rows per C cell, and every
+  skill's RACI cells (row by row) against `shared/raci.md`. `make test` runs 30 tests (was 11).
 
 ## [0.1.2] — 2026-11-25
 

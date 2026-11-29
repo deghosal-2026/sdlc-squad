@@ -33,15 +33,16 @@ updates the matching role file(s) in the same commit, and vice versa — never l
 ## Legend
 
 - **R** — does the work (the skill that produces the artifact)
-- **A** — owns the outcome (ratifies before it ships)
-- **C** — consulted before it is finalized (see each role's "Reviews in others' artifacts")
+- **A** — owns producing the artifact and recommends; the user ratifies (see the standing rule)
+- **C** — consulted before it is finalized; each role's "Reviews in others' artifacts" has one
+  row per C cell
 - **I** — informed after
 - **—** — no stake
 
 ## The standing rule
 
 Every **A** in this matrix means *the persona owns producing the artifact* — the human user
-ratifies every decision before anything ships (charter: the user decides everything). An A is
+ratifies every decision before anything ships (charter, `WHAT-THIS-IS.md`: the user decides everything). An A is
 authorship plus a recommendation, never authority over the user.
 
 ## Adding a role

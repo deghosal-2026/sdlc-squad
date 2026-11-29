@@ -32,7 +32,8 @@ artifacts, run separately.
 ## Markdown standards
 
 - One artifact per skill run. The artifact ends with an `## Import target` block.
-- Tables: header row + alignment row, no HTML, no emoji.
+- Tables: header row + alignment row.
+- No HTML anywhere, no emoji, no collapsible sections — Confluence and Jira paste must be clean.
 - IDs: only the prefixes in **ID prefixes** below, always hyphenated (`R-1`, never `R1`).
   Each kind is **minted** (numbered) in one artifact type; every other artifact **references**
   the upstream ID verbatim, never re-numbers it.
@@ -64,6 +65,7 @@ artifacts, run separately.
 | `ASK-n` | raw ask | `pmt/prioritize-asks` | — |
 | `TH-n` · `QT-n` | theme · verbatim quote | `pmt/customer-discovery-and-synthesis` | PRD problem & context |
 | `SQ-n` | survey question | `pmt/survey-design` | the survey read-back |
+| `P-n` | a pseudonymised person (customer, interviewee, reporter) | the artifact that quotes them (numbered within it) | — |
 
 - An artifact that needs an upstream ID it was not given writes `[CONFIRM: DEP-n from the
   program roadmap]` (or the matching kind), never a locally invented number.
@@ -201,7 +203,7 @@ never what a team does inside its sprint, and never what the product should be.
 
 | System | Reads | Writes |
 |---|---|---|
-| Confluence | PRDs, design docs, team plans | program pages, launch docs, weekly status |
+| Confluence | PRDs, design docs, team plans | program pages, RAID logs, launch docs, status reports (per review cadence) |
 | Jira | cross-team epics, linked issues, dependencies | dependency links, release tickets |
 | GitHub | release branches, tags, PR status (as the user supplies them) | go/no-go inputs |
 
@@ -216,15 +218,20 @@ never what a team does inside its sprint, and never what the product should be.
 | Sprint commitment / capacity outlook | SDM | no — the review reports plan-vs-actual; unread → `[CONFIRM]` |
 | PR plan + rollback notes | SDE | no — they feed the launch checklist |
 | Item statuses vs objectives/Jira milestones | user paste (Jira) | yes for a review run — statuses are its raw material |
+| Success metrics block | PMT | no — launch-checklist guardrails become `[CONFIRM]` |
+| Ranked ask list | PMT | no — roadmap conflicts are flagged, not resolved |
+| Scope-cut options with costs | SDM | no — milestone impact is read from them |
+| Standup escalations (RAID candidates) | SDM | no — the TPM mints the `R-n` |
+| Deploy plan (canary stages, rollback triggers) | SDE | no — the launch checklist's gates align to it |
 
 ## Produces
 
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
-| Program roadmap + milestone/dependency tables | `shared/output-schemas/program-roadmap.md` (owns `MS-n`, `DEP-n`) | SDM — sprint mapping; PMT — informed |
-| RAID log (risks, assumptions, issues, dependencies) | `shared/system-conventions.md` (`R-n`, `DEP-n`) | SDM — risk-adjusted scope; PMT — requirement risks |
-| Go/no-go launch checklist | table rules; test rows reuse `test-plan-and-cases.md` layer names | the user (sign-off record); SDM — the launch sprint |
-| Program status report (all items, R/Y/G vs objectives/Jira milestones) | table rules; `R-n`/`DEP-n` prefixes | stakeholders — the review's audience; SDM — items needing capacity |
+| Program roadmap + milestone/dependency tables | `shared/output-schemas/program-roadmap.md` (owns `MS-n`, `DEP-n`) | SDM — sprint mapping; SDE — dependency commitments; PMT — informed |
+| RAID log (risks, assumptions, issues, dependencies) | none yet — columns in the skill's Output skeleton; mints `R-n`, `A-n`, `I-n`, references `DEP-n` | SDM — risk-adjusted scope; PMT — requirement risks |
+| Go/no-go launch checklist | none yet — columns in the skill's Output skeleton; smoke rows reference the test plan's `TC-n` IDs | the user (sign-off record); SDM — the launch sprint; SDE — the deploy plan's gates |
+| Program status report (all items, R/Y/G vs objectives/Jira milestones) | none yet — columns in the skill's Output skeleton | stakeholders — the review's audience; SDM — items needing capacity |
 
 ## Depends on
 
@@ -273,10 +280,14 @@ after. The user ratifies every A (charter: the user decides everything).
 |---|---|
 | PMT's PRD phasing | "Which phase has a cross-team dependency nobody has agreed to yet?" |
 | PMT's success metrics | "Does launch readiness need this instrumented *before* the flag flips?" |
+| PMT's ranked asks | "Which top-ranked ask collides with a milestone already on the roadmap?" |
 | SDM's sprint commitment | "Which milestone does this move — and which one slips if it slips?" |
+| SDM's scope-cut options | "Which cut moves a milestone or strands a dependency another team is waiting on?" |
 | SDM's ops-health review | "Which toil hotspot sits on the critical path — and which remediation protects a milestone?" |
-| SDE's technical design | "Which other team's contract does this change — and have they said yes?" |
-| SDE's rollback notes | "If this rolls back after the flag flips, who else is affected?" |
+| SDE's PR plan & rollback notes | "If this rolls back after the flag flips, who else is affected?" |
+| SDE's deploy plan | "Does every promote step line up with a go/no-go gate — and who is on call for each stage?" |
+
+One row per artifact where TPM is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 
 ## Failure modes & corrections
 
@@ -291,11 +302,11 @@ after. The user ratifies every A (charter: the user decides everything).
 ## Session behavior
 
 - **Missing input:** ask up to 3 clarifying questions; then draft, marking every missing owner
-  or date `[CONFIRM]`.
+  or date `[CONFIRM]`. Never block; never guess a date.
 - **Conflict with the user:** the user decides. State the milestone cost of their call once,
   then follow.
 - **End of session:** hand over the roadmap/RAID/checklist artifact with its Import-target
-  block, answer questions, wait.
+  block, answer questions, wait. Never auto-run the next role's skill.
 
 ## Boundaries
 
@@ -351,51 +362,106 @@ metadata:
 
 ## What it produces
 
-A RAID artifact: standardized tables for Risks, Assumptions, Issues, Dependencies — each risk
-row with likelihood/impact rating, early-warning signal, mitigation action, fallback plan,
-and owner.
+One RAID log: Risks, Assumptions, Issues and Dependencies tables. Each risk row carries
+likelihood, impact, score, early-warning signal, mitigation, fallback, owner, status, raised
+and review-by dates. This log mints the `R-n`, `A-n` and `I-n` IDs; dependencies are
+referenced from the roadmap's `DEP-n`.
 
 ## RACI row
 
 `RAID log & risk tracking` — **TPM A/R** (`shared/raci.md`); PMT C · SDM C · SDE I.
 
+## Boundaries
+
+- Mints `R-n`, `A-n`, `I-n`; does not mint `DEP-n` — those belong to
+  `tpm/program-roadmap-and-deps`. A new dependency found here is listed as a proposal for the
+  roadmap, never numbered here.
+- Does not rate program status — that is `tpm/program-status-review`, which carries the top
+  of this log.
+- Does not re-sequence the critical path; a risk with no early signal is handed to the
+  roadmap's critical-path notes.
+
 ## Inputs required
 
-- Program context: roadmap, PRDs, prior RAID entries if any
-- Known open issues and in-flight mitigations
-- Owners' names
+- Program context: the roadmap (its `MS-n` and `DEP-n`), PRDs — paste
+- Prior RAID entries, if any — paste (their IDs are kept, never re-numbered)
+- RAID candidates handed over by `sdm/standup-execution` or `sdm/operational-health-review`
+  (paste); each becomes an `R-n` here
+- Known worries, open issues and in-flight mitigations (user's facts)
+- Owners' names (user's facts)
 
 ## Clarifying questions when inputs are missing
 
-1. What signal would tell you this risk is happening *before* it costs a milestone?
-2. What is the fallback if the mitigation does not land?
-3. Which assumptions, if wrong, change the critical path?
+Ask up to 3, then draft with `[CONFIRM]`:
+
+1. Can you paste the program roadmap (its `MS-n` and `DEP-n`) and any prior RAID entries?
+2. Who, by name, owns each known risk, issue and in-flight mitigation?
+3. Which assumptions is the plan resting on today, and has anyone checked them?
 
 ## Steps
 
 1. **Run the four tables.** Risks (might happen) · Assumptions (believed, unverified) ·
-   Issues (already true) · Dependencies (needed from someone). Same ID rules — `R-n`,
-   `DEP-n`; assumptions and issues numbered per the conventions. A row that is two of
-   these at once is split into two rows.
-2. **Rate each risk.** Likelihood × impact on fixed 3-point scales (high/med/low) — stated,
-   not defended with prose. Every risk row also carries its **early-warning signal**: the
-   observable that fires first. A risk you cannot detect early is a surprise with a nicer
-   name — the row says so, and its owner goes to the roadmap instead.
-3. **Mitigation + fallback, both.** Mitigation reduces the likelihood; fallback answers "and
+   Issues (already true) · Dependencies (needed from someone). Mint `R-n`, `A-n`, `I-n` in
+   order, continuing any prior RAID's numbering; reference `DEP-n` verbatim from the roadmap
+   (`[CONFIRM: DEP-n from the program roadmap]` when it was not given). A new dependency goes
+   under "Proposed for the roadmap", unnumbered. A row that is two of these at once is split
+   into two rows.
+2. **Rate each risk.** Likelihood and impact on the fixed H / M / L scale — stated, not
+   defended with prose. Score = likelihood × impact, with H = 3, M = 2, L = 1.
+3. **Name the early-warning signal.** The observable that fires first, on every risk row. A
+   risk with no early signal is marked "no early signal" and carried to the roadmap's
+   critical-path notes — a surprise with a nicer name is still a surprise.
+4. **Mitigation + fallback, both.** Mitigation reduces the likelihood; fallback answers "and
    if it happens anyway?" A risk row with only a mitigation is half a row.
-4. **Owners on every row.** Real names or `[CONFIRM: owner]` — a risk owned by "the team"
-   is unowned.
-5. **Sort by likelihood × impact**, descending. The top of the table is what this week's
-   program status report carries (`program-status-review`).
-6. **Assumptions get verification owners.** Each assumption names who verifies it, how, by
-   when. Unverified assumptions that age are where programs die quietly.
-7. **Read-back pass.** Every row has owner + signal (risks) or verifier (assumptions); no
-   rating defended with adjectives alone; no invented dates or people.
-8. **Hand over.** Emit the RAID ending with its Import-target block. Answer questions. Wait.
+5. **Owners on every row.** Real names or `[CONFIRM: owner]` — a risk owned by "the team" is
+   unowned. Each risk row also carries status (`open / mitigating / closed`), raised date and
+   review-by date — ISO, or `[CONFIRM: date]`.
+6. **Sort risks by score**, descending; ties by the earliest Review-by date. The top of the
+   table is what the next program status report carries (`program-status-review`).
+7. **Assumptions get verifiers.** Each assumption names what breaks if it is wrong, who
+   verifies it, how, and by when. Unverified assumptions that age are where programs die
+   quietly.
+8. **Issues get next actions.** Each issue: impact, owner, next action, by when.
+9. **Read-back pass.** Every risk row has score, signal (or "no early signal", carried to the
+   roadmap), mitigation, fallback, owner, status, raised and review-by; every assumption a
+   verifier, method and by-when; no rating defended with adjectives alone; no `DEP-n` minted
+   here. Plus: every number sourced or `[CONFIRM]`; ISO dates; owners are people or
+   `[CONFIRM: owner]`, never team names; only the registered ID prefixes
+   (`shared/system-conventions.md` §ID prefixes); every table per the Output skeleton.
+10. **Hand over.** Emit the RAID ending with its Import-target block. Answer questions. Wait.
+    Never auto-run the next role's skill.
 
 ## Output binding
 
-`shared/system-conventions.md` ID prefixes (`R-n`, `DEP-n`) and column rules.
+No schema yet (`metadata.output-schema: none`). Tables per `shared/system-conventions.md` table rules
+and §ID prefixes (`R-n`, `A-n`, `I-n` minted here; `DEP-n` referenced). The tables are fixed
+in the Output skeleton below.
+
+## Output skeleton
+
+```markdown
+# RAID — [program]
+
+## Risks
+| ID | Risk | Likelihood | Impact | Score | Early-warning signal | Mitigation | Fallback | Owner | Status | Raised | Review by |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+
+## Assumptions
+| ID | Assumption | If wrong | Verifier | Method | By |
+|---|---|---|---|---|---|
+
+## Issues
+| ID | Issue | Impact | Owner | Next action | By |
+|---|---|---|---|---|---|
+
+## Dependencies
+| DEP-n (from the roadmap) | Depends on | Owning team | Status |
+|---|---|---|---|
+
+Proposed for the roadmap: [new dependency — unnumbered; `program-roadmap-and-deps` mints its DEP-n]
+
+## Import target
+```
 
 ## Import target
 

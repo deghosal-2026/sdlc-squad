@@ -35,7 +35,8 @@ riskiest assumption ships first.
 [PASTE: the accepted PRD]
 ```
 
-**Import target:** Jira — bulk import / CSV, or paste each story into its ticket.
+**Import target:** Jira — choose **one** per run: CSV bulk import of the Stories table, **or**
+per-ticket paste of each story block. Never both.
 
 ## 3. define-success-metrics — north star + guardrails
 
@@ -49,38 +50,58 @@ latency. Guardrail concern: tracking p95 latency must not degrade.
 [PASTE: PRD §Rollout & metrics / current dashboard names]
 ```
 
-**Import target:** Confluence — PRD §Rollout & metrics, or the launch-readiness doc.
+**Import target:** Confluence — the PRD page, as its §Rollout & metrics section.
 
-## 4. customer-discovery-and-synthesis — interview guide + synthesis
+## 4a. customer-discovery-and-synthesis — guide run
 
 **Paste with:** `skills/pmt/customer-discovery-and-synthesis/SKILL.md`
 
 ```
-(a) Draft a discovery interview guide. Decision it informs: should v1 include live
-carrier chat? Reachable: 5 recent order-status ticket submitters. Mom Test rules —
+Guide run: draft a discovery interview guide. Decision it informs: should v1 include
+live carrier chat? Reachable: 5 recent order-status ticket submitters. Mom Test rules —
 past behavior only, no hypotheticals.
-(b) Then synthesize these 5 interview notes into themes with verbatim quotes,
-split signal vs. anecdote.
-
-[PASTE (b): interview notes / call transcripts / support threads]
 ```
 
 **Import target:** Confluence — the research page for this initiative.
 
-## 5. survey-design — instrument + read-back
+## 4b. customer-discovery-and-synthesis — synthesis run
+
+**Paste with:** `skills/pmt/customer-discovery-and-synthesis/SKILL.md`
+
+```
+Synthesis run: synthesize these 5 interview notes into themes with verbatim quotes,
+split signal vs. anecdote.
+
+[PASTE: interview notes / call transcripts / support threads]
+```
+
+**Import target:** Confluence — the research page for this initiative.
+
+## 5a. survey-design — instrument run
 
 **Paste with:** `skills/pmt/survey-design/SKILL.md`
 
 ```
-(a) Design a survey instrument. One objective: do guest users trust an
+Instrument run: design a survey instrument. One objective: do guest users trust an
 unauthenticated status page? Audience: recent order-email recipients, expected n≈200.
 Bias-check every question.
-(b) Read back these results: distributions and cross-tabs as pasted, no extrapolation.
-
-[PASTE (b): result tables / export rows]
 ```
 
-**Import target:** Confluence — the research page; the survey tool (paste-ready).
+**Import target:** Confluence — the research page for this initiative.
+Also (instrument run): the instrument's question table is paste-ready for the survey tool.
+
+## 5b. survey-design — read-back run
+
+**Paste with:** `skills/pmt/survey-design/SKILL.md`
+
+```
+Read-back run: read back these results against the instrument's SQ-n — distributions
+and the cross-tabs the analysis plan named, as pasted, no extrapolation.
+
+[PASTE: result tables / export rows]
+```
+
+**Import target:** Confluence — the research page for this initiative.
 
 ## 6. prioritize-asks — ranked ask list
 
@@ -98,4 +119,5 @@ Don't invent effort numbers — flag where engineering must estimate.
 [PASTE: raw asks — tickets, sales requests, exec asks, verbatim]
 ```
 
-**Import target:** Confluence — the decision log. Jira — ranked asks as candidate backlog.
+**Import target:** Confluence — the intake / prioritization page for this product area.
+Also: each ranked row can seed a Jira candidate ticket, copied by hand.

@@ -13,7 +13,7 @@ enough: 0.1.2's ticks claimed more than its files showed ([11](11-full-review.md
 | # | Criterion | Shown by |
 |---|---|---|
 | X1 | All 20 rebuilt fixtures (F4) pass **L1 lint** and their own Checks | `make gate` (L6 lints the fixtures) |
-| X2 | All 20 skills re-run **in paste mode** (fresh chat + bundle that now includes the schema, F1) on **≥ 2 models** (D16), with the emitted artifacts **stored** beside the log (F3) | `tests/results/run-YYYY-MM-DD-v0.1.3/` |
+| X2 | All **30** skills (20 existing + ADR + 9 for the new roles) re-run **in paste mode** (fresh chat + bundle that now includes the schema, F1) on **≥ 2 models** (D16), with the emitted artifacts **stored** beside the log (F3) | `tests/results/run-YYYY-MM-DD-v0.1.3/` |
 | X3 | Every emitted artifact in X2 passes L1, and every multi-artifact chain passes L3 | lint/trace output saved in the run folder |
 | X4 | `make gate` is green with every new check: L5 (evidence, binding, RACI mirror incl. SKILL rows, fixture↔schema, load order), L2 drift, L6 corpus, bundle and agent-skill freshness | CI on the release commit |
 | X5 | Every **number and capability claim** in `README.md`, `PKG-README.md`, `ROADMAP.md`, `docs/EVIDENCE.md`, `docs/LIMITATIONS.md` traces to a stored run or a file; the claims the review marked false are corrected (F16) | the R6 checklist below, ticked by the owner |
@@ -44,6 +44,7 @@ the linter can detect the old shape, an L1 hint ("0.1.2 shape — rename X").
 | Two-artifact skills split into runs (discovery, survey); review skill scoped to one PR | F7 | Users of those skills; `usage/prompts-pmt.md` §4–5 | Run twice; pick the run up front |
 | The session load gains the bound schema (step 5) | F1 | Anyone who pasted four files by hand; custom harnesses reading `LOAD_ORDER` | Paste five files, or use the regenerated bundle / `prompt` |
 | Frontmatter: kit keys move under `metadata:` (if D21-a) | F9 | Custom skills; any tool reading `role`/`status` top-level | Move the keys; `check-frontmatter.py` explains the error |
+| Eight roles instead of four: new RACI columns in every role file; `--role` accepts `uxd sre sec dat`; postmortem/runbook/threat-model owned by the new roles | D23, NR1–NR8 | Teams with custom roles or RACI overlays; scripts that assume four roles | Re-mirror custom role files from the new `shared/raci.md`; see [13](13-new-roles.md) |
 | `--skill` validation rejects path-like names | E10 | Scripts passing odd skill strings | Use the folder name (`sdlc-squad list`) |
 | One `my-org.md` rule ("in place of the template"); `--org` flag | F15, U2 | Users who edited the shipped glossary or appended theirs | Move edits to `my-org.md` outside the kit; pass `--org` |
 | Output rules live only in `shared/system-conventions.md` | F13 | Contributors citing `CONVENTIONS.md` §Markdown contracts | Cite the new home |

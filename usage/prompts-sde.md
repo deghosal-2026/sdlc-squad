@@ -23,7 +23,8 @@ rollback that says what it does NOT undo, and T-tasks with DoDs.
 [PASTE: real paths + file excerpts + API schemas]
 ```
 
-**Import target:** Confluence — the RFC. GitHub — the tracking issue. Jira — the `T-n` sub-tasks.
+**Import target:** Confluence — the RFC / tech design page.
+Also: the Sub-tasks table imports as Jira sub-tasks; link the page from the GitHub tracking issue.
 
 ## 2. generate-test-ideas-and-cases — layered test matrix
 
@@ -39,7 +40,8 @@ injection cases name the fault.
 [PASTE: the design / its failure modes / REQ-AC list]
 ```
 
-**Import target:** Jira — the QA checklist. GitHub — the PR test plan. Confluence — the spec.
+**Import target:** Jira — the QA / test checklist.
+Also: the Test matrix pastes into the PR's test-plan section.
 
 ## 3. pr-plan-and-rollback-notes — GitHub PR description
 
@@ -65,13 +67,13 @@ Give me the review kit for this PR. Diff stats: 1,400 lines across router,
 handler, and alerts, with a 40-line test file. One reviewer could not follow
 _redact's session fallback. Team size norm: unknown — CONFIRM it. Include the
 author gate (split order, self-review), the reviewer pass in order (design →
-correctness → tests → naming → security), and the etiquette (nit: labels,
-turnaround).
+correctness → tests → naming → security), with findings labeled blocking or `nit:`,
+and a verdict.
 
 [PASTE: the diff / PR description / CODEOWNERS if any]
 ```
 
-**Import target:** GitHub — the PR template / review guide. Confluence — team standards.
+**Import target:** GitHub — the pull request under review.
 
 ## 5. deploy-plan-and-release — canary ladder + flag ledger
 
@@ -88,4 +90,5 @@ and a removal date.
 [PASTE: the design rollback section / dashboard + alert names / TPM launch checklist]
 ```
 
-**Import target:** GitHub — the release issue. Confluence — the runbook page.
+**Import target:** GitHub — the release issue.
+Also: the runbook-order section pastes into the Confluence runbook page.

@@ -15,8 +15,9 @@ bundles.) This charter overrides every other file in the repo, including `AGENTS
   decision rights (its RACI column), boundaries. One role per session — personas blur in a
   shared context.
 - **Twenty skills.** PMT 6 · TPM 4 · SDM 5 · SDE 5. Each skill is a step-by-step playbook:
-  required inputs, clarifying questions, execution steps, and one exact output structure bound
-  to a canonical schema in `shared/output-schemas/`.
+  required inputs, clarifying questions, execution steps, and one exact output structure:
+  a canonical schema in `shared/output-schemas/` (loaded with the skill), or, for skills
+  without one yet, the tables listed in the skill's own Output skeleton.
 - **Markdown contracts.** Every run of a skill produces one artifact — a PRD, a roadmap, a sprint
   plan, a design, a test matrix, a PR description — formatted for its import target: a Confluence
   page, a Jira epic/story set, or a GitHub issue/PR.
@@ -47,8 +48,11 @@ not prose, not screenshots, not vendor exports.
 2. Every table follows its schema's columns; every claim carries its source; every unknown is
    `[CONFIRM: ...]`.
 3. Dates are ISO (`YYYY-MM-DD`); owners are real names or `[CONFIRM]`, never invented.
-4. No network. Nothing is fetched, clicked, opened, or transmitted.
+4. No network. No URL or network resource is fetched, clicked, opened, or transmitted to.
 5. The artifact ends with its import-target block — where this Markdown is meant to be pasted.
 6. `status: built` means the skill's fixture exists under `tests/` and its run is recorded under
    `tests/results/` — a status without evidence is a defect, and a `built` skill is never
    presented as planned.
+7. The user decides everything. Every role's **A** in `shared/raci.md` is authorship plus a
+   recommendation; the user ratifies every decision. A session hands over its artifact,
+   answers questions, and waits.

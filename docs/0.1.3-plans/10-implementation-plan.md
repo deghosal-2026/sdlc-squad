@@ -42,7 +42,7 @@ numbers, its own plan included. Scope rule: anything not started by **CP3** move
 |---|---|---|---|---|
 | **CP1: Truth** | 0 Decide; 1 Evidence (1–10); 1b Full review (10a–10p) | D9, D20, D21, D22 (D8 resolved) | Schema in the load; ID registry, import rule and schema fixes landed; 20 fixtures rebuilt from one story; all run logs corrected; status honest per D20 | `[CONFIRM: owner]` |
 | **CP2: Enforcement** | 2 Code (11–13); 3 Enforce (14–24, 23a–23h) | D10, D17, D19 | L1–L6 + L9–L15 green on the rebuilt fixtures; the corpus catches every recorded field-test defect | `[CONFIRM: owner]` |
-| **CP3: Reach** | 1c Pulled in (10q–10t); 4 Distribute (25–29d, 25a–25d) | D1 (remaining parts), D11, D13, D15, D18 | Pulled-in schemas and skills built with fixtures; CLI verbs tested; native export fresh (if D11); docs diet done | `[CONFIRM: owner]` |
+| **CP3: Reach** | 1c Pulled in (10q–10t); 1d New roles (10u–10y); 4 Distribute (25–29d, 25a–25d) | D1 (remaining parts), D11, D13, D15, D18, D24, D25 | Pulled-in schemas and skills built with fixtures; CLI verbs tested; native export fresh (if D11); docs diet done | `[CONFIRM: owner]` |
 | **CP4: Proof & release** | 5 Proof (30–35b, P9); 6 Release (36–41) | D16 | Every R1 exit criterion (X1–X9) true | `[CONFIRM: owner]` |
 
 The dogfood runs (P9) start at CP1, so the roadmap and RAID track the release itself,
@@ -72,9 +72,9 @@ and end at CP4 with the release-readiness check.
 | 10c | 1b Full review | F6: one-primary-import-target rule | [11](11-full-review.md) | `shared/system-conventions.md`, 6 schemas, skills | link check | ✅ |
 | 10d | 1b Full review | F8: schema fixes (design T-table Serves+Owner, roadmap, test plan, sprint plan, scope-cut rebind) | [11](11-full-review.md) | `shared/output-schemas/*.md`, `roles/sdm.md` | bundles regenerated | ✅ |
 | 10e | 1b Full review | F9: skill template + frontmatter *(D21)* + 20 descriptions | [11](11-full-review.md) | `skills/_TEMPLATE.md`, `skills/*/*/SKILL.md`, `scripts/check-frontmatter.py` | `make check-frontmatter`; **new test** for `metadata:` parsing | ✅ |
-| 10f | 1b Full review | F7 + F10 + F11: split two-artifact skills; per-skill body fixes; remove numeric seeds | [11](11-full-review.md) | 20 `SKILL.md`, `usage/prompts-pmt.md` | bundles regenerated | ❌ |
-| 10g | 1b Full review | F12: RACI + role-file fixes | [11](11-full-review.md) | `shared/raci.md`, `roles/*.md`, `skills/sdm/sprint-retro/SKILL.md` | L5 RACI check incl. SKILL rows | ❌ |
-| 10h | 1b Full review | F13 + F14: charter, conventions, agent files, destinations | [11](11-full-review.md) | `WHAT-THIS-IS.md`, `CONVENTIONS.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `shared/destinations/*` | link check | ❌ |
+| 10f | 1b Full review | F7 + F10 + F11: split two-artifact skills; per-skill body fixes; remove numeric seeds | [11](11-full-review.md) | 20 `SKILL.md`, `usage/prompts-pmt.md` | bundles regenerated | ✅ |
+| 10g | 1b Full review | F12: RACI + role-file fixes | [11](11-full-review.md) | `shared/raci.md`, `roles/*.md`, `skills/sdm/sprint-retro/SKILL.md` | L5 RACI check incl. SKILL rows | ✅ |
+| 10h | 1b Full review | F13 + F14: charter, conventions, agent files, destinations | [11](11-full-review.md) | `WHAT-THIS-IS.md`, `CONVENTIONS.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `shared/destinations/*` | link check | ⚠️ F13 ✅; F14 (destinations) open |
 | 10i | 1b Full review | F2: capacity arithmetic (fixture, walkthrough, SKILL, prompts, scope-cut) | [11](11-full-review.md) | listed in F2 | L9 `calc-capacity.py` reproduces it | ❌ |
 | 10j | 1b Full review | F4: rebuild all 20 fixtures from one story (supersedes E1 scope) | [11](11-full-review.md) | `tests/*/*/fixture.md` | L5 fixture↔schema; L1 on expected artifacts | ❌ |
 | 10k | 1b Full review | F3: run evidence (store artifacts; fix v0.1.0/v0.1.1/X2/v0.1.2 logs) | [11](11-full-review.md) | `tests/results/` | E2 re-run of **all 20**, paste mode, model named | ❌ |
@@ -86,6 +86,11 @@ and end at CP4 with the release-readiness check.
 | 10q | 1c Pulled in | K1: RAID-log, program-status, PR-description schemas; rebind the 3 skills | [05](05-coverage.md) | `shared/output-schemas/{raid-log,program-status,pr-description}.md` *(new)*, 3 `SKILL.md`, `roles/tpm.md`, `roles/sde.md`, `docs/GITHUB-TEMPLATES.md` | fixture + recorded run per skill (with F4/E2) | ❌ |
 | 10r | 1c Pulled in | K3: ADR skill bound to `decision-record.md` | [05](05-coverage.md) | `skills/<role>/record-decision/SKILL.md` *(new)*, `shared/raci.md` row, role file(s), fixture | fixture + recorded run; L5 binding check | ❌ |
 | 10s | 1c Pulled in | K8: `## Handoff` section in every schema | [05](05-coverage.md) | `shared/output-schemas/*.md`, `usage/RELAY.md` | L4 verifies "Carried open" | ❌ |
+| 10u | 1d New roles | NR1–NR3: charter, RACI to 8 columns, four role files | [13](13-new-roles.md) | `WHAT-THIS-IS.md`, `shared/raci.md`, `roles/{uxd,sre,sec,dat}.md` | RACI mirror test with 8 roles | ❌ |
+| 10v | 1d New roles | NR5–NR6: nine schemas + ID prefixes | [13](13-new-roles.md) | `shared/output-schemas/*.md`, `shared/system-conventions.md` | L5 binding; L1 rule tables | ❌ |
+| 10w | 1d New roles | NR4 + NR11: nine skills with fixtures and paste-mode runs | [13](13-new-roles.md) | `skills/{uxd,sre,sec,dat}/`, `tests/{uxd,sre,sec,dat}/`, `tests/results/` | L5 evidence; L1 on every artifact | ❌ |
+| 10x | 1d New roles | NR7: existing skills gain the new roles; re-run each | [13](13-new-roles.md) | listed in 13 §NR7 | re-runs recorded | ❌ |
+| 10y | 1d New roles | NR8–NR10: CLI, tooling, usage, root docs | [13](13-new-roles.md) | `sdlc_squad/cli.py`, `usage/`, `docs/`, `README.md` | `make gate`; no hard-coded counts | ❌ |
 | 10t | 1c Pulled in | K2: design-led mode (docs only) | [05](05-coverage.md) | `usage/RELAY.md`, `roles/sde.md` input note | link check | ❌ |
 | 23g | 3 Enforce | L14: `calc-throughput.py` | [02](02-enforcement.md) | `scripts/calc-throughput.py` *(new)* | **new test**: median; <3 sprints; mixed-scale refusal | ❌ |
 | 23h | 3 Enforce | L15: provenance footer | [02](02-enforcement.md) | `shared/output-schemas/*.md`, `scripts/lint-artifact.py` | **new test**: footer present + matches stamp; one paste observation per destination | ❌ |

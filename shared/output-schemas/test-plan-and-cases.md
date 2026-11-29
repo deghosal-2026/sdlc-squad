@@ -1,7 +1,8 @@
 # Output schema — Test plan and cases
 
 Bound by: `sde/generate-test-ideas-and-cases`. Other skills (PR plan, deploy plan, launch
-checklist) reuse its `TC-n` row form for their verification rows; they do not bind this schema.
+checklist) reference its `TC-n` IDs in verification tables of their own; they do not bind this
+schema.
 
 ## Canonical shape
 

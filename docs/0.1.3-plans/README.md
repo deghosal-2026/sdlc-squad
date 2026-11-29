@@ -94,6 +94,7 @@ This is a recorded fence exception. Items still marked 0.2.0 stay there.
 | [09-review-findings.md](09-review-findings.md) | The 2026-11-28 repo review, enumerated, with corrections | reference |
 | [10-implementation-plan.md](10-implementation-plan.md) | Sequence, target files, tests, done tracker | tracker |
 | [11-full-review.md](11-full-review.md) | Every-file review (2026-11-28): top 10 findings, skill scorecard, 20 proposed descriptions, template + frontmatter, per-fixture fixes | F1–F20 |
+| [13-new-roles.md](13-new-roles.md) | Four new roles (Designer, SRE, Security & Privacy, Data & Analytics), nine skills, nine schemas, the RACI expansion | NR1–NR11 |
 | [12-release-plan.md](12-release-plan.md) | Running the release: exit criteria, breaking-changes ledger, fix-pass quality protocol, contingencies, commit plan, public corrections, success signals | R1–R7 |
 
 ## Master table
@@ -141,7 +142,7 @@ This is a recorded fence exception. Items still marked 0.2.0 stay there.
 | K8 | Handoff block as a schema field | **Pulled in** | L4 |
 | K9 | Dependency ready set ("what can start next") | 0.1.3 inside L3 | L3 |
 | K10 | Numeric complexity scores | **Refused** (charter) | — |
-| K11 | A fifth role (QA / analyst) | D14 (recommended: no) | — |
+| K11 | A fifth role (QA / analyst) | Superseded: D23 adds four roles ([13](13-new-roles.md)) | — |
 | L9 | Deterministic calculators (capacity, RICE, dates) | 0.1.3 tooling (D19) | E1 |
 | L10 | Input scrubber: PII, secrets, prompt-injection shapes | 0.1.3 tooling | — |
 | L11 | Schema version stamp on every artifact | D17 | L1 |
@@ -189,6 +190,7 @@ This is a recorded fence exception. Items still marked 0.2.0 stay there.
 | R5 | Commit plan (main, no branches, owner-approved) | 0.1.3 process | — |
 | R6 | Public corrections (CHANGELOG, release notes, article) | 0.1.3 release | F16, F19 |
 | R7 | Success signals after release | 0.1.3 release | P1, P5 |
+| NR1–NR11 | **Eight roles:** Designer, SRE, Security & Privacy, Data & Analytics + 9 skills + 9 schemas | **0.1.3, CP3** (D23) | CP1, CP2 |
 
 **Moved into this release from 0.2.0 (owner direction, 2026-11-28):** U2 `list` /
 `--org` / `init`, U4 Jira CSV exporter, K1 (RAID, program status, PR description schemas),

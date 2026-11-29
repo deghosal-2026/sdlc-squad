@@ -1,7 +1,8 @@
 # CONVENTIONS.md — sdlc-squad standards
 
 The kit's file and format rules. The charter ([`WHAT-THIS-IS.md`](WHAT-THIS-IS.md)) overrides
-this file. When a skill's playbook and this file disagree, the charter decides.
+this file. When a skill's playbook and this file disagree, this file wins unless the charter
+says otherwise.
 
 ## Repo layout
 
@@ -9,10 +10,15 @@ this file. When a skill's playbook and this file disagree, the charter decides.
 roles/_TEMPLATE.md                  # the canonical role format; new roles are filled from it
 roles/<role>.md                     # one persona file per role: pmt, tpm, sdm, sde
 skills/<role>/<skill>/SKILL.md      # one folder per skill; SKILL.md is the playbook
-shared/system-conventions.md        # tool mapping + Markdown output standards
-shared/glossary-and-org.md          # domain terms + org placeholders
+shared/system-conventions.md        # tool mapping, output rules, ID prefixes (loaded every session)
+shared/glossary-and-org.md          # domain terms + org placeholders (template; never edited for real use)
+shared/glossary-and-org.EXAMPLE.md  # a filled example for a fictional org — never loaded
 shared/raci.md                      # canonical decision-rights matrix (one A per row)
 shared/output-schemas/<name>.md     # canonical templates; skills bind to these, never re-invent
+shared/destinations/<system>.md     # paste contracts per destination (GitHub, Jira, Confluence)
+usage/                              # how to run the kit; usage/bundles/ is generated
+docs/                               # user docs; docs/<version>-plans/ are release plans
+tests/<role>/<skill>/fixture.md     # one fixture per skill; tests/results/ holds recorded runs
 ```
 
 - A **role** file defines perspective, priorities, decision boundaries, tone, default
@@ -50,8 +56,9 @@ metadata:
 Role files keep flat frontmatter: `name` (equals the file stem), `role`, `status`, `created`.
 `scripts/check-frontmatter.py` enforces both shapes, and frontmatter must start on line 1.
 
-`status` is the honesty mechanism: `planned` files are skeletons and say so in the body; flipping
-to `built` requires the skill's fixtures/examples to exist and to have been exercised.
+`status` is the honesty mechanism: `planned` files are skeletons and say so in the body. `built`
+means what the charter says (`WHAT-THIS-IS.md` contract point 6): the skill's fixture exists
+under `tests/` and its run is recorded under `tests/results/`.
 
 ## Naming
 
@@ -60,18 +67,18 @@ to `built` requires the skill's fixtures/examples to exist and to have been exer
 
 ## Markdown contracts (output rules)
 
-- One artifact per skill run. The artifact ends with an **Import target** block.
-- Headings, tables, and ID prefixes come from the bound schema in `shared/output-schemas/`.
-- ID prefixes, and which artifact mints each: `shared/system-conventions.md` §ID prefixes
-  (the file every session loads, so it is the single home).
-- Acceptance criteria are Given/When/Then. Dates are ISO `YYYY-MM-DD`. Owner cells hold real
-  names or `[CONFIRM: owner]` — never role titles presented as people.
-- No HTML, no emoji in tables, no collapsible sections — Confluence and Jira paste must be clean.
+The output rules — one artifact per run, the one-primary-import-target rule, table form, ID
+prefixes, Given/When/Then, ISO dates, owner cells, no HTML or emoji, no collapsible sections
+— live in **`shared/system-conventions.md`**, the file every session loads, so a chat model
+actually sees them. This file does not repeat them. Headings and table columns come from the
+bound schema in `shared/output-schemas/`, or, when `metadata.output-schema` is `none`, from
+the skill's Output skeleton.
 
 ## Honesty discipline
 
-- `[CONFIRM: ...]` marks every unknown the artifact needed. An artifact with zero `[CONFIRM]`s and
-  zero user-supplied inputs is a defect: something was invented.
+- `[CONFIRM: ...]` marks every unknown the artifact needed. An artifact whose claims carry neither
+  a cited input nor a `[CONFIRM]` is a defect: something was invented. A clean artifact is
+  correct when every fact was supplied (see `docs/REVIEWING-OUTPUT.md`).
 - No benchmark, "industry standard," or velocity number appears without the user's own data behind
   it.
 - The kit never claims an artifact is synced anywhere. Import state is the user's fact.

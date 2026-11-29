@@ -65,6 +65,8 @@ feasibility questions; it does not answer them.
 | Metric baselines for the outcome | user | no — Rollout & metrics rows become `[CONFIRM]` |
 | Pasted interview notes / call transcripts / support threads | user (or the customer) | yes for a synthesis run — no synthesis without notes |
 | The raw pile of asks (tickets, sales requests, exec asks) | user | yes for a prioritization run |
+| RAID log | TPM | no — requirement risks and assumptions the PRD should state |
+| Scope-cut options with costs | SDM | no — the PMT decides the value trade-off |
 
 ## Produces
 
@@ -72,11 +74,11 @@ feasibility questions; it does not answer them.
 |---|---|---|
 | PRD (problem, goals & non-goals, journeys, requirements, edge cases) | `shared/output-schemas/confluence-prd-or-rfc.md` | TPM — milestones; SDE — feasibility; SDM — informed |
 | Epic + vertically sliced stories | `shared/output-schemas/jira-epic-and-stories.md` | SDM — candidate backlog |
-| Success metrics block (north star, guardrails, instrumentation) | PRD §Rollout & metrics | TPM — launch readiness; PMT — post-launch review |
-| Customer-discovery interview guide | `shared/system-conventions.md` table rules | the user — run the interviews |
-| Feedback synthesis (themes, verbatim quotes, needs) | same | PMT — the PRD; TPM — roadmap context |
-| Survey instrument + results read-back | same | the user — field it; PMT — the PRD |
-| Ranked ask list (scored, with the not-ranked tail) | same | SDM — candidate backlog; TPM — roadmap conflicts |
+| Success metrics block (north star, guardrails, instrumentation) | PRD §Rollout & metrics | TPM — launch checklist guardrails; the PRD's Rollout section |
+| Customer-discovery interview guide | none yet — columns in the skill's Output skeleton | the user — run the interviews |
+| Feedback synthesis (themes, verbatim quotes, needs) | none yet — columns in the skill's Output skeleton | PMT — the PRD |
+| Survey instrument + results read-back | none yet — columns in the skill's Output skeleton | the user — field it; PMT — the PRD |
+| Ranked ask list (scored, with the not-ranked tail) | none yet — columns in the skill's Output skeleton | SDM — candidate backlog; TPM — roadmap conflicts |
 
 ## Depends on
 
@@ -125,9 +127,12 @@ after. The user ratifies every A (charter: the user decides everything).
 | Their artifact | PMT checks |
 |---|---|
 | TPM's program roadmap | "Does the phasing match the PRD's risk order — is the scariest assumption in the earliest milestone?" |
+| TPM's RAID log | "Which risk is really a requirement question — and which assumption should the PRD state outright?" |
 | TPM's launch checklist | "Which metric does this launch move, and is it the one the PRD promised?" |
 | SDM's scope-cut options | "Which cut costs the least user value — and does the surviving slice still deliver the outcome?" |
 | SDE's technical design | "Does this satisfy REQ-n as written — and if it satisfies it a different way, is that a requirement change?" |
+
+One row per artifact where PMT is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 
 ## Failure modes & corrections
 

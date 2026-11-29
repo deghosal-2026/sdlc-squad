@@ -32,7 +32,8 @@ artifacts, run separately.
 ## Markdown standards
 
 - One artifact per skill run. The artifact ends with an `## Import target` block.
-- Tables: header row + alignment row, no HTML, no emoji.
+- Tables: header row + alignment row.
+- No HTML anywhere, no emoji, no collapsible sections — Confluence and Jira paste must be clean.
 - IDs: only the prefixes in **ID prefixes** below, always hyphenated (`R-1`, never `R1`).
   Each kind is **minted** (numbered) in one artifact type; every other artifact **references**
   the upstream ID verbatim, never re-numbers it.
@@ -64,6 +65,7 @@ artifacts, run separately.
 | `ASK-n` | raw ask | `pmt/prioritize-asks` | — |
 | `TH-n` · `QT-n` | theme · verbatim quote | `pmt/customer-discovery-and-synthesis` | PRD problem & context |
 | `SQ-n` | survey question | `pmt/survey-design` | the survey read-back |
+| `P-n` | a pseudonymised person (customer, interviewee, reporter) | the artifact that quotes them (numbered within it) | — |
 
 - An artifact that needs an upstream ID it was not given writes `[CONFIRM: DEP-n from the
   program roadmap]` (or the matching kind), never a locally invented number.
@@ -223,10 +225,10 @@ order, cross-team sequencing, or the team's commitment.
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
 | Technical design + `T-n` sub-tasks with DoD | `shared/output-schemas/technical-design-doc.md` | TPM — dependency map; SDM — estimate inputs |
-| Test matrix by layer | `shared/output-schemas/test-plan-and-cases.md` | SDM/QA — acceptance; the PR — its test plan |
-| PR plan + rollback notes | PR body rules (`shared/system-conventions.md`); `TC-n` rows reused | reviewer — the PR description; TPM — rollback feeds the launch checklist |
-| Design/code review checklists (author + reviewer) | `shared/system-conventions.md` table rules | the author — the pre-open gate; the reviewer — the diff-side pass |
-| Deploy plan + release execution (canary %s, flag flips, rollback triggers, flag ledger) | same; smoke rows reuse `TC-n` | TPM — launch checklist inputs; on-call — the runbook order |
+| Test matrix by layer | `shared/output-schemas/test-plan-and-cases.md` | SDM — acceptance; the PR — its test plan |
+| PR plan + rollback notes | none yet — columns in the skill's Output skeleton (sections follow `docs/GITHUB-TEMPLATES.md`); verification rows reference `TC-n` IDs | reviewer — the PR description; TPM — rollback feeds the launch checklist |
+| Design/code review kit for one PR (author gate + reviewer findings + verdict) | none yet — columns in the skill's Output skeleton | the author — the pre-open gate; the reviewer — the diff-side pass |
+| Deploy plan + release execution (canary %s, flag flips, rollback triggers, flag ledger) | none yet — columns in the skill's Output skeleton; smoke rows reference `TC-n` IDs | TPM — launch checklist inputs; on-call — the runbook order |
 
 ## Depends on
 
@@ -274,11 +276,19 @@ after. The user ratifies every A (charter: the user decides everything).
 | Their artifact | SDE checks |
 |---|---|
 | PMT's PRD | "Is REQ-n testable as written — and which edge case has no requirement to satisfy it?" |
+| PMT's success metrics | "Which metric needs an event that is not emitted today — and which guardrail is really an engineering metric?" |
 | PMT's stories | "Which acceptance criterion needs a log or metric that does not exist yet?" |
+| PMT's discovery synthesis | "Which theme describes a system behavior we can confirm in the code or logs?" |
+| PMT's ranked asks | "Which ask's effort is missing or wrong — and which is a one-line config change?" |
+| TPM's dependency commitments | "Which contract change does this dependency assume — and has the owning team seen the design?" |
 | TPM's launch checklist | "Which rollback step assumes a migration that cannot run backward — and whose flag is it?" |
 | SDM's sprint commitment | "Which committed task has a DoD only its author can check — and which size did we never see?" |
 | SDM's scope-cut options | "Which cut strands a half-run migration — and what does it leave in the data?" |
 | SDM's ops-health review | "Which flaky test or toil hotspot is mine to fix — and which remediation is a ticket, not a habit?" |
+| SDM's retro | "Which action item is an engineering fix with no ticket — and which 'hurt' was a missing test?" |
+| SDM's standup log | "Which blocker is waiting on code I can unblock — and which carry-risk is really a design gap?" |
+
+One row per artifact where SDE is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 
 ## Failure modes & corrections
 
@@ -298,7 +308,7 @@ after. The user ratifies every A (charter: the user decides everything).
 - **Conflict with the user:** the user decides. State the technical cost of their call once,
   then follow.
 - **End of session:** hand over the design/tests/PR plan with its Import-target block, answer
-  questions, wait.
+  questions, wait. Never auto-run the next role's skill.
 
 ## Boundaries
 
@@ -352,67 +362,153 @@ metadata:
   output-schema: none
 ---
 
-# design-and-code-reviews — author + reviewer checklists
+# design-and-code-reviews — review kit for one pull request
 
 ## What it produces
 
-Two checklists and an etiquette page: the **author-side** pre-open gate and the
-**reviewer-side** pass, plus the etiquette that keeps both humane — nits labeled `nit:`,
-praise named, polish never blocks, and every "I don't understand this" becomes a comment
-instead of a guess.
+One review artifact per run:
+
+- **PR review** (the default run) — for **one** pull request: the author's pre-open gate,
+  the reviewer's ordered pass as file:line findings marked blocking or nit, and a verdict
+  for the user to ratify.
+- **Design-doc review** (optional run, only when a design doc is pasted) — findings against
+  the design and a verdict.
+
+When both a diff and a design doc are pasted, ask which run before drafting.
 
 ## RACI row
 
 `Design & code reviews` — **SDE A/R** (`shared/raci.md`); PMT I · TPM I · SDM C.
 
+## Boundaries
+
+- Reviews one PR; no separate review guide ships; the PR template's Review checkboxes
+  (`docs/GITHUB-TEMPLATES.md`) are the floor.
+- Does not write the PR description — that is `sde/pr-plan-and-rollback-notes`; the gate
+  checks it.
+- Does not redesign: a design disagreement is a finding, and the design itself is changed in
+  `sde/technical-design-and-breakdown`.
+- Recommends a verdict; does not approve, merge or post anything. The user does.
+
 ## Inputs required
 
-- The diff/PR paste or paths (unread code is `[CONFIRM]`)
-- The design doc the change implements
-- The team's review standards, if any exist (CODEOWNERS, size limits, turnaround norms)
+- The diff or PR paste, or paths (unread code is `[CONFIRM]`) — paste
+- The PR description — paste
+- The design doc the change implements, if one exists — paste (enables the design-fit check
+  and the design-doc review run)
+- The team's review standards: CODEOWNERS, size norm, turnaround norm (user's facts)
+- CI or test output for the PR, if any — paste
 
 ## Clarifying questions when inputs are missing
 
 Ask up to 3, then draft with `[CONFIRM]`:
 
-1. How large is too large here — files, lines, or review-hours?
-2. Who must review (CODEOWNERS), and who merely may?
-3. What is this team's nit threshold — and who approves the style call?
+1. Can you paste the diff (or its paths) and the PR description?
+2. What are the team's size and turnaround norms, and who must review (CODEOWNERS)?
+3. Is there a design doc this PR implements — may I have it?
 
-## Steps — author gate (before the PR opens)
+## Steps
 
-1. **Split to small reviewable diffs.** One concern per PR; a refactor PR sets the stage
-   before the feature PR. The team's size norm is stated or `[CONFIRM: norm]` — a
-   1,000-line PR ships unreviewed somewhere, and the artifact says so.
-2. **Self-review first.** The author walks their own diff line-by-line before anyone else
-   sees it — the reviewer's first read should find nothing the author could have caught.
-3. **A description a stranger can follow.** What changes, why, how it was verified (tests,
-   commands, outputs), what is out of scope. Self-approve only after you would approve it.
-4. **Both flag states verified** — flag on, flag off restores prior behavior — and tests
-   green, before open.
+### PR review
 
-## Steps — reviewer pass
+0. **Redact first.** Remind the user to remove customer data, credentials and internal
+   hostnames from the diff and logs before pasting (`docs/EXPORTS.md` §Redaction).
+1. **Author gate: one concern.** One concern per PR; a refactor PR sets the stage before the
+   feature PR. More than one concern fails the gate, with the split and its merge order
+   stated.
+2. **Author gate: size.** Measured against the team's size norm, or
+   `[CONFIRM: size norm]` when none was supplied. The size is read from the paste, never
+   estimated.
+3. **Author gate: self-review and description.** The author has walked the diff line by
+   line; the description is one a stranger can follow — what changes, why, how it was
+   verified, what is out of scope. Open the PR only when you would approve it yourself
+   (GitHub blocks self-approval, so the author's own bar is the first review).
+4. **Author gate: flags and tests.** Both flag states verified — flag on, and flag off
+   restores prior behavior — and tests green, with the evidence pasted or
+   `[CONFIRM: evidence]`.
+5. **Reviewer pass, in order: design fit → correctness → tests → complexity & naming →
+   security.** Security joins correctness for any auth or PII path; elsewhere it closes the
+   pass. Design disagreements go in comments, not hidden inside a bot failure.
+6. **Every confusion is a finding.** "I don't understand this" is a real comment — it means
+   the next owner won't either. Each finding cites file:line from the paste, or
+   `[CONFIRM: line]`.
+7. **Label each finding blocking or nit.** Nits carry `nit:` — polish never blocks. Praise
+   named, not implied by silence. The standard is what the next owner can change safely,
+   not perfection.
+8. **Verdict.** Any blocking finding → request changes; nits only → approve; open questions
+   with nothing blocking → comment. One line, with the reason. Turnaround is the team's norm
+   or `[CONFIRM: turnaround norm]`.
+9. **Read-back pass.** Every gate row has evidence or `[CONFIRM]`; every finding has a
+   file:line, a category and a label; nits never block; the verdict matches the findings.
+   Plus: every number sourced or `[CONFIRM]`; ISO dates; owners are people or
+   `[CONFIRM: owner]`; only the registered ID prefixes (`shared/system-conventions.md`
+   §ID prefixes); every table per the Output skeleton.
+10. **Hand over.** Emit the review ending with its Import-target block. Answer questions.
+    Wait. Never auto-run the next role's skill.
 
-5. **Order: design fit → correctness → tests → complexity & naming → security.** Design
-   disagreements go in comments, not hidden inside a bot failure.
-6. **Every confusion is a comment.** "I don't understand this" is a real finding — it means
-   the next owner won't either.
-7. **Nits labeled `nit:`** — polish, not blocking. Praise named, not implied silence.
-   Perfection is not the standard; the standard is what the next owner can change safely.
-8. **Turnaround stated.** The team's expectation (same-day? 24h?) is in the etiquette page
-   or `[CONFIRM: norm]`.
-9. **Read-back pass + hand over.** Emit both checklists + etiquette ending with the
-   Import-target block. Answer questions. Wait.
+### Design-doc review (only when a design doc is pasted)
+
+1. **Check the failure modes.** Every `FM-n` has a detection path — a metric, condition, log
+   or event; a test is not detection.
+2. **Check the sub-tasks.** Every `T-n` has a DoD someone other than its author can check,
+   a *Serves* and an *Owner*.
+3. **Check the rollback.** §Rollback is ordered and names its data effects — what it does
+   not undo.
+4. **Record findings and verdict.** Each gap is a finding citing the design section and ID
+   (`§Failure modes FM-n`) in the File:line cell; the verdict follows the same rule as the
+   PR review.
+5. **Read-back pass.** Every `FM-n`, `T-n` and the rollback checked; plus the standard
+   checks above.
+6. **Hand over.** Emit the review ending with its Import-target block. Answer questions.
+   Wait. Never auto-run the next role's skill.
 
 ## Output binding
 
-`shared/system-conventions.md` table rules.
+No schema yet (`metadata.output-schema: none`). Tables per `shared/system-conventions.md` table
+rules; fixed in the Output skeleton below. The design-doc review run emits only the Findings
+table and the Verdict line.
+
+## Output skeleton
+
+```markdown
+# Review — PR [number or CONFIRM: number]
+
+## Author gate
+| Gate | Pass? | Evidence |
+|---|---|---|
+
+## Findings
+| # | File:line | Category (design / correctness / security / tests / complexity) | Blocking or nit | Comment |
+|---|---|---|---|---|
+
+Verdict: approve / request changes / comment — [reason]
+
+## Import target
+```
 
 ## Import target
 
 GitHub — the pull request under review.
+Design-doc review run: Confluence — a comment on the design page.
 
 ## Worked example
 
 `tests/sde/design-and-code-reviews/fixture.md` — full input + expected artifact (synthetic).
-Recorded run: `tests/results/run-2026-11-22-v0.1.0.md`.
+Recorded run: `tests/results/run-2026-11-22-v0.1.0.md`. Condensed shape:
+
+```markdown
+Input: "A 1,400-line PR touching three concerns (router, handler, alerts) with a 40-line
+test file. Team norm unknown. CODEOWNERS: [CONFIRM]. Handler has one function a reviewer
+could not follow (_redact)."
+
+→ # Review — PR [CONFIRM: number]
+  ## Author gate
+     | One concern | no | router, handler, alerts → three PRs: router / handler with tests / alert |
+     | Size within team norm | [CONFIRM: size norm] | 1,400 lines (from the paste) |
+     | Both flag states verified | [CONFIRM: evidence] | not in the paste |
+  ## Findings
+     | 1 | handler.py:[CONFIRM: line] (_redact) | security | blocking | "I don't understand the session fallback here" |
+     | 2 | tests ([CONFIRM: path]) | tests | blocking | one 40-line test file for three concerns |
+  Verdict: request changes — three concerns in one PR and an unexplained PII path.
+  ## Import target — GitHub, the pull request under review
+```

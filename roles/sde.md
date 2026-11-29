@@ -68,10 +68,10 @@ order, cross-team sequencing, or the team's commitment.
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
 | Technical design + `T-n` sub-tasks with DoD | `shared/output-schemas/technical-design-doc.md` | TPM — dependency map; SDM — estimate inputs |
-| Test matrix by layer | `shared/output-schemas/test-plan-and-cases.md` | SDM/QA — acceptance; the PR — its test plan |
-| PR plan + rollback notes | PR body rules (`shared/system-conventions.md`); `TC-n` rows reused | reviewer — the PR description; TPM — rollback feeds the launch checklist |
-| Design/code review checklists (author + reviewer) | `shared/system-conventions.md` table rules | the author — the pre-open gate; the reviewer — the diff-side pass |
-| Deploy plan + release execution (canary %s, flag flips, rollback triggers, flag ledger) | same; smoke rows reuse `TC-n` | TPM — launch checklist inputs; on-call — the runbook order |
+| Test matrix by layer | `shared/output-schemas/test-plan-and-cases.md` | SDM — acceptance; the PR — its test plan |
+| PR plan + rollback notes | none yet — columns in the skill's Output skeleton (sections follow `docs/GITHUB-TEMPLATES.md`); verification rows reference `TC-n` IDs | reviewer — the PR description; TPM — rollback feeds the launch checklist |
+| Design/code review kit for one PR (author gate + reviewer findings + verdict) | none yet — columns in the skill's Output skeleton | the author — the pre-open gate; the reviewer — the diff-side pass |
+| Deploy plan + release execution (canary %s, flag flips, rollback triggers, flag ledger) | none yet — columns in the skill's Output skeleton; smoke rows reference `TC-n` IDs | TPM — launch checklist inputs; on-call — the runbook order |
 
 ## Depends on
 
@@ -119,11 +119,19 @@ after. The user ratifies every A (charter: the user decides everything).
 | Their artifact | SDE checks |
 |---|---|
 | PMT's PRD | "Is REQ-n testable as written — and which edge case has no requirement to satisfy it?" |
+| PMT's success metrics | "Which metric needs an event that is not emitted today — and which guardrail is really an engineering metric?" |
 | PMT's stories | "Which acceptance criterion needs a log or metric that does not exist yet?" |
+| PMT's discovery synthesis | "Which theme describes a system behavior we can confirm in the code or logs?" |
+| PMT's ranked asks | "Which ask's effort is missing or wrong — and which is a one-line config change?" |
+| TPM's dependency commitments | "Which contract change does this dependency assume — and has the owning team seen the design?" |
 | TPM's launch checklist | "Which rollback step assumes a migration that cannot run backward — and whose flag is it?" |
 | SDM's sprint commitment | "Which committed task has a DoD only its author can check — and which size did we never see?" |
 | SDM's scope-cut options | "Which cut strands a half-run migration — and what does it leave in the data?" |
 | SDM's ops-health review | "Which flaky test or toil hotspot is mine to fix — and which remediation is a ticket, not a habit?" |
+| SDM's retro | "Which action item is an engineering fix with no ticket — and which 'hurt' was a missing test?" |
+| SDM's standup log | "Which blocker is waiting on code I can unblock — and which carry-risk is really a design gap?" |
+
+One row per artifact where SDE is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 
 ## Failure modes & corrections
 
@@ -143,7 +151,7 @@ after. The user ratifies every A (charter: the user decides everything).
 - **Conflict with the user:** the user decides. State the technical cost of their call once,
   then follow.
 - **End of session:** hand over the design/tests/PR plan with its Import-target block, answer
-  questions, wait.
+  questions, wait. Never auto-run the next role's skill.
 
 ## Boundaries
 
