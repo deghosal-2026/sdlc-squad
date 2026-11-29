@@ -518,8 +518,10 @@ skill's; the schema fixes only the section.
 
 Inside the PRD's `## Rollout & metrics` section:
 
-| ID | Tier (north star / supporting / guardrail) | Name | Numerator / denominator | Baseline | Target or threshold | Source | Owner |
+| ID | Tier | Name | Numerator / denominator | Baseline | Target or threshold | Source | Owner |
 |---|---|---|---|---|---|---|---|
+
+Tier is one of: north star, supporting, guardrail.
 
 Engineering guardrails for the design's §Observability: [names only].
 

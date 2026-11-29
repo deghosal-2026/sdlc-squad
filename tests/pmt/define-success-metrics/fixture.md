@@ -33,7 +33,7 @@ Kit 0.1.3 · Skill pmt/define-success-metrics · Schema confluence-prd-or-rfc@0.
 
 Serves **G-1**: cut order-status tickets from 412/month; target [CONFIRM: target].
 
-| ID | Tier (north star / supporting / guardrail) | Name | Numerator / denominator | Baseline | Target or threshold | Source | Owner |
+| ID | Tier | Name | Numerator / denominator | Baseline | Target or threshold | Source | Owner |
 |---|---|---|---|---|---|---|---|
 | M-1 | North star | Order-status tickets per month | "where is my order" tickets in the support queue / calendar month | 412 [source: queue export] | [CONFIRM: target] (G-1) | Support queue export | Rina Shah |
 | M-2 | Supporting (adoption, explains M-1 volume) | Logged-out tracking visits that reach the self-serve status page | status-page views via the guest link / logged-out order-tracking page visits | [CONFIRM: baseline] | [CONFIRM: target] | Numerator: status-read event [CONFIRM: event name]; denominator: tracking analytics export | Rina Shah |

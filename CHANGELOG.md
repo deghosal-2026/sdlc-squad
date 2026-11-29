@@ -14,7 +14,10 @@ Migration notes: [`docs/UPGRADING.md`](docs/UPGRADING.md).
 **Exit criteria changed (owner, 2026-11-29).** X7 (the head-to-head benchmark) moves to the next
 release with P1; 0.1.3 makes no head-to-head claim. X2 asked for all 30 skills on two models; it
 was met as 29 on `claude-opus-5-5` (round 2) and 30 on Claude Haiku, at different kit versions.
-A full run on a second model at one version moves to the next release.
+A full run on a second model at one version moves to the next release. X3 is met as lint-clean
+artifacts; chains are checked by the fixture-chain trace test, since the Haiku run's artifacts
+were separate runs, not one chain. Two template fixes made the last two lint findings pass: the
+metrics `Tier` header, and a response table in the survey read-back.
 
 ### Changed
 

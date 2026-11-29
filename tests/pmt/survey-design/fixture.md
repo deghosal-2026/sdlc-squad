@@ -92,8 +92,11 @@ Also (instrument run): the instrument's question table is paste-ready for the su
 
 Kit 0.1.3 · Skill pmt/survey-design · Schema none
 
-Responses: 137 of 600 invited (22.8%) [source: results paste]. Respondents are P-1 … P-n;
-none is quoted by name.
+| Invited | Responded | Response rate |
+|---|---|---|
+| 600 | 137 | 22.8% (137 / 600) [source: results paste] |
+
+Respondents are P-1 … P-n; none is quoted by name.
 
 ## Distributions
 

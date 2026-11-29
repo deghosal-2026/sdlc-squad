@@ -119,7 +119,10 @@ Instrument run:
 | ID | Type | Wording | Options / endpoints | Bias check | Maps to objective |
 |---|---|---|---|---|---|
 
-Read-back run — distributions, cross-tabs, then open ends:
+Read-back run — response, distributions, cross-tabs, then open ends:
+
+| Invited | Responded | Response rate |
+|---|---|---|
 
 | ID | n | Distribution (counts) | Source |
 |---|---|---|---|
