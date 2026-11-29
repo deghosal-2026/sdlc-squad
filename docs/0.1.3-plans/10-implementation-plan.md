@@ -1,7 +1,8 @@
 # 10 — Implementation plan: working 0.1.3
 
-> **Status (2026-11-28):** **planning complete; implementation not started.** All decisions
-> are recorded in [06](06-open-decisions.md) (Phase 0 ✅). Every implementation row is ❌.
+> **Status (2026-11-29):** implementation done except the ❌ rows. ⏭ marks a row the owner moved
+> to a later release on 2026-11-29 (distribution, the head-to-head benchmark and other proof
+> runs, dogfooding, the launch article). Decisions: [06](06-open-decisions.md).
 > Fence: D8 resolved (0.1.3, large scope). Master table:
 > [`README`](README.md).
 
@@ -144,41 +145,41 @@ and end at CP4 with the release-readiness check.
 | 20 | 3 Enforce | L5: gate checks (evidence, binding, RACI mirror, fixture↔schema) | [02](02-enforcement.md) | `scripts/check-kit.py` *(new)*, `Makefile` (`gate`) | **new** `tests/docs/test_kit_checks.py` (seed-break per check) | ✅ 2026-11-29: `scripts/check-kit.py` (evidence, binding); RACI mirror, load order and fixture headers were already tests. "Named in a run" does not show a pass |
 | 21 | 3 Enforce | L6: lint fixtures in `make gate` | [02](02-enforcement.md) | `Makefile` | `make gate` | ✅ every fixture expected artifact linted in `make gate` (`tests/lint/test_lint.py`) |
 | 22 | 3 Enforce | L7: pre-commit recipe | [02](02-enforcement.md) | `docs/REVIEWING-OUTPUT.md` | link check | ✅ 2026-11-29: recipe in `docs/REVIEWING-OUTPUT.md` (not run in a real repo) |
-| 23 | 3 Enforce | Update the stated limit | [02](02-enforcement.md) | `docs/LIMITATIONS.md` | link check | ❌ |
+| 23 | 3 Enforce | Update the stated limit | [02](02-enforcement.md) | `docs/LIMITATIONS.md` | link check | ✅ (LIMITATIONS reports the full Haiku run) |
 | 23a | 3 Enforce | L9: `calc-capacity.py` (then RICE, dates) | [02](02-enforcement.md) | `scripts/calc-*.py` *(new)*, worked-example notes in the SDM/PMT skills' docs | **new** `tests/calc/`: reproduces fixture arithmetic; `[CONFIRM]` input yields no number | ✅ 2026-11-29: capacity (reproduces 45.0), RICE, dates; tests in `tests/calc/` and `tests/cli/test_tools.py`. Worked-example notes in the skills not added |
 | 23b | 3 Enforce | L10: input scrubber | [02](02-enforcement.md) | `scripts/scrub.py` *(new)*, `docs/EXPORTS.md`, `docs/REVIEWING-OUTPUT.md` | **new** `tests/scrub/`: seeded corpus all caught; fixtures clean | ✅ 2026-11-29: `scripts/scrub.py` + `tests/scrub/`; deny-list is its own file, not a `my-org.md` slot (L-42, owner to confirm) |
 | 23c | 3 Enforce | L11: schema version stamp *(if D17-a)* | [02](02-enforcement.md) | `shared/output-schemas/*.md`, `scripts/lint-artifact.py`, L5 bump check | **new test**: old-stamp artifact reported as older | ✅ 2026-11-29: stamp + `Version:` lines + U-STAMP; old stamp is a note. The "changed schema bumped its version" check is not built |
 | 23d | 3 Enforce | L12: `trace.py --stale` | [02](02-enforcement.md) | `scripts/trace.py` | **new test**: edited + removed REQ reported | ❌ |
 | 23e | 3 Enforce | L13: `trace.py --mermaid` | [02](02-enforcement.md) | `scripts/trace.py` | **new test** + one GitHub render observation | ⚠️ 2026-11-29: `trace.py --mermaid` + longest chain; GitHub render observation open |
 | 23f | 3 Enforce | U7: `make new-skill` | [04](04-distribution.md) | `scripts/new-skill.sh` *(new)*, `Makefile` | **new test**: gate fails on placeholders, passes when filled | ❌ |
-| 24 | 3 Enforce | Phase verify | — | — | `make gate` · `make test` | ❌ |
-| 25 | 4 Distribute | U1: Agent Skills generator *(if D11)* | [04](04-distribution.md) | `scripts/build-agent-skills.sh` *(new)*, `Makefile` (`agent-skills`, `check-agent-skills`) | freshness check in `make gate` | ❌ |
-| 26 | 4 Distribute | U1: one recorded load per target harness | [04](04-distribution.md) | `tests/results/run-YYYY-MM-DD-u1-native.md` *(new)* | recorded run | ❌ |
-| 27 | 4 Distribute | U3 phase 1: interop mapping page *(if D13-a)* | [04](04-distribution.md) | `docs/INTEROP.md` *(new)*, `docs/README.md` | docs-index test | ❌ |
-| 28 | 4 Distribute | U5: docs diet | [04](04-distribution.md) | `docs/README.md`, `README.md` | docs-index test · link check | ❌ |
-| 29 | 4 Distribute | U6: teaching notes *(optional)* | [04](04-distribution.md) | `usage/prompts-*.md` | link check | ❌ |
-| 29a | 4 Distribute | P8: lite bundles | [03](03-proof.md) | `scripts/build-bundles.sh` (`--lite`), `usage/bundles-lite/` *(new)* | freshness check; recorded small-model run | ❌ |
-| 29b | 4 Distribute | U9: gallery build *(publish per D18)* | [04](04-distribution.md) | `scripts/build-gallery.py` *(new)* | freshness check; every page links its source | ❌ |
-| 29c | 4 Distribute | U8: team pack *(0.2.0 unless pulled in; D18)* | [04](04-distribution.md) | template repo or `templates/` | recorded clone → run → lint | ❌ |
-| 29d | 4 Distribute | U10: output-language slot *(0.2.0)* | [04](04-distribution.md) | `shared/glossary-and-org.md`, `shared/system-conventions.md` | recorded non-English run, lint clean | ❌ |
-| 30 | 5 Proof | P1: fix the rubric before any run | [03](03-proof.md) | `tests/results/run-YYYY-MM-DD-p1-head-to-head.md` *(new; rubric section first)* | rubric committed before results | ❌ |
-| 31 | 5 Proof | P1: run both arms × 4 features × 2 models | [03](03-proof.md) | same file | L1/L3 scores + answer-key coverage | ❌ |
-| 32 | 5 Proof | P2: fresh-session relay re-run (02-grafana) | [03](03-proof.md) | `field-test/02-grafana/relay-rerun/` *(new)*, a run log | L1 · L3 · L4 per hop | ❌ |
-| 33 | 5 Proof | P3: TPM status/RAID + SDE PR/deploy field-shape runs | [03](03-proof.md) | `tests/results/` | recorded runs | ❌ |
-| 34 | 5 Proof | P4: models record | [03](03-proof.md) | `docs/MODELS.md` | every row cites a run | ❌ |
-| 35 | 5 Proof | P5: external pilot *(owner-run)* | [03](03-proof.md) | field-feedback issues; `docs/ANTI-PATTERNS.md` | issue links | ❌ |
-| 35a | 5 Proof | P7: red-team fixtures, run on the P1 models | [03](03-proof.md) | `tests/redteam/` *(new)*, `docs/MODELS.md` | recorded run per model | ❌ |
-| 35c | 5 Proof | P9: dogfood (PRD, roadmap, RAID at CP1; PR plan at CP2; readiness at CP4) | [03](03-proof.md) | `docs/0.1.3-plans/dogfood/` *(new)*, `docs/EXAMPLES.md` | L1 clean; stored per F3 | ❌ |
+| 24 | 3 Enforce | Phase verify | — | — | `make gate` · `make test` | ✅ (`make gate` green at 7ff1e23) |
+| 25 | 4 Distribute | U1: Agent Skills generator *(if D11)* | [04](04-distribution.md) | `scripts/build-agent-skills.sh` *(new)*, `Makefile` (`agent-skills`, `check-agent-skills`) | freshness check in `make gate` | ⏭ |
+| 26 | 4 Distribute | U1: one recorded load per target harness | [04](04-distribution.md) | `tests/results/run-YYYY-MM-DD-u1-native.md` *(new)* | recorded run | ⏭ |
+| 27 | 4 Distribute | U3 phase 1: interop mapping page *(if D13-a)* | [04](04-distribution.md) | `docs/INTEROP.md` *(new)*, `docs/README.md` | docs-index test | ⏭ |
+| 28 | 4 Distribute | U5: docs diet | [04](04-distribution.md) | `docs/README.md`, `README.md` | docs-index test · link check | ⏭ |
+| 29 | 4 Distribute | U6: teaching notes *(optional)* | [04](04-distribution.md) | `usage/prompts-*.md` | link check | ⏭ |
+| 29a | 4 Distribute | P8: lite bundles | [03](03-proof.md) | `scripts/build-bundles.sh` (`--lite`), `usage/bundles-lite/` *(new)* | freshness check; recorded small-model run | ⏭ |
+| 29b | 4 Distribute | U9: gallery build *(publish per D18)* | [04](04-distribution.md) | `scripts/build-gallery.py` *(new)* | freshness check; every page links its source | ⏭ |
+| 29c | 4 Distribute | U8: team pack *(0.2.0 unless pulled in; D18)* | [04](04-distribution.md) | template repo or `templates/` | recorded clone → run → lint | ⏭ |
+| 29d | 4 Distribute | U10: output-language slot *(0.2.0)* | [04](04-distribution.md) | `shared/glossary-and-org.md`, `shared/system-conventions.md` | recorded non-English run, lint clean | ⏭ |
+| 30 | 5 Proof | P1: fix the rubric before any run | [03](03-proof.md) | `tests/results/run-YYYY-MM-DD-p1-head-to-head.md` *(new; rubric section first)* | rubric committed before results | ⏭ |
+| 31 | 5 Proof | P1: run both arms × 4 features × 2 models | [03](03-proof.md) | same file | L1/L3 scores + answer-key coverage | ⏭ |
+| 32 | 5 Proof | P2: fresh-session relay re-run (02-grafana) | [03](03-proof.md) | `field-test/02-grafana/relay-rerun/` *(new)*, a run log | L1 · L3 · L4 per hop | ⏭ |
+| 33 | 5 Proof | P3: TPM status/RAID + SDE PR/deploy field-shape runs | [03](03-proof.md) | `tests/results/` | recorded runs | ⏭ |
+| 34 | 5 Proof | P4: models record | [03](03-proof.md) | `docs/MODELS.md` | every row cites a run | ⏭ |
+| 35 | 5 Proof | P5: external pilot *(owner-run)* | [03](03-proof.md) | field-feedback issues; `docs/ANTI-PATTERNS.md` | issue links | ⏭ |
+| 35a | 5 Proof | P7: red-team fixtures, run on the P1 models | [03](03-proof.md) | `tests/redteam/` *(new)*, `docs/MODELS.md` | recorded run per model | ⏭ |
+| 35c | 5 Proof | P9: dogfood (PRD, roadmap, RAID at CP1; PR plan at CP2; readiness at CP4) | [03](03-proof.md) | `docs/0.1.3-plans/dogfood/` *(new)*, `docs/EXAMPLES.md` | L1 clean; stored per F3 | ⏭ |
 | 35d | 5 Proof | R1: exit criteria X1–X9 all true | [12](12-release-plan.md) | — | owner ticks R1 | ❌ |
 | 35e | 5 Proof | R2: breaking-changes ledger → `docs/UPGRADING.md` + L1 old-shape hints | [12](12-release-plan.md) | `docs/UPGRADING.md`, `scripts/lint-artifact.py` | **new test**: each detectable old shape gets its hint | ❌ |
 | 35f | 6 Release | R6: corrections in CHANGELOG `Fixed` + release notes | [12](12-release-plan.md) | `CHANGELOG.md`, GitHub release notes | owner approves wording | ❌ |
-| 35b | 5 Proof | K12 / K13: peer-review mode + second-wave skills *(0.2.0)* | [05](05-coverage.md) | `usage/RELAY.md`, `shared/output-schemas/`, `skills/` | fixture + recorded run per skill | ❌ |
+| 35b | 5 Proof | K12 / K13: peer-review mode + second-wave skills *(0.2.0)* | [05](05-coverage.md) | `usage/RELAY.md`, `shared/output-schemas/`, `skills/` | fixture + recorded run per skill | ⏭ |
 | 36 | 6 Release | Docs to release state | [07](07-scope-and-release.md) S3 | `README.md`, `PKG-README.md`, `ROADMAP.md`, `CHANGELOG.md`, `docs/README.md`, `docs/UPGRADING.md` | `make check-links` | ❌ |
-| 37 | 6 Release | Version bump | [07](07-scope-and-release.md) | `pyproject.toml`, `sdlc_squad/__init__.py` | `sdlc-squad --version` | ❌ |
-| 38 | 6 Release | Security scans *(release time only)* | [07](07-scope-and-release.md) | — | `make security` | ❌ |
-| 39 | 6 Release | Gate, build, `twine check` | [07](07-scope-and-release.md) | `dist/` | `make gate` · `make check` | ❌ |
+| 37 | 6 Release | Version bump | [07](07-scope-and-release.md) | `pyproject.toml`, `sdlc_squad/__init__.py` | `sdlc-squad --version` | ✅ (7ff1e23; wheel reports 0.1.3) |
+| 38 | 6 Release | Security scans *(release time only)* | [07](07-scope-and-release.md) | — | `make security` | ✅ (trufflehog clean; gitleaks clean after L-48) |
+| 39 | 6 Release | Gate, build, `twine check` | [07](07-scope-and-release.md) | `dist/` | `make gate` · `make check` | ✅ (`make check` passed) |
 | 40 | 6 Release | PyPI upload, tag, GitHub release *(owner approves each)* | [07](07-scope-and-release.md) | tag `v0.1.3` | verify from the index | ❌ |
-| 41 | 6 Release | P6: launch article draft | [03](03-proof.md) | per G7 | pre-publish fact check against P1 | ❌ |
+| 41 | 6 Release | P6: launch article draft | [03](03-proof.md) | per G7 | pre-publish fact check against P1 | ⏭ |
 
 ## Not scheduled in 0.1.3 (listed so nothing is lost)
 
