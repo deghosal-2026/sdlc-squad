@@ -568,3 +568,8 @@ or two sentences.
 - **How:** `tests/results/run-2026-11-29-v0.1.3-field-haiku.md`, Sonnet judges with answer keys.
 - **Lesson:** the small model finds the rules that are only implied (a formula left unnamed, a
   scope rule read too widely). Run the small model; its failures are the cheapest rule audit.
+
+**Owner decisions, 2026-11-29.** L-42: the deny-list stays a separate file (`--deny`), not a
+`my-org.md` slot — approved. L-32: `pack` per the spec, the tracker's script names, and the
+test locations — approved. L-16 (a fixture risk with no early-warning signal) and L-38 (token
+cost outside the agent harness) move to the next release.
