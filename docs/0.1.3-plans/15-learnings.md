@@ -386,3 +386,41 @@ or two sentences.
 - **Fix:** the fixture's step cells now read `[CONFIRM: order]`.
 - **Lesson:** the gate checks shape, not whether a rule and its fixture agree. After adding a
   rule, read the expected artifact under it before committing.
+
+**L-37 · 2026-11-29 · verification**
+- **Found:** of seven fixes checked before and after, four changed the output. For the other
+  three the "before" side was already right, because the failure had been seen on a different
+  model (`claude-opus-5-5`; the check used Haiku). A scorer bug also marked one correct
+  answer wrong (it read "10,794.8" as a second sample size).
+- **How:** `tests/results/run-2026-11-29-v0.1.3-fix-verify.md`; reading the text behind each
+  score.
+- **Fix:** the three are recorded as "not shown", not "verified"; the scorer ignores decimals.
+- **Lesson:** run the "before" side. Without it, three unproven fixes would have counted as
+  passes. Verify on the model that showed the failure, and read what a scorer scores.
+
+**L-38 · 2026-11-29 · cost**
+- **Found:** 14 Haiku verification runs used 951,314 subagent tokens, about 60k to 74k each,
+  for packets of roughly 32 to 39 KB with two tool calls apiece. The estimate given before
+  the larger-model option was "a few hundred thousand" for six runs.
+- **How:** the token count in each run's completion notice.
+- **Fix:** none yet. A run through the API, without an agent around it, would be the thing to
+  measure next (not tried).
+- **Lesson:** price a verification by agent runs, not by packet size, and say the number
+  before launching.
+
+**L-39 · 2026-11-29 · verification**
+- **Found:** the same packet to the same model gave three different results: one reply refused
+  to compute a sample size, two computed it, with two different formulas (10,793 and 10,796).
+- **How:** two extra samples after the first one looked like a regression
+  (`tests/results/run-2026-11-29-v0.1.3-fix-verify/`).
+- **Fix:** recorded as "2 of 3"; no skill change on one sample.
+- **Lesson:** one bad sample is not a regression and one good sample is not a pass. Re-sample
+  before editing the skill.
+
+**L-40 · 2026-11-29 · method**
+- **Found:** a before/after script read the "after" bundle from `HEAD` while fixes were still
+  being committed, so later samples would have used a different bundle from earlier ones.
+- **How:** noticed when a second fix needed committing mid-run.
+- **Fix:** stopped the run, pinned both sides to commit hashes, and stored packet hashes in
+  the run manifest.
+- **Lesson:** pin every input of a comparison to a hash before the first sample.

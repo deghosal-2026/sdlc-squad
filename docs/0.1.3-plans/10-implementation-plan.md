@@ -29,9 +29,9 @@ test this plan adds.
   release.
 - **Immediately next (owner to choose order):** (1) round-2 residue: the status-review
   over-correction, four fixture/skill disagreements and three smaller slips are fixed
-  (2026-11-29, not re-run); ID numbering across hops stays open; (2) the rest of
+  (2026-11-29; targeted Haiku check, four of seven shown); ID numbering across hops stays open; (2) the rest of
   CP2 (L3 trace, L4 ledger, L10 scrubber, L11–L15); (3) distribution (U1 Agent Skills
-  generator, U5 docs diet, P8 lite bundles); (4) proof (P1 benchmark, P9 dogfood, oMLX run,
+  generator, U5 docs diet, P8 lite bundles); (4) proof (P1 benchmark, P9 dogfood, local-model run (harness `[CONFIRM: owner]`),
   owner spot-check of 8); (5) release, each step owner-approved.
 
 ## Before implementation starts
@@ -39,7 +39,7 @@ test this plan adds.
 | # | Start condition | Done |
 |---|---|---|
 | S-1 | Every open decision in [06](06-open-decisions.md) has an outcome recorded (D1 remainder, D3, D9–D11, D13–D22) | ✅ 2026-11-28 |
-| S-2 | D16 answered with concrete models, harnesses and budget, so P1/E2/X2 can run | ⚠️ class chosen (daily model + one local); local harness **oMLX** (owner, 2026-11-28); exact model versions `[CONFIRM: owner]` before Phase 5 |
+| S-2 | D16 answered with concrete models, harnesses and budget, so P1/E2/X2 can run | ⚠️ class chosen (daily model + one local); oMLX chosen 2026-11-28, then dropped (owner, 2026-11-29: do not use it); fixes are verified on Claude (Haiku); local model for Phase 5 `[CONFIRM: owner]` |
 | S-3 | A **baseline snapshot** is recorded before any change: `make gate` output, the 20 current bundles' hashes, and the current fixture Checks counts. The fix pass then shows its own delta | ✅ `tests/results/run-2026-11-28-v0.1.3-baseline.md` |
 | S-4 | Phase sizes for CP1–CP4 are filled in by the owner, or left explicitly unsized | ❌ |
 | S-5 | The owner confirms the R3 spot-check sample size and who acts as the separate checker | ❌ |
@@ -105,7 +105,7 @@ and end at CP4 with the release-readiness check.
 | 10h | 1b Full review | F13 + F14: charter, conventions, agent files, destinations | [11](11-full-review.md) | `WHAT-THIS-IS.md`, `CONVENTIONS.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `shared/destinations/*` | link check | ✅ |
 | 10i | 1b Full review | F2: capacity arithmetic (fixture, walkthrough, SKILL, prompts, scope-cut) | [11](11-full-review.md) | listed in F2 | L9 `calc-capacity.py` reproduces it | ⚠️ arithmetic fixed (45.0 everywhere, `2e8bd53`); `calc-capacity.py` (L9) still to do |
 | 10j | 1b Full review | F4: rebuild all 20 fixtures from one story (supersedes E1 scope) | [11](11-full-review.md) | `tests/*/*/fixture.md` | L5 fixture↔schema; L1 on expected artifacts | ✅ 2026-11-28 (two independent checks, [16](16-fixture-check.md)) |
-| 10k | 1b Full review | F3: run evidence (store artifacts; fix v0.1.0/v0.1.1/X2/v0.1.2 logs) | [11](11-full-review.md) | `tests/results/` | E2 re-run of **all 20**, paste mode, model named | ⚠️ all 29 run and stored 2026-11-28 (subagent harness, model named); old-log fixes, owner spot-check of 8 and the oMLX run still open |
+| 10k | 1b Full review | F3: run evidence (store artifacts; fix v0.1.0/v0.1.1/X2/v0.1.2 logs) | [11](11-full-review.md) | `tests/results/` | E2 re-run of **all 20**, paste mode, model named | ⚠️ all 29 run and stored 2026-11-28 (subagent harness, model named); old-log fixes, owner spot-check of 8 and a local-model run still open |
 | 10l | 1b Full review | F15: usage guides + prompt books + my-org rule | [11](11-full-review.md) | `usage/*.md`, `sdlc_squad/cli.py:51`, `scripts/build-bundles.sh` | link check; walkthrough re-run | ✅ |
 | 10m | 1b Full review | F16: docs + root files | [11](11-full-review.md) | listed in F16 | link check · docs-index test | ✅ |
 | 10n | 1b Full review | F17: field test (banner, leakage disclosure, tracker truth, sample fixes, privacy) | [11](11-full-review.md) | `field-test/**`, `docs/0.1.2-plans/10-implementation-plan.md` | link check | ✅ |

@@ -1,0 +1,100 @@
+[
+ {
+  "run": 1,
+  "skill": "sde/technical-design-and-breakdown",
+  "arm": "after",
+  "ref": "ee98807",
+  "packet_sha256": "ccdd51add20c9c3d96d308cdccc3dde66926e6ea9aebd770f321003761a779b9"
+ },
+ {
+  "run": 2,
+  "skill": "sre/write-runbook-and-handoff",
+  "arm": "after",
+  "ref": "ee98807",
+  "packet_sha256": "2c1ae914a2b62de32bc7e4873708fff800fba85fe30a7d2e5f98627d260a773e"
+ },
+ {
+  "run": 3,
+  "skill": "sde/design-and-code-reviews",
+  "arm": "after",
+  "ref": "ee98807",
+  "packet_sha256": "ab668e13cce2a2fffe916a5ea2fee5931f5b09b635f315d8e039979e7a618ffb"
+ },
+ {
+  "run": 4,
+  "skill": "sre/write-runbook-and-handoff",
+  "arm": "before",
+  "ref": "ff67627",
+  "packet_sha256": "087db98c4ce59d2c2c69baa24cdaeefdbc14868cdd5d454dfb2bd9e2cd8bbb80"
+ },
+ {
+  "run": 5,
+  "skill": "dat/design-experiment-and-readback",
+  "arm": "before",
+  "ref": "ff67627",
+  "packet_sha256": "9d48f1bd1057faea8e43e15c91d37428e760d17987a8d609bb4060c6f48bfada"
+ },
+ {
+  "run": 6,
+  "skill": "pmt/slice-mvp-and-stories",
+  "arm": "before",
+  "ref": "ff67627",
+  "packet_sha256": "19fb6484eb406a36d720b1e8fdd4fb7cf643174373675a1227ac5093abc33c81"
+ },
+ {
+  "run": 7,
+  "skill": "dat/design-experiment-and-readback",
+  "arm": "after",
+  "ref": "ee98807",
+  "packet_sha256": "3f0605623b5c9877f479eb6bdb5845c5dbb49089c484bdfafddf100138157f20"
+ },
+ {
+  "run": 8,
+  "skill": "tpm/program-status-review",
+  "arm": "after",
+  "ref": "ee98807",
+  "packet_sha256": "6f2ae3bbc8f7af45e81d6fdad5fddbfdc93f4a70863e8e99814697e781490c90"
+ },
+ {
+  "run": 9,
+  "skill": "tpm/program-status-review",
+  "arm": "before",
+  "ref": "ff67627",
+  "packet_sha256": "d0613030833c85a059186ad2e5384664562c94e28e204be04079aa2f489df120"
+ },
+ {
+  "run": 10,
+  "skill": "sde/technical-design-and-breakdown",
+  "arm": "before",
+  "ref": "ff67627",
+  "packet_sha256": "7b614ec333548f9d5f8199181f713b159d5e8044d6b570dfc50f53d5975e4377"
+ },
+ {
+  "run": 11,
+  "skill": "sde/design-and-code-reviews",
+  "arm": "before",
+  "ref": "ff67627",
+  "packet_sha256": "bac713ca1579e74c77a5cab8b7e816cb0b75ae55904b677cbdc0374e8bd4ff5d"
+ },
+ {
+  "run": 12,
+  "skill": "pmt/slice-mvp-and-stories",
+  "arm": "after",
+  "ref": "ee98807",
+  "packet_sha256": "364a13314f09bea330b6bd8e51160861845cf9610601e07e1c17517d4c9319dd"
+ },
+ {
+  "run": 13,
+  "skill": "dat/design-experiment-and-readback",
+  "arm": "after",
+  "ref": "ee98807",
+  "packet_sha256": "3f0605623b5c9877f479eb6bdb5845c5dbb49089c484bdfafddf100138157f20"
+ },
+ {
+  "run": 14,
+  "skill": "dat/design-experiment-and-readback",
+  "arm": "after",
+  "ref": "ee98807",
+  "packet_sha256": "3f0605623b5c9877f479eb6bdb5845c5dbb49089c484bdfafddf100138157f20"
+ }
+]

@@ -13,7 +13,11 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
 - `docs/LIMITATIONS.md` and `docs/EVIDENCE.md` report the round-2 results in place of round 1,
   and the schema-coverage count is corrected (9 skills have no schema, not 12).
 
-### Fixed (round-2 residue; not re-run)
+### Fixed (round-2 residue)
+
+Checked before and after on Claude Haiku, targeted behaviour only
+([run](tests/results/run-2026-11-29-v0.1.3-fix-verify.md)): four fixes changed the output; the
+Red rule, the status-code rule and the rounding rule showed no difference. Learnings L-37 to L-40.
 
 - `tpm/program-status-review` and its schema: the "stays Yellow" rule covers risks only; an
   overdue dependency or milestone is Red; a closed item reads `closed`.

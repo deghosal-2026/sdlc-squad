@@ -85,7 +85,9 @@ The latest recorded run passed 451 of 483 applicable checks, and 12 of 29 skills
 one ([`run-2026-11-28-v0.1.3-r2`](../tests/results/run-2026-11-28-v0.1.3-r2.md)). It was one
 run per skill, on one model, scored by model checkers; the owner's spot-check and a
 local-model run are still open. Skills, schemas and fixtures have changed since (among them
-the Handoff section), and no run covers those changes. What failed included an overdue
+the Handoff section), and no full run covers those changes (a
+[targeted check](../tests/results/run-2026-11-29-v0.1.3-fix-verify.md) of seven fixes could
+show an effect for four). What failed included an overdue
 dependency rated Yellow, ID numbers that differ between one skill's output and the next
 skill's fixture, and one arithmetic slip in a sample size. **Mitigation:** check statuses,
 carried IDs and every calculation before importing.
