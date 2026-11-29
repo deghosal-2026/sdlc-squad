@@ -21,7 +21,7 @@ ratify.
 
 ## RACI row
 
-`Launch go/no-go checklist` — **TPM A/R** (`shared/raci.md`); PMT C · SDM C · SDE C.
+`Launch go/no-go checklist` — **TPM A/R** (`shared/raci.md`); PMT C · SDM C · SDE C · UXD C · SRE C · SEC C · DAT I.
 
 ## Boundaries
 
@@ -44,6 +44,8 @@ ratify.
 - The success-metrics block (`M-n`, guardrail thresholds) from `pmt/define-success-metrics`
   (paste)
 - Current alerting/monitoring state, as the user reports it (user's facts)
+- The SRE's SLO doc (`SLO-n`), runbook (`RB-n`) and on-call rota, and the SEC threat model
+  (`TM-n`) and privacy review (`PD-n`), where they exist (paste)
 - Sign-off list: who must sign, and by when (user's facts)
 
 ## Clarifying questions when inputs are missing
@@ -76,12 +78,16 @@ Ask up to 3, then draft with `[CONFIRM]`:
 7. **Support + comms.** Runbook link/status, who staffs the launch window, what customers
    are told, when, and who sends it.
 8. **Sign-offs.** Name · role · what they sign for · by when · written or not. Verbal
-   sign-offs are `[CONFIRM: verbal → written]` until they are written.
+   sign-offs are `[CONFIRM: verbal → written]` until they are written. The list always
+   carries an SRE row (signs for SLOs, runbook, on-call) and a SEC row (signs for threat
+   model / privacy review); a signer the user's list does not name is `[CONFIRM: name]`, not
+   written.
 9. **Verification.** Smoke checks as `TC-n` rows from the test plan — check, expected result,
    how it is verified. A smoke check with no `TC-n` is `[CONFIRM: TC-n from the test plan]`.
 10. **Recommend.** Mark each row blocking or not. The line reads
     `Recommendation: GO / NO-GO / GO-WITH-CONDITIONS`: NO-GO while any blocking row —
-    rollback, a monitoring alert, a required sign-off — is `[CONFIRM]` or a named gap;
+    rollback, a monitoring alert, a required sign-off (the SRE and SEC rows included) — is
+    `[CONFIRM]` or a named gap;
     GO-WITH-CONDITIONS lists each non-blocking gap with its owner and by-when. The user
     decides.
 11. **Read-back pass.** No section skipped; every row has evidence or `[CONFIRM]`; rollback

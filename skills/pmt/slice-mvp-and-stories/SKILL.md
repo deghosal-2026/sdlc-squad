@@ -20,7 +20,7 @@ no epic rows.
 
 ## RACI row
 
-`Epic & story slicing` — **PMT A/R** (`shared/raci.md`); TPM I · SDM C · SDE C.
+`Epic & story slicing` — **PMT A/R** (`shared/raci.md`); TPM I · SDM C · SDE C · UXD I · SRE — · SEC — · DAT —.
 
 ## Boundaries
 

@@ -20,7 +20,7 @@ the last review, and the asks this review must answer.
 ## RACI row
 
 `Program status review (bi-weekly/monthly, R/Y/G)` — **TPM A/R** (`shared/raci.md`); PMT I ·
-SDM C · SDE I.
+SDM C · SDE I · UXD I · SRE I · SEC I · DAT I.
 
 ## Boundaries
 

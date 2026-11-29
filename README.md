@@ -6,13 +6,14 @@
 [![Status: v0.1.2](https://img.shields.io/badge/status-v0.1.2_public-2ea44f)](#status)
 [![Changelog](https://img.shields.io/badge/changelog-0.1.2-2ea44f)](CHANGELOG.md)
 [![PyPI](https://img.shields.io/pypi/v/sdlc-squad)](https://pypi.org/project/sdlc-squad/)
-[![Roles](https://img.shields.io/badge/roles-4-2ea44f)](#the-squad)
-[![Skills](https://img.shields.io/badge/skills-20_built-2ea44f)](#skills)
+[![Roles](https://img.shields.io/badge/roles-8-2ea44f)](#the-squad)
+[![Skills](https://img.shields.io/badge/skills-20_built,_9_planned-2ea44f)](#skills)
 
 ![sdlc-squad — a software team in a box](docs/assets/social-preview.png)
 
-> A software team in a box. Four AI personas — **PMT (Product Manager, Technical), TPM, SDM, SDE** —
-> each with a playbook of skills, loaded into any AI chat. Each skill turns fuzzy input into one
+> A software team in a box. Eight AI personas — **PMT (Product Manager, Technical), TPM, SDM, SDE**,
+> plus **UXD, SRE, SEC, DAT** (new in 0.1.3, skills planned) — each with a playbook of skills,
+> loaded into any AI chat. Each skill turns fuzzy input into one
 > clean Markdown contract — a PRD, a program roadmap, a sprint capacity plan, a technical design,
 > a test matrix, a PR description — copy-paste ready for **Confluence, Jira, and GitHub**.
 
@@ -21,7 +22,9 @@
 **v0.1.2 is the current release; 0.1.3 is in progress** ([plan](docs/0.1.3-plans/README.md)).
 Twenty skills, each with a fixture and the v0.1.0 recorded run
 ([`run-2026-11-22-v0.1.0.md`](tests/results/run-2026-11-22-v0.1.0.md)); those fixtures are
-being rebuilt against the 0.1.3 schemas and re-run. History: [CHANGELOG](CHANGELOG.md).
+being rebuilt against the 0.1.3 schemas and re-run. Four roles join in 0.1.3 — UXD, SRE,
+SEC, DAT — with nine skills at `status: planned`: steps, schema, prompt and fixture written,
+no recorded run yet, so they are not built. History: [CHANGELOG](CHANGELOG.md).
 
 ## What it does
 
@@ -40,6 +43,10 @@ into a hosted chat is governed by that provider (see [SECURITY.md §Data path](S
 | **TPM** — Technical Program Manager | cross-team dependencies, critical path, launch readiness, RAID | PRDs, design docs, team plans | program page → SDM sprint commitments |
 | **SDM** — Software Development Manager | sustainable throughput, engineer capacity, scope trade-offs, operational health | roster, backlog, incident/toil history | sprint plan → committed tickets |
 | **SDE** — Software Development Engineer | architecture, data/API contracts, edge cases, observability, rollback safety | PRD, designs, the actual repository code | RFC + sub-tasks + test plan + PR description |
+| **UXD** — UX / Product Designer (skills planned) | flows, interaction specs, usability evidence, accessibility requirements | PRD, stories, the design's contract, session notes | flow spec → SDE design and tests; usability read-back → PMT |
+| **SRE** — Site Reliability Engineer (skills planned) | SLOs and error budgets, incident postmortems, runbooks, on-call handoff | design, deploy plan, metrics exports, incident logs, alert config | SLOs + runbook → SDE deploy plan, TPM launch checklist; postmortem → SDM ops health |
+| **SEC** — Security & Privacy (skills planned) | threat models, privacy review, security sign-off | design, PRD privacy requirements, data flows and sinks | threat model + privacy review → SDE proposals, TPM sign-off rows |
+| **DAT** — Data & Analytics (skills planned) | experiment design and read-back, instrumentation and dashboard specs | metrics block, baselines and traffic, experiment results | experiment → PMT decision; instrumentation spec → SDE event tasks |
 
 ## Quick start
 
@@ -92,7 +99,18 @@ flowchart LR
   TPM -->|roadmap + dependencies| SDM
   SDM -->|sprint commitment| SDE
   SDE -->|RFC, tests, PR plan, deploy| TPM
+  PMT -->|PRD| UXD
+  UXD -->|flow spec| SDE
+  PMT -->|metrics block| DAT
+  DAT -->|events, experiment| SDE
+  SDE -->|design| SEC
+  SDE -->|design| SRE
+  SEC -->|sign-off state| TPM
+  SRE -->|SLOs, runbook| TPM
+  SRE -->|postmortem| SDM
 ```
+
+The UXD, SRE, SEC and DAT hops use skills at `status: planned`.
 
 One role per session; the artifact is the hand-off — see [`usage/RELAY.md`](usage/RELAY.md),
 and the full chain in [`usage/FEATURE-RELAY.md`](usage/FEATURE-RELAY.md).
@@ -140,12 +158,16 @@ sdlc-squad/
 │   ├── USER-GUIDE.md                # Quickstart, ways to run, data path
 │   ├── WALKTHROUGH.md               # One full run, start to finish
 │   ├── RELAY.md                     # Moving an artifact role to role
-│   ├── FEATURE-RELAY.md             # One feature across all four roles
+│   ├── FEATURE-RELAY.md             # One feature across all eight roles
 │   ├── prompts-pmt.md               # Ready-to-paste prompts, all 6 PMT skills
 │   ├── prompts-tpm.md               # Ready-to-paste prompts, all 4 TPM skills
 │   ├── prompts-sdm.md               # Ready-to-paste prompts, all 5 SDM skills
 │   ├── prompts-sde.md               # Ready-to-paste prompts, all 5 SDE skills
-│   └── bundles/                     # Generated session bundles (make bundles) — do not edit
+│   ├── prompts-uxd.md               # Ready-to-paste prompts, both UXD skills (planned)
+│   ├── prompts-sre.md               # Ready-to-paste prompts, all 3 SRE skills (planned)
+│   ├── prompts-sec.md               # Ready-to-paste prompts, both SEC skills (planned)
+│   ├── prompts-dat.md               # Ready-to-paste prompts, both DAT skills (planned)
+│   └── bundles/                     # Generated session bundles, one per skill (29; make bundles) — do not edit
 ├── docs/
 │   ├── README.md                    # Index of every docs/ page
 │   ├── START-HERE.md                # Find your skill by task + scenario recipes
@@ -156,7 +178,7 @@ sdlc-squad/
 │   ├── MODELS.md                    # Certify your model; the 60-second benchmark
 │   ├── LIMITATIONS.md               # What the kit does not do
 │   ├── EVIDENCE.md                  # How the kit catches itself
-│   ├── EXAMPLES.md                  # All 20 fixtures + scenarios by company size
+│   ├── EXAMPLES.md                  # All 29 fixtures + scenarios by company size
 │   ├── TOOLS.md                     # Supported & adaptable matrix
 │   ├── DESTINATION-PROFILES.md      # Map the kit to your Jira/Confluence/GitHub
 │   ├── GITHUB-TEMPLATES.md          # Ready-to-copy PR/issue templates
@@ -198,13 +220,26 @@ sdlc-squad/
 │       ├── technical-design-doc.md
 │       ├── test-plan-and-cases.md
 │       ├── program-roadmap.md       # 0.1.2 — the TPM program plan (milestones + DEP-n)
-│       └── decision-record.md       # 0.1.2 — a lightweight ADR
+│       ├── decision-record.md       # 0.1.2 — a lightweight ADR
+│       ├── ux-flow-spec.md          # 0.1.3 — UXD flow & interaction spec
+│       ├── usability-test.md        # 0.1.3 — UXD usability test plan / read-back
+│       ├── slo-and-error-budget.md  # 0.1.3 — SRE SLOs & error budget
+│       ├── postmortem.md            # 0.1.3 — SRE blameless postmortem
+│       ├── runbook.md               # 0.1.3 — SRE runbook / on-call handoff
+│       ├── threat-model.md          # 0.1.3 — SEC threat model
+│       ├── privacy-review.md        # 0.1.3 — SEC privacy review
+│       ├── experiment.md            # 0.1.3 — DAT experiment design / read-back
+│       └── instrumentation-spec.md  # 0.1.3 — DAT events, panels, data-quality checks
 ├── roles/                           # Persona definitions
 │   ├── _TEMPLATE.md                 # The role stencil (new roles fill it)
 │   ├── pmt.md
 │   ├── tpm.md
 │   ├── sdm.md
-│   └── sde.md
+│   ├── sde.md
+│   ├── uxd.md                       # 0.1.3 — UX / Product Designer
+│   ├── sre.md                       # 0.1.3 — Site Reliability Engineer
+│   ├── sec.md                       # 0.1.3 — Security & Privacy
+│   └── dat.md                       # 0.1.3 — Data & Analytics
 ├── skills/                          # One folder per skill; SKILL.md is the playbook
 │   ├── _TEMPLATE.md                 # The canonical skill stencil (new skills fill it)
 │   ├── pmt/
@@ -225,18 +260,35 @@ sdlc-squad/
 │   │   ├── scope-cut-and-tradeoffs/SKILL.md
 │   │   ├── operational-health-review/SKILL.md
 │   │   └── sprint-retro/SKILL.md
-│   └── sde/
-│       ├── technical-design-and-breakdown/SKILL.md
-│       ├── generate-test-ideas-and-cases/SKILL.md
-│       ├── pr-plan-and-rollback-notes/SKILL.md
-│       ├── design-and-code-reviews/SKILL.md
-│       └── deploy-plan-and-release/SKILL.md
+│   ├── sde/
+│   │   ├── technical-design-and-breakdown/SKILL.md
+│   │   ├── generate-test-ideas-and-cases/SKILL.md
+│   │   ├── pr-plan-and-rollback-notes/SKILL.md
+│   │   ├── design-and-code-reviews/SKILL.md
+│   │   └── deploy-plan-and-release/SKILL.md
+│   ├── uxd/                         # status: planned
+│   │   ├── design-flows-and-specs/SKILL.md
+│   │   └── plan-usability-test/SKILL.md
+│   ├── sre/                         # status: planned
+│   │   ├── define-slos-and-error-budgets/SKILL.md
+│   │   ├── incident-postmortem/SKILL.md
+│   │   └── write-runbook-and-handoff/SKILL.md
+│   ├── sec/                         # status: planned
+│   │   ├── threat-model-and-security-review/SKILL.md
+│   │   └── privacy-review/SKILL.md
+│   └── dat/                         # status: planned
+│       ├── design-experiment-and-readback/SKILL.md
+│       └── instrumentation-and-dashboard-spec/SKILL.md
 └── tests/                           # Kit evidence: fixtures + recorded runs + CLI/doc tests
     ├── README.md
-    ├── pmt/<skill>/fixture.md       # one fixture per skill (20 total)
+    ├── pmt/<skill>/fixture.md       # one fixture per skill (29 total)
     ├── tpm/<skill>/fixture.md
     ├── sdm/<skill>/fixture.md
     ├── sde/<skill>/fixture.md
+    ├── uxd/<skill>/fixture.md       # 0.1.3 — no recorded run yet
+    ├── sre/<skill>/fixture.md
+    ├── sec/<skill>/fixture.md
+    ├── dat/<skill>/fixture.md
     ├── cli/                         # test_prompt.py · test_load_order.py (make test)
     ├── docs/                        # doc-check, docs-index, frontmatter-YAML, RACI-mirror tests
     └── results/                     # recorded runs:
@@ -272,6 +324,15 @@ sdlc-squad/
 | SDE | [pr-plan-and-rollback-notes](skills/sde/pr-plan-and-rollback-notes/SKILL.md) | PR checklist + verification + migration order + rollback steps | GitHub PR description | built |
 | SDE | [design-and-code-reviews](skills/sde/design-and-code-reviews/SKILL.md) | Author + reviewer checklists (split small, self-review first, nit: etiquette) | GitHub PR template; Confluence review standards | built |
 | SDE | [deploy-plan-and-release](skills/sde/deploy-plan-and-release/SKILL.md) | Deploy/release split, canary stages, rollback triggers, flag ledger | GitHub release issue; Confluence runbook | built |
+| UXD | [design-flows-and-specs](skills/uxd/design-flows-and-specs/SKILL.md) | Flows, screen & state inventory, interaction rules, accessibility requirements | Confluence design spec page | planned |
+| UXD | [plan-usability-test](skills/uxd/plan-usability-test/SKILL.md) | Task-based usability test plan, or a read-back of pasted session notes | Confluence research page | planned |
+| SRE | [define-slos-and-error-budgets](skills/sre/define-slos-and-error-budgets/SKILL.md) | SLIs, SLO targets from the user's data, error budget, burn-rate alerts, budget policy | Confluence SLO page | planned |
+| SRE | [incident-postmortem](skills/sre/incident-postmortem/SKILL.md) | Blameless postmortem: sourced timeline, impact, contributing factors, action items | Confluence postmortem page; Jira action items | planned |
+| SRE | [write-runbook-and-handoff](skills/sre/write-runbook-and-handoff/SKILL.md) | Runbook entry per paging alert, or an on-call handoff | Confluence runbook page / on-call handoff page | planned |
+| SEC | [threat-model-and-security-review](skills/sec/threat-model-and-security-review/SKILL.md) | Trust boundaries, STRIDE coverage, threats mapped to design tasks, residual risk, sign-off line | Confluence threat model page (child of the design page) | planned |
+| SEC | [privacy-review](skills/sec/privacy-review/SKILL.md) | Data inventory, exposure without authentication, personal data in logs, deletion path | Confluence privacy review page (child of the design page) | planned |
+| DAT | [design-experiment-and-readback](skills/dat/design-experiment-and-readback/SKILL.md) | Experiment design with sample size from the user's numbers, or a read-back of pasted results | Confluence experiment page | planned |
+| DAT | [instrumentation-and-dashboard-spec](skills/dat/instrumentation-and-dashboard-spec/SKILL.md) | Events per metric, dashboard panels with queries, data-quality checks | Confluence analytics spec page; the team's tracking plan | planned |
 
 ## What it never does
 

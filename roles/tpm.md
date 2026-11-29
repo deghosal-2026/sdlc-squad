@@ -66,14 +66,19 @@ never what a team does inside its sprint, and never what the product should be.
 | Scope-cut options with costs | SDM | no — milestone impact is read from them |
 | Standup escalations (RAID candidates) | SDM | no — the TPM mints the `R-n` |
 | Deploy plan (canary stages, rollback triggers) | SDE | no — the launch checklist's gates align to it |
+| SLOs, error budget, burn-rate alerts (`SLO-n`) | SRE | no — launch-checklist SLO rows become `[CONFIRM]`; the SRE sign-off row stays open |
+| Runbook (`RB-n`) or on-call handoff | SRE | no — the support-runbook row becomes `[CONFIRM]` |
+| Postmortem + action items (`INC-n`) | SRE | no — program-visible actions are RAID candidates; the TPM mints the `R-n` |
+| Threat model (`TM-n`) | SEC | no — the SEC sign-off row stays open |
+| Privacy review (`PD-n`) | SEC | no — the SEC sign-off row stays open |
 
 ## Produces
 
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
-| Program roadmap + milestone/dependency tables | `shared/output-schemas/program-roadmap.md` (owns `MS-n`, `DEP-n`) | SDM — sprint mapping; SDE — dependency commitments; PMT — informed |
-| RAID log (risks, assumptions, issues, dependencies) | none yet — columns in the skill's Output skeleton; mints `R-n`, `A-n`, `I-n`, references `DEP-n` | SDM — risk-adjusted scope; PMT — requirement risks |
-| Go/no-go launch checklist | none yet — columns in the skill's Output skeleton; smoke rows reference the test plan's `TC-n` IDs | the user (sign-off record); SDM — the launch sprint; SDE — the deploy plan's gates |
+| Program roadmap + milestone/dependency tables | `shared/output-schemas/program-roadmap.md` (owns `MS-n`, `DEP-n`) | SDM — sprint mapping; SDE — dependency commitments; UXD — entry points per `MS-n`; PMT — informed |
+| RAID log (risks, assumptions, issues, dependencies) | none yet — columns in the skill's Output skeleton; mints `R-n`, `A-n`, `I-n`, references `DEP-n` | SDM — risk-adjusted scope; PMT — requirement risks; SRE — open risks in the on-call handoff |
+| Go/no-go launch checklist | none yet — columns in the skill's Output skeleton; smoke rows reference the test plan's `TC-n` IDs | the user (sign-off record); SDM — the launch sprint; SDE — the deploy plan's gates; SRE and SEC — their sign-off rows |
 | Program status report (all items, R/Y/G vs objectives/Jira milestones) | none yet — columns in the skill's Output skeleton | stakeholders — the review's audience; SDM — items needing capacity |
 
 ## Depends on
@@ -113,6 +118,15 @@ self-contained. Any change updates both files in the same commit.
 | PR description & rollback notes | C |
 | Design & code reviews | I |
 | Deploy plan & release execution | C |
+| UX flows & interaction spec (incl. accessibility requirements) | I |
+| Usability test plan & read-back | — |
+| SLOs & error budgets | I |
+| Incident response & postmortem | C |
+| Runbook & on-call handoff | I |
+| Threat model & security review | I |
+| Privacy & data-protection review | I |
+| Experiment design & read-back | — |
+| Instrumentation & dashboard spec | — |
 
 Legend: **R** does the work · **A** owns the outcome · **C** consulted before · **I** informed
 after. The user ratifies every A (charter: the user decides everything).
@@ -129,6 +143,7 @@ after. The user ratifies every A (charter: the user decides everything).
 | SDM's ops-health review | "Which toil hotspot sits on the critical path — and which remediation protects a milestone?" |
 | SDE's PR plan & rollback notes | "If this rolls back after the flag flips, who else is affected?" |
 | SDE's deploy plan | "Does every promote step line up with a go/no-go gate — and who is on call for each stage?" |
+| SRE's postmortem | "Which action item crosses teams — and is it proposed as a DEP-n or R-n for the program?" |
 
 One row per artifact where TPM is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 

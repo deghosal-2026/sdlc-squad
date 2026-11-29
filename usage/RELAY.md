@@ -5,6 +5,16 @@ crosses roles. It is a loop, not a straight line:
 
 **PMT → TPM → SDE (design, sizes) → SDM (commit) → SDE (tests, PR, deploy) → TPM (launch)**
 
+Four more roles join the loop at fixed points; their skills are `status: planned` (prompts and
+fixtures written, no recorded run yet):
+
+- **UXD** after the PRD: the flow spec feeds the SDE's design and tests.
+- **SEC** and **SRE** after the design: the threat model, privacy review, SLOs and runbook
+  feed the deploy plan and the TPM's launch checklist.
+- **DAT** after the metrics block: the instrumentation spec and experiment design feed the
+  SDE's event tasks and the PMT's decision.
+- **SRE** after an incident: the postmortem feeds the SDM's ops-health review.
+
 This is the user-facing recipe — **what to paste into the next session**, derived from the
 role files' `Consumes` / `Produces` / `Depends on` tables ([`../roles/`](../roles/)).
 
@@ -41,8 +51,44 @@ back as `[CONFIRM: DEP-n from the program roadmap]` (or the matching kind). The 
 | **SDM → PMT** | Scope-cut options with costs | — | Which option the PMT wants (the PMT decides) |
 | **SDM → SDE** | The committed scope — **team practice (not in the role files)** | services, estimate scale | Which committed item goes to design first |
 
-- Every row except the last is taken from the role files (`roles/*.md`,
-  `Consumes`/`Produces`); if a role file changes, change this table in the same commit.
+### Transitions for the four planned roles
+
+Taken from the `Consumes` / `Produces` / `Depends on` tables of
+[`../roles/uxd.md`](../roles/uxd.md), [`../roles/sre.md`](../roles/sre.md),
+[`../roles/sec.md`](../roles/sec.md) and [`../roles/dat.md`](../roles/dat.md). Every skill
+named here is `status: planned`.
+
+| From → To | What to paste into the next session | Carry these glossary facts | Resolve first (or carry as open) |
+|---|---|---|---|
+| **PMT → UXD** | PRD → `uxd/design-flows-and-specs` (the accepted PRD with its `REQ-n`, `EC-n`, journeys, non-goals; the stories' `US-n` / `AC-n` when they exist); the feedback synthesis and survey read-back as trust evidence | screens and entry points in scope, accessibility standard and level, design system and copy | Which screens are in scope this phase; the accessibility standard (else `[CONFIRM: accessibility standard]`) |
+| **SDE → UXD** | The technical design's contract and response fields | — | Fields each screen may show (else `[CONFIRM: response fields]`) |
+| **TPM → UXD** | The program roadmap's milestones (`MS-n`) → `uxd/design-flows-and-specs`: each entry point tied to the `MS-n` it ships in | — | Which `MS-n` each entry point ships in (else `[CONFIRM: MS-n from the program roadmap]`) |
+| **UXD → UXD** | Flow spec → `uxd/plan-usability-test` (`FL-n`, `ST-n`); the read-back's `UI-n` → the next flow spec revision | participant pool, consent terms | The decision the test informs; session notes, for a read-back run |
+| **UXD → SDE** | The flow spec (`FL-n`, `ST-n`, `A11Y-n`) → the design and the test matrix | — | Copy still `[CONFIRM: copy]` |
+| **UXD → PMT** | The flow spec (journeys and stories); the usability read-back (`UI-n`) → requirement changes | — | Which `UI-n` become requirement changes (the PMT decides) |
+| **PMT → SEC** | The PRD's privacy requirements (`REQ-n`) and any exposure guardrail (`M-n`) | — | Missing requirement or guardrail (else `[CONFIRM: REQ-n]`, `[CONFIRM: M-n]`) |
+| **SDE → SEC** | Design → `sec/threat-model-and-security-review` and `sec/privacy-review` (§Affected modules, §Data model & contract, `FM-n`, §Security & privacy, `T-n`) | auth mechanisms in force, log / cache / event sinks with retention, legal contact, who signs | Threats map to the design's `T-n` / `FM-n` (blocking); the auth mechanism per entry point |
+| **SEC → SDE** | The threat model (`TM-n`) and privacy review (`PD-n`) with their proposals for the design → §Security & privacy and data-touched rows | — | Who owns each proposal (else `[CONFIRM: owner]`) |
+| **SEC → DAT** | The privacy review's `PD-n` list → `dat/instrumentation-and-dashboard-spec` | — | Personal-data cells (else `[CONFIRM: PD-n from the privacy review]`) |
+| **SEC → TPM** | The sign-off state of the threat model and privacy review → the launch checklist's sign-off rows | — | A written sign-off (the state stays not signed without one) |
+| **SEC → SRE** | The threat model (`TM-n`, its Detection column) → `sre/write-runbook-and-handoff`: security alerts in the runbook reference the `TM-n` | — | Which `TM-n` has an alert in the alert config (else `[CONFIRM: alert config]`) |
+| **PMT → SRE** | The success metrics' guardrails (`M-n`) — they become rollback triggers, not SLOs | — | Guardrail thresholds |
+| **SDE → SRE** | Design → `sre/define-slos-and-error-budgets` and `sre/write-runbook-and-handoff` (§Observability, §Rollback, `FM-n`); the deploy plan (rollout ladder, rollback triggers) | metrics export, the team's targets and paging policy, on-call rota and escalation contacts, severity scale, alert config | Targets and thresholds are the team's or `[CONFIRM]`; a metrics export (blocking for a budget) |
+| **SRE → SRE** | SLO document → runbook (`SLO-n`, burn-rate alerts); incident → `sre/incident-postmortem` (logs, chat, ticket exports); a missing runbook entry from the postmortem → `sre/write-runbook-and-handoff`; the handoff references `INC-n` | severity scale, on-call rota | Incident logs (blocking for a postmortem); alert config (blocking for a runbook) |
+| **SRE → SDE** | The SLO document (`SLI-n`, `SLO-n` burn-rate alerts) → design §Observability and the deploy plan's rollback triggers; the runbook → the deploy plan | — | Burn-rate thresholds (else `[CONFIRM]`) |
+| **SRE → TPM** | The SLO document and runbook → the launch checklist; postmortem factors → RAID candidates (the TPM mints the `R-n`) | — | Which SLO and runbook rows gate the launch |
+| **SRE → SDM** | The postmortem's `T-n` action items → `sdm/operational-health-review` and the debt buffer in `sdm/sprint-planning-and-capacity`; the budget policy's capacity actions | roster, on-call load | Action-item owners (else `[CONFIRM: owner]`) |
+| **TPM → SRE / SEC** | The go/no-go checklist — the SLO, runbook and sign-off rows it gates | — | Which rows are blocking |
+| **TPM → SRE** | The RAID log's open risks touching the service (`R-n`) → `sre/write-runbook-and-handoff` (handoff mode) | — | Which `R-n` touch the service (else `[CONFIRM: R-n from the RAID log]`) |
+| **PMT → DAT** | Metrics block → `dat/instrumentation-and-dashboard-spec` and `dat/design-experiment-and-readback` (`M-n`, definitions, baselines, thresholds) | analytics exports and sources, dashboard tool and tables, owners, significance level and power | The metric (blocking — DAT never picks it); baseline and traffic for a design run; results per arm for a read-back run |
+| **SDE → DAT** | The design's event tasks (`T-n`) and response fields | — | Events not yet emitted (`No — needs emitting`) |
+| **SRE → DAT** | The SLO document's `SLI-n` — engineering metrics are named and handed off, not re-specified | — | — |
+| **DAT → PMT** | The experiment read-back (`EXP-n`) → the decision; the instrumentation spec → the metrics block | — | The decider (the PMT decides) |
+| **DAT → SDE** | The instrumentation spec's events → event tasks; the experiment's split → the deploy plan | — | Emitting owners (else `[CONFIRM: owner]`) |
+| **DAT → SRE** | The instrumentation spec's data-quality checks → data-quality alerts | — | Thresholds (else `[CONFIRM: threshold]`) |
+
+- Every row except **SDM → SDE** is taken from the role files (`roles/*.md`,
+  `Consumes`/`Produces`); if a role file changes, change these tables in the same commit.
 - **The scope-cut loop (PMT ↔ SDM):** the PMT's value order goes in, the SDM's cut options
   come out, the PMT's decision goes back.
 - A downstream role that needs something the upstream artifact did not capture: carry it
@@ -81,7 +127,7 @@ in a **cross-team mode**:
 - Downstream artifacts (`jira-epic-and-stories`, `technical-design-doc`) **reference** the
   roadmap's `DEP-n`; they do not mint their own.
 
-So a cross-team feature exercises the same four roles — the TPM hop simply carries more, and
+So a cross-team feature exercises the same relay — the TPM hop simply carries more, and
 the SDM hop says `N/A` rather than inventing a team.
 
 ## Related

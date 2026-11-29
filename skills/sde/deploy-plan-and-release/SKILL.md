@@ -21,7 +21,7 @@ order, and the post-promote checks.
 
 ## RACI row
 
-`Deploy plan & release execution` — **SDE A/R** (`shared/raci.md`); PMT I · TPM C · SDM C.
+`Deploy plan & release execution` — **SDE A/R** (`shared/raci.md`); PMT I · TPM C · SDM C · UXD — · SRE C · SEC C · DAT I.
 
 ## Boundaries
 
@@ -48,6 +48,8 @@ order, and the post-promote checks.
 - The team's ramp percentages, bake times and guardrail thresholds, if it has them (user's
   facts)
 - On-call rotation: who can flip the flag at 2am (user's facts)
+- The SRE's SLO doc (`SLO-n`, burn-rate alerts; `sre/define-slos-and-error-budgets`), where
+  one exists (paste)
 - Comms: who must be told, on which channel, when (user's facts)
 
 ## Clarifying questions when inputs are missing
@@ -77,7 +79,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
    matched to the slowest signal that matters, not the fastest.
 5. **Wire the rollback triggers.** Per guardrail metric: its `FM-n` from the design (or
    `[CONFIRM: FM-n]`), threshold, action, whether it acts
-   automatically, and the executor. Automatic preferred — a canary that needs a human to
+   automatically, and the executor. When the SLO doc is supplied, a trigger may reference an
+   `SLO-n` burn-rate alert verbatim, its threshold copied from the doc, never set here;
+   without the doc, an SLO-based trigger's threshold is `[CONFIRM: threshold]`. Automatic preferred — a canary that needs a human to
    notice has traded a fast failure for a slow one. On a deploy that ran a migration, the
    trigger flips the flag to 0% and never auto-reverses the deploy: deploy rollback is
    manual, per the design's §Rollback. Every trigger executable by whoever is on call,

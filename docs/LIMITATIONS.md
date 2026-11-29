@@ -13,8 +13,9 @@ defect" is a useful heuristic, not a guarantee. **Mitigation:** the reviewer's c
 [`ANTI-PATTERNS.md`](ANTI-PATTERNS.md) catalog names the failure modes. A deterministic
 linter is future work (0.2.0).
 
-**Schema coverage.** 8 of the 20 skills bind to a schema file, and since 0.1.3 that schema is
-part of every session load (load step 5). The other 12 declare `metadata.output-schema: none`:
+**Schema coverage.** 17 of the 29 skills bind to a schema file — 8 of the 20 built skills and
+all 9 planned skills of the four new roles — and since 0.1.3 that schema is part of every
+session load (load step 5). The other 12 declare `metadata.output-schema: none`:
 their table shapes live only in the skill's own steps, so a chat session has no canonical
 columns to hold them to yet.
 
@@ -63,6 +64,14 @@ recorded checks show. 0.1.3 re-runs the skills **in paste mode** (a fresh chat w
 bundle, schema included) and records the mode and model of every run
 ([`0.1.3-plans/12-release-plan.md`](0.1.3-plans/12-release-plan.md) R1, X2). **Mitigation:**
 the one-session self-check certifies *your* model, in *your* harness, before you trust it.
+
+## Nine skills are planned, not built
+
+The four roles added in 0.1.3 (UXD, SRE, SEC, DAT) ship nine skills at `metadata.status:
+planned`: each has its steps, schema, prompt and fixture, and **no recorded run**. Nothing
+the kit records shows them producing a passing artifact yet. **Mitigation:** none until their
+runs are recorded; treat their output as a draft to review with
+[`REVIEWING-OUTPUT.md`](REVIEWING-OUTPUT.md).
 
 ## English only
 

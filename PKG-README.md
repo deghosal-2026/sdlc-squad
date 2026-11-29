@@ -5,8 +5,9 @@
 [![100% Markdown](https://img.shields.io/badge/100%25_Markdown-2ea44f)](https://github.com/deghosal-2026/sdlc-squad#what-it-does)
 [![Privacy](https://img.shields.io/badge/Privacy-local_only,_no_telemetry-8b5cf6)](https://github.com/deghosal-2026/sdlc-squad#what-it-does)
 
-A software team in a box. Four AI personas — **PMT (Product Manager, Technical), TPM, SDM, SDE** —
-each with a playbook of skills, run in any AI chat. Each skill turns fuzzy input into one clean
+A software team in a box. Eight AI personas — **PMT (Product Manager, Technical), TPM, SDM, SDE**,
+plus **UXD, SRE, SEC, DAT** (new in 0.1.3, skills planned) — each with a playbook of skills, run
+in any AI chat. Each skill turns fuzzy input into one clean
 Markdown contract — a PRD, a program roadmap, a sprint capacity plan, a technical design, a test
 matrix, a PR description — copy-paste ready for **Confluence, Jira, and GitHub**.
 
@@ -38,7 +39,10 @@ glossary **outside** the kit (`my-org.md`; see [`docs/UPGRADING.md`](https://git
 
 [`usage/WALKTHROUGH.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/WALKTHROUGH.md) — one full run, start to finish. `usage/prompts-<role>.md`
 ([PMT](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-pmt.md) · [TPM](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-tpm.md) · [SDM](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sdm.md) ·
-[SDE](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sde.md)) — a ready-to-paste prompt for **every** skill (20).
+[SDE](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sde.md) ·
+[UXD](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-uxd.md) · [SRE](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sre.md) · [SEC](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sec.md) ·
+[DAT](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-dat.md)) — a ready-to-paste prompt for **every** skill (29: 20 built, 9
+planned — the planned ones have fixtures but no recorded run yet).
 [`docs/START-HERE.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/START-HERE.md) — find your skill by task. [`docs/REVIEWING-OUTPUT.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/REVIEWING-OUTPUT.md) — the
 pre-paste checklist. [`docs/EVIDENCE.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/EVIDENCE.md) — how the kit catches itself.
 [`docs/LIMITATIONS.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/LIMITATIONS.md) — what it does not do. [`docs/PILOT.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/PILOT.md) — a 2-week trial.
@@ -53,4 +57,4 @@ safely: [`docs/UPGRADING.md`](https://github.com/deghosal-2026/sdlc-squad/blob/m
 - Never fetches, calls, or transmits anything — the kit sends nothing; what you paste into a
   hosted chat is governed by that provider ([SECURITY.md §Data path](https://github.com/deghosal-2026/sdlc-squad/blob/main/SECURITY.md#data-path)).
 
-20 skills · 4 roles · 21 RACI rows · MIT — [github.com/deghosal-2026/sdlc-squad](https://github.com/deghosal-2026/sdlc-squad)
+29 skills (20 built, 9 planned) · 8 roles · 30 RACI rows · MIT — [github.com/deghosal-2026/sdlc-squad](https://github.com/deghosal-2026/sdlc-squad)

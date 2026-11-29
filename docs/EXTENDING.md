@@ -53,7 +53,7 @@ The contribution path. In one commit:
    steps, output binding (or Output skeleton), import target.
 2. **RACI first, skill second.** If the skill introduces a *new decision*, add the
    row to `shared/raci.md` (exactly one **A** — the owning role), and mirror the row
-   into **all four** role files' `## Decision rights (RACI)` tables in the same commit.
+   into **every** role file's `## Decision rights (RACI)` table in the same commit.
    If it executes an existing row, bind to that row and skip this step. One skill may
    name two rows (`program-roadmap-and-deps` does) — but a row with no skill is a gap,
    and a skill with no row is a claim with no rights.

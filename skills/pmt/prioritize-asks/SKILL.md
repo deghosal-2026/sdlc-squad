@@ -18,7 +18,7 @@ ranked with the basis for every factor — plus the explicit tail: what is not r
 
 ## RACI row
 
-`Ask intake & prioritization` — **PMT A/R** (`shared/raci.md`); TPM C · SDM C · SDE C.
+`Ask intake & prioritization` — **PMT A/R** (`shared/raci.md`); TPM C · SDM C · SDE C · UXD I · SRE I · SEC I · DAT I.
 
 ## Boundaries
 

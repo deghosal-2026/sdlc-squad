@@ -21,7 +21,7 @@ straight into a GitHub PR body.
 
 ## RACI row
 
-`PR description & rollback notes` — **SDE A/R** (`shared/raci.md`); PMT — · TPM C · SDM I.
+`PR description & rollback notes` — **SDE A/R** (`shared/raci.md`); PMT — · TPM C · SDM I · UXD — · SRE — · SEC — · DAT —.
 
 ## Boundaries
 

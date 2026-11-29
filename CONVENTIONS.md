@@ -8,7 +8,7 @@ says otherwise.
 
 ```
 roles/_TEMPLATE.md                  # the canonical role format; new roles are filled from it
-roles/<role>.md                     # one persona file per role: pmt, tpm, sdm, sde
+roles/<role>.md                     # one persona file per role: pmt, tpm, sdm, sde, uxd, sre, sec, dat
 skills/<role>/<skill>/SKILL.md      # one folder per skill; SKILL.md is the playbook
 shared/system-conventions.md        # tool mapping, output rules, ID prefixes (loaded every session)
 shared/glossary-and-org.md          # domain terms + org placeholders (template; never edited for real use)

@@ -139,8 +139,10 @@ The pastes the skills reason over. Fixture inputs may quote these; everything el
 | SDM, Order-Status squad | Morgan Diaz |
 | Checkout contact | Dana Ruiz |
 | Notifications contact | Lee Park |
+| UXD, Order-Status squad | Priya Nair (owner of the flow spec and the usability test plan) |
+| DAT, analyst | Avery Chen |
 | Engineers | A–F |
-| Customers and interviewees | P-1 … P-5 only (never named) |
+| Customers, interviewees and usability participants | P-n, numbered within each artifact (never named); the interviews' P-1 … P-5 and the usability read-back's P-1 … P-5 are different people |
 
 **Dates.**
 - PRD last updated **2026-11-30**.
@@ -248,6 +250,189 @@ The pastes the skills reason over. Fixture inputs may quote these; everything el
 
 - Proposed remediation owners: A (cache purge), C (flaky test).
 
+**UX evidence (UXD).** For the `tests/uxd/*` fixtures. All fictional; Priya Nair is in the
+People table.
+
+*Flow-spec brief, pasted by Priya Nair, 2026-12-02.*
+- One screen this phase: the **guest status page**, route `GET /status/{order_ref}` (from the
+  design facts). It shows the response fields **`{state, eta}`** and nothing else (REQ-2).
+- One entry point this phase: the **status link in the guest email** (arrives with MS-2).
+- States the page must cover: **loading**; **status shown** (`state` and `eta`);
+  **archived** (EC-1, copy `[CONFIRM: archive copy]`, window `[CONFIRM: archive cutoff]`);
+  **link not recognised** (an unknown `order_ref`, copy `[CONFIRM: error copy]`).
+- No login prompt appears on any state of the page (REQ-1, AC-1).
+- Trust signal from the survey: open end "looks like a phish" × **3**; SQ-2 trust 1–2 is
+  **23 of 137** (9 + 14).
+- Accessibility requirements Priya Nair asks for:
+  - the order state is given as text, never by colour or icon alone;
+  - every link and control on the page is reachable and usable by keyboard;
+  - a screen reader announces the state when the page finishes loading.
+- Meridian has **not stated an accessibility standard or conformance level**: it stays
+  `[CONFIRM: accessibility standard]`.
+
+*Usability test brief, pasted by Priya Nair, 2026-12-02 (plan run).*
+- Decision it informs: whether FL-1 and FL-2 ship as specified or change before MS-3.
+- Method: moderated, remote, on a clickable prototype of the guest status page;
+  **30 minutes** per session.
+- Sessions: **2026-12-08 to 2026-12-09**. Read-back due **2026-12-10**.
+- Participants: **5**, recruited from customers who raised a "where is my order" ticket in the
+  last 30 days and who were **not** among the 2026-11-16 to 2026-11-20 interviewees. Recruiter:
+  `[CONFIRM: recruiter]`. Participants are numbered P-1 … P-5 within the read-back only.
+- Moderator: Priya Nair. Observers: Rina Shah (PMT); a DAT observer, not chosen yet as of
+  2026-12-02 (`[CONFIRM: name]`).
+- Tasks wanted:
+  1. From the email link, find out whether your order has shipped.
+  2. Find out when it will arrive.
+  3. Open the link for an older order and say what you would do next.
+  4. Say whether you would trust this page, and why.
+- Success, as Priya Nair defines it: task 1, the participant states the order's state with no
+  login and no help; task 2, states the `eta`; task 3, says the order is archived; task 4 is a
+  probe, recorded as verbatims, with no pass or fail.
+- Pass threshold per task: **not set** (`[CONFIRM: pass threshold]`).
+- Consent and recording terms: **not supplied** (`[CONFIRM: consent terms]`).
+- Severity scale for usability issues: **not supplied**.
+
+**Derived IDs (UXD).** FL-1, FL-2, ST-1…ST-4 and A11Y-1…A11Y-3 are defined by the expected
+artifact of `tests/uxd/design-flows-and-specs/fixture.md`; UT-1…UT-4 by the expected artifact
+of `tests/uxd/plan-usability-test/fixture.md`. Downstream fixtures copy them verbatim.
+
+**Reliability evidence (SRE).** Added for the SRE fixtures (`tests/sre/*`). No new person is
+named: the SRE persona is the user running the session; responders are engineers A–F. All
+times are UTC.
+
+*The route today.* `GET /status/{order_ref}` already serves **logged-in** customers; the guest
+path (US-1) is the change. Its callers are the logged-in web order-tracking page and the
+mobile app's order screen, which refreshes on every open; the split by caller is not supplied,
+so the route's request count is not comparable with the web page-visit count in the DAT
+evidence. Traffic and latency below are logged-in traffic only. Guest volume
+after launch is unknown (`[CONFIRM: guest volume]`).
+
+*Route metrics export, 2026-11-16 to 2026-12-13 (28 days), `GET /status/{order_ref}`.*
+
+| Measure | Value | Source |
+|---|---|---|
+| Requests | **1,200,000** | route metrics export |
+| 5xx responses | **1,080** | route metrics export |
+| Requests completed in 800 ms or less | **1,188,000** | route metrics export |
+
+- Derived: non-5xx share (1,200,000 − 1,080) ÷ 1,200,000 = **99.91%**; fast share 1,188,000 ÷
+  1,200,000 = **99.0%**; slow requests 1,200,000 − 1,188,000 = **12,000**.
+- The user's own choices: a request is **fast at 800 ms or less**; availability target
+  **99.5% over a rolling 28 days**. **No latency target** and **no freshness tolerance** chosen
+  yet. **No paging burn-rate thresholds** chosen yet.
+- Derived at the export's volume: error budget (1 − 0.995) × 1,200,000 = **6,000** failed
+  requests per 28 days; consumed 1,080 ÷ 6,000 = **18.0%**; remaining **4,920**; burn rate
+  (1,080 ÷ 1,200,000) ÷ 0.005 = **0.18**.
+- SLO doc dated **2026-12-14**.
+
+*Incident INC-1, 2026-12-15 (Sprint 14, week 2; B on call). Stale order status served from the
+status cache.* Pasted timeline (consumer log, broker log, support queue export, squad chat,
+redacted):
+
+| Time (UTC) | Event | Source |
+|---|---|---|
+| 08:39 | Message-broker failover (`[CONFIRM: broker name]`) | broker log |
+| 08:40 | Status-cache invalidation consumer acknowledges its last message; the process stays up | consumer log |
+| 09:25 | First "where is my order" ticket saying the page shows a wrong status | support queue export |
+| 10:05 | Support raises it in the squad channel | squad chat |
+| 10:12 | B (on call) acknowledges | squad chat |
+| 10:20 | Chat: "did someone push to the consumer this morning?" | squad chat |
+| 10:30 | B confirms: Checkout's newest status events are current; cached `state` is older | squad chat |
+| 10:41 | B runs the manual status-cache purge (the ops-log procedure) | ops log |
+| 10:55 | B restarts the invalidation consumer; acknowledgements resume | consumer log |
+| 11:25 | No stale reads on spot checks; incident resolved | squad chat |
+
+- Deploy log: **no status-service or consumer deploy on 2026-12-14 or 2026-12-15**.
+- Requests to the route 08:40 to 10:41: **4,840** (route metrics export). How many were served a
+  stale `state`: **not measured**.
+- 5xx responses 08:40 to 11:25: **0** (route metrics export).
+- "Where is my order" tickets citing a wrong status, 09:25 to 11:25: **7** (support queue export).
+- Detected by customer tickets; no alert fired. Severity: **not assigned**.
+- The consumer has no resubscribe-on-failover behavior (consumer log: no reconnect attempt
+  after 08:40).
+- The guest path was not live (flag `order_status_self_serve` off), so only logged-in traffic
+  was affected.
+- Postmortem written **2026-12-16**.
+- Derived: start to acknowledge 08:40 → 10:12 = **92 min**; start to mitigate 08:40 → 10:41 =
+  **121 min**; start to resolve 08:40 → 11:25 = **165 min**; acknowledge to mitigate **29 min**; first ticket to acknowledge 09:25 → 10:12 = **47 min**;
+  support raises it to acknowledge 10:05 → 10:12 = **7 min**.
+
+*Alert config (paste, as of 2026-12-17).* `status-cache-consumer-stalled` was added on
+**2026-12-16**, after INC-1, as the postmortem's alerting action; the 15-minute value is the
+user's choice. Before that date no alert watched the consumer.
+
+| Alert | Fires when | Pages |
+|---|---|---|
+| `status-route-5xx` | 5xx share of `GET /status/{order_ref}` above **2%** over **10 minutes** | on call |
+| `status-cache-consumer-stalled` | the status-cache invalidation consumer acknowledges no message for **15 minutes** | on call |
+
+- Known procedures: the manual status-cache purge (ops log); flag `order_status_self_serve` off
+  (design §Rollback step 1). The consumer restart command, dashboard links, paging tool and the
+  broker's owning team are not supplied.
+- Escalation contacts: Checkout events, **Dana Ruiz**; the squad, **Morgan Diaz**.
+- Runbook dated **2026-12-17**.
+
+**Derived IDs (SRE).** SLI-1…SLI-3 and SLO-1…SLO-3 are defined by the expected artifact of
+`tests/sre/define-slos-and-error-budgets/fixture.md`; INC-1 is the incident above, minted by
+`tests/sre/incident-postmortem/fixture.md`; RB-1 and RB-2 are defined by
+`tests/sre/write-runbook-and-handoff/fixture.md`. Downstream fixtures copy them verbatim.
+
+**Security & privacy evidence (SEC).** Added 2026-11-28 for the `sec` fixtures. The
+pastes the threat model and privacy review reason over. No number, period or name is added;
+every unknown below stays `[CONFIRM]` in the artifacts.
+
+- **Status link.** The guest status email (MS-2, DEP-2) carries a link to
+  `GET /status/{order_ref}`. The `order_ref` is in the link's path. How the link proves the
+  guest may see the order is not agreed: it is the design's open question on the guest-access
+  mechanism.
+- **Status email.** Notifications sends it to the email address on the order. Its body
+  carries the customer's first name, the `order_ref` and the status link. A sent email
+  cannot be recalled (consistent with §Rollback: it does not undo status emails already sent).
+- **Order record.** `get_status` reads the order record held by Checkout. Besides `state` and
+  `eta`, the record holds the customer's name, email address and shipping address; field
+  names not supplied. The user treats name, email address and shipping address as personal
+  data (this is what REQ-2 protects).
+- **Request log.** The platform request log records each `GET /status/{order_ref}` with its
+  full path (so the `order_ref`), the client IP address and the user agent. It ships to the
+  shared log store; the store's name is not supplied. Its retention is not known to the user.
+- **Status cache.** Holds `{state, eta}` keyed by `order_ref`. Expiry not supplied. §Rollback
+  step 3 purges it.
+- **Request limit.** The design paste names no request limit on `GET /status/{order_ref}`,
+  and the user has no limit value.
+- **Service-to-service auth.** How Checkout's status events (DEP-1) authenticate to the
+  status service is not supplied. How the status email's sender is authenticated is not
+  supplied.
+- **Reviewers.** No security or privacy reviewer is named, and no written sign-off exists.
+  The launch sign-off list (PMT Rina Shah, SDM Morgan Diaz, SDE `[CONFIRM: name]`) is
+  unchanged by this page; adding a SEC row is the release-readiness change (NR7).
+- **Legal.** No legal or privacy counsel contact is supplied. Whether `order_ref`, the client
+  IP address or the user agent is personal data, and the lawful basis for each element, are
+  `[CONFIRM: legal]`.
+
+**Data & Analytics evidence (DAT).** For the `tests/dat/*` fixtures. All names and numbers are
+fictional; Avery Chen is in the People table.
+
+- **Orders last month: 20,600** (`[source: order export]`). With the 412 tickets, the
+  ticket rate is 412 ÷ 20,600 = **0.020 tickets per order**. Whether the 412 tickets are
+  412 distinct orders is not supplied (`[CONFIRM]`).
+- **Order-tracking page visits last month: 18,000** (`[source: tracking analytics export]`).
+  At 65% logged out, that is 18,000 × 0.65 = **11,700 logged-out visits**.
+- Every "where is my order" ticket in the queue export carries its **order reference**
+  (`[source: queue export]`), so a ticket can be traced to its order.
+- **Experiment split (proposed by DAT, agreed by Rina Shah):** orders randomized **50/50** by
+  order on the flag `order_status_self_serve`; treatment orders get the guest status link,
+  control orders get today's experience. At last month's volume that is 20,600 ÷ 2 =
+  **10,300 orders per arm per month**.
+- **Decision rule inputs (given by Rina Shah):** the smallest effect worth acting on is a
+  **25% relative reduction** in tickets per order (0.020 to 0.015); significance level
+  **0.05 two-sided**; power **0.80**. The experiment's decider is **Rina Shah**.
+- Not supplied: the experiment's start date, the ticket attribution window (days from order
+  to ticket), December order volume, and whether a flag split counts as a change under the
+  freeze from 2026-12-21. These stay `[CONFIRM]`.
+- **Decision the experiment informs (Rina Shah):** whether to widen `order_status_self_serve`
+  from the experiment split to all orders.
+- No other dashboard tool, query table or emitting owner is supplied; those stay `[CONFIRM]`.
+
 **Derived IDs (SDE).** FM-1…FM-6, T-1…T-5 and TC-1…TC-15 are defined by the expected
 artifacts of `tests/sde/technical-design-and-breakdown/fixture.md` and
 `tests/sde/generate-test-ideas-and-cases/fixture.md`. Downstream fixtures copy them
@@ -255,7 +440,21 @@ verbatim; those two fixtures are their source.
 
 **Derived IDs (PMT).** TH-1, TH-2 and QT-1…QT-4 are defined by the expected artifact of
 `tests/pmt/customer-discovery-and-synthesis/fixture.md`. Downstream fixtures (the PRD) copy
-them verbatim; that fixture is their source.
+them verbatim; that fixture is their source. M-1…M-3 (names, definitions, sources, owner) are
+defined by the expected artifact of `tests/pmt/define-success-metrics/fixture.md`; downstream
+fixtures (DAT) copy them verbatim.
+
+**Derived IDs (SDM).** The ops-health review's remediation tickets T-1…T-5 are defined by the
+expected artifact of `tests/sdm/operational-health-review/fixture.md`. They are numbered within
+that artifact, so a downstream fixture always cites them as "ops-health review (Sprint 13)
+T-n", never as a bare T-n.
+
+**Derived IDs (SEC, DAT).** TM-1…TM-8 are defined by
+`tests/sec/threat-model-and-security-review/fixture.md`; PD-1…PD-6 by
+`tests/sec/privacy-review/fixture.md`; EXP-1 by
+`tests/dat/design-experiment-and-readback/fixture.md`; EV-1…EV-3 and DB-1…DB-4 by
+`tests/dat/instrumentation-and-dashboard-spec/fixture.md`. Downstream fixtures copy them
+verbatim.
 
 ## Rules for using this page
 

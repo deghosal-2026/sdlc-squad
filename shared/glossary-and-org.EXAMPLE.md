@@ -18,6 +18,10 @@ every skill needs — here with the slots filled.
 | **TPM** | Technical Program Manager — cross-team dependencies, milestones, launch readiness, RAID |
 | **SDM** | Software Development Manager — team throughput, capacity, scope trade-offs, ops health |
 | **SDE** | Software Development Engineer — architecture, contracts, edge cases, testability, rollback |
+| **UXD** | UX / Product Designer — flows, interaction specs, usability evidence, accessibility |
+| **SRE** | Site Reliability Engineer — SLOs and error budgets, incidents and postmortems, runbooks, on-call |
+| **SEC** | Security & Privacy — threat models, privacy review, security sign-off, vulnerability triage |
+| **DAT** | Data & Analytics — experiment design and read-back, instrumentation and dashboard specs |
 
 ## Working terms
 

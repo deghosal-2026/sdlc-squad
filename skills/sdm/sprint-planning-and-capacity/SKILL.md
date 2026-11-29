@@ -19,7 +19,7 @@ Tech-debt-buffer with its Total committed and Uncommitted capacity, and flagged 
 
 ## RACI row
 
-`Sprint commitment (capacity-fit)` — **SDM A/R** (`shared/raci.md`); PMT I · TPM C · SDE C.
+`Sprint commitment (capacity-fit)` — **SDM A/R** (`shared/raci.md`); PMT I · TPM C · SDE C · UXD I · SRE — · SEC — · DAT —.
 
 ## Boundaries
 

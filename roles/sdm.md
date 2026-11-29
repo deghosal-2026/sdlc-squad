@@ -64,6 +64,8 @@ the product should be, nor the order of work across teams.
 | Ranked ask list | PMT | no — candidate order for the commitment |
 | Program status report | TPM | no — items waiting on capacity |
 | Test matrix | SDE | no — acceptance checks for committed work |
+| Postmortem + `T-n` action items (`INC-n`) | SRE | no — incident data in the ops-health review comes from the paste or is `[CONFIRM]` |
+| SLOs and error-budget policy (`SLO-n`) | SRE | no — budget-policy capacity holds become `[CONFIRM]` |
 
 ## Produces
 
@@ -113,6 +115,15 @@ self-contained. Any change updates both files in the same commit.
 | PR description & rollback notes | I |
 | Design & code reviews | C |
 | Deploy plan & release execution | C |
+| UX flows & interaction spec (incl. accessibility requirements) | I |
+| Usability test plan & read-back | — |
+| SLOs & error budgets | C |
+| Incident response & postmortem | C |
+| Runbook & on-call handoff | C |
+| Threat model & security review | I |
+| Privacy & data-protection review | — |
+| Experiment design & read-back | I |
+| Instrumentation & dashboard spec | — |
 
 Legend: **R** does the work · **A** owns the outcome · **C** consulted before · **I** informed
 after. The user ratifies every A (charter: the user decides everything).
@@ -132,6 +143,9 @@ after. The user ratifies every A (charter: the user decides everything).
 | SDE's test plan | "Which automation will we maintain after launch — and is that toil in the plan?" |
 | SDE's PR review | "Does the review load fit the sprint — who reviews when the usual reviewer is out?" |
 | SDE's deploy plan | "Which promote step lands outside working hours — and who owns it then?" |
+| SRE's SLOs | "Which error-budget policy action lands on our sprint — and who has the capacity for it?" |
+| SRE's postmortem | "Which action item is sized and owned, and which is a wish?" |
+| SRE's runbook & on-call handoff | "Can the engineer on our rota follow each step without the author on the call?" |
 
 One row per artifact where SDM is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 

@@ -24,7 +24,7 @@ When both a diff and a design doc are pasted, ask which run before drafting.
 
 ## RACI row
 
-`Design & code reviews` — **SDE A/R** (`shared/raci.md`); PMT I · TPM I · SDM C.
+`Design & code reviews` — **SDE A/R** (`shared/raci.md`); PMT I · TPM I · SDM C · UXD — · SRE I · SEC I · DAT —.
 
 ## Boundaries
 

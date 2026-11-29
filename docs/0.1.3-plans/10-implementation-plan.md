@@ -15,7 +15,14 @@ test this plan adds.
 - **Branch:** `vfeat-0.1.3`. Commits are local only; push once, before the release steps,
   when the owner says so (R5).
 - **Done in CP1:** S-3, S-6, E3, E4, E7, E8, E9, E10, F1, F4–F19 (see ✅ rows below).
-- **Immediately next:** F3 + E2, the paste-mode re-runs of all 20 skills with each emitted artifact
+- **Done ahead of CP2 (owner's call, 2026-11-28):** the four new roles, NR1–NR3, NR5–NR10
+  (10u, 10v, 10y ✅; 10w, 10x landed, runs pending). 29 skills: 20 built, 9 planned. Owner to
+  ratify D24 (role codes), D25 (RACI cells) and the canonical-story additions (Priya Nair,
+  Avery Chen, the UX / reliability / security / data evidence).
+- **Immediately next:** F3 + E2, now over **29** skills (the 9 new ones flip to `built` only
+  when their run passes). The 20 paste packets prepared earlier predate the new roles and must
+  be rebuilt from the current bundles.
+- **Then, as before:** F3 + E2, the paste-mode re-runs of all 20 skills with each emitted artifact
   stored under `tests/results/run-<date>-v0.1.3/`.
   - Proposed defaults, not yet confirmed by the owner: fresh subagent sessions given only the
     bundle and the fixture input; a separate subagent as checker; the owner spot-checks 8.
@@ -29,7 +36,7 @@ test this plan adds.
 | # | Start condition | Done |
 |---|---|---|
 | S-1 | Every open decision in [06](06-open-decisions.md) has an outcome recorded (D1 remainder, D3, D9–D11, D13–D22) | ✅ 2026-11-28 |
-| S-2 | D16 answered with concrete models, harnesses and budget, so P1/E2/X2 can run | ⚠️ class chosen (daily model + one local); exact versions and harness `[CONFIRM: owner]` before Phase 5 |
+| S-2 | D16 answered with concrete models, harnesses and budget, so P1/E2/X2 can run | ⚠️ class chosen (daily model + one local); local harness **oMLX** (owner, 2026-11-28); exact model versions `[CONFIRM: owner]` before Phase 5 |
 | S-3 | A **baseline snapshot** is recorded before any change: `make gate` output, the 20 current bundles' hashes, and the current fixture Checks counts. The fix pass then shows its own delta | ✅ `tests/results/run-2026-11-28-v0.1.3-baseline.md` |
 | S-4 | Phase sizes for CP1–CP4 are filled in by the owner, or left explicitly unsized | ❌ |
 | S-5 | The owner confirms the R3 spot-check sample size and who acts as the separate checker | ❌ |
@@ -104,11 +111,11 @@ and end at CP4 with the release-readiness check.
 | 10q | 1c Pulled in | K1: RAID-log, program-status, PR-description schemas; rebind the 3 skills | [05](05-coverage.md) | `shared/output-schemas/{raid-log,program-status,pr-description}.md` *(new)*, 3 `SKILL.md`, `roles/tpm.md`, `roles/sde.md`, `docs/GITHUB-TEMPLATES.md` | fixture + recorded run per skill (with F4/E2) | ❌ |
 | 10r | 1c Pulled in | K3: ADR skill bound to `decision-record.md` | [05](05-coverage.md) | `skills/<role>/record-decision/SKILL.md` *(new)*, `shared/raci.md` row, role file(s), fixture | fixture + recorded run; L5 binding check | ❌ |
 | 10s | 1c Pulled in | K8: `## Handoff` section in every schema | [05](05-coverage.md) | `shared/output-schemas/*.md`, `usage/RELAY.md` | L4 verifies "Carried open" | ❌ |
-| 10u | 1d New roles | NR1–NR3: charter, RACI to 8 columns, four role files | [13](13-new-roles.md) | `WHAT-THIS-IS.md`, `shared/raci.md`, `roles/{uxd,sre,sec,dat}.md` | RACI mirror test with 8 roles | ❌ |
-| 10v | 1d New roles | NR5–NR6: nine schemas + ID prefixes | [13](13-new-roles.md) | `shared/output-schemas/*.md`, `shared/system-conventions.md` | L5 binding; L1 rule tables | ❌ |
-| 10w | 1d New roles | NR4 + NR11: nine skills with fixtures and paste-mode runs | [13](13-new-roles.md) | `skills/{uxd,sre,sec,dat}/`, `tests/{uxd,sre,sec,dat}/`, `tests/results/` | L5 evidence; L1 on every artifact | ❌ |
-| 10x | 1d New roles | NR7: existing skills gain the new roles; re-run each | [13](13-new-roles.md) | listed in 13 §NR7 | re-runs recorded | ❌ |
-| 10y | 1d New roles | NR8–NR10: CLI, tooling, usage, root docs | [13](13-new-roles.md) | `sdlc_squad/cli.py`, `usage/`, `docs/`, `README.md` | `make gate`; no hard-coded counts | ❌ |
+| 10u | 1d New roles | NR1–NR3: charter, RACI to 8 columns, four role files | [13](13-new-roles.md) | `WHAT-THIS-IS.md`, `shared/raci.md`, `roles/{uxd,sre,sec,dat}.md` | RACI mirror test with 8 roles | ✅ 2026-11-28 (codes and cells are proposals, D24/D25 open) |
+| 10v | 1d New roles | NR5–NR6: nine schemas + ID prefixes | [13](13-new-roles.md) | `shared/output-schemas/*.md`, `shared/system-conventions.md` | L5 binding; L1 rule tables | ⚠️ schemas and prefixes landed 2026-11-28; L1/L5 wait for the linter (CP2) |
+| 10w | 1d New roles | NR4 + NR11: nine skills with fixtures and paste-mode runs | [13](13-new-roles.md) | `skills/{uxd,sre,sec,dat}/`, `tests/{uxd,sre,sec,dat}/`, `tests/results/` | L5 evidence; L1 on every artifact | ⚠️ skills + fixtures landed 2026-11-28, `planned`; runs come with F3 |
+| 10x | 1d New roles | NR7: existing skills gain the new roles; re-run each | [13](13-new-roles.md) | listed in 13 §NR7 | re-runs recorded | ⚠️ edits landed 2026-11-28; re-runs come with F3 |
+| 10y | 1d New roles | NR8–NR10: CLI, tooling, usage, root docs | [13](13-new-roles.md) | `sdlc_squad/cli.py`, `usage/`, `docs/`, `README.md` | `make gate`; no hard-coded counts | ✅ 2026-11-28 |
 | 10t | 1c Pulled in | K2: design-led mode (docs only) | [05](05-coverage.md) | `usage/RELAY.md`, `roles/sde.md` input note | link check | ❌ |
 | 23g | 3 Enforce | L14: `calc-throughput.py` | [02](02-enforcement.md) | `scripts/calc-throughput.py` *(new)* | **new test**: median; <3 sprints; mixed-scale refusal | ❌ |
 | 23h | 3 Enforce | L15: provenance footer | [02](02-enforcement.md) | `shared/output-schemas/*.md`, `scripts/lint-artifact.py` | **new test**: footer present + matches stamp; one paste observation per destination | ❌ |

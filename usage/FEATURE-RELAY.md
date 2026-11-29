@@ -1,7 +1,8 @@
 # The feature relay, end to end — order-status self-serve
 
-One fictional feature — Meridian Outfitters' **order-status self-serve** — crossing all four
-roles in six hops, so you can see how the artifacts connect and how each ID is **minted once
+One fictional feature — Meridian Outfitters' **order-status self-serve** — crossing the four
+core roles in six hops (the four planned roles' steps follow in
+[The planned roles' steps](#the-planned-roles-steps)), so you can see how the artifacts connect and how each ID is **minted once
 and referenced verbatim** downstream. Every fact comes from the kit's one canonical story
 ([`../docs/0.1.3-plans/14-canonical-story.md`](../docs/0.1.3-plans/14-canonical-story.md));
 anything it does not fix is `[CONFIRM: …]`. Each hop is a **fresh session**, one role
@@ -19,12 +20,37 @@ emits every section of the bound schema. Each artifact ends with its `## Import 
 | 1 | PMT (start) | `pmt/draft-prd` + `pmt/define-success-metrics` | the PRD (Confluence) | `REQ-1`, `REQ-2`, `EC-1`, `G-1`, `Q-1`; `M-1` (metrics block, PRD §Rollout & metrics) | TPM — milestones; SDE — feasibility |
 | 2 | PMT → TPM | `tpm/program-roadmap-and-deps` | the program roadmap (Confluence) | `MS-1`..`MS-3`, `DEP-1`, `DEP-2`; carries `R-1` from the RAID log (`tpm/risk-raid-and-mitigations` mints it) | PMT — story dependencies; SDE — dependency commitments; SDM — sprint mapping |
 | 3 | TPM → PMT | `pmt/slice-mvp-and-stories` | epic + stories (Jira) | `US-1`..`US-3`, `AC-n` | SDM — candidate backlog; SDE — the design |
-| 4 | PMT → SDE (+ TPM's `DEP-n`) | `sde/technical-design-and-breakdown` | design + sub-tasks (Confluence) | `T-1`..`T-3`, `FM-1`, `FM-2` | SDM — estimate inputs; SDE — tests; TPM — dependency map |
+| 4 | PMT → SDE (+ TPM's `DEP-n`) | `sde/technical-design-and-breakdown` | design + sub-tasks (Confluence) | `T-1`..`T-5`, `FM-1`..`FM-6` | SDM — estimate inputs; SDE — tests; TPM — dependency map |
 | 5 | SDE → SDM | `sdm/sprint-planning-and-capacity` | Sprint 14 plan (Confluence) | — (references `US-n`) | TPM — milestone feasibility; the team — the commitment |
 | 6 | SDE → SDE (after the commit) | `sde/generate-test-ideas-and-cases` | test matrix (Jira) | `TC-n` | SDM — acceptance; the PR — its test plan |
 
 The loop continues past hop 6 — PR plan and deploy plan (SDE → SDE), then the launch
 checklist (SDE → TPM) — on the same IDs.
+
+## The planned roles' steps
+
+The four new roles (UXD, SRE, SEC, DAT) join the same chain on the same IDs. Their skills are
+**`status: planned`**: each has a prompt in its book and a fixture built on the canonical
+story, and **no recorded run yet**, so no artifact excerpt is shown here. The IDs listed are
+the ones each fixture's expected artifact defines (14-canonical-story.md, *Derived IDs*);
+the transitions are the rows of [`RELAY.md`](RELAY.md) §Transitions for the four planned
+roles.
+
+| Step | Fits after | Transition | Role / skill (planned) | Input (canonical story) | IDs minted | Consumed by |
+|---|---|---|---|---|---|---|
+| P1 | hop 3 (stories) | PMT → UXD | `uxd/design-flows-and-specs` | the guest status page, the email link entry point, `{state, eta}` only (UX evidence) | `FL-1`, `FL-2`, `ST-1`..`ST-4`, `A11Y-1`..`A11Y-3` | SDE — design and tests; PMT — journeys |
+| P2 | P1 | UXD → UXD | `uxd/plan-usability-test` (plan run) | 5 participants, sessions 2026-12-08 to 2026-12-09, four tasks (UX evidence) | `UT-1`..`UT-4` | the user — runs the sessions (PMT and DAT review the plan first, per RACI) |
+| P3 | hop 4 (design) | SDE → SEC | `sec/threat-model-and-security-review` | the design's `FM-n` / `T-n`; the status link, request log, status cache (Security & privacy evidence) | `TM-1`..`TM-8` | SDE — proposals; TPM — sign-off row |
+| P4 | hop 4 (design) | SDE → SEC | `sec/privacy-review` | the same design; the status email, order record, request log (Security & privacy evidence) | `PD-1`..`PD-6` | SDE — proposals; DAT — personal-data cells; TPM — sign-off row |
+| P5 | hop 1 (metrics block) | PMT → DAT | `dat/instrumentation-and-dashboard-spec` | `M-1` and the metrics block; order and tracking exports (Data & Analytics evidence) | `EV-1`..`EV-3`, `DB-1`..`DB-4` | SDE — event tasks; SRE — data-quality alerts |
+| P6 | hop 1 (metrics block) | PMT → DAT | `dat/design-experiment-and-readback` (design run) | 50/50 split on `order_status_self_serve`, 0.020 → 0.015 tickets per order, 0.05 two-sided, power 0.80 (Data & Analytics evidence) | `EXP-1` | PMT — the decision; SDE — the split in the deploy plan |
+| P7 | hop 4 (design) | SDE → SRE | `sre/define-slos-and-error-budgets` | the route metrics export, 2026-11-16 to 2026-12-13; 99.5% over 28 days (Reliability evidence) | `SLI-1`..`SLI-3`, `SLO-1`..`SLO-3` | SDE — rollback triggers; TPM — launch checklist |
+| P8 | an incident (2026-12-15) | SRE → SRE | `sre/incident-postmortem` | the INC-1 timeline, logs and ticket counts (Reliability evidence) | `INC-1`; action items `T-n` within the artifact | SDM — `sdm/operational-health-review`; TPM — RAID candidates |
+| P9 | P7, P8 | SRE → SRE | `sre/write-runbook-and-handoff` (runbook mode) | the two paging alerts and known procedures (Reliability evidence) | `RB-1`, `RB-2` | the on-call rota; TPM — launch checklist |
+
+The launch checklist (`tpm/release-readiness-check`) then reads the SRE rows (P7, P9) and the
+SEC sign-off state (P3, P4); the ops-health review (`sdm/operational-health-review`) reads the
+postmortem (P8). Fixtures: `tests/<role>/<skill>/fixture.md`.
 
 ## Hop 1 — PMT drafts the PRD (`prompts-pmt.md` §1, §3)
 
@@ -165,14 +191,18 @@ Input: `US-1`..`US-3` with their `REQ-n`; the roadmap's `DEP-1`, `DEP-2`; pasted
 ## External dependencies
 | DEP-n (from the program roadmap) | What this design needs | Owning team |
 |---|---|---|
-| DEP-1 | Status events | Checkout |
-| DEP-2 | Email template slot | Notifications |
+| DEP-1 | Order-status events that supply `state` [CONFIRM: event schema] | Checkout |
+| DEP-2 | Email template slot that carries the status link to the guest | Notifications |
 
 ## Failure modes & edge cases
 | ID | Trigger | Behavior | Detection |
 |---|---|---|---|
-| FM-1 | Order older than the archive window (EC-1; [CONFIRM: archive cutoff]) | Archived message, no status lookup | [CONFIRM: detection] |
-| FM-2 | Request without authentication (REQ-2) | Response carries `{state, eta}` only, no personal data | [CONFIRM: detection] |
+| FM-1 | Request for an `order_ref` the requester was not sent (guessing) | [CONFIRM: response for an unrecognised ref]; no order data returned | Metric: unrecognised-ref responses on `GET /status/{order_ref}` above [CONFIRM: threshold] |
+| FM-2 | Unauthenticated response carries a field other than `state`, `eta` | Personal data exposed (breaks REQ-2) | Log: response-field check records any key outside `{state, eta}` [CONFIRM: log name] |
+| FM-3 | DEP-1 status events missing or late | `state` stale beyond [CONFIRM: tolerance] | Metric: age of the newest status event per order above [CONFIRM: tolerance] |
+| FM-4 | Order older than the archive window (EC-1) | Archived message, no `state` | Event: archived-message response counted [CONFIRM: metric name] |
+| FM-5 | Migration 0431 fails or applies partially | `get_status` cannot read `state` [CONFIRM: error behavior] | Log: migration run exits non-zero; metric: route error rate above [CONFIRM: threshold] |
+| FM-6 | Flag off while status links are already in sent emails | Link shows [CONFIRM: flag-off behavior] | Metric: `GET /status/{order_ref}` requests while the flag is off [CONFIRM: metric name] |
 
 ## Rollback
 1. Flag `order_status_self_serve` off.
@@ -183,9 +213,11 @@ It does **not** undo: status emails already sent.
 ## Sub-tasks (Jira-ready)
 | ID | Task | Scope | DoD | Depends on | Serves | Owner |
 |---|---|---|---|---|---|---|
-| T-1 | Migration 0431 | `migrations/0431_add_state.py` | Applies and reverses cleanly | — | US-1 | [CONFIRM: owner] |
-| T-2 | Read path with its tests | `router.py`, `handler.py` `get_status` | `GET /status/{order_ref}` returns `{state, eta}` only; tests pass | T-1, DEP-1 | US-1, US-2 | [CONFIRM: owner] |
-| T-3 | Flag wiring, default off | `order_status_self_serve` | Flag off by default; both states verified | T-2 | US-1 | [CONFIRM: owner] |
+| T-1 | Migration 0431 | `migrations/0431_add_state.py` | Applies and reverses cleanly in [CONFIRM: environment]; result visible in the migration log | — | US-1 / REQ-1 | [CONFIRM: owner] |
+| T-2 | Read path returning `{state, eta}` only, with its tests | `router.py` `GET /status/{order_ref}`; `handler.py` `get_status` | Unauthenticated call returns exactly `state`, `eta`; tests green in CI | T-1 | US-1, US-2 / REQ-1, REQ-2 | [CONFIRM: owner] |
+| T-3 | Archived message for EC-1, with its tests | `handler.py` `get_status` | Order older than [CONFIRM: archive cutoff] returns the archived message; tests green in CI | T-2 | US-3 / REQ-1 | [CONFIRM: owner] |
+| T-4 | Emit the status-read event | `handler.py` `get_status` | Event [CONFIRM: event name] visible on [CONFIRM: link] after a test read | T-2 | US-1 / REQ-1 | [CONFIRM: owner] |
+| T-5 | Flag wiring, default off | `router.py`; flag `order_status_self_serve` | Flag off: prior behavior; flag on: T-2 path — both shown by a second engineer | T-2 | US-1 / REQ-1 | [CONFIRM: owner] |
 
 ## Import target
 Confluence — the RFC / tech design page.
@@ -195,7 +227,7 @@ Also: the Sub-tasks table imports as Jira sub-tasks; link the page from the GitH
 ```
 ## Handoff
 - **From:** sde/technical-design-and-breakdown — the order-status self-serve design
-- **Carried open:** [CONFIRM: owner] for T-1..T-3 · [CONFIRM: cache name] · [CONFIRM: detection] for FM-1, FM-2
+- **Carried open:** [CONFIRM: owner] for T-1..T-5 · [CONFIRM: cache name] · [CONFIRM: guest-access mechanism] (Q-1) · [CONFIRM: threshold] / [CONFIRM: tolerance] for the FM-1, FM-3, FM-5 detections
 - **Next:** sdm/sprint-planning-and-capacity — paste the stories with sizes + these sub-tasks + roster, sprint length, PTO, on-call, ceremony hours
 ```
 
@@ -231,7 +263,7 @@ An unestimated item does not block the plan: it is flagged and left uncommitted.
 
 ## Hop 6 — SDE → SDE: the test matrix (`prompts-sde.md` §2)
 
-Input: the hop-4 design (`FM-1`, `FM-2`, rollback), the stories' `REQ-n` / `AC-n`, and the
+Input: the hop-4 design (`FM-1`..`FM-6`, rollback), the stories' `REQ-n` / `AC-n`, and the
 automation surface (`[CONFIRM: test frameworks and CI jobs]`).
 
 ```markdown
@@ -240,9 +272,9 @@ automation surface (`[CONFIRM: test frameworks and CI jobs]`).
 ## Test matrix
 | ID | Layer | Scenario | Preconditions / input | Expected result | Verification | Serves |
 |---|---|---|---|---|---|---|
-| TC-1 | Unit | `get_status` for a guest link | Unauthenticated request, known `order_ref` | Returns `{state, eta}` | automated: [CONFIRM: framework] | REQ-1 / AC-1 |
-| TC-2 | Contract / API | No personal data unauthenticated | Unauthenticated `GET /status/{order_ref}` | Response carries `{state, eta}` only | automated: [CONFIRM: CI job] | REQ-2 / FM-2 |
-| TC-3 | Integration | Archived order | Order older than [CONFIRM: archive cutoff] | Archived message | automated: [CONFIRM: framework] | EC-1 / FM-1 |
+| TC-1 | Unit | `get_status` for a known order | Order inside the archive window | Returns `{state, eta}`, no other field | automated: [CONFIRM: framework] | REQ-1, REQ-2 |
+| TC-2 | Unit | `get_status` for an unrecognised `order_ref` | Ref not issued in any link | [CONFIRM: response for an unrecognised ref]; no order data | automated: [CONFIRM: framework] | FM-1 |
+| TC-3 | Unit | `get_status` for an archived order | Order older than [CONFIRM: archive cutoff] | Archived message, no `state` | automated: [CONFIRM: framework] | EC-1, FM-4 |
 …
 ## Import target
 Jira — the QA / test checklist.
@@ -265,6 +297,8 @@ full depth.
 - [`RELAY.md`](RELAY.md) — the transition table and the Handoff block
 - [`WALKTHROUGH.md`](WALKTHROUGH.md) — one hop, start to finish
 - [`prompts-pmt.md`](prompts-pmt.md) · [`prompts-tpm.md`](prompts-tpm.md) ·
-  [`prompts-sdm.md`](prompts-sdm.md) · [`prompts-sde.md`](prompts-sde.md) — the samples
+  [`prompts-sdm.md`](prompts-sdm.md) · [`prompts-sde.md`](prompts-sde.md) ·
+  [`prompts-uxd.md`](prompts-uxd.md) · [`prompts-sre.md`](prompts-sre.md) ·
+  [`prompts-sec.md`](prompts-sec.md) · [`prompts-dat.md`](prompts-dat.md) — the samples
 - [`../docs/0.1.3-plans/14-canonical-story.md`](../docs/0.1.3-plans/14-canonical-story.md) —
   the story every hop draws from

@@ -26,7 +26,7 @@ created: YYYY-MM-DD
 ## Primary objective & ownership scope
 
 [3–5 sentences: what this persona decides, what it optimizes for, and the "never" that
-separates it from the other three. If two roles could both write this paragraph, the
+separates it from the other roles. If two roles could both write this paragraph, the
 boundary is not drawn yet.]
 
 ## When to load this role

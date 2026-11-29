@@ -19,7 +19,7 @@ do not belong in the round.
 
 ## RACI row
 
-`Standup execution & blocker log` — **SDM A/R** (`shared/raci.md`); PMT — · TPM I · SDE C.
+`Standup execution & blocker log` — **SDM A/R** (`shared/raci.md`); PMT — · TPM I · SDE C · UXD — · SRE — · SEC — · DAT —.
 
 ## Boundaries
 

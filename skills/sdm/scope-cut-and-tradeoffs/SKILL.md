@@ -21,7 +21,7 @@ Decision reads "pending: the user decides".
 
 ## RACI row
 
-`Scope-cut options & costs` — **SDM A/R** (`shared/raci.md`); PMT C · TPM C · SDE C.
+`Scope-cut options & costs` — **SDM A/R** (`shared/raci.md`); PMT C · TPM C · SDE C · UXD I · SRE — · SEC — · DAT —.
 
 ## Boundaries
 

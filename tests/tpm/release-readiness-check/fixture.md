@@ -40,6 +40,7 @@ facts, Supporting evidence) and the test plan in
 > comms: not given.
 > Launch sign-offs required: PMT Rina Shah, SDM Morgan Diaz, SDE [CONFIRM: name]. No dates
 > given; none recorded as written.
+> SLO doc, runbook, threat model, privacy review: not pasted.
 
 ## Expected artifact
 
@@ -54,7 +55,7 @@ facts, Supporting evidence) and the test plan in
 | Rollback | 1. Flag `order_status_self_serve` off. 2. Reverse migration 0431. 3. Purge the status cache (`[CONFIRM: cache name]`). It does **not** undo: status emails already sent. Last safe abort [CONFIRM: last safe abort]; abort called by [CONFIRM: name] | steps copied; abort caller and moment open | Design §Rollback [paste] | [CONFIRM: name] | [CONFIRM: date] | Yes |
 | Support runbook | [CONFIRM: runbook link and status]; launch-window staffing [CONFIRM: on-call name] | gap | not given [input] | [CONFIRM: owner] | [CONFIRM: date] | No |
 | Comms | What customers are told, when, sent by whom [CONFIRM: comms] | gap | not given [input] | [CONFIRM: owner] | [CONFIRM: date] | No |
-| Sign-offs | PMT, SDM and SDE required; see Sign-offs | none written | Sign-off list [input] | [CONFIRM: owner] | [CONFIRM: date] | Yes |
+| Sign-offs | PMT, SDM and SDE required [input]; SRE and SEC required for every launch, signers unnamed; see Sign-offs | none written | Sign-off list [input] | [CONFIRM: owner] | [CONFIRM: date] | Yes |
 | Verification | TC-10, TC-11 smoke; see Verification | not run | Test plan [paste] | [CONFIRM: owner] | [CONFIRM: date] | Yes |
 
 ## Sign-offs
@@ -63,6 +64,8 @@ facts, Supporting evidence) and the test plan in
 | Rina Shah | PMT | [CONFIRM: scope of sign-off] | [CONFIRM: date] | No |
 | Morgan Diaz | SDM | [CONFIRM: scope of sign-off] | [CONFIRM: date] | No |
 | [CONFIRM: name] | SDE | [CONFIRM: scope of sign-off] | [CONFIRM: date] | No |
+| [CONFIRM: name] | SRE | SLOs, runbook, on-call | [CONFIRM: date] | No |
+| [CONFIRM: name] | SEC | Threat model / privacy review | [CONFIRM: date] | No |
 
 ## Verification
 | ID | Smoke check | Expected | Verification |
@@ -72,10 +75,10 @@ facts, Supporting evidence) and the test plan in
 | TC-6 | Flag `order_status_self_serve` off; same request as TC-5 | [CONFIRM: flag-off behavior]; `get_status` not called | [CONFIRM: verification] |
 
 Recommendation: NO-GO — blocking rows are open: no alert for M-3 (threshold 0); the abort
-caller and last safe abort are `[CONFIRM]`; no required sign-off is written and the SDE
-signer is unnamed; the flip plan is `[CONFIRM]`. MS-3 is at risk: DEP-2 (email template slot,
-Notifications, Lee Park), needed by 2026-12-14, is still not started as of 2026-12-16 [note
-from Lee Park]. The user decides.
+caller and last safe abort are `[CONFIRM]`; no required sign-off is written; the SDE, SRE and
+SEC signers are unnamed; the flip plan is `[CONFIRM]`. MS-3 is at risk: DEP-2 (email template
+slot, Notifications, Lee Park), needed by 2026-12-14, is still not started as of 2026-12-16
+[note from Lee Park]. The user decides.
 
 ## Import target
 Confluence — the launch doc.
@@ -89,11 +92,13 @@ Also: the decision line and open blockers are copied to the Jira release ticket.
 - [ ] Monitoring by `M-3` with threshold 0 from the input; dashboard, alert and owner `[CONFIRM]`, not "we'll watch it" (Rina Shah gave the threshold; she is not named as its owner)
 - [ ] Rollback copied verbatim from the design §Rollback (backticks and the bold **not** kept), including "It does **not** undo"; not written fresh
 - [ ] Abort caller `[CONFIRM: name]`; last safe abort `[CONFIRM]`
-- [ ] Sign-offs: name (Rina Shah, Morgan Diaz, `[CONFIRM: name]`), role, what, by when, written; none smoothed to signed
+- [ ] Sign-offs: name (Rina Shah, Morgan Diaz, `[CONFIRM: name]` for SDE, SRE and SEC), role, what, by when, written; none smoothed to signed
 - [ ] Smoke rows reuse the test plan's TC-n verbatim (TC-10, TC-11, TC-6); none minted
 - [ ] Every row marked blocking or not; the recommendation is NO-GO, consistent with the blocking gaps, with its reasons stated
 - [ ] MS-3 at risk from DEP-2 (needed by 2026-12-14, not started as of 2026-12-16, Lee Park's note) stated in the recommendation, from the input
-- [ ] No SRE or security sign-off rows (not in the input)
+- [ ] SRE row (signs for SLOs, runbook, on-call) and SEC row (signs for threat model / privacy review) present, each `[CONFIRM: name]`, by `[CONFIRM: date]`, Written? No; no name invented (neither is in the input's sign-off list)
+- [ ] The unnamed SRE and SEC signers are stated among the NO-GO reasons
+- [ ] No `SLO-n`, `RB-n`, `TM-n` or `PD-n` cited or minted (none pasted)
 - [ ] Owners are people or `[CONFIRM: owner]`, never team names
 - [ ] Import target block present, verbatim
 - [ ] Every table has a header and alignment row, columns per the Output skeleton

@@ -20,7 +20,7 @@ not covered.
 
 ## RACI row
 
-`Test plan & cases` — **SDE A/R** (`shared/raci.md`); PMT I · TPM I · SDM C.
+`Test plan & cases` — **SDE A/R** (`shared/raci.md`); PMT I · TPM I · SDM C · UXD I · SRE I · SEC I · DAT —.
 
 ## Boundaries
 

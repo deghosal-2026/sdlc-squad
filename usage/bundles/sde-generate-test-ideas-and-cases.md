@@ -59,13 +59,22 @@ artifacts, run separately.
 | `R-n` | risk | `tpm/risk-raid-and-mitigations` | roadmap, status, launch checklist, standup escalations |
 | `A-n` | assumption | `tpm/risk-raid-and-mitigations` | status |
 | `I-n` | issue | `tpm/risk-raid-and-mitigations` | status |
-| `T-n` | engineering task / remediation ticket | `sde/technical-design-and-breakdown`; remediation tickets in `sdm/operational-health-review` and `sdm/sprint-retro` (numbered within their artifact) | sprint plan, PR plan |
+| `T-n` | engineering task / remediation ticket / action item | `sde/technical-design-and-breakdown`; remediation tickets in `sdm/operational-health-review` and `sdm/sprint-retro`, action items in `sre/incident-postmortem` (numbered within their artifact) | sprint plan, PR plan |
 | `FM-n` | failure mode | `sde/technical-design-and-breakdown` | tests, deploy plan |
 | `TC-n` | test case | `sde/generate-test-ideas-and-cases` | PR plan, deploy plan, launch checklist |
 | `ASK-n` | raw ask | `pmt/prioritize-asks` | — |
 | `TH-n` · `QT-n` | theme · verbatim quote | `pmt/customer-discovery-and-synthesis` | PRD problem & context |
 | `SQ-n` | survey question | `pmt/survey-design` | the survey read-back |
 | `P-n` | a pseudonymised person (customer, interviewee, reporter) | the artifact that quotes them (numbered within it) | — |
+| `FL-n` · `ST-n` · `A11Y-n` | user flow · screen state · accessibility requirement | `uxd/design-flows-and-specs` | PRD journeys, stories, design, tests, usability test |
+| `UT-n` · `UI-n` | usability task · usability issue | `uxd/plan-usability-test` | flow spec, stories |
+| `SLI-n` · `SLO-n` | service-level indicator · objective | `sre/define-slos-and-error-budgets` | design §Observability, deploy plan, runbook, launch checklist |
+| `INC-n` | incident | `sre/incident-postmortem` | ops-health review, RAID, runbook |
+| `RB-n` | runbook entry | `sre/write-runbook-and-handoff` | deploy plan, launch checklist, on-call handoff |
+| `TM-n` | threat | `sec/threat-model-and-security-review` | design §Security & privacy, tests, launch checklist |
+| `PD-n` | personal-data element | `sec/privacy-review` | design, instrumentation spec, launch checklist |
+| `EXP-n` | experiment | `dat/design-experiment-and-readback` | PRD rollout, deploy plan, metrics |
+| `EV-n` · `DB-n` | analytics event · dashboard panel | `dat/instrumentation-and-dashboard-spec` | metrics, design §Observability, experiment |
 
 - An artifact that needs an upstream ID it was not given writes `[CONFIRM: DEP-n from the
   program roadmap]` (or the matching kind), never a locally invented number.
@@ -110,6 +119,10 @@ template: every bracketed slot is an input the user fills in, never a fact the k
 | **TPM** | Technical Program Manager — cross-team dependencies, milestones, launch readiness, RAID |
 | **SDM** | Software Development Manager — team throughput, capacity, scope trade-offs, ops health |
 | **SDE** | Software Development Engineer — architecture, contracts, edge cases, testability, rollback |
+| **UXD** | UX / Product Designer — flows, interaction specs, usability evidence, accessibility |
+| **SRE** | Site Reliability Engineer — SLOs and error budgets, incidents and postmortems, runbooks, on-call |
+| **SEC** | Security & Privacy — threat models, privacy review, security sign-off, vulnerability triage |
+| **DAT** | Data & Analytics — experiment design and read-back, instrumentation and dashboard specs |
 
 ## Working terms
 
@@ -219,16 +232,23 @@ order, cross-team sequencing, or the team's commitment.
 | Dependency commitments touching other teams' contracts | TPM | no — unread agreements → dependency rows `[CONFIRM]` |
 | Existing contracts (API schemas, data models, event formats) | user paste | no — unstated contracts → `[CONFIRM]` |
 | Go/no-go launch checklist | TPM | no — the deploy plan aligns to its gates |
+| UX flow & interaction spec (`FL-n`, `ST-n`, `A11Y-n`) | UXD | no — screen states and accessibility checks become `[CONFIRM]` |
+| SLOs, burn-rate alerts (`SLI-n`, `SLO-n`) | SRE | no — §Observability and SLO-based rollback triggers keep `[CONFIRM: threshold]` |
+| Runbook (`RB-n`) | SRE | no — the deploy plan's on-call order cites it where it exists |
+| Threat model (`TM-n`) | SEC | no — limits and mechanisms in §Security & privacy stay `[CONFIRM]` |
+| Privacy review (`PD-n`) | SEC | no — data-touched rows cite it where it exists |
+| Experiment design (`EXP-n`) | DAT | no — the split in the deploy plan becomes `[CONFIRM]` |
+| Instrumentation spec (`EV-n`) | DAT | no — event tasks name the event without an `EV-n` |
 
 ## Produces
 
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
-| Technical design + `T-n` sub-tasks with DoD | `shared/output-schemas/technical-design-doc.md` | TPM — dependency map; SDM — estimate inputs |
+| Technical design + `T-n` sub-tasks with DoD | `shared/output-schemas/technical-design-doc.md` | TPM — dependency map; SDM — estimate inputs; UXD — response fields; SRE — SLIs and runbook; SEC — threat model and privacy review; DAT — event tasks |
 | Test matrix by layer | `shared/output-schemas/test-plan-and-cases.md` | SDM — acceptance; the PR — its test plan |
 | PR plan + rollback notes | none yet — columns in the skill's Output skeleton (sections follow `docs/GITHUB-TEMPLATES.md`); verification rows reference `TC-n` IDs | reviewer — the PR description; TPM — rollback feeds the launch checklist |
 | Design/code review kit for one PR (author gate + reviewer findings + verdict) | none yet — columns in the skill's Output skeleton | the author — the pre-open gate; the reviewer — the diff-side pass |
-| Deploy plan + release execution (canary %s, flag flips, rollback triggers, flag ledger) | none yet — columns in the skill's Output skeleton; smoke rows reference `TC-n` IDs | TPM — launch checklist inputs; on-call — the runbook order |
+| Deploy plan + release execution (canary %s, flag flips, rollback triggers, flag ledger) | none yet — columns in the skill's Output skeleton; smoke rows reference `TC-n` IDs | TPM — launch checklist inputs; on-call — the runbook order; SRE — runbook mitigation |
 
 ## Depends on
 
@@ -267,6 +287,15 @@ self-contained. Any change updates both files in the same commit.
 | PR description & rollback notes | **A/R** |
 | Design & code reviews | **A/R** |
 | Deploy plan & release execution | **A/R** |
+| UX flows & interaction spec (incl. accessibility requirements) | C |
+| Usability test plan & read-back | I |
+| SLOs & error budgets | C |
+| Incident response & postmortem | C |
+| Runbook & on-call handoff | C |
+| Threat model & security review | C |
+| Privacy & data-protection review | C |
+| Experiment design & read-back | C |
+| Instrumentation & dashboard spec | C |
 
 Legend: **R** does the work · **A** owns the outcome · **C** consulted before · **I** informed
 after. The user ratifies every A (charter: the user decides everything).
@@ -287,6 +316,14 @@ after. The user ratifies every A (charter: the user decides everything).
 | SDM's ops-health review | "Which flaky test or toil hotspot is mine to fix — and which remediation is a ticket, not a habit?" |
 | SDM's retro | "Which action item is an engineering fix with no ticket — and which 'hurt' was a missing test?" |
 | SDM's standup log | "Which blocker is waiting on code I can unblock — and which carry-risk is really a design gap?" |
+| UXD's flow spec | "Which state (empty, error, loading) has no backing behavior in the design?" |
+| SRE's SLOs | "Can each SLI's query be computed from data we emit today?" |
+| SRE's postmortem | "Is each contributing factor a system condition, and does each fix change code or config we own?" |
+| SRE's runbook & on-call handoff | "Does each mitigation step name the exact command or flag, and is it safe to rerun?" |
+| SEC's threat model | "Does each TM-n map to a T-n mitigation — and which one has none?" |
+| SEC's privacy review | "Which PD-n is logged or cached today, and where is it deleted?" |
+| DAT's experiment design | "Can the flag or assignment split traffic the way the design says?" |
+| DAT's instrumentation spec | "Does each event fire from one place in the code, with the properties named?" |
 
 One row per artifact where SDE is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 
@@ -374,7 +411,7 @@ not covered.
 
 ## RACI row
 
-`Test plan & cases` — **SDE A/R** (`shared/raci.md`); PMT I · TPM I · SDM C.
+`Test plan & cases` — **SDE A/R** (`shared/raci.md`); PMT I · TPM I · SDM C · UXD I · SRE I · SEC I · DAT —.
 
 ## Boundaries
 

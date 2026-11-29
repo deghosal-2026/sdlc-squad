@@ -14,7 +14,7 @@ the release history).
 ## Working WITH the kit (producing artifacts for a user)
 
 1. Read the charter ([`WHAT-THIS-IS.md`](WHAT-THIS-IS.md)) first.
-2. Identify the role the user needs: PMT, TPM, SDM, or SDE. If unclear, ask one short question —
+2. Identify the role the user needs: PMT, TPM, SDM, SDE, UXD, SRE, SEC, or DAT. If unclear, ask one short question —
    do not guess.
 3. Load, in order: `shared/system-conventions.md`, `shared/glossary-and-org.md` (the user's
    own `my-org.md` in its place when supplied; placeholders are `[CONFIRM]` inputs, not facts;

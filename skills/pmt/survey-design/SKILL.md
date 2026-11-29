@@ -23,7 +23,7 @@ One artifact per run, in one of two runs. Ask which run before drafting.
 
 ## RACI row
 
-`Survey design & results read-back` — **PMT A/R** (`shared/raci.md`); TPM I · SDM I · SDE I.
+`Survey design & results read-back` — **PMT A/R** (`shared/raci.md`); TPM I · SDM I · SDE I · UXD I · SRE — · SEC — · DAT I.
 
 ## Boundaries
 

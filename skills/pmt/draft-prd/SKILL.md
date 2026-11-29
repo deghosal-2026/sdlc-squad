@@ -18,7 +18,7 @@ questions · Rollout & metrics.
 
 ## RACI row
 
-`PRD — requirements & non-goals` — **PMT A/R** (`shared/raci.md`); TPM C · SDM I · SDE C.
+`PRD — requirements & non-goals` — **PMT A/R** (`shared/raci.md`); TPM C · SDM I · SDE C · UXD C · SRE — · SEC I · DAT C.
 
 ## Boundaries
 
@@ -65,7 +65,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
    courtesy non-goal ("be all things") is a defect.
 7. **User journeys.** Every row names a **user action** — a system-only step goes in a System
    flow paragraph, not a journey row. The journey starts at the user's trigger, not at the
-   feature.
+   feature. Once a UXD flow spec exists (`uxd/design-flows-and-specs`), each row's Notes cite
+   the `FL-n` it follows, verbatim; before then no `FL-n` is cited, and none is minted here.
 8. **Requirements.** Functional `REQ-n` — each testable as an observable behavior.
    Non-functional — performance, privacy, cost, compliance — each with its source or
    `[CONFIRM]`. "Seamless" is not a requirement.

@@ -235,3 +235,24 @@ or two sentences.
   (PMT)), in the F4 commit.
 - **Lesson:** invention hides in copies and in "obvious" inferences, not in new content. Check
   that every `[CONFIRM]` in a source survives every downstream paste.
+
+**L-21 · 2026-11-28 · process**
+- **Found:** my own script, which added the new RACI and review rows to the four existing role
+  files, appended them after the paragraph that follows each table instead of inside the
+  table. The mirror test still passed, because it reads every line that starts with `|`. In
+  rendered Markdown, though, the rows became a broken second table.
+- **How:** the four role editors, working in parallel, each reported it independently as
+  something outside their brief. No test caught it.
+- **Evidence:** this step's commit; the fix moved the rows back inside each table.
+- **Lesson:** a structural test that parses loosely passes broken output. The orchestrator's
+  own edits need the same independent check as any editor's.
+
+**L-22 · 2026-11-28 · fixtures**
+- **Found:** four editors each added story facts their fixtures needed. Each set was
+  consistent with itself, but two did not fit together: SRE's 1.2M route requests in 28 days
+  next to DAT's 18,000 order-tracking page visits a month.
+- **How:** reading the four proposals together before merging them into the canonical page.
+- **Fix:** editors wrote proposals to separate files, and one merge step reconciled them (here,
+  by naming the route's callers: the web page and the mobile app's order screen).
+- **Lesson:** when parallel authors extend a shared story, they propose and one person merges.
+  Plausibility across sections is a check of its own.

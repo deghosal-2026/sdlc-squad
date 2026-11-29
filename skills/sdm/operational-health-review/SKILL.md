@@ -20,7 +20,7 @@ this artifact, ready for an upcoming sprint's debt buffer.
 ## RACI row
 
 `Operational health review & remediation tickets` — **SDM A/R** (`shared/raci.md`); PMT I ·
-TPM C · SDE C.
+TPM C · SDE C · UXD — · SRE C · SEC I · DAT —.
 
 ## Boundaries
 
@@ -36,6 +36,8 @@ TPM C · SDE C.
 
 - The period under review (dates)
 - Bug/ticket history for the period (exported list or pasted rows)
+- SRE postmortems for incidents in the period (`INC-n`, `sre/incident-postmortem`), where
+  they exist (paste)
 - Flaky-test evidence (runs, failure counts, merges blocked)
 - Interrupt/support log; anything offered from recollection instead is marked
   `[CONFIRM: unmeasured]`
@@ -62,7 +64,10 @@ Ask up to 3, then draft with `[CONFIRM]`:
 1. **Pin the period and the evidence.** Which dates, which exports pasted. Every number
    below traces to a paste or is `[CONFIRM]`.
 2. **Cluster recurring bugs by signature.** Same error, same path, same page — one cluster
-   with a count. Two bugs that share nothing but a day are two clusters.
+   with a count. Two bugs that share nothing but a day are two clusters. Incident data comes
+   from the SRE postmortems when supplied: cite the `INC-n` verbatim and use its timeline and
+   impact as written, never re-derived; without a postmortem, incident figures come from the
+   paste or are `[CONFIRM]`.
 3. **Quantify toil.** Frequency × cost per occurrence = hours, ÷ the team's hours per day =
    days per period — arithmetic written out, from supplied numbers only, naming who counted
    the cost. A figure from recollection is `[CONFIRM: unmeasured]`. Toil is capacity stolen

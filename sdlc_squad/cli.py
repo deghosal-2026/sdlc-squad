@@ -13,7 +13,7 @@ from pathlib import Path
 
 from . import KIT, LOAD_ORDER, __version__, frontmatter
 
-ROLES = ("pmt", "tpm", "sdm", "sde")
+ROLES = ("pmt", "tpm", "sdm", "sde", "uxd", "sre", "sec", "dat")
 
 
 def kit_root() -> Path:

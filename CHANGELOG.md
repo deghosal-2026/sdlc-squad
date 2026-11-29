@@ -16,6 +16,40 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
 - `CONVENTIONS.md` §Versioning — the patch / minor rule and how a fence exception is
   recorded. The 0.1.2 plans cited this rule to `CONVENTIONS.md`, but it was never written
   there (E9).
+- **Four new roles (D23, NR1–NR11): UX / Product Designer (`uxd`), Site Reliability Engineer
+  (`sre`), Security & Privacy (`sec`), Data & Analytics (`dat`).** The kit goes from 4 roles
+  to 8 and from 20 skills to 29. Each new role has a role file, its skills, one schema per
+  skill, a fixture per skill and a prompt book:
+  - UXD: `design-flows-and-specs`, `plan-usability-test`.
+  - SRE: `define-slos-and-error-budgets`, `incident-postmortem`, `write-runbook-and-handoff`.
+  - SEC: `threat-model-and-security-review`, `privacy-review`.
+  - DAT: `design-experiment-and-readback`, `instrumentation-and-dashboard-spec`.
+
+  The nine skills are `metadata.status: planned` until a recorded paste-mode run exercises
+  them (F3). `shared/raci.md` grows to 8 columns and 30 rows (nine new decision rows, one A
+  each), and every role file and skill RACI row mirrors it. New ID prefixes: `FL`, `ST`,
+  `A11Y`, `UT`, `UI`, `SLI`, `SLO`, `INC`, `RB`, `TM`, `PD`, `EXP`, `EV`, `DB`. The canonical
+  story gains UX, reliability, security and data evidence and two people (Priya Nair, UXD;
+  Avery Chen, DAT). The role codes (D24) and the RACI cells for existing rows (D25) are the
+  plan's proposals, open for the owner to change. `--role` accepts the four new codes; the
+  skill-count test is derived from the tree, and the RACI test checks one A per row instead of
+  a fixed row count. An independent check before the commit found 1 blocking item (fixture
+  inputs citing IDs whose source fixture the canonical page did not name) and 11 should-fix
+  items; all were fixed.
+- **Existing skills reference the new roles (NR7).** The launch checklist always carries SRE
+  and SEC sign-off rows and is NO-GO while either is `[CONFIRM]` (its fixture updated to
+  match). The design cites `SLI-n` and `TM-n` verbatim when supplied, the deploy plan may cite
+  `SLO-n` burn-rate alerts, success metrics hand new events to DAT (`EV-n`), PRD journeys cite
+  UXD `FL-n` once a flow spec exists, and the ops-health review takes incident data from SRE
+  postmortems (`INC-n`). All eight role files' Consumes and Produces tables are symmetric for
+  the new artifacts.
+- **Usage and docs for eight roles (NR9, NR10).** Prompt books for the four new roles;
+  `usage/RELAY.md` gains the new roles' transitions; `usage/FEATURE-RELAY.md` places their
+  steps in the order-status chain; START-HERE and EXAMPLES list all 29 skills, with each
+  destination read from the skill's own Import target and every new row marked planned;
+  README, PKG-README, ROADMAP, LIMITATIONS and the package description carry counts read from
+  the tree (29 skills, 20 built and 9 planned; 8 roles; 30 RACI rows; 17 skills bound to a
+  schema).
 
 ### Changed
 

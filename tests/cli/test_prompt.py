@@ -39,12 +39,14 @@ class PromptAssembly(unittest.TestCase):
             positions.append(out.index(body))
         self.assertEqual(positions, sorted(positions), "files are out of load order")
 
-    def test_all_20_skills_assemble(self):
-        count = 0
+    def test_every_skill_assembles(self):
+        on_disk = sorted(p.parent.relative_to(ROOT / "skills").as_posix()
+                         for p in (ROOT / "skills").glob("*/*/SKILL.md"))
+        assembled = []
         for role, skill in all_skills():
             cli.assemble(role, skill, root=ROOT)
-            count += 1
-        self.assertEqual(count, 20, "expected 20 skills to assemble")
+            assembled.append(f"{role}/{skill}")
+        self.assertEqual(sorted(assembled), on_disk, "every skill folder on disk assembles; count derived")
 
     def test_declared_schema_is_in_every_load(self):
         """F1: a skill that declares metadata.output-schema ships it in its load."""

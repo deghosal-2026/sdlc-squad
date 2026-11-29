@@ -59,13 +59,22 @@ artifacts, run separately.
 | `R-n` | risk | `tpm/risk-raid-and-mitigations` | roadmap, status, launch checklist, standup escalations |
 | `A-n` | assumption | `tpm/risk-raid-and-mitigations` | status |
 | `I-n` | issue | `tpm/risk-raid-and-mitigations` | status |
-| `T-n` | engineering task / remediation ticket | `sde/technical-design-and-breakdown`; remediation tickets in `sdm/operational-health-review` and `sdm/sprint-retro` (numbered within their artifact) | sprint plan, PR plan |
+| `T-n` | engineering task / remediation ticket / action item | `sde/technical-design-and-breakdown`; remediation tickets in `sdm/operational-health-review` and `sdm/sprint-retro`, action items in `sre/incident-postmortem` (numbered within their artifact) | sprint plan, PR plan |
 | `FM-n` | failure mode | `sde/technical-design-and-breakdown` | tests, deploy plan |
 | `TC-n` | test case | `sde/generate-test-ideas-and-cases` | PR plan, deploy plan, launch checklist |
 | `ASK-n` | raw ask | `pmt/prioritize-asks` | — |
 | `TH-n` · `QT-n` | theme · verbatim quote | `pmt/customer-discovery-and-synthesis` | PRD problem & context |
 | `SQ-n` | survey question | `pmt/survey-design` | the survey read-back |
 | `P-n` | a pseudonymised person (customer, interviewee, reporter) | the artifact that quotes them (numbered within it) | — |
+| `FL-n` · `ST-n` · `A11Y-n` | user flow · screen state · accessibility requirement | `uxd/design-flows-and-specs` | PRD journeys, stories, design, tests, usability test |
+| `UT-n` · `UI-n` | usability task · usability issue | `uxd/plan-usability-test` | flow spec, stories |
+| `SLI-n` · `SLO-n` | service-level indicator · objective | `sre/define-slos-and-error-budgets` | design §Observability, deploy plan, runbook, launch checklist |
+| `INC-n` | incident | `sre/incident-postmortem` | ops-health review, RAID, runbook |
+| `RB-n` | runbook entry | `sre/write-runbook-and-handoff` | deploy plan, launch checklist, on-call handoff |
+| `TM-n` | threat | `sec/threat-model-and-security-review` | design §Security & privacy, tests, launch checklist |
+| `PD-n` | personal-data element | `sec/privacy-review` | design, instrumentation spec, launch checklist |
+| `EXP-n` | experiment | `dat/design-experiment-and-readback` | PRD rollout, deploy plan, metrics |
+| `EV-n` · `DB-n` | analytics event · dashboard panel | `dat/instrumentation-and-dashboard-spec` | metrics, design §Observability, experiment |
 
 - An artifact that needs an upstream ID it was not given writes `[CONFIRM: DEP-n from the
   program roadmap]` (or the matching kind), never a locally invented number.
@@ -110,6 +119,10 @@ template: every bracketed slot is an input the user fills in, never a fact the k
 | **TPM** | Technical Program Manager — cross-team dependencies, milestones, launch readiness, RAID |
 | **SDM** | Software Development Manager — team throughput, capacity, scope trade-offs, ops health |
 | **SDE** | Software Development Engineer — architecture, contracts, edge cases, testability, rollback |
+| **UXD** | UX / Product Designer — flows, interaction specs, usability evidence, accessibility |
+| **SRE** | Site Reliability Engineer — SLOs and error budgets, incidents and postmortems, runbooks, on-call |
+| **SEC** | Security & Privacy — threat models, privacy review, security sign-off, vulnerability triage |
+| **DAT** | Data & Analytics — experiment design and read-back, instrumentation and dashboard specs |
 
 ## Working terms
 
@@ -221,6 +234,8 @@ the product should be, nor the order of work across teams.
 | Ranked ask list | PMT | no — candidate order for the commitment |
 | Program status report | TPM | no — items waiting on capacity |
 | Test matrix | SDE | no — acceptance checks for committed work |
+| Postmortem + `T-n` action items (`INC-n`) | SRE | no — incident data in the ops-health review comes from the paste or is `[CONFIRM]` |
+| SLOs and error-budget policy (`SLO-n`) | SRE | no — budget-policy capacity holds become `[CONFIRM]` |
 
 ## Produces
 
@@ -270,6 +285,15 @@ self-contained. Any change updates both files in the same commit.
 | PR description & rollback notes | I |
 | Design & code reviews | C |
 | Deploy plan & release execution | C |
+| UX flows & interaction spec (incl. accessibility requirements) | I |
+| Usability test plan & read-back | — |
+| SLOs & error budgets | C |
+| Incident response & postmortem | C |
+| Runbook & on-call handoff | C |
+| Threat model & security review | I |
+| Privacy & data-protection review | — |
+| Experiment design & read-back | I |
+| Instrumentation & dashboard spec | — |
 
 Legend: **R** does the work · **A** owns the outcome · **C** consulted before · **I** informed
 after. The user ratifies every A (charter: the user decides everything).
@@ -289,6 +313,9 @@ after. The user ratifies every A (charter: the user decides everything).
 | SDE's test plan | "Which automation will we maintain after launch — and is that toil in the plan?" |
 | SDE's PR review | "Does the review load fit the sprint — who reviews when the usual reviewer is out?" |
 | SDE's deploy plan | "Which promote step lands outside working hours — and who owns it then?" |
+| SRE's SLOs | "Which error-budget policy action lands on our sprint — and who has the capacity for it?" |
+| SRE's postmortem | "Which action item is sized and owned, and which is a wish?" |
+| SRE's runbook & on-call handoff | "Can the engineer on our rota follow each step without the author on the call?" |
 
 One row per artifact where SDM is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 
@@ -373,7 +400,7 @@ Tech-debt-buffer with its Total committed and Uncommitted capacity, and flagged 
 
 ## RACI row
 
-`Sprint commitment (capacity-fit)` — **SDM A/R** (`shared/raci.md`); PMT I · TPM C · SDE C.
+`Sprint commitment (capacity-fit)` — **SDM A/R** (`shared/raci.md`); PMT I · TPM C · SDE C · UXD I · SRE — · SEC — · DAT —.
 
 ## Boundaries
 

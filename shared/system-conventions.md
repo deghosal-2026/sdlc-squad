@@ -48,13 +48,22 @@ artifacts, run separately.
 | `R-n` | risk | `tpm/risk-raid-and-mitigations` | roadmap, status, launch checklist, standup escalations |
 | `A-n` | assumption | `tpm/risk-raid-and-mitigations` | status |
 | `I-n` | issue | `tpm/risk-raid-and-mitigations` | status |
-| `T-n` | engineering task / remediation ticket | `sde/technical-design-and-breakdown`; remediation tickets in `sdm/operational-health-review` and `sdm/sprint-retro` (numbered within their artifact) | sprint plan, PR plan |
+| `T-n` | engineering task / remediation ticket / action item | `sde/technical-design-and-breakdown`; remediation tickets in `sdm/operational-health-review` and `sdm/sprint-retro`, action items in `sre/incident-postmortem` (numbered within their artifact) | sprint plan, PR plan |
 | `FM-n` | failure mode | `sde/technical-design-and-breakdown` | tests, deploy plan |
 | `TC-n` | test case | `sde/generate-test-ideas-and-cases` | PR plan, deploy plan, launch checklist |
 | `ASK-n` | raw ask | `pmt/prioritize-asks` | — |
 | `TH-n` · `QT-n` | theme · verbatim quote | `pmt/customer-discovery-and-synthesis` | PRD problem & context |
 | `SQ-n` | survey question | `pmt/survey-design` | the survey read-back |
 | `P-n` | a pseudonymised person (customer, interviewee, reporter) | the artifact that quotes them (numbered within it) | — |
+| `FL-n` · `ST-n` · `A11Y-n` | user flow · screen state · accessibility requirement | `uxd/design-flows-and-specs` | PRD journeys, stories, design, tests, usability test |
+| `UT-n` · `UI-n` | usability task · usability issue | `uxd/plan-usability-test` | flow spec, stories |
+| `SLI-n` · `SLO-n` | service-level indicator · objective | `sre/define-slos-and-error-budgets` | design §Observability, deploy plan, runbook, launch checklist |
+| `INC-n` | incident | `sre/incident-postmortem` | ops-health review, RAID, runbook |
+| `RB-n` | runbook entry | `sre/write-runbook-and-handoff` | deploy plan, launch checklist, on-call handoff |
+| `TM-n` | threat | `sec/threat-model-and-security-review` | design §Security & privacy, tests, launch checklist |
+| `PD-n` | personal-data element | `sec/privacy-review` | design, instrumentation spec, launch checklist |
+| `EXP-n` | experiment | `dat/design-experiment-and-readback` | PRD rollout, deploy plan, metrics |
+| `EV-n` · `DB-n` | analytics event · dashboard panel | `dat/instrumentation-and-dashboard-spec` | metrics, design §Observability, experiment |
 
 - An artifact that needs an upstream ID it was not given writes `[CONFIRM: DEP-n from the
   program roadmap]` (or the matching kind), never a locally invented number.

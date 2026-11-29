@@ -23,7 +23,7 @@ One artifact per run, in one of two runs. Ask which run before drafting.
 
 ## RACI row
 
-`Customer discovery & synthesis` — **PMT A/R** (`shared/raci.md`); TPM I · SDM I · SDE C.
+`Customer discovery & synthesis` — **PMT A/R** (`shared/raci.md`); TPM I · SDM I · SDE C · UXD I · SRE — · SEC — · DAT —.
 
 ## Boundaries
 

@@ -19,7 +19,7 @@ referenced from the roadmap's `DEP-n`.
 
 ## RACI row
 
-`RAID log & risk tracking` — **TPM A/R** (`shared/raci.md`); PMT C · SDM C · SDE I.
+`RAID log & risk tracking` — **TPM A/R** (`shared/raci.md`); PMT C · SDM C · SDE I · UXD — · SRE I · SEC I · DAT —.
 
 ## Boundaries
 

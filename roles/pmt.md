@@ -67,17 +67,21 @@ feasibility questions; it does not answer them.
 | The raw pile of asks (tickets, sales requests, exec asks) | user | yes for a prioritization run |
 | RAID log | TPM | no — requirement risks and assumptions the PRD should state |
 | Scope-cut options with costs | SDM | no — the PMT decides the value trade-off |
+| UX flow & interaction spec (`FL-n`) | UXD | no — journeys cite `FL-n` once a flow spec exists |
+| Usability test read-back (`UI-n`) | UXD | no — the requirement changes it proposes are the PMT's to accept |
+| Experiment design or read-back (`EXP-n`) | DAT | no — the ship / no-ship decision stays the PMT's |
+| Instrumentation and dashboard spec (`EV-n`, `DB-n`) | DAT | no — the metrics block names events; DAT numbers them |
 
 ## Produces
 
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
-| PRD (problem, goals & non-goals, journeys, requirements, edge cases) | `shared/output-schemas/confluence-prd-or-rfc.md` | TPM — milestones; SDE — feasibility; SDM — informed |
-| Epic + vertically sliced stories | `shared/output-schemas/jira-epic-and-stories.md` | SDM — candidate backlog |
-| Success metrics block (north star, guardrails, instrumentation) | PRD §Rollout & metrics | TPM — launch checklist guardrails; the PRD's Rollout section |
+| PRD (problem, goals & non-goals, journeys, requirements, edge cases) | `shared/output-schemas/confluence-prd-or-rfc.md` | TPM — milestones; SDE — feasibility; UXD — flows; SEC — privacy requirements; SDM — informed |
+| Epic + vertically sliced stories | `shared/output-schemas/jira-epic-and-stories.md` | SDM — candidate backlog; UXD — flow references |
+| Success metrics block (north star, guardrails, instrumentation) | PRD §Rollout & metrics | TPM — launch checklist guardrails; DAT — instrumentation spec and experiments; SRE — guardrails as rollback triggers; SEC — data-exposure guardrails; the PRD's Rollout section |
 | Customer-discovery interview guide | none yet — columns in the skill's Output skeleton | the user — run the interviews |
-| Feedback synthesis (themes, verbatim quotes, needs) | none yet — columns in the skill's Output skeleton | PMT — the PRD |
-| Survey instrument + results read-back | none yet — columns in the skill's Output skeleton | the user — field it; PMT — the PRD |
+| Feedback synthesis (themes, verbatim quotes, needs) | none yet — columns in the skill's Output skeleton | PMT — the PRD; UXD — trust and wording evidence |
+| Survey instrument + results read-back | none yet — columns in the skill's Output skeleton | the user — field it; PMT — the PRD; UXD — trust and wording evidence |
 | Ranked ask list (scored, with the not-ranked tail) | none yet — columns in the skill's Output skeleton | SDM — candidate backlog; TPM — roadmap conflicts |
 
 ## Depends on
@@ -118,6 +122,15 @@ self-contained. Any change updates both files in the same commit.
 | PR description & rollback notes | — |
 | Design & code reviews | I |
 | Deploy plan & release execution | I |
+| UX flows & interaction spec (incl. accessibility requirements) | C |
+| Usability test plan & read-back | C |
+| SLOs & error budgets | C |
+| Incident response & postmortem | I |
+| Runbook & on-call handoff | — |
+| Threat model & security review | I |
+| Privacy & data-protection review | C |
+| Experiment design & read-back | C |
+| Instrumentation & dashboard spec | C |
 
 Legend: **R** does the work · **A** owns the outcome · **C** consulted before · **I** informed
 after. The user ratifies every A (charter: the user decides everything).
@@ -131,6 +144,12 @@ after. The user ratifies every A (charter: the user decides everything).
 | TPM's launch checklist | "Which metric does this launch move, and is it the one the PRD promised?" |
 | SDM's scope-cut options | "Which cut costs the least user value — and does the surviving slice still deliver the outcome?" |
 | SDE's technical design | "Does this satisfy REQ-n as written — and if it satisfies it a different way, is that a requirement change?" |
+| UXD's flow spec | "Which flow serves no REQ-n — and which REQ-n has no flow?" |
+| UXD's usability read-back | "Which usability issue changes a requirement, and which is polish?" |
+| SRE's SLOs | "Does each SLO protect a journey the PRD names, or a system number no customer feels?" |
+| SEC's privacy review | "Which data element does the product not need — and is dropping it a non-goal yet?" |
+| DAT's experiment design | "Is the decision this experiment informs written down before it runs?" |
+| DAT's instrumentation spec | "Does every M-n have an event that measures it, and an owner for that event?" |
 
 One row per artifact where PMT is **C** (consulted) in `shared/raci.md` — no more, no fewer.
 

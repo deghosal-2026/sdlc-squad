@@ -20,7 +20,7 @@ of Done, *Serves* and *Owner* per task.
 
 ## RACI row
 
-`Technical design & breakdown` — **SDE A/R** (`shared/raci.md`); PMT C · TPM I · SDM C.
+`Technical design & breakdown` — **SDE A/R** (`shared/raci.md`); PMT C · TPM I · SDM C · UXD I · SRE C · SEC C · DAT I.
 
 ## Boundaries
 
@@ -44,6 +44,8 @@ of Done, *Serves* and *Owner* per task.
 - Known constraints: performance, compliance, cost (user's facts)
 - The program roadmap's `DEP-n` rows that touch this work, where one exists (paste)
 - Engineering guardrails named by `pmt/define-success-metrics` (if run)
+- The SRE's SLO doc (`SLI-n`, `sre/define-slos-and-error-budgets`) and the SEC threat model
+  (`TM-n`, `sec/threat-model-and-security-review`), where they exist (paste)
 
 ## Clarifying questions when inputs are missing
 
@@ -80,8 +82,13 @@ Ask up to 3, then draft with `[CONFIRM]`:
    it, including the **engineering** metric (latency, error rate, saturation), and each
    such guardrail with its threshold from the user or `[CONFIRM: threshold]`. "We'll
    notice" is not detection; a dashboard not supplied is `[CONFIRM: link]`.
+   When the SRE's SLO doc is supplied, each engineering metric it covers references its
+   `SLI-n` verbatim (never minted here); otherwise the threshold stays from the user or
+   `[CONFIRM: threshold]`.
 9. **Security & privacy.** Data touched, who can reach it, what is exposed unauthenticated,
-   and the abuse case. "None" only with the reason.
+   and the abuse case. "None" only with the reason. When the SEC threat model is supplied,
+   each abuse case points to its `TM-n` verbatim (never minted here); otherwise the limit or
+   mechanism the threat model would settle stays `[CONFIRM]`.
 10. **Rollback.** Ordered, named steps back to the last good state — including what rollback
     does *not* undo (data written under the flag, caches, consumers). Only the undo
     mechanics the inputs name; anything else is `[CONFIRM]`. "Revert the PR" is a step,

@@ -19,7 +19,7 @@ guardrails are named and handed to the design, not thresholded here.
 
 ## RACI row
 
-`Success metrics & guardrails` — **PMT A/R** (`shared/raci.md`); TPM C · SDM I · SDE C.
+`Success metrics & guardrails` — **PMT A/R** (`shared/raci.md`); TPM C · SDM I · SDE C · UXD I · SRE I · SEC — · DAT C.
 
 ## Boundaries
 
@@ -63,7 +63,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 5. **Engineering guardrails — name and hand off.** List latency, error rate and the like by
    name on one line for the design's §Observability. No thresholds here; no `M-n`.
 6. **Instrumentation events.** Per metric: the event name, when it fires, what it carries,
-   whether it exists today or needs emitting, and who emits it. This table is the SDE handoff.
+   whether it exists today or needs emitting, and who emits it. This table is the SDE handoff;
+   its events also hand to DAT's instrumentation spec (`dat/instrumentation-and-dashboard-spec`),
+   which mints their `EV-n`. This block names events, never numbers them.
 7. **Post-launch decision rule.** Per rule: "if M-n has not moved ≥ [user's target] from
    baseline by [ISO review date] → [action]", with target and date user-supplied or
    `[CONFIRM]`, and the decider named or `[CONFIRM: owner]`.

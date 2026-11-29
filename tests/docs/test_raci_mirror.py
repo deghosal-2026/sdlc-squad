@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-ROLES = ("pmt", "tpm", "sdm", "sde")
+ROLES = ("pmt", "tpm", "sdm", "sde", "uxd", "sre", "sec", "dat")
 
 
 def _cells(line: str) -> list[str]:
@@ -26,14 +26,16 @@ def matrix() -> dict[str, dict[str, str]]:
     out = {}
     for line in rows:
         cells = _cells(line)
-        out[cells[0]] = dict(zip(ROLES, cells[1:5]))
+        out[cells[0]] = dict(zip(ROLES, cells[1:1 + len(ROLES)]))
     return out
 
 
 class RaciMirror(unittest.TestCase):
     def setUp(self):
         self.m = matrix()
-        self.assertEqual(len(self.m), 21, "expected 21 decision rows")
+        self.assertTrue(self.m, "no decision rows parsed")
+        for row, cols in self.m.items():
+            self.assertEqual(list(cols.values()).count("A/R"), 1, f"row '{row}' needs exactly one A")
 
     def test_role_columns_match(self):
         for role in ROLES:
@@ -63,7 +65,7 @@ class RaciMirror(unittest.TestCase):
             named = [(parts[i], parts[i + 1]) for i in range(1, len(parts) - 1, 2) if parts[i] in self.m]
             self.assertTrue(named, f"{rel}: RACI row names no row of shared/raci.md")
             for row, cells in named:
-                for match in re.finditer(r"\b(PMT|TPM|SDM|SDE)\s+\**(A/R|C|I|—)\**", cells):
+                for match in re.finditer(r"\b(PMT|TPM|SDM|SDE|UXD|SRE|SEC|DAT)\s+\**(A/R|C|I|—)\**", cells):
                     role, cell = match.group(1).lower(), match.group(2)
                     self.assertEqual(cell, self.m[row][role],
                                      f"{rel}: row '{row}' says {role.upper()} {cell}, "

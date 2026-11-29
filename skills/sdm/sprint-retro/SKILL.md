@@ -18,7 +18,7 @@ numbered within this artifact, each with owner, DoD and the sprint it enters (fu
 
 ## RACI row
 
-`Sprint retrospective & action items` — **SDM A/R** (`shared/raci.md`); PMT I · TPM I · SDE C.
+`Sprint retrospective & action items` — **SDM A/R** (`shared/raci.md`); PMT I · TPM I · SDE C · UXD I · SRE — · SEC — · DAT —.
 
 ## Boundaries
 

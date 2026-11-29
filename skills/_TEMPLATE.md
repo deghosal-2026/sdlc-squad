@@ -2,7 +2,7 @@
 name: [kebab-case-skill-name]
 description: [Third person — what one run produces AND when to use it, with trigger phrases a user would type. ≤ 1024 chars.]
 metadata:
-  role: [pmt | tpm | sdm | sde]
+  role: [pmt | tpm | sdm | sde | uxd | sre | sec | dat]
   status: [planned | in-progress | built]
   created: YYYY-MM-DD
   output-schema: [shared/output-schemas/<schema>.md | none]

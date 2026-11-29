@@ -105,8 +105,14 @@ swap in your real (redacted) facts.
   retros, scope cuts, ops health → **SDM**.
 - You need a design, a task breakdown, tests, a PR plan, review checklists, or a deploy
   plan → **SDE**.
+- You need user flows, interaction and accessibility specs, or a usability test → **UXD**.
+- You need SLOs and error budgets, a postmortem, a runbook or an on-call handoff → **SRE**.
+- You need a threat model or a privacy review → **SEC**.
+- You need an experiment design or read-back, or an instrumentation and dashboard spec →
+  **DAT**.
 
-Not sure? Paste [`../README.md`](../README.md) and ask the chat. It lists all four with their
+The UXD, SRE, SEC and DAT skills are `planned`: they have fixtures but no recorded run yet.
+Not sure? Paste [`../README.md`](../README.md) and ask the chat. It lists all eight with their
 ownership.
 
 ## While you work

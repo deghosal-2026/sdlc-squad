@@ -19,8 +19,8 @@ risks**. This page mints the `MS-n` and `DEP-n` IDs every other artifact referen
 ## RACI row
 
 `Program roadmap & milestone sequence` — **TPM A/R** (`shared/raci.md`); PMT C · SDM C ·
-SDE I.
-`Cross-team dependency commitments` — **TPM A/R** (`shared/raci.md`); PMT I · SDM C · SDE C.
+SDE I · UXD I · SRE I · SEC I · DAT I.
+`Cross-team dependency commitments` — **TPM A/R** (`shared/raci.md`); PMT I · SDM C · SDE C · UXD — · SRE I · SEC — · DAT —.
 One skill, two rows.
 
 ## Boundaries

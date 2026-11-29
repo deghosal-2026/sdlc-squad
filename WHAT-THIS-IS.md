@@ -9,12 +9,16 @@ bundles.) This charter overrides every other file in the repo, including `AGENTS
 
 ## What it is
 
-- **Four roles.** PMT (Product Manager, Technical), TPM (Technical Program Manager), SDM
-  (Software Development Manager), SDE (Software Development Engineer). Each role file defines its
+- **Eight roles.** PMT (Product Manager, Technical), TPM (Technical Program Manager), SDM
+  (Software Development Manager), SDE (Software Development Engineer), UXD (UX / Product
+  Designer), SRE (Site Reliability Engineer), SEC (Security & Privacy), DAT (Data & Analytics).
+  Each role file defines its
   persona: objective, lens, source-of-truth mapping, consumes/produces/depends-on contracts,
   decision rights (its RACI column), boundaries. One role per session — personas blur in a
   shared context.
-- **Twenty skills.** PMT 6 · TPM 4 · SDM 5 · SDE 5. Each skill is a step-by-step playbook:
+- **Twenty-nine skills.** PMT 6 · TPM 4 · SDM 5 · SDE 5 · UXD 2 · SRE 3 · SEC 2 · DAT 2. The
+  nine skills of the four newer roles stay `metadata.status: planned` until a recorded run
+  exercises them. Each skill is a step-by-step playbook:
   required inputs, clarifying questions, execution steps, and one exact output structure:
   a canonical schema in `shared/output-schemas/` (loaded with the skill), or, for skills
   without one yet, the tables listed in the skill's own Output skeleton.
