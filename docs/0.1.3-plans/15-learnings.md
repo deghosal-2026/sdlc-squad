@@ -314,3 +314,30 @@ or two sentences.
   packet, write reply), which is the evidence it did not.
 - **Lesson:** when isolation cannot be physical, record the evidence that it held (here, the
   tool-call count), and say so in the run record rather than claiming isolation.
+
+## Round 2 (after the fix pass, 2026-11-28)
+
+**L-29 · 2026-11-28 · fix pass**
+- **Found:** a reply-shape rule plus one rule sentence per failing skill raised the score from
+  420/488 (86.1%) to 451/483 (93.4%), and full passes from 2 to 12 of 29. Chat text around the
+  artifact went from 29 of 29 replies to 0, and the run date from 5 to 0.
+- **How:** the same fresh-runner and fresh-checker method, plus the linter over the replies.
+- **Evidence:** `tests/results/run-2026-11-28-v0.1.3-r2.md`.
+- **Lesson:** one rule placed at the top of the load fixed what 29 per-skill rules had not. Put
+  output-shape rules where every skill inherits them.
+
+**L-30 · 2026-11-28 · over-correction**
+- **Found:** the fix for "R-2 re-rated Red" said a named risk with an open mitigation stays
+  Yellow. The next run applied it to a dependency and a milestone, which should have been Red.
+- **How:** the round-2 TPM checker.
+- **Lesson:** a rule written to fix one failure is read as broadly as its words allow. Scope
+  every fix rule to the ID kind it is about (`R-n`), and re-run to see what it broke.
+
+**L-31 · 2026-11-28 · tooling**
+- **Found:** the linter's schema-header rule never read the bound schema. A dictionary lookup
+  went one level too deep, so the rule checked headers only against each skill's own skeleton.
+  The linter's own tests passed, because skeleton and schema headers matched.
+- **How:** an editor adding three new schemas noticed it while reading the linter.
+- **Fix:** the lookup handles the map `skill_meta` returns.
+- **Lesson:** a check that passes because two sources agree has not been shown to read either
+  of them. Seed a case where only the second source has the right answer.
