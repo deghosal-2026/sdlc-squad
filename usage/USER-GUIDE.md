@@ -111,7 +111,7 @@ swap in your real (redacted) facts.
 - You need an experiment design or read-back, or an instrumentation and dashboard spec →
   **DAT**.
 
-The UXD, SRE, SEC and DAT skills are `planned`: they have fixtures but no recorded run yet.
+Some UXD, SRE, SEC and DAT skills are still `planned`; the README skills table says which.
 Not sure? Paste [`../README.md`](../README.md) and ask the chat. It lists all eight with their
 ownership.
 

@@ -6,7 +6,7 @@
 [![Privacy](https://img.shields.io/badge/Privacy-local_only,_no_telemetry-8b5cf6)](https://github.com/deghosal-2026/sdlc-squad#what-it-does)
 
 A software team in a box. Eight AI personas — **PMT (Product Manager, Technical), TPM, SDM, SDE**,
-plus **UXD, SRE, SEC, DAT** (new in 0.1.3, skills planned) — each with a playbook of skills, run
+plus **UXD, SRE, SEC, DAT** (new in 0.1.3) — each with a playbook of skills, run
 in any AI chat. Each skill turns fuzzy input into one clean
 Markdown contract — a PRD, a program roadmap, a sprint capacity plan, a technical design, a test
 matrix, a PR description — copy-paste ready for **Confluence, Jira, and GitHub**.
@@ -41,7 +41,7 @@ glossary **outside** the kit (`my-org.md`; see [`docs/UPGRADING.md`](https://git
 ([PMT](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-pmt.md) · [TPM](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-tpm.md) · [SDM](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sdm.md) ·
 [SDE](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sde.md) ·
 [UXD](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-uxd.md) · [SRE](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sre.md) · [SEC](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sec.md) ·
-[DAT](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-dat.md)) — a ready-to-paste prompt for **every** skill (30: 20 built, 10
+[DAT](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-dat.md)) — a ready-to-paste prompt for **every** skill (30: 24 built, 6
 planned — the planned ones have fixtures and are not promoted; see
 [`docs/LIMITATIONS.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/LIMITATIONS.md)).
 [`docs/START-HERE.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/START-HERE.md) — find your skill by task. [`docs/REVIEWING-OUTPUT.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/REVIEWING-OUTPUT.md) — the
@@ -58,4 +58,4 @@ safely: [`docs/UPGRADING.md`](https://github.com/deghosal-2026/sdlc-squad/blob/m
 - Never fetches, calls, or transmits anything — the kit sends nothing; what you paste into a
   hosted chat is governed by that provider ([SECURITY.md §Data path](https://github.com/deghosal-2026/sdlc-squad/blob/main/SECURITY.md#data-path)).
 
-30 skills (20 built, 10 planned) · 8 roles · 30 RACI rows · MIT — [github.com/deghosal-2026/sdlc-squad](https://github.com/deghosal-2026/sdlc-squad)
+30 skills (24 built, 6 planned) · 8 roles · 30 RACI rows · MIT — [github.com/deghosal-2026/sdlc-squad](https://github.com/deghosal-2026/sdlc-squad)

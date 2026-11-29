@@ -196,7 +196,7 @@ Never fill a slot with a guess.
 ---
 name: sre
 role: sre
-status: planned
+status: built
 created: 2026-11-28
 ---
 
@@ -588,8 +588,8 @@ Handoff mode: Confluence — the on-call handoff page.
 ## Worked example
 
 `tests/sre/write-runbook-and-handoff/fixture.md` — runbook mode, full input + expected
-artifact (synthetic end to end). Handoff mode has no fixture yet. Recorded run: none yet
-(`status: planned`).
+artifact (synthetic end to end). Handoff mode has no fixture yet. Recorded run: `tests/results/run-2026-11-28-v0.1.3-r2.md`, not every
+check passed, so the skill stays `planned`.
 
 ---
 

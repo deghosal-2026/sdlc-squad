@@ -525,8 +525,8 @@ Confluence — the design spec page for this initiative.
 ## Worked example
 
 `tests/uxd/design-flows-and-specs/fixture.md` — full input + expected artifact (synthetic end
-to end: the guest status page for the fictional Meridian Outfitters). No recorded run yet:
-the status stays `planned` until a run is logged under `tests/results/`.
+to end: the guest status page for the fictional Meridian Outfitters). Recorded run: `tests/results/run-2026-11-28-v0.1.3-r2.md`, not every
+check passed, so the skill stays `planned`.
 
 ---
 

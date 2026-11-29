@@ -196,7 +196,7 @@ Never fill a slot with a guess.
 ---
 name: sec
 role: sec
-status: planned
+status: built
 created: 2026-11-28
 ---
 
@@ -407,7 +407,7 @@ name: threat-model-and-security-review
 description: "Produces one threat model and security review for a design: assets, trust boundaries with their authentication, a STRIDE coverage grid per boundary, TM-n threats each mapped verbatim to the design's T-n or FM-n (or raised as a proposal for the design), residual risk for the user to accept, and a sign-off line that stays not signed until a written sign-off is supplied. Never claims legal compliance. Use when a design or RFC is drafted and someone asks for a \"threat model\", \"security review\", \"STRIDE\", \"security sign-off\", or \"what can an attacker do with this\"."
 metadata:
   role: sec
-  status: planned
+  status: built
   created: 2026-11-28
   output-schema: shared/output-schemas/threat-model.md
 ---
@@ -559,7 +559,8 @@ Also: link this page from the design's §Security & privacy.
 ## Worked example
 
 `tests/sec/threat-model-and-security-review/fixture.md` — full input + expected artifact
-(synthetic, the canonical order-status story). Recorded run: none yet (status planned).
+(synthetic, the canonical order-status story). Recorded run: `tests/results/run-2026-11-28-v0.1.3-r2.md`, every
+check passed (it predates later changes to this skill).
 
 ---
 

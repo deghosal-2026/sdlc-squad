@@ -16,9 +16,9 @@ test this plan adds.
   when the owner says so (R5).
 - **Done in CP1:** S-3, S-6, E3, E4, E7, E8, E9, E10, F1, F4–F19 (see ✅ rows below).
 - **Done ahead of CP2 (owner's call, 2026-11-28):** the four new roles, NR1–NR3, NR5–NR10
-  (10u, 10v, 10y ✅; 10w, 10x landed, runs pending). 29 skills: 20 built, 9 planned. Owner to
-  ratify D24 (role codes), D25 (RACI cells) and the canonical-story additions (Priya Nair,
-  Avery Chen, the UX / reliability / security / data evidence).
+  (10u, 10v, 10y ✅; 10w, 10x landed, runs pending). 30 skills: 24 built, 6 planned.
+  Owner ratified D24 (role codes), D25 (RACI cells), the canonical-story additions and the
+  promotion of four new-role skills on 2026-11-29.
 - **F3 first pass done (2026-11-28):** 29 runs stored, 420/488 checks (86.1%), 2 skills pass
   in full. See the run record for the six failure patterns and five fixture defects.
 - **Features landed (2026-11-28, committed):** F3 round 2 (451/483); K1 three schemas; K3

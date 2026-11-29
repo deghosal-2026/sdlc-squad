@@ -173,5 +173,5 @@ Confluence — the research page for this initiative.
 
 `tests/uxd/plan-usability-test/fixture.md` — full input + expected artifact for the **plan
 run** (synthetic end to end: the guest status page for the fictional Meridian Outfitters). No
-read-back fixture yet. No recorded run yet: the status stays `planned` until a run is logged
-under `tests/results/`.
+read-back fixture yet. Recorded run: `tests/results/run-2026-11-28-v0.1.3-r2.md`, not every
+check passed, so the skill stays `planned`.

@@ -1,8 +1,8 @@
 # The feature relay, end to end — order-status self-serve
 
 One fictional feature — Meridian Outfitters' **order-status self-serve** — crossing the four
-core roles in six hops (the four planned roles' steps follow in
-[The planned roles' steps](#the-planned-roles-steps)), so you can see how the artifacts connect and how each ID is **minted once
+core roles in six hops (the four newer roles' steps follow in
+[The newer roles' steps](#the-newer-roles-steps)), so you can see how the artifacts connect and how each ID is **minted once
 and referenced verbatim** downstream. Every fact comes from the kit's one canonical story
 ([`../docs/0.1.3-plans/14-canonical-story.md`](../docs/0.1.3-plans/14-canonical-story.md));
 anything it does not fix is `[CONFIRM: …]`. Each hop is a **fresh session**, one role
@@ -27,16 +27,15 @@ emits every section of the bound schema. Each artifact ends with its `## Import 
 The loop continues past hop 6 — PR plan and deploy plan (SDE → SDE), then the launch
 checklist (SDE → TPM) — on the same IDs.
 
-## The planned roles' steps
+## The newer roles' steps
 
-The four new roles (UXD, SRE, SEC, DAT) join the same chain on the same IDs. Their skills are
-**`status: planned`**: each has a prompt in its book and a fixture built on the canonical
-story, and **no recorded run yet**, so no artifact excerpt is shown here. The IDs listed are
-the ones each fixture's expected artifact defines (14-canonical-story.md, *Derived IDs*);
-the transitions are the rows of [`RELAY.md`](RELAY.md) §Transitions for the four planned
-roles.
+The four new roles (UXD, SRE, SEC, DAT) join the same chain on the same IDs. Each skill has a
+prompt in its book and a fixture built on the canonical story; some are still
+`status: planned`. No artifact excerpt is shown here. The IDs listed are the ones each
+fixture's expected artifact defines (14-canonical-story.md, *Derived IDs*); the transitions
+are the rows of [`RELAY.md`](RELAY.md) §Transitions for the four newer roles.
 
-| Step | Fits after | Transition | Role / skill (planned) | Input (canonical story) | IDs minted | Consumed by |
+| Step | Fits after | Transition | Role / skill | Input (canonical story) | IDs minted | Consumed by |
 |---|---|---|---|---|---|---|
 | P1 | hop 3 (stories) | PMT → UXD | `uxd/design-flows-and-specs` | the guest status page, the email link entry point, `{state, eta}` only (UX evidence) | `FL-1`, `FL-2`, `ST-1`..`ST-4`, `A11Y-1`..`A11Y-3` | SDE — design and tests; PMT — journeys |
 | P2 | P1 | UXD → UXD | `uxd/plan-usability-test` (plan run) | 5 participants, sessions 2026-12-08 to 2026-12-09, four tasks (UX evidence) | `UT-1`..`UT-4` | the user — runs the sessions (PMT and DAT review the plan first, per RACI) |

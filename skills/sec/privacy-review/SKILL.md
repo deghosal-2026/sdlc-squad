@@ -158,4 +158,5 @@ Also: link this page from the design's §Security & privacy.
 ## Worked example
 
 `tests/sec/privacy-review/fixture.md` — full input + expected artifact (synthetic, the
-canonical order-status story). Recorded run: none yet (status planned).
+canonical order-status story). Recorded run: `tests/results/run-2026-11-28-v0.1.3-r2.md`, not every
+check passed, so the skill stays `planned`.

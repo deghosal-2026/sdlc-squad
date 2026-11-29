@@ -3,7 +3,7 @@ name: define-slos-and-error-budgets
 description: "Produces one SLO document for a service or route: SLIs as good-over-valid event ratios with their queries, SLO targets taken from the user's own choices beside measured attainment, error-budget arithmetic, burn-rate alerts and an error-budget policy. Targets and thresholds come only from the user's data or are marked [CONFIRM]. Use when an SRE asks to \"define SLOs\", \"set an error budget\", \"what should page us\", or \"how reliable does this route need to be\"."
 metadata:
   role: sre
-  status: planned
+  status: built
   created: 2026-11-28
   output-schema: shared/output-schemas/slo-and-error-budget.md
 ---
@@ -139,4 +139,5 @@ Confluence — the service's SLO page.
 ## Worked example
 
 `tests/sre/define-slos-and-error-budgets/fixture.md` — full input + expected artifact
-(synthetic end to end). Recorded run: none yet (`status: planned`).
+(synthetic end to end). Recorded run: `tests/results/run-2026-11-28-v0.1.3-r2.md`, every
+check passed (it predates later changes to this skill).

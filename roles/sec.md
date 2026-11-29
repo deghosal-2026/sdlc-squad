@@ -1,7 +1,7 @@
 ---
 name: sec
 role: sec
-status: planned
+status: built
 created: 2026-11-28
 ---
 

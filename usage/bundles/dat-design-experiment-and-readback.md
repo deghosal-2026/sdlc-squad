@@ -196,7 +196,7 @@ Never fill a slot with a guess.
 ---
 name: dat
 role: dat
-status: planned
+status: built
 created: 2026-11-28
 ---
 
@@ -566,8 +566,8 @@ Confluence — the experiment page for this initiative.
 ## Worked example
 
 `tests/dat/design-experiment-and-readback/fixture.md` — full input + expected artifact
-(synthetic; covers the **design run** only). Recorded run: not yet recorded; the skill stays
-`planned` until one is logged under `tests/results/`.
+(synthetic; covers the **design run** only). Recorded run: `tests/results/run-2026-11-28-v0.1.3-r2.md`, not every
+check passed, so the skill stays `planned`.
 
 ---
 

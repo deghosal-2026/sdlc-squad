@@ -16,8 +16,8 @@ the title and ends at the Import target, table headers match the schema, ISO dat
 hyphenated IDs, well-formed `[CONFIRM]`, no HTML or emoji, no role title as owner). It cannot
 judge truth: a plausible invented value in a cell passes it.
 
-**Schema coverage.** 21 of the 30 skills bind to a schema file — 11 of the 20 built skills
-and all 10 planned skills — and since 0.1.3 that schema is part of every
+**Schema coverage.** 21 of the 30 skills bind to a schema file — 15 of the 24 built skills
+and all 6 planned skills — and since 0.1.3 that schema is part of every
 session load (load step 5). The other 9 declare `metadata.output-schema: none`:
 their table shapes live only in the skill's own steps, so a chat session has no canonical
 columns to hold them to yet.
@@ -68,16 +68,19 @@ bundle, schema included) and records the mode and model of every run
 ([`0.1.3-plans/12-release-plan.md`](0.1.3-plans/12-release-plan.md) R1, X2). **Mitigation:**
 the one-session self-check certifies *your* model, in *your* harness, before you trust it.
 
-## Ten skills are planned, not built
+## Six skills are planned, not built
 
-Nine skills of the four roles added in 0.1.3 (UXD, SRE, SEC, DAT) and `sde/record-decision`
-ship at `metadata.status: planned`: each has its steps, schema, prompt and fixture. In the
-latest recorded run ([`run-2026-11-28-v0.1.3-r2`](../tests/results/run-2026-11-28-v0.1.3-r2.md))
-four of the nine passed every check (`dat/instrumentation-and-dashboard-spec`,
-`sec/threat-model-and-security-review`, `sre/define-slos-and-error-budgets`,
-`sre/incident-postmortem`) and five did not. `sde/record-decision` has no recorded run. None
-has been promoted. **Mitigation:** treat their output as a draft to review with
-[`REVIEWING-OUTPUT.md`](REVIEWING-OUTPUT.md).
+`uxd/design-flows-and-specs`, `uxd/plan-usability-test`, `sre/write-runbook-and-handoff`,
+`sec/privacy-review`, `dat/design-experiment-and-readback` and `sde/record-decision` ship at
+`metadata.status: planned`. The first five did not pass every check in the latest recorded run
+([`run-2026-11-28-v0.1.3-r2`](../tests/results/run-2026-11-28-v0.1.3-r2.md));
+`sde/record-decision` has no recorded run. **Mitigation:** treat their output as a draft to
+review with [`REVIEWING-OUTPUT.md`](REVIEWING-OUTPUT.md).
+
+**The four newest built skills rest on one run.** `dat/instrumentation-and-dashboard-spec`,
+`sec/threat-model-and-security-review`, `sre/define-slos-and-error-budgets` and
+`sre/incident-postmortem` were promoted on one passing run each, on one model, before the
+Handoff section was added to their schemas. **Mitigation:** review their output the same way.
 
 ## Most skills do not yet pass every check
 

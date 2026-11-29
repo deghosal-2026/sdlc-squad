@@ -10,6 +10,12 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
 
 ### Changed
 
+- **Four new-role skills promoted to `built`** (owner, 2026-11-29): `sre/define-slos-and-error-budgets`,
+  `sre/incident-postmortem`, `sec/threat-model-and-security-review`,
+  `dat/instrumentation-and-dashboard-spec`, on the round-2 run (every check passed; it predates
+  the Handoff section). Roles `sre`, `sec`, `dat` are `built`; `uxd` stays `planned`. 24 built, 6
+  planned. Role codes, RACI cells and canonical-story additions ratified (D24, D25). oMLX will
+  not be used.
 - `docs/LIMITATIONS.md` and `docs/EVIDENCE.md` report the round-2 results in place of round 1,
   and the schema-coverage count is corrected (9 skills have no schema, not 12).
 

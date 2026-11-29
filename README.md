@@ -7,12 +7,12 @@
 [![Changelog](https://img.shields.io/badge/changelog-0.1.2-2ea44f)](CHANGELOG.md)
 [![PyPI](https://img.shields.io/pypi/v/sdlc-squad)](https://pypi.org/project/sdlc-squad/)
 [![Roles](https://img.shields.io/badge/roles-8-2ea44f)](#the-squad)
-[![Skills](https://img.shields.io/badge/skills-20_built,_10_planned-2ea44f)](#skills)
+[![Skills](https://img.shields.io/badge/skills-24_built,_6_planned-2ea44f)](#skills)
 
 ![sdlc-squad — a software team in a box](docs/assets/social-preview.png)
 
 > A software team in a box. Eight AI personas — **PMT (Product Manager, Technical), TPM, SDM, SDE**,
-> plus **UXD, SRE, SEC, DAT** (new in 0.1.3, skills planned) — each with a playbook of skills,
+> plus **UXD, SRE, SEC, DAT** (new in 0.1.3) — each with a playbook of skills,
 > loaded into any AI chat. Each skill turns fuzzy input into one
 > clean Markdown contract — a PRD, a program roadmap, a sprint capacity plan, a technical design,
 > a test matrix, a PR description — copy-paste ready for **Confluence, Jira, and GitHub**.
@@ -20,11 +20,12 @@
 ## Status
 
 **v0.1.2 is the current release; 0.1.3 is in progress** ([plan](docs/0.1.3-plans/README.md)).
-Twenty skills, each with a fixture and the v0.1.0 recorded run
-([`run-2026-11-22-v0.1.0.md`](tests/results/run-2026-11-22-v0.1.0.md)); those fixtures are
-being rebuilt against the 0.1.3 schemas and re-run. Four roles join in 0.1.3 — UXD, SRE,
-SEC, DAT — with nine skills at `status: planned`: steps, schema, prompt and fixture written,
-and a first recorded run that none of them passed in full, so they are not built. History: [CHANGELOG](CHANGELOG.md).
+Thirty skills: 24 built, 6 planned. The first 20 were built in v0.1.0
+([`run-2026-11-22-v0.1.0.md`](tests/results/run-2026-11-22-v0.1.0.md)); their fixtures are
+rebuilt for the 0.1.3 schemas and re-run. Four roles join in 0.1.3 (UXD, SRE, SEC, DAT) with
+nine skills: four are built on a run that passed every check
+([round 2](tests/results/run-2026-11-28-v0.1.3-r2.md)); the other five, and the new ADR skill,
+are `planned`. What those runs did not cover: [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md). History: [CHANGELOG](CHANGELOG.md).
 
 ## What it does
 
@@ -44,9 +45,9 @@ into a hosted chat is governed by that provider (see [SECURITY.md §Data path](S
 | **SDM** — Software Development Manager | sustainable throughput, engineer capacity, scope trade-offs, operational health | roster, backlog, incident/toil history | sprint plan → committed tickets |
 | **SDE** — Software Development Engineer | architecture, data/API contracts, edge cases, observability, rollback safety | PRD, designs, the actual repository code | RFC + sub-tasks + test plan + PR description |
 | **UXD** — UX / Product Designer (skills planned) | flows, interaction specs, usability evidence, accessibility requirements | PRD, stories, the design's contract, session notes | flow spec → SDE design and tests; usability read-back → PMT |
-| **SRE** — Site Reliability Engineer (skills planned) | SLOs and error budgets, incident postmortems, runbooks, on-call handoff | design, deploy plan, metrics exports, incident logs, alert config | SLOs + runbook → SDE deploy plan, TPM launch checklist; postmortem → SDM ops health |
-| **SEC** — Security & Privacy (skills planned) | threat models, privacy review, security sign-off | design, PRD privacy requirements, data flows and sinks | threat model + privacy review → SDE proposals, TPM sign-off rows |
-| **DAT** — Data & Analytics (skills planned) | experiment design and read-back, instrumentation and dashboard specs | metrics block, baselines and traffic, experiment results | experiment → PMT decision; instrumentation spec → SDE event tasks |
+| **SRE** — Site Reliability Engineer (1 skill planned) | SLOs and error budgets, incident postmortems, runbooks, on-call handoff | design, deploy plan, metrics exports, incident logs, alert config | SLOs + runbook → SDE deploy plan, TPM launch checklist; postmortem → SDM ops health |
+| **SEC** — Security & Privacy (1 skill planned) | threat models, privacy review, security sign-off | design, PRD privacy requirements, data flows and sinks | threat model + privacy review → SDE proposals, TPM sign-off rows |
+| **DAT** — Data & Analytics (1 skill planned) | experiment design and read-back, instrumentation and dashboard specs | metrics block, baselines and traffic, experiment results | experiment → PMT decision; instrumentation spec → SDE event tasks |
 
 ## Quick start
 
@@ -111,7 +112,7 @@ flowchart LR
   SRE -->|postmortem| SDM
 ```
 
-The UXD, SRE, SEC and DAT hops use skills at `status: planned`.
+Some UXD, SRE, SEC and DAT hops use skills still at `status: planned` (see the skills table).
 
 One role per session; the artifact is the hand-off — see [`usage/RELAY.md`](usage/RELAY.md),
 and the full chain in [`usage/FEATURE-RELAY.md`](usage/FEATURE-RELAY.md).
@@ -166,9 +167,9 @@ sdlc-squad/
 │   ├── prompts-sdm.md               # Ready-to-paste prompts, all 5 SDM skills
 │   ├── prompts-sde.md               # Ready-to-paste prompts, all 6 SDE skills
 │   ├── prompts-uxd.md               # Ready-to-paste prompts, both UXD skills (planned)
-│   ├── prompts-sre.md               # Ready-to-paste prompts, all 3 SRE skills (planned)
-│   ├── prompts-sec.md               # Ready-to-paste prompts, both SEC skills (planned)
-│   ├── prompts-dat.md               # Ready-to-paste prompts, both DAT skills (planned)
+│   ├── prompts-sre.md               # Ready-to-paste prompts, all 3 SRE skills
+│   ├── prompts-sec.md               # Ready-to-paste prompts, both SEC skills
+│   ├── prompts-dat.md               # Ready-to-paste prompts, both DAT skills
 │   └── bundles/                     # Generated session bundles, one per skill (29; make bundles) — do not edit
 ├── docs/
 │   ├── README.md                    # Index of every docs/ page
@@ -272,23 +273,23 @@ sdlc-squad/
 │   ├── uxd/                         # status: planned
 │   │   ├── design-flows-and-specs/SKILL.md
 │   │   └── plan-usability-test/SKILL.md
-│   ├── sre/                         # status: planned
+│   ├── sre/                         # 1 planned
 │   │   ├── define-slos-and-error-budgets/SKILL.md
 │   │   ├── incident-postmortem/SKILL.md
 │   │   └── write-runbook-and-handoff/SKILL.md
-│   ├── sec/                         # status: planned
+│   ├── sec/                         # 1 planned
 │   │   ├── threat-model-and-security-review/SKILL.md
 │   │   └── privacy-review/SKILL.md
-│   └── dat/                         # status: planned
+│   └── dat/                         # 1 planned
 │       ├── design-experiment-and-readback/SKILL.md
 │       └── instrumentation-and-dashboard-spec/SKILL.md
 └── tests/                           # Kit evidence: fixtures + recorded runs + CLI/doc tests
     ├── README.md
-    ├── pmt/<skill>/fixture.md       # one fixture per skill (29 total)
+    ├── pmt/<skill>/fixture.md       # one fixture per skill (30 total)
     ├── tpm/<skill>/fixture.md
     ├── sdm/<skill>/fixture.md
     ├── sde/<skill>/fixture.md
-    ├── uxd/<skill>/fixture.md       # 0.1.3 — no recorded run yet
+    ├── uxd/<skill>/fixture.md       # 0.1.3
     ├── sre/<skill>/fixture.md
     ├── sec/<skill>/fixture.md
     ├── dat/<skill>/fixture.md
@@ -330,13 +331,13 @@ sdlc-squad/
 | SDE | [deploy-plan-and-release](skills/sde/deploy-plan-and-release/SKILL.md) | Deploy/release split, canary stages, rollback triggers, flag ledger | GitHub release issue; Confluence runbook | built |
 | UXD | [design-flows-and-specs](skills/uxd/design-flows-and-specs/SKILL.md) | Flows, screen & state inventory, interaction rules, accessibility requirements | Confluence design spec page | planned |
 | UXD | [plan-usability-test](skills/uxd/plan-usability-test/SKILL.md) | Task-based usability test plan, or a read-back of pasted session notes | Confluence research page | planned |
-| SRE | [define-slos-and-error-budgets](skills/sre/define-slos-and-error-budgets/SKILL.md) | SLIs, SLO targets from the user's data, error budget, burn-rate alerts, budget policy | Confluence SLO page | planned |
-| SRE | [incident-postmortem](skills/sre/incident-postmortem/SKILL.md) | Blameless postmortem: sourced timeline, impact, contributing factors, action items | Confluence postmortem page; Jira action items | planned |
+| SRE | [define-slos-and-error-budgets](skills/sre/define-slos-and-error-budgets/SKILL.md) | SLIs, SLO targets from the user's data, error budget, burn-rate alerts, budget policy | Confluence SLO page | built |
+| SRE | [incident-postmortem](skills/sre/incident-postmortem/SKILL.md) | Blameless postmortem: sourced timeline, impact, contributing factors, action items | Confluence postmortem page; Jira action items | built |
 | SRE | [write-runbook-and-handoff](skills/sre/write-runbook-and-handoff/SKILL.md) | Runbook entry per paging alert, or an on-call handoff | Confluence runbook page / on-call handoff page | planned |
-| SEC | [threat-model-and-security-review](skills/sec/threat-model-and-security-review/SKILL.md) | Trust boundaries, STRIDE coverage, threats mapped to design tasks, residual risk, sign-off line | Confluence threat model page (child of the design page) | planned |
+| SEC | [threat-model-and-security-review](skills/sec/threat-model-and-security-review/SKILL.md) | Trust boundaries, STRIDE coverage, threats mapped to design tasks, residual risk, sign-off line | Confluence threat model page (child of the design page) | built |
 | SEC | [privacy-review](skills/sec/privacy-review/SKILL.md) | Data inventory, exposure without authentication, personal data in logs, deletion path | Confluence privacy review page (child of the design page) | planned |
 | DAT | [design-experiment-and-readback](skills/dat/design-experiment-and-readback/SKILL.md) | Experiment design with sample size from the user's numbers, or a read-back of pasted results | Confluence experiment page | planned |
-| DAT | [instrumentation-and-dashboard-spec](skills/dat/instrumentation-and-dashboard-spec/SKILL.md) | Events per metric, dashboard panels with queries, data-quality checks | Confluence analytics spec page; the team's tracking plan | planned |
+| DAT | [instrumentation-and-dashboard-spec](skills/dat/instrumentation-and-dashboard-spec/SKILL.md) | Events per metric, dashboard panels with queries, data-quality checks | Confluence analytics spec page; the team's tracking plan | built |
 
 ## What it never does
 

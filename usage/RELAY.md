@@ -5,8 +5,8 @@ crosses roles. It is a loop, not a straight line:
 
 **PMT → TPM → SDE (design, sizes) → SDM (commit) → SDE (tests, PR, deploy) → TPM (launch)**
 
-Four more roles join the loop at fixed points; their skills are `status: planned` (prompts and
-fixtures written, no recorded run yet):
+Four more roles join the loop at fixed points; some of their
+skills are still `status: planned` (README skills table):
 
 - **UXD** after the PRD: the flow spec feeds the SDE's design and tests.
 - **SEC** and **SRE** after the design: the threat model, privacy review, SLOs and runbook
@@ -52,12 +52,11 @@ back as `[CONFIRM: DEP-n from the program roadmap]` (or the matching kind). The 
 | **SDM → PMT** | Scope-cut options with costs | — | Which option the PMT wants (the PMT decides) |
 | **SDM → SDE** | The committed scope — **team practice (not in the role files)** | services, estimate scale | Which committed item goes to design first |
 
-### Transitions for the four planned roles
+### Transitions for the four newer roles
 
 Taken from the `Consumes` / `Produces` / `Depends on` tables of
 [`../roles/uxd.md`](../roles/uxd.md), [`../roles/sre.md`](../roles/sre.md),
-[`../roles/sec.md`](../roles/sec.md) and [`../roles/dat.md`](../roles/dat.md). Every skill
-named here is `status: planned`.
+[`../roles/sec.md`](../roles/sec.md) and [`../roles/dat.md`](../roles/dat.md).
 
 | From → To | What to paste into the next session | Carry these glossary facts | Resolve first (or carry as open) |
 |---|---|---|---|

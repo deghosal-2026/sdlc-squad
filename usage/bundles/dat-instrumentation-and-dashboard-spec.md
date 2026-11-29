@@ -196,7 +196,7 @@ Never fill a slot with a guess.
 ---
 name: dat
 role: dat
-status: planned
+status: built
 created: 2026-11-28
 ---
 
@@ -401,7 +401,7 @@ name: instrumentation-and-dashboard-spec
 description: "Produces one instrumentation and dashboard spec for a metrics block: EV-n events per M-n (name, trigger, properties, existence-checked, emitting owner), property checks for personal data, DB-n dashboard panels with their definitions and queries, and data-quality checks with thresholds from the user or [CONFIRM]. Use when someone asks \"what do we need to track\", \"write the tracking plan\", \"spec the dashboard for these metrics\", or a metrics block has events marked as needing emitting."
 metadata:
   role: dat
-  status: planned
+  status: built
   created: 2026-11-28
   output-schema: shared/output-schemas/instrumentation-spec.md
 ---
@@ -516,8 +516,8 @@ Also: the Events table pastes into the team's tracking plan, by hand.
 ## Worked example
 
 `tests/dat/instrumentation-and-dashboard-spec/fixture.md` — full input + expected artifact
-(synthetic). Recorded run: not yet recorded; the skill stays `planned` until one is logged
-under `tests/results/`.
+(synthetic). Recorded run: `tests/results/run-2026-11-28-v0.1.3-r2.md`, every
+check passed (it predates later changes to this skill).
 
 ---
 

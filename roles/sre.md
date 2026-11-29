@@ -1,7 +1,7 @@
 ---
 name: sre
 role: sre
-status: planned
+status: built
 created: 2026-11-28
 ---
 

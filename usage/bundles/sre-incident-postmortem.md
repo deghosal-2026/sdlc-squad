@@ -196,7 +196,7 @@ Never fill a slot with a guess.
 ---
 name: sre
 role: sre
-status: planned
+status: built
 created: 2026-11-28
 ---
 
@@ -413,7 +413,7 @@ name: incident-postmortem
 description: "Produces one blameless postmortem for one incident from pasted logs, chat and ticket exports: summary, impact from supplied counts, a sourced timeline, computed durations, contributing factors as system and process conditions, what was checked and ruled out, what went well, and T-n action items with owners and DoDs. No person is named as a cause. Use when an SRE or on-call engineer asks to \"write the postmortem\", \"do the incident review\", \"what happened in that outage\", or \"turn this incident channel into a write-up\"."
 metadata:
   role: sre
-  status: planned
+  status: built
   created: 2026-11-28
   output-schema: shared/output-schemas/postmortem.md
 ---
@@ -558,7 +558,8 @@ Also: each `T-n` action item becomes a Jira ticket, copied by hand.
 ## Worked example
 
 `tests/sre/incident-postmortem/fixture.md` — full input + expected artifact (synthetic end to
-end). Recorded run: none yet (`status: planned`).
+end). Recorded run: `tests/results/run-2026-11-28-v0.1.3-r2.md`, every
+check passed (it predates later changes to this skill).
 
 ---
 

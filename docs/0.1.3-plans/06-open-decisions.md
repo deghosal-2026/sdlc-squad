@@ -27,8 +27,8 @@
 | D21 | Agent Skills frontmatter shape (`metadata:` nesting), after a `[CONFIRM]` of the current spec field list; `check-frontmatter.py` updated in the same change |
 | D22 | Yes: the bound schema becomes load step 5 in CLI, bundles and docs, in 0.1.3 |
 | D23 | **Expand to eight roles in 0.1.3** (owner, 2026-11-28; reverses D14): UX / Product Designer, SRE / Reliability, Security & Privacy, Data & Analytics — [13](13-new-roles.md) |
-| D24 | Role codes `uxd`, `sre`, `sec`, `dat` (proposed in [13](13-new-roles.md); the owner may rename before NR3 lands) |
-| D25 | Ownership moves: postmortem, runbook and on-call handoff → SRE; threat model → SEC; the proposed RACI cells in [13](13-new-roles.md) are ratified cell by cell in NR2 |
+| D24 | Role codes `uxd`, `sre`, `sec`, `dat` (proposed in [13](13-new-roles.md); the owner may rename before NR3 lands). **Ratified by the owner 2026-11-29** |
+| D25 | Ownership moves: postmortem, runbook and on-call handoff → SRE; threat model → SEC; the proposed RACI cells in [13](13-new-roles.md) are ratified cell by cell in NR2. **Ratified by the owner 2026-11-29**, with the canonical-story additions |
 
 The option-by-option sections below are kept as the record of what was weighed.
 
