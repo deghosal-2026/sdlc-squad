@@ -14,6 +14,7 @@ test:
 	python3 tests/docs/test_kit_checks.py
 	python3 tests/lint/test_lint.py
 	python3 tests/lint/test_ledger.py
+	python3 tests/lint/test_trace.py
 	python3 tests/scrub/test_scrub.py
 
 # gate: the release gate — bundles fresh, links resolve, frontmatter valid, tests pass.

@@ -25,7 +25,7 @@ test this plan adds.
   `sde/record-decision` (planned); K8 `## Handoff` in every schema, skeleton and fixture; K2
   design-led mode (docs); CLI `list`, `--org`, `--out`, `init`, `pack`; `calc-capacity.py`,
   `stories-to-csv.py`, `roadmap-to-ics.py`. Open: USER-GUIDE `--help` match, one real Jira CSV
-  import (25c), RICE/date calculators, L3, L11–L15, distribution (U1 etc.), proof (P1–P9),
+  import (25c), RICE/date calculators, L11–L15, distribution (U1 etc.), proof (P1–P9),
   release.
 - **Immediately next (owner to choose order):** (1) round-2 residue: the status-review
   over-correction, four fixture/skill disagreements and three smaller slips are fixed
@@ -133,7 +133,7 @@ and end at CP4 with the release-readiness check.
 | 15 | 3 Enforce | L1: per-schema rule tables (7 schemas) | [02](02-enforcement.md) | `scripts/lint-artifact.py` | **new** `tests/lint/test_schemas.py` | ⚠️ one generic rule, U-HEADER: every table header must match the bound schema or Output skeleton (all 16 schemas + 12 skeletons); section-order and cell rules per schema still to do |
 | 16 | 3 Enforce | L2: linter↔schema drift test | [02](02-enforcement.md) | `tests/lint/test_drift.py` *(new)* | **new test** (seeded header edit fails) | ✅ U-HEADER reads the schemas directly, so the linter cannot drift from them; a schema header edit breaks the fixture lint in `make gate` |
 | 17 | 3 Enforce | L6: known-defects corpus | [02](02-enforcement.md) | `tests/lint/corpus/` *(new, per D15)* + expected-findings file | **new test**: finds T-1, T-3, T-4, T-5, C-1, C-2 | ⚠️ corpus = the 29 stored 2026-11-28 replies (all fail U-START); field-test pre-fix corpus not wired |
-| 18 | 3 Enforce | L3: trace + ready set (K9) | [02](02-enforcement.md) | `scripts/trace.py` *(new)* | **new** `tests/lint/test_trace.py`: catches R-3, R-4 on the corpus | ❌ |
+| 18 | 3 Enforce | L3: trace + ready set (K9) | [02](02-enforcement.md) | `scripts/trace.py` *(new)* | **new** `tests/lint/test_trace.py`: catches R-3, R-4 on the corpus | ✅ 2026-11-29: `scripts/trace.py` + `tests/lint/test_trace.py`; run on the fixtures' chain (FEATURE-RELAY artifacts are not files); DEP clash is a word-overlap heuristic |
 | 19 | 3 Enforce | L4: `[CONFIRM]` ledger | [02](02-enforcement.md) | `scripts/confirm-ledger.py` *(new)* | **new test**: count matches `grep -c` on 01 | ✅ 2026-11-29: `scripts/confirm-ledger.py`; the test compares whole-text marker counts (not `grep -c`, which counts lines); the Handoff section is skipped unless asked |
 | 20 | 3 Enforce | L5: gate checks (evidence, binding, RACI mirror, fixture↔schema) | [02](02-enforcement.md) | `scripts/check-kit.py` *(new)*, `Makefile` (`gate`) | **new** `tests/docs/test_kit_checks.py` (seed-break per check) | ✅ 2026-11-29: `scripts/check-kit.py` (evidence, binding); RACI mirror, load order and fixture headers were already tests. "Named in a run" does not show a pass |
 | 21 | 3 Enforce | L6: lint fixtures in `make gate` | [02](02-enforcement.md) | `Makefile` | `make gate` | ✅ every fixture expected artifact linted in `make gate` (`tests/lint/test_lint.py`) |

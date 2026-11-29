@@ -37,6 +37,9 @@ Red rule, the status-code rule and the rounding rule showed no difference. Learn
 
 ### Added
 
+- `scripts/trace.py` (L3, K9): checks that requirement, story, task and dependency IDs agree across a
+  folder of one feature's artifacts, and lists the tasks that are ready. It catches the recorded
+  field-test ID collision (R-3) and missing traceability (R-4).
 - `scripts/scrub.py` (L10): flags secrets, personal data, internal hostnames, deny-listed names and
   prompt-injection shapes before you paste; never edits the input (`tests/scrub/`). `sdlc-squad pack`
   still gates on the secrets subset only.

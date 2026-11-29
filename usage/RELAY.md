@@ -18,6 +18,9 @@ skills are still `status: planned` (README skills table):
 This is the user-facing recipe — **what to paste into the next session**, derived from the
 role files' `Consumes` / `Produces` / `Depends on` tables ([`../roles/`](../roles/)).
 
+With a clone of the kit, save one feature's artifacts in a folder and run
+`python3 scripts/trace.py FOLDER` to check that the carried IDs agree.
+
 ## How a hand-off works
 
 1. Finish the current role's artifact. It ends with its `## Handoff` line, then its
