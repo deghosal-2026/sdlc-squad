@@ -11,18 +11,23 @@ One paste for the whole session load. For real runs, use **your** filled
 
 # System conventions — tool mapping and Markdown standards
 
-Shared context for every role and skill. Load this file first in every session.
+Shared context for every role and skill. It is the first kit file in every session load
+(`sdlc_squad/__init__.py` `LOAD_ORDER`); an agent reading the repo reads the charter before it.
 
 ## Source-of-truth mapping
 
 | System | Holds | The kit writes |
 |---|---|---|
 | **GitHub** | code, PRs, issues, ADRs, releases | PR descriptions, issue bodies, RFCs/ADRs, test plans |
-| **Jira** | epics, stories, tasks, dependencies, sprints | epic summaries, story tables (Given/When/Then), sub-task breakdowns, RAID rows |
-| **Confluence** | specs, PRDs/RFCs, runbooks, program pages, decision logs | PRD/RFC pages, roadmaps, sprint planning notes, launch checklists |
+| **Jira** | epics, stories, tasks, dependencies, sprints | epic summaries, story tables (Given/When/Then), sub-task breakdowns, remediation and action-item tickets |
+| **Confluence** | specs, PRDs/RFCs, runbooks, program pages, decision logs | PRD/RFC pages, roadmaps, RAID logs, status reports, sprint planning notes, launch checklists, decision records |
 
-One artifact, one import target. If a run's output belongs in two systems, it is two artifacts,
-run separately.
+**One primary import target per artifact.** The `## Import target` block names exactly one
+destination for the artifact as a whole. Where a schema offers a choice ("choose one per
+run"), the artifact names the one chosen. It may add **one** `Also:` line naming a section
+that is pasted elsewhere by hand (for example, the design's Sub-tasks table imported as Jira
+sub-tasks), never a second full destination. Output that belongs whole in two systems is two
+artifacts, run separately.
 
 ## Markdown standards
 
@@ -366,6 +371,8 @@ Dependencies. The stories table holds **stories only** — no epic rows.
 - A PRD or agreed goal (link or paste)
 - The user's estimate scale, if any
 - Known dependencies and the teams that own them
+- The program roadmap's Dependencies table, if one exists (its `DEP-n` IDs are referenced;
+  without it, each dependency is `[CONFIRM: DEP-n from the program roadmap]`)
 
 ## Clarifying questions when inputs are missing
 
@@ -377,22 +384,25 @@ Dependencies. The stories table holds **stories only** — no epic rows.
 
 1. **Pin the epic.** Summary table first: type Epic, priority per the org's scale,
    business value in one line, the success metric it serves (from the PRD).
-2. **Slice vertically.** Every story cuts UI → API → data and ships user value alone. A
-   story that only changes a schema layer is a task — say so and put it behind a story that
-   needs it, never dressed up as a story.
+2. **Slice vertically.** Every story ships an observable user or consumer outcome end to end.
+   A story that only changes a schema layer is a task — say so in the story that needs it
+   ("needs: <task>", for SDE's breakdown), never dressed up as a story or added as a row.
 3. **Order by risk and value.** The scariest assumption in the earliest slice (same lens as
-   the PRD); the highest-value thin slice first. Say the ordering logic out loud in the
-   artifact.
+   the PRD); the highest-value thin slice first. State it on the schema's `Order:` line.
+3a. **Draw the MVP line.** On the schema's `MVP:` line, name the smallest set of `US-n` that
+   moves the PRD's success metric, and what comes later and why.
 4. **Write the ACs.** `AC-n` Given/When/Then per story, testable as observable behavior —
    same standard as `REQ-n` in the PRD.
 5. **Size honestly.** In the user's supplied scale only; `[CONFIRM: scale legend]` if none
    was given. An epic with no sizes shown is a defect, not a plan.
 6. **Dependency rows — reference, don't mint.** Point at the **TPM's `DEP-n`** from the program
-   roadmap (`shared/output-schemas/program-roadmap.md`); do not create new dependency IDs here
+   roadmap (`shared/output-schemas/program-roadmap.md`), in the schema's columns (depends on ·
+   owning team · needed by · blocks `US-n` · status); do not create new dependency IDs here
    (*Cross-team dependency commitments* are TPM A/R). Every row a named owner or `[CONFIRM]`.
-7. **Read-back pass.** Every story vertical or explicitly labeled a task; ACs Given/When/Then;
-   every story names the `REQ-n` it **Serves**; sizes in the user's scale or CONFIRM; pipes kept
-   out of cell bodies (CSV-ready).
+7. **Read-back pass.** Every story vertical or explicitly labeled a task; the MVP line drawn;
+   ACs Given/When/Then; every story names the `REQ-n` it **Serves**; every table row has its
+   story block; sizes in the user's scale or CONFIRM; no `DEP-n` minted; pipes kept out of
+   cell bodies (CSV-ready).
 8. **Hand over.** Emit the artifact ending with its Import-target block. CSV of the story
    table on request. Wait.
 
@@ -402,7 +412,8 @@ Dependencies. The stories table holds **stories only** — no epic rows.
 
 ## Import target
 
-Jira — bulk import / CSV, or paste each story block into its ticket description.
+Jira — choose **one** per run: CSV bulk import of the Stories table, **or** per-ticket paste of
+each story block. Never both (`shared/destinations/jira.md`); the artifact names the one chosen.
 
 ## Worked example
 
@@ -426,21 +437,25 @@ Bound by: `pmt/slice-mvp-and-stories`.
 |---|---|
 | Epic key | [CONFIRM: assigned by Jira on import] |
 | Type | Epic |
-| Priority | [per the org's scale or CONFIRM] |
+| Priority | [a value on the org's scale, or [CONFIRM: priority]] |
 | Business value | [the outcome it serves, one line] |
-| Success metric | [link or inline] |
+| Success metric | [the PRD's M-n, linked or inline] |
 
 ## Why
 [Two to four sentences from the PRD. No new claims.]
 
 ## Stories
 
+MVP: [US-n … US-n — the smallest set that moves the success metric; later: US-n …, with the
+reason.]
+Order: [one line — why the stories run in this order.]
+
 [**Stories only.** An Epic — or any non-story — goes in its own epic record, never a row here.
 Each story names the **requirement (`REQ-n`)** it serves.]
 
 | ID | Summary | Type | Priority | Size | Dependencies | Serves |
 |---|---|---|---|---|---|---|
-| US-1 | ... | Story | ... | [user's scale] | DEP-1 | REQ-1 |
+| US-1 | ... | Story | ... | [user's scale or CONFIRM: size] | DEP-1 | REQ-1 |
 | US-2 | ... | Story | ... | ... | — | REQ-2 |
 
 ### US-1 — [Summary]
@@ -452,27 +467,35 @@ Each story names the **requirement (`REQ-n`)** it serves.]
 ## Dependencies
 
 [**Reference the TPM's `DEP-n`** from the program roadmap (`program-roadmap.md`) — do not mint
-new dependency IDs here. *Cross-team dependency commitments* are **TPM A/R**.]
+new dependency IDs here. *Cross-team dependency commitments* are **TPM A/R**. Columns match the
+roadmap's, with *Blocks* naming stories.]
 
-| ID | On what | From | Blocks | Status |
-|---|---|---|---|---|
+| ID | Depends on | Owning team | Needed by | Blocks | Status |
+|---|---|---|---|---|---|
+| DEP-1 | ... | [team or CONFIRM] | YYYY-MM-DD | US-1 | agreed / in-conversation / not-started |
 
 ## Import target
-Jira — epic + stories via bulk import / CSV; paste each story's block into its ticket
-description.
+Jira — choose **one** per run: CSV bulk import of the Stories table, **or** per-ticket paste of
+each story block. Never both (`shared/destinations/jira.md`); the artifact names the one chosen.
 ```
 
 ## Rules
 
-- Stories are vertical slices; a story that only changes a database column is a task, not a
-  story — say so instead of dressing it up.
-- Size only in the user's supplied scale (points or T-shirt); `[CONFIRM]` if none was given.
+- Stories are vertical slices: each ships an observable user or consumer outcome end to end.
+  A story that only changes a database column is a task, not a story — say so instead of
+  dressing it up.
+- Size only in the user's supplied scale (points or T-shirt); `[CONFIRM: size]` if none was
+  given. The legend for the scale is stated once, below the table.
 - Every dependency row names the team/person or `[CONFIRM]`.
 - CSV-ready: keep pipe characters out of cell bodies, or export the story table as CSV on
   request.
 - **Stories table holds stories only.** An `Epic` (or any non-story) goes in its own epic
   record, never a row here — it breaks the schema and the CSV import.
 - **Reference the TPM's `DEP-n`.** Dependencies point at the program roadmap's IDs; do not
-  mint new ones here (*Cross-team dependency commitments* are **TPM A/R**).
+  mint new ones here (*Cross-team dependency commitments* are **TPM A/R**). A dependency the
+  roadmap lacks is `[CONFIRM: DEP-n from the program roadmap]`.
 - **Traceability.** Every story names the requirement (`REQ-n`) it serves in the *Serves*
   column, so `REQ-n → US-n → T-n` is followable.
+- **Every table row has its story block**, and every story block has a table row.
+- IDs follow `shared/system-conventions.md` §ID prefixes: this artifact mints `US-n` and
+  `AC-n` (numbered within the artifact) and references `REQ-n`, `M-n` and `DEP-n`.

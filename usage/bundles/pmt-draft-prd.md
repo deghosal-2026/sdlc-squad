@@ -11,18 +11,23 @@ One paste for the whole session load. For real runs, use **your** filled
 
 # System conventions — tool mapping and Markdown standards
 
-Shared context for every role and skill. Load this file first in every session.
+Shared context for every role and skill. It is the first kit file in every session load
+(`sdlc_squad/__init__.py` `LOAD_ORDER`); an agent reading the repo reads the charter before it.
 
 ## Source-of-truth mapping
 
 | System | Holds | The kit writes |
 |---|---|---|
 | **GitHub** | code, PRs, issues, ADRs, releases | PR descriptions, issue bodies, RFCs/ADRs, test plans |
-| **Jira** | epics, stories, tasks, dependencies, sprints | epic summaries, story tables (Given/When/Then), sub-task breakdowns, RAID rows |
-| **Confluence** | specs, PRDs/RFCs, runbooks, program pages, decision logs | PRD/RFC pages, roadmaps, sprint planning notes, launch checklists |
+| **Jira** | epics, stories, tasks, dependencies, sprints | epic summaries, story tables (Given/When/Then), sub-task breakdowns, remediation and action-item tickets |
+| **Confluence** | specs, PRDs/RFCs, runbooks, program pages, decision logs | PRD/RFC pages, roadmaps, RAID logs, status reports, sprint planning notes, launch checklists, decision records |
 
-One artifact, one import target. If a run's output belongs in two systems, it is two artifacts,
-run separately.
+**One primary import target per artifact.** The `## Import target` block names exactly one
+destination for the artifact as a whole. Where a schema offers a choice ("choose one per
+run"), the artifact names the one chosen. It may add **one** `Also:` line naming a section
+that is pasted elsewhere by hand (for example, the design's Sub-tasks table imported as Jira
+sub-tasks), never a second full destination. Output that belongs whole in two systems is two
+artifacts, run separately.
 
 ## Markdown standards
 
@@ -384,8 +389,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
    No market claims.
 3. **Target users — behavior, not persona fluff.** Name the segment and their current
    workaround (what they do today, in their words if pasted).
-4. **Goals — outcomes, ≤ 5.** Each goal names a metric and a direction ("cut status
-   tickets ≥ 50%", not "improve CX").
+4. **Goals — outcomes, ≤ 5.** Each `G-n` names a metric and a direction ("cut status tickets
+   by [target]", not "improve CX"); the target is user-supplied or `[CONFIRM: target]`, never
+   proposed.
 5. **Non-goals — same specificity as goals.** What is out this phase, and why it stays out.
    A courtesy non-goal ("be all things") is a defect.
 6. **User journeys.** Table per schema: Step · User action · System behavior · Notes. Every row
@@ -394,13 +400,13 @@ Ask up to 3, then draft with `[CONFIRM]`:
 7. **Requirements.** Functional `REQ-n` — each testable as an observable behavior.
    Non-functional — performance, privacy, cost, compliance — each with its source or
    `[CONFIRM]`. "Seamless" is not a requirement.
-8. **Edge cases.** `EC-n` table: trigger · expected behavior. Required section: state "none
+8. **Edge cases.** `EC-n` table: ID · trigger · expected behavior. Required section: state "none
    identified yet — [CONFIRM]" only after asking, never by skipping the section.
-9. **Open questions.** `Q-n`: question · owner · needed-by. Questions are deliverables, not
+9. **Open questions.** `Q-n` table: ID · question · owner · needed-by (ISO date). Questions are deliverables, not
    apologies.
 10. **Rollout & metrics.** Phasing and the flag; the **product** metric this ships against
     (with baseline or `[CONFIRM: baseline]`) and the guardrail that must not degrade.
-    **Milestones are TPM-owned** — reference the program roadmap
+    **Milestones are TPM-owned** — reference the program roadmap's `MS-n`
     (`shared/output-schemas/program-roadmap.md`); the **engineering** metric belongs in the
     design, not here.
 11. **Read-back pass.** Every number sourced or `[CONFIRM]`; every REQ testable; non-goals as
@@ -439,10 +445,9 @@ Input: "Support gets ~400 where-is-my-order tickets/month. Tracking page exists,
 
 <!-- shared/output-schemas/confluence-prd-or-rfc.md — the output schema this skill binds to -->
 
-# Output schema — Confluence PRD / RFC page
+# Output schema — Confluence PRD page
 
-Bound by: `pmt/draft-prd` (and used as the spec half of `sde/technical-design-and-breakdown`
-when a combined PRD+RFC page is requested).
+Bound by: `pmt/draft-prd`, and `pmt/define-success-metrics` for its §Rollout & metrics block.
 
 ## Canonical shape
 
@@ -456,13 +461,13 @@ when a combined PRD+RFC page is requested).
 [What hurts, for whom, how often. The evidence behind the claim, each piece sourced.]
 
 ## Target users
-[Who, described by behavior, not persona fluff.]
+[Who, described by behavior, not persona fluff, and what they do today instead.]
 
 ## Goals
-- [Outcome-focused goals.]
+- **G-1** [outcome, with its metric and direction; target from the user or [CONFIRM: target]]
 
 ## Non-goals
-- [Explicitly out of scope for this phase. Phasing goes in Rollout.]
+- [Explicitly out of scope for this phase, and why it stays out. Phasing goes in Rollout.]
 
 ## User journeys
 | Step | User action | System behavior | Notes |
@@ -473,37 +478,44 @@ in a short **System flow** paragraph below the table, not as a journey row.]
 
 ## Requirements
 ### Functional
-- **REQ-1** [requirement]
+- **REQ-1** [requirement, testable as an observable behavior]
 ### Non-functional
-- **REQ-n** [performance, privacy, cost, compliance...]
+- **REQ-n** [performance, privacy, cost, compliance — each with its source or [CONFIRM]]
 
 ## Edge cases
-| EC | Trigger | Expected behavior |
+| ID | Trigger | Expected behavior |
 |---|---|---|
+| EC-1 | ... | ... |
 
 ## Open questions
-| # | Question | Owner | Needed by |
+| ID | Question | Owner | Needed by |
 |---|---|---|---|
+| Q-1 | ... | [name or CONFIRM: owner] | YYYY-MM-DD |
 
 ## Rollout & metrics
-[Phasing, flags, and the **product** metric this ships against — link the metric definition.
-**Milestones are owned by the TPM**: reference the program roadmap (`program-roadmap.md`); do not
-assert release dates here. The **engineering** metric (latency, error rate, saturation) belongs
-in the design (`technical-design-doc.md` §Observability), not here.]
+[Phasing, flags, and the **product** metric this ships against (`M-n`, with baseline or
+[CONFIRM: baseline]) and the guardrail that must not degrade. **Milestones are owned by the
+TPM**: reference the program roadmap's `MS-n` (`program-roadmap.md`); do not assert release
+dates here. The **engineering** metric (latency, error rate, saturation) belongs in the
+design (`technical-design-doc.md` §Observability), not here.]
 
 ## Import target
-Confluence — the PRD/RFC page for this initiative.
+Confluence — the PRD page for this initiative.
 ```
 
 ## Rules
 
 - Every number, name, and date in the body carries its source or a `[CONFIRM: ...]`.
 - "Goals" name outcomes; "Non-goals" are first-class content, not a courtesy section.
-- Edge cases are required, not optional: an artifact with none has not been thought through.
+- **Edge cases are required.** If none are known after asking, the table holds one row:
+  `EC-1 | none identified yet | [CONFIRM: edge cases]`. Never drop the section.
 - **Journey rows require a user action.** A row whose *User action* cell is `—` is a system
   note — move it to a **System flow** paragraph.
-- **Milestones are TPM-owned.** The Rollout section **references** the program roadmap; it
-  does not assert release dates (RACI: *Program roadmap & milestone sequence* is **TPM A/R**).
+- **Milestones are TPM-owned.** The Rollout section **references** the program roadmap's
+  `MS-n`; it does not assert release dates (RACI: *Program roadmap & milestone sequence* is
+  **TPM A/R**).
 - **The metric is the product outcome.** The engineering metric lives in the design's
   Observability section; the PRD carries the user/outcome metric (RACI: *Success metrics &
   guardrails* is **PMT A/R**).
+- IDs follow `shared/system-conventions.md` §ID prefixes: this page mints `G-n`, `REQ-n`,
+  `EC-n` and `Q-n`.

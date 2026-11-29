@@ -11,18 +11,23 @@ One paste for the whole session load. For real runs, use **your** filled
 
 # System conventions — tool mapping and Markdown standards
 
-Shared context for every role and skill. Load this file first in every session.
+Shared context for every role and skill. It is the first kit file in every session load
+(`sdlc_squad/__init__.py` `LOAD_ORDER`); an agent reading the repo reads the charter before it.
 
 ## Source-of-truth mapping
 
 | System | Holds | The kit writes |
 |---|---|---|
 | **GitHub** | code, PRs, issues, ADRs, releases | PR descriptions, issue bodies, RFCs/ADRs, test plans |
-| **Jira** | epics, stories, tasks, dependencies, sprints | epic summaries, story tables (Given/When/Then), sub-task breakdowns, RAID rows |
-| **Confluence** | specs, PRDs/RFCs, runbooks, program pages, decision logs | PRD/RFC pages, roadmaps, sprint planning notes, launch checklists |
+| **Jira** | epics, stories, tasks, dependencies, sprints | epic summaries, story tables (Given/When/Then), sub-task breakdowns, remediation and action-item tickets |
+| **Confluence** | specs, PRDs/RFCs, runbooks, program pages, decision logs | PRD/RFC pages, roadmaps, RAID logs, status reports, sprint planning notes, launch checklists, decision records |
 
-One artifact, one import target. If a run's output belongs in two systems, it is two artifacts,
-run separately.
+**One primary import target per artifact.** The `## Import target` block names exactly one
+destination for the artifact as a whole. Where a schema offers a choice ("choose one per
+run"), the artifact names the one chosen. It may add **one** `Also:` line naming a section
+that is pasted elsewhere by hand (for example, the design's Sub-tasks table imported as Jira
+sub-tasks), never a second full destination. Output that belongs whole in two systems is two
+artifacts, run separately.
 
 ## Markdown standards
 
@@ -217,7 +222,7 @@ the product should be, nor the order of work across teams.
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
 | Capacity table + sprint commitment (carry-over / core / debt-buffer) | `shared/output-schemas/sprint-plan-and-capacity.md` | TPM — milestone feasibility; the team — the commitment |
-| Ranked scope-cut options with costs | same schema, §commitment | PMT — value trade-offs; TPM — milestone impact |
+| Ranked scope-cut options with costs | `shared/output-schemas/decision-record.md` (Options table) | PMT — value trade-offs; TPM — milestone impact |
 | Ops-health review + remediation tickets | `shared/output-schemas/technical-design-doc.md` `T-n` rows | the team — next sprint's maintenance items |
 | Standup blocker log (aging, escalations, carry-risk flags) | `shared/system-conventions.md` table rules; `R-n` prefix when program-visible | the next sprint plan + `sprint-retro`; TPM — program status |
 | Sprint retro + `T-n` action items | `T-n` rows per `technical-design-doc.md` | the team — next sprint's debt-buffer; PMT — value-adjacent asks |
@@ -360,12 +365,14 @@ Buffer, and flagged risks.
 ## Inputs required
 
 - Team roster
-- Sprint length and dates
+- Sprint number, length and dates (never invented)
+- Focus hours per working day (needed to turn meeting hours into days)
 - PTO/holiday calendar
-- On-call rotation and support/interrupt expectations
+- On-call rotation **by week** (who is on call when) and support/interrupt expectations
 - Known incident/review overhead this sprint
 - Carry-over items
 - Candidate backlog items with estimates (or the request to flag them as unestimated)
+- Proposed assignee per item, if known (over-allocation % needs it)
 
 ## Clarifying questions when inputs are missing
 
@@ -379,22 +386,30 @@ Ask up to 3, then build with `[CONFIRM]`:
 
 1. **Build the capacity table.** One row per engineer: Gross days (sprint working days)
    − PTO − Meetings & ceremonies − On-call/support/toil = Net focus days. **Show every
-   subtraction's input.** A cell with no traceable input is `[CONFIRM: input]`, never a
-   guessed average.
-2. **Sum the team's net focus.** State it. This is the ceiling — everything below it.
+   subtraction's input.** Meeting hours become days only with the user's hours-per-day.
+   On-call is charged to the engineer on call that week, not spread across the team. A cell
+   with no traceable input is `[CONFIRM: input]`, never a guessed average.
+2. **Sum the team's net focus.** Write the sum out (`7.5 + 7.5 + … = N`) on the schema's
+   *Team net focus* line. This is the ceiling — everything below it.
 3. **Ring-fence carry-over first.** Carried items are committed at their old sizes, or
    explicitly re-estimated — stated either way, never silently resized.
 4. **Fit the candidates.** Largest agreed value first (the backlog's own order, or PMT's
-   `prioritize-asks` output). Stop at the ceiling. Committed total never exceeds net focus —
-   padding capacity to fit a wish is the classic drift.
+   `prioritize-asks` output). Skip any item that would breach the ceiling and continue down
+   the order; list skipped items under Flagged risks. Committed total never exceeds net
+   focus — padding capacity to fit a wish is the classic drift. A points estimate becomes
+   days only from the team's supplied history, otherwise `[CONFIRM: points-to-days]`.
 5. **Flag the unestimated.** Any candidate without a size appears in Flagged risks, not in
    the commitment.
 6. **Split the buckets.** Carry-over / Core-milestone work / Debt-buffer, with the
-   net-focus-days per bucket shown.
-7. **Flag risks with numbers.** Over-allocated engineers (named, with their %), hidden
-   dependencies, single-point-of-failure tasks (named engineer + task).
-8. **Read-back pass.** Every cell traces; sums correct; no velocity claims without the
-   team's own supplied history; over-allocation not smoothed.
+   net-focus-days per bucket shown, the **Total committed** row, and the *Uncommitted
+   capacity* line (net focus − committed, with what is pulled next or why it stays open).
+7. **Flag risks with numbers.** Over-allocated engineers (named, with their %: assigned
+   days ÷ net focus days, which needs a supplied assignee per item, else
+   `[CONFIRM: assignment]`), hidden dependencies, single-point-of-failure tasks (named
+   engineer + task).
+8. **Read-back pass.** Every cell traces; **re-add every row and both totals and state the
+   sums**; no velocity claims without the team's own supplied history; over-allocation not
+   smoothed; sprint number and dates from the user.
 9. **Hand over.** Emit the plan ending with its Import-target block. Answer questions. Wait.
 
 ## Output binding
@@ -403,7 +418,8 @@ Ask up to 3, then build with `[CONFIRM]`:
 
 ## Import target
 
-Confluence — the sprint planning note. Jira — the sprint backlog after grooming.
+Confluence — the sprint planning note.
+Also: the committed items move into the Jira sprint, by hand.
 
 ## Worked example
 
@@ -428,40 +444,52 @@ Candidates: order-status MS-1 (est. 8d), flaky-test fix (est. 2d)."
 
 # Output schema — Sprint plan and capacity
 
-Bound by: `sdm/sprint-planning-and-capacity`. Also the export format of
-`sdm/scope-cut-and-tradeoffs` when the cut lands in a sprint commitment.
+Bound by: `sdm/sprint-planning-and-capacity`.
 
 ## Canonical shape
 
 ```markdown
-# Sprint [n] plan — [team], YYYY-MM-DD to YYYY-MM-DD
+# Sprint [CONFIRM: number] plan — [team], YYYY-MM-DD to YYYY-MM-DD
 
 ## Capacity
 | Engineer | Gross days | − PTO | − Meetings & ceremonies | − On-call / support / toil | = Net focus days |
 |---|---|---|---|---|---|
 
-[Every subtraction shows the input behind it; no assumed averages.]
+Team net focus: [the sum, written out — e.g. 7.5 + 7.5 + 5.5 = 20.5] days.
+
+[Every subtraction shows the input behind it; no assumed averages. On-call is charged to the
+engineer on call in each week, not spread across the team.]
 
 ## Proposed commitment
 | Bucket | Items | Net focus days |
 |---|---|---|
 | Carry-over | [items] | ... |
-| Core / milestone work | [items] | ... |
+| Core / milestone work | [items, by US-n / MS-n] | ... |
 | Tech debt / reliability / buffer | [items] | ... |
-| **Total committed** | | [must be ≤ total net focus days] |
+| **Total committed** | | [sum] ≤ [team net focus] |
+
+Uncommitted capacity: [team net focus − total committed] days — [what is pulled next, or why
+it stays open].
 
 ## Flagged risks
 - [Unestimated items, hidden dependencies, single-point-of-failure tasks,
    over-allocated engineers — each with the number that flags it.]
 
 ## Import target
-Confluence — the sprint planning note. Jira — the sprint backlog after grooming.
+Confluence — the sprint planning note.
+Also: the committed items move into the Jira sprint, by hand.
 ```
 
 ## Rules
 
 - The arithmetic is shown, all of it: each capacity cell traces to an input (roster, PTO
-  calendar, meeting list, on-call schedule) or is `[CONFIRM]`.
-- Net focus is never padded up. Committed total never exceeds net focus total.
-- Over-allocation is flagged, never smoothed over.
-- No velocity claims without the user's own historical data supplied in the session.
+  calendar, meeting list, on-call schedule) or is `[CONFIRM]`. Hours become days only with
+  the user's own hours-per-day, stated.
+- Net focus is never padded up. Committed total never exceeds net focus total; both sums are
+  written out so a reader can re-add them.
+- Over-allocation is flagged, never smoothed over: an engineer's allocation % is assigned days
+  ÷ net focus days, and needs a supplied assignee per item (otherwise `[CONFIRM: assignment]`).
+- No velocity claims without the user's own historical data supplied in the session. A
+  points estimate is converted to days only from that history, otherwise
+  `[CONFIRM: points-to-days]`.
+- The sprint number and dates come from the user; never invent them.

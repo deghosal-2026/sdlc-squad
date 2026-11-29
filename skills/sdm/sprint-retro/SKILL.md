@@ -64,7 +64,8 @@ Ask up to 3, then run with `[CONFIRM]`:
 
 ## Import target
 
-Confluence — the team retro page. Jira — the `T-n` action items as tickets.
+Confluence — the team retro page.
+Also: each `T-n` action item becomes a Jira ticket, copied by hand.
 
 ## Worked example
 

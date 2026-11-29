@@ -42,6 +42,35 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
   downstream". `CONVENTIONS.md` points to the registry instead of keeping a second list.
   Leftover field-test finding codes (`(T-4)`, `(R-1)` …) are removed from the PRD and
   stories schema rules, where a model could read them as task or risk IDs.
+- **One primary import target per artifact (F6).** `shared/system-conventions.md` replaces
+  "one artifact, one import target" — which six schemas and most skills contradicted — with
+  a rule they all now follow: one destination for the artifact, an optional single `Also:`
+  line for a section pasted elsewhere by hand. Every schema and all 20 skills' Import target
+  sections are rewritten to it; the stories schema chooses CSV **or** per-ticket paste per
+  run; the survey targets the research page; RAID logs and status reports map to Confluence.
+- **Schema fixes (F8, E3, E4)**, each with its bound skills aligned in the same change:
+  - `technical-design-doc`: the Sub-tasks table gains **`Serves`** and **`Owner`** (the
+    traceability rule had no column), plus External dependencies (`DEP-n` referenced),
+    Security & privacy, Alternatives considered and Open questions sections; §Observability
+    carries the engineering metric; status line uses *Owner*.
+  - `program-roadmap`: Milestones get an `MS-n` ID and owning team; Dependencies gain
+    *Blocks* and *Status*; Program risks gain likelihood, impact and owner and reuse the RAID
+    log's `R-n`; slack is computed only from supplied dates.
+  - `jira-epic-and-stories`: `MVP:` and `Order:` lines; the Dependencies table uses the
+    roadmap's columns; every table row needs its story block.
+  - `sprint-plan-and-capacity`: `Sprint [CONFIRM: number]`, a written-out *Team net focus*
+    sum, an *Uncommitted capacity* line; on-call is charged per week, not averaged.
+  - `test-plan-and-cases`: a *Serves* column; one exact spelling of the five layers; a fixed
+    set of verification types.
+  - `confluence-prd-or-rfc`: `G-n`, `EC-n` and `Q-n` ID columns; edge-case rule matches the
+    skill ("none identified yet — [CONFIRM]"); no longer claims to be the design's spec half.
+  - `decision-record` is now bound: `sdm/scope-cut-and-tradeoffs` rebinds to it, with an
+    Options table (it had pointed at a 3-column sprint table that could not hold its output).
+  - Skills aligned: draft-prd, slice-mvp-and-stories, program-roadmap-and-deps,
+    sprint-planning-and-capacity, scope-cut-and-tradeoffs, technical-design-and-breakdown,
+    generate-test-ideas-and-cases; `roles/tpm.md` and `roles/sdm.md` bindings corrected.
+  - **The fixtures for these skills are not yet updated**; they are rebuilt and re-run in
+    0.1.3 step F4. Until then their recorded runs predate these schemas.
 - `scripts/build-bundles.sh` now delegates to `scripts/build_bundles.py`, which reads the
   same load order as the CLI, and refuses to clean an output directory holding anything it
   did not generate (it used to `rm -rf` any directory passed in).

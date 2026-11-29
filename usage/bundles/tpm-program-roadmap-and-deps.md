@@ -11,18 +11,23 @@ One paste for the whole session load. For real runs, use **your** filled
 
 # System conventions — tool mapping and Markdown standards
 
-Shared context for every role and skill. Load this file first in every session.
+Shared context for every role and skill. It is the first kit file in every session load
+(`sdlc_squad/__init__.py` `LOAD_ORDER`); an agent reading the repo reads the charter before it.
 
 ## Source-of-truth mapping
 
 | System | Holds | The kit writes |
 |---|---|---|
 | **GitHub** | code, PRs, issues, ADRs, releases | PR descriptions, issue bodies, RFCs/ADRs, test plans |
-| **Jira** | epics, stories, tasks, dependencies, sprints | epic summaries, story tables (Given/When/Then), sub-task breakdowns, RAID rows |
-| **Confluence** | specs, PRDs/RFCs, runbooks, program pages, decision logs | PRD/RFC pages, roadmaps, sprint planning notes, launch checklists |
+| **Jira** | epics, stories, tasks, dependencies, sprints | epic summaries, story tables (Given/When/Then), sub-task breakdowns, remediation and action-item tickets |
+| **Confluence** | specs, PRDs/RFCs, runbooks, program pages, decision logs | PRD/RFC pages, roadmaps, RAID logs, status reports, sprint planning notes, launch checklists, decision records |
 
-One artifact, one import target. If a run's output belongs in two systems, it is two artifacts,
-run separately.
+**One primary import target per artifact.** The `## Import target` block names exactly one
+destination for the artifact as a whole. Where a schema offers a choice ("choose one per
+run"), the artifact names the one chosen. It may add **one** `Also:` line naming a section
+that is pasted elsewhere by hand (for example, the design's Sub-tasks table imported as Jira
+sub-tasks), never a second full destination. Output that belongs whole in two systems is two
+artifacts, run separately.
 
 ## Markdown standards
 
@@ -216,7 +221,7 @@ never what a team does inside its sprint, and never what the product should be.
 
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
-| Program roadmap + milestone/dependency tables | `shared/system-conventions.md` table rules; `DEP-n` prefixes | SDM — sprint mapping; PMT — informed |
+| Program roadmap + milestone/dependency tables | `shared/output-schemas/program-roadmap.md` (owns `MS-n`, `DEP-n`) | SDM — sprint mapping; PMT — informed |
 | RAID log (risks, assumptions, issues, dependencies) | `shared/system-conventions.md` (`R-n`, `DEP-n`) | SDM — risk-adjusted scope; PMT — requirement risks |
 | Go/no-go launch checklist | table rules; test rows reuse `test-plan-and-cases.md` layer names | the user (sign-off record); SDM — the launch sprint |
 | Program status report (all items, R/Y/G vs objectives/Jira milestones) | table rules; `R-n`/`DEP-n` prefixes | stakeholders — the review's audience; SDM — items needing capacity |
@@ -360,6 +365,8 @@ both (`shared/raci.md`); one skill, two rows.
 - The initiative's PRDs/designs (link or paste)
 - Participating teams and their calendars/PTO windows/freeze dates
 - Known dependencies, with owners and dates where they exist
+- Each team's own duration or ready date for its move (slack is computed only from these)
+- The RAID log, if one exists (its `R-n` IDs are reused for the top risks)
 
 ## Clarifying questions when inputs are missing
 
@@ -373,33 +380,38 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 1. **Pin the initiative.** Name it from the PRD; list participating teams. If teams are
    unknown, ask before drafting — the whole artifact is team-shaped.
-2. **Enumerate milestones.** `MS-n` from the PRD's phasing, each with: definition of done for
-   the milestone, target date, and the team that owns the date. A date with no team behind it
+2. **Enumerate milestones.** `MS-n` from the PRD's phasing, per the schema's columns: milestone,
+   target date, owning team, definition of done, source. A date with no team behind it
    is `[CONFIRM: date from <team>]`.
-3. **Build the dependency table.** `DEP-n`: what · from (team, named owner or `[CONFIRM]`) ·
-   blocks (which `MS-n`) · target date · status (`agreed / in-conversation / not-started`).
-   Every row an owner or `[CONFIRM]`; "TBD" is not a status.
+3. **Build the dependency table.** `DEP-n` per the schema's columns: depends on · owning team
+   (named owner or `[CONFIRM]`) · needed by (ISO date) · blocks (which `MS-n`) · status
+   (`agreed / in-conversation / not-started`) · slack · notes. Every row an owner or
+   `[CONFIRM]`; "TBD" is not a status.
 4. **Trace the critical path.** The longest dependent chain through the milestones. Name it
    end to end (`MS-1 → MS-2 → MS-3`), and say what it blocks.
-5. **Compute slack per link.** For each milestone: days between its earliest-possible finish
-   and its target. Zero-slack links are flagged in the plan, every time — silently accepting
-   zero slack is the classic drift.
-6. **Cross-check against risks.** Open risks that touch the path become `R-n` rows
-   (`risk-raid-and-mitigations` is the full skill); the roadmap carries the top ones with
-   their early-warning signals.
+5. **Compute slack per link.** Slack = target − earliest ready date, **only** when both dates
+   were supplied; otherwise `[CONFIRM: slack]` and the link is flagged **unknown slack**.
+   Zero-slack links are flagged every time — silently accepting zero slack is the classic
+   drift — but a link is called zero-slack only from supplied dates.
+6. **Cross-check against risks.** Open risks that touch the path go in the Program risks table
+   by their RAID log `R-n` (`risk-raid-and-mitigations` mints them); with no RAID log yet, the
+   ID cell is `[CONFIRM: R-n once the RAID log exists]`. Each carries likelihood, impact,
+   owner, early-warning signal, mitigation and fallback.
 7. **Read-back pass.** No date without a team behind it; every `DEP` has an owner; every
-   zero-slack link called out; no invented team names or calendar facts.
+   zero-slack and unknown-slack link called out; no slack figure without both dates; no
+   invented team names or calendar facts.
 8. **Hand over.** Emit the roadmap artifact ending with its Import-target block. Answer
    questions. Wait.
 
 ## Output binding
 
 `shared/output-schemas/program-roadmap.md` — verbatim structure, all rules. This page **owns**
-the milestones and the `DEP-n` IDs; the PRD and downstream artifacts reference them.
+the milestone (`MS-n`) and `DEP-n` IDs; the PRD and downstream artifacts reference them.
 
 ## Import target
 
-Confluence — the program page. Jira — dependency links on the epic issues.
+Confluence — the program page.
+Also: each Dependencies row becomes a Jira issue link on the epics, by hand.
 
 ## Worked example
 
@@ -435,33 +447,44 @@ Bound by: `tpm/program-roadmap-and-deps`.
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD
 
 ## Milestones
-| Milestone | Target | Definition of done | Source |
-|---|---|---|---|
+| ID | Milestone | Target | Owning team | Definition of done | Source |
+|---|---|---|---|---|---|
+| MS-1 | ... | [team's own date, or CONFIRM: date] | [team or CONFIRM] | [observable] | [doc / paste] |
 
 ## Dependencies
-| ID | Depends on | Owning team | Needed by | Slack | Notes |
-|---|---|---|---|---|---|
-| DEP-1 | ... | ... | ... | ... | ... |
+| ID | Depends on | Owning team | Needed by | Blocks | Status | Slack | Notes |
+|---|---|---|---|---|---|---|---|
+| DEP-1 | ... | [team or CONFIRM] | YYYY-MM-DD | MS-n | agreed / in-conversation / not-started | [days or CONFIRM: slack] | ... |
 
 ## Critical path
-[The ordered chain; name zero-slack links and the named risk.]
+[The ordered chain of `MS-n` / `DEP-n`, end to end. Name each zero-slack link (computed from
+supplied dates) and each **unknown-slack** link (a date is missing), and what it blocks.]
 
 ## Program risks
-| ID | Risk | Early-warning signal | Mitigation | Fallback |
-|---|---|---|---|---|
+| ID | Risk | Likelihood | Impact | Owner | Early-warning signal | Mitigation | Fallback |
+|---|---|---|---|---|---|---|---|
+| R-n | ... | H / M / L | H / M / L | [name or CONFIRM: owner] | ... | ... | ... |
+
+[The top risks only, by their RAID log `R-n`. If no RAID log exists yet, the ID cell is
+`[CONFIRM: R-n once the RAID log exists]`.]
 
 ## Import target
-Confluence — the program page. Jira — dependency links on the epic.
+Confluence — the program page.
+Also: each Dependencies row becomes a Jira issue link on the epics, by hand.
 ```
 
 ## Rules
 
-- **This page owns the milestones and the `DEP-n` IDs.** The PRD **references** it; it does not
-  assert release dates (RACI: *Program roadmap & milestone sequence* and *Cross-team dependency
-  commitments* are **TPM A/R**). Downstream artifacts (`jira-epic-and-stories`,
-  `technical-design-doc`) reference these IDs — they never mint their own.
-- Every dependency names its **owning team** or `[CONFIRM]`; **slack** is shown or `[CONFIRM]` —
-  never assumed.
-- The **critical path** is named end to end; **zero-slack links** are flagged.
-- Cross-team by default: a multi-team / cross-SIG feature lives **here**, not in one squad's
-  sprint plan (see `usage/RELAY.md`, cross-team mode).
+- **This page owns the milestone (`MS-n`) and dependency (`DEP-n`) IDs.** The PRD
+  **references** them; it does not assert release dates (RACI: *Program roadmap & milestone
+  sequence* and *Cross-team dependency commitments* are **TPM A/R**). Downstream artifacts
+  (`jira-epic-and-stories`, `technical-design-doc`, the RAID log) reference these IDs — they
+  never mint their own.
+- **Risk IDs are the RAID log's.** `R-n` is minted in the RAID log; this page carries the top
+  risks by those IDs.
+- Every dependency names its **owning team** or `[CONFIRM]`; **slack** is `target − earliest
+  ready date` when both dates are supplied, otherwise `[CONFIRM: slack]` — never assumed.
+- The **critical path** is named end to end; **zero-slack** and **unknown-slack** links are
+  flagged. A link is called zero-slack only from supplied dates.
+- Cross-team by default: a multi-team feature lives **here**, not in one squad's sprint plan
+  (see `usage/RELAY.md`, cross-team mode).

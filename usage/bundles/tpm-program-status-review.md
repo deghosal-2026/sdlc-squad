@@ -11,18 +11,23 @@ One paste for the whole session load. For real runs, use **your** filled
 
 # System conventions — tool mapping and Markdown standards
 
-Shared context for every role and skill. Load this file first in every session.
+Shared context for every role and skill. It is the first kit file in every session load
+(`sdlc_squad/__init__.py` `LOAD_ORDER`); an agent reading the repo reads the charter before it.
 
 ## Source-of-truth mapping
 
 | System | Holds | The kit writes |
 |---|---|---|
 | **GitHub** | code, PRs, issues, ADRs, releases | PR descriptions, issue bodies, RFCs/ADRs, test plans |
-| **Jira** | epics, stories, tasks, dependencies, sprints | epic summaries, story tables (Given/When/Then), sub-task breakdowns, RAID rows |
-| **Confluence** | specs, PRDs/RFCs, runbooks, program pages, decision logs | PRD/RFC pages, roadmaps, sprint planning notes, launch checklists |
+| **Jira** | epics, stories, tasks, dependencies, sprints | epic summaries, story tables (Given/When/Then), sub-task breakdowns, remediation and action-item tickets |
+| **Confluence** | specs, PRDs/RFCs, runbooks, program pages, decision logs | PRD/RFC pages, roadmaps, RAID logs, status reports, sprint planning notes, launch checklists, decision records |
 
-One artifact, one import target. If a run's output belongs in two systems, it is two artifacts,
-run separately.
+**One primary import target per artifact.** The `## Import target` block names exactly one
+destination for the artifact as a whole. Where a schema offers a choice ("choose one per
+run"), the artifact names the one chosen. It may add **one** `Also:` line naming a section
+that is pasted elsewhere by hand (for example, the design's Sub-tasks table imported as Jira
+sub-tasks), never a second full destination. Output that belongs whole in two systems is two
+artifacts, run separately.
 
 ## Markdown standards
 
@@ -216,7 +221,7 @@ never what a team does inside its sprint, and never what the product should be.
 
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
-| Program roadmap + milestone/dependency tables | `shared/system-conventions.md` table rules; `DEP-n` prefixes | SDM — sprint mapping; PMT — informed |
+| Program roadmap + milestone/dependency tables | `shared/output-schemas/program-roadmap.md` (owns `MS-n`, `DEP-n`) | SDM — sprint mapping; PMT — informed |
 | RAID log (risks, assumptions, issues, dependencies) | `shared/system-conventions.md` (`R-n`, `DEP-n`) | SDM — risk-adjusted scope; PMT — requirement risks |
 | Go/no-go launch checklist | table rules; test rows reuse `test-plan-and-cases.md` layer names | the user (sign-off record); SDM — the launch sprint |
 | Program status report (all items, R/Y/G vs objectives/Jira milestones) | table rules; `R-n`/`DEP-n` prefixes | stakeholders — the review's audience; SDM — items needing capacity |

@@ -1,6 +1,8 @@
 # Output schema — Decision record (ADR)
 
-Bound by: any role that makes a decision — a lightweight architecture/decision record.
+Bound by: `sdm/scope-cut-and-tradeoffs` (a scope decision, using the Options table). Any
+role may also write one by hand for a decision its RACI row governs; a dedicated ADR skill
+is planned for 0.1.3 (`docs/0.1.3-plans/05-coverage.md` K3).
 
 ## Canonical shape
 
@@ -12,8 +14,16 @@ Bound by: any role that makes a decision — a lightweight architecture/decision
 ## Context
 [The forces at play — the problem, the constraints, and what forced a decision.]
 
+## Options
+| Rank | Move | Item | Days freed | Customer value | Technical risk | Milestone / DEP impact |
+|---|---|---|---|---|---|---|
+
+[Used when the decision chooses among costed options (a scope cut). Otherwise omit this
+section and use Alternatives considered.]
+
 ## Decision
-[The choice, in one or two sentences.]
+[The choice, in one or two sentences — or "pending: the user decides" when the record
+presents options for a decision not yet taken.]
 
 ## Consequences
 [What becomes easier; what becomes harder; follow-ups.]
@@ -23,7 +33,7 @@ Bound by: any role that makes a decision — a lightweight architecture/decision
 |---|---|
 
 ## Import target
-Confluence — the decision log. The repo — `docs/adr/NNNN-<slug>.md`.
+Confluence — the decision log.
 ```
 
 ## Rules
@@ -32,5 +42,10 @@ Confluence — the decision log. The repo — `docs/adr/NNNN-<slug>.md`.
 - The **Decision** is one or two sentences; the **Context** explains *why*.
 - **Alternatives** each carry the reason they were not chosen. An empty table means none were
   considered — say so, don't leave it blank.
+- **Options** (scope cuts): *Move* is one of Must-ship / Defer / Cut. Rank by milestone/DEP
+  impact, then customer value lost, then technical risk, ties broken by days freed; state that
+  order. The chosen package frees at least the gap and states any surplus.
 - The record captures a decision already governed by a `shared/raci.md` row; the **deciding role**
   owns the record (the RACI says who that is). This artifact adds no new decision right.
+- A team that keeps ADRs in Git saves this as `docs/adr/NNNN-<slug>.md` instead; the import
+  target then names that path. One target per run either way.

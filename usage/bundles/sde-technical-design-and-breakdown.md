@@ -11,18 +11,23 @@ One paste for the whole session load. For real runs, use **your** filled
 
 # System conventions — tool mapping and Markdown standards
 
-Shared context for every role and skill. Load this file first in every session.
+Shared context for every role and skill. It is the first kit file in every session load
+(`sdlc_squad/__init__.py` `LOAD_ORDER`); an agent reading the repo reads the charter before it.
 
 ## Source-of-truth mapping
 
 | System | Holds | The kit writes |
 |---|---|---|
 | **GitHub** | code, PRs, issues, ADRs, releases | PR descriptions, issue bodies, RFCs/ADRs, test plans |
-| **Jira** | epics, stories, tasks, dependencies, sprints | epic summaries, story tables (Given/When/Then), sub-task breakdowns, RAID rows |
-| **Confluence** | specs, PRDs/RFCs, runbooks, program pages, decision logs | PRD/RFC pages, roadmaps, sprint planning notes, launch checklists |
+| **Jira** | epics, stories, tasks, dependencies, sprints | epic summaries, story tables (Given/When/Then), sub-task breakdowns, remediation and action-item tickets |
+| **Confluence** | specs, PRDs/RFCs, runbooks, program pages, decision logs | PRD/RFC pages, roadmaps, RAID logs, status reports, sprint planning notes, launch checklists, decision records |
 
-One artifact, one import target. If a run's output belongs in two systems, it is two artifacts,
-run separately.
+**One primary import target per artifact.** The `## Import target` block names exactly one
+destination for the artifact as a whole. Where a schema offers a choice ("choose one per
+run"), the artifact names the one chosen. It may add **one** `Also:` line naming a section
+that is pasted elsewhere by hand (for example, the design's Sub-tasks table imported as Jira
+sub-tasks), never a second full destination. Output that belongs whole in two systems is two
+artifacts, run separately.
 
 ## Markdown standards
 
@@ -388,18 +393,28 @@ Ask up to 3, then draft with `[CONFIRM]`:
 4. **Data model & contract changes.** Before/after shapes — schema, endpoint or event
    signatures, backwards-compatibility notes. Breaking changes are named as such.
 5. **Flow.** Numbered sequence: actor → step → observable state change. Text only.
+5a. **External dependencies.** Each cross-team need, by the program roadmap's `DEP-n`; a need
+   the roadmap lacks is `[CONFIRM: DEP-n from the program roadmap]`. Never mint a `DEP-n`.
 6. **Failure modes.** `FM-n` table: trigger · behavior · detection. Every success path names
    its failure paths; a failure without a detection path is an incomplete row.
 7. **Observability.** What is logged/metric'd/alerted + the query or dashboard that shows
-   it. "We'll notice" is not detection.
+   it, including the **engineering** metric (latency, error rate, saturation). "We'll
+   notice" is not detection.
+7a. **Security & privacy.** Data touched, who can reach it, what is exposed unauthenticated,
+   and the abuse case. "None" only with the reason.
 8. **Rollback.** Ordered, named steps back to the last good state — including what rollback
    does *not* undo (data written under the flag, caches, consumers). "Revert the PR" is a
    step, not a plan.
+8a. **Alternatives and open questions.** Each option not taken, with why not (a choice worth
+   recording on its own becomes a decision record); open questions as `Q-n` with owner and
+   needed-by date.
 9. **Sub-tasks.** `T-n`: task · scope (files/services) · DoD observable by someone other than
-   the author · depends-on. A task whose done-ness only its author can check is not
-   done-defined.
+   the author · depends-on · serves (`US-n` / `REQ-n`, or `[CONFIRM: source]`) · owner (a name
+   or `[CONFIRM: owner]`). A task whose done-ness only its author can check is not
+   done-defined. Every change in the design has a task (migration, flag, emitted event).
 10. **Read-back pass.** Every existing-code claim quoted or `[CONFIRM]`; every `FM` has
-    detection; every `T` has a checkable DoD; rollback names its data effects.
+    detection (a test is not detection); every `T` has a checkable DoD, a *Serves* and an
+    *Owner*; rollback names its data effects; every `DEP-n` is the roadmap's.
 11. **Hand over.** Emit the design ending with its Import-target block. Answer questions. Wait.
 
 ## Output binding
@@ -408,8 +423,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Import target
 
-Confluence — the RFC / tech design page. GitHub — the tracking issue. Jira — the `T-n`
-table as sub-tasks.
+Confluence — the RFC / tech design page.
+Also: the Sub-tasks table imports as Jira sub-tasks; link the page from the GitHub tracking issue.
 
 ## Worked example
 
@@ -443,39 +458,65 @@ Bound by: `sde/technical-design-and-breakdown`.
 ```markdown
 # Design: [Title]
 
-> Status: Draft · Author: [CONFIRM: name] · Last updated: YYYY-MM-DD
+> Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · Serves: [REQ-n / US-n]
 
 ## Affected modules / services
 | Service / repo / path | Change | Risk |
 |---|---|---|
 
-[Every claim about existing code carries its source: the file/repo it was read from, or
-CONFIRM.]
+[Every claim about existing code carries its source: the file path and symbol it was read
+from, or [CONFIRM: read the code].]
 
 ## Data model & API / contract changes
-[Schema before/after; endpoint or event signatures; backwards-compatibility notes.]
+[Schema before/after; endpoint or event signatures; backwards-compatibility notes. Breaking
+changes are named as such.]
 
 ## Flow
 [Numbered sequence, text only: actor → step → observable state change.]
 
+## External dependencies
+| DEP-n (from the program roadmap) | What this design needs | Owning team |
+|---|---|---|
+
+[Reference the roadmap's `DEP-n`; never mint one here. A dependency the roadmap lacks is
+listed as `[CONFIRM: DEP-n from the program roadmap]`.]
+
 ## Failure modes & edge cases
 | ID | Trigger | Behavior | Detection |
 |---|---|---|---|
+| FM-1 | ... | ... | [metric, condition, log, or event] |
 
 ## Observability
-[What is logged/metric'd/alerted, and the query or dashboard that shows it.]
+[What is logged/metric'd/alerted, and the query or dashboard that shows it. This is where the
+**engineering** metric lives (latency, error rate, saturation); the PRD carries the product
+metric.]
+
+## Security & privacy
+[Data touched, who can reach it, what is exposed unauthenticated, and the abuse case. "None"
+only with the reason.]
 
 ## Rollback
-[Named steps, in order, back to the last good state. "Revert the PR" is a step, not a plan.]
+[Named steps, in order, back to the last good state — including what rollback does **not**
+undo (data written, caches, consumers). "Revert the PR" is a step, not a plan.]
+
+## Alternatives considered
+| Option | Why not |
+|---|---|
+
+[A choice worth recording on its own becomes a decision record (`decision-record.md`).]
+
+## Open questions
+| ID | Question | Owner | Needed by |
+|---|---|---|---|
 
 ## Sub-tasks (Jira-ready)
-| ID | Task | Scope | DoD | Depends on |
-|---|---|---|---|---|
-| T-1 | ... | [files/services] | [observable completion] | — |
+| ID | Task | Scope | DoD | Depends on | Serves | Owner |
+|---|---|---|---|---|---|---|
+| T-1 | ... | [files/services] | [observable completion] | — | [US-n / REQ-n] | [name or CONFIRM: owner] |
 
 ## Import target
-Confluence — the RFC / tech design page. GitHub — the tracking issue. Jira — the T-table
-as sub-tasks.
+Confluence — the RFC / tech design page.
+Also: the Sub-tasks table imports as Jira sub-tasks; link the page from the GitHub tracking issue.
 ```
 
 ## Rules
@@ -485,8 +526,12 @@ as sub-tasks.
   service — no path, no symbol — is **incomplete**: add the path/symbol, or mark
   `[CONFIRM: read the code]`. A design with **zero file paths and zero `[CONFIRM]`s** is a defect.
 - **Detection is mandatory (enforced).** Every failure-mode row carries a **detection path** — a
-  metric, condition, log, or event. A row whose *Detection* cell is `—` is an **incomplete row**:
-  fill it or split the row.
-- **Traceability.** Every sub-task names the **story (`US-n`)** or **requirement (`REQ-n`)** it
-  serves, so `REQ-n → US-n → T-n` is followable; `[CONFIRM: source]` if none was supplied.
-- Every task has a Definition of Done that is observable by someone other than its author.
+  metric, condition, log, or event. A test is not a detection path. A row whose *Detection*
+  cell is `—` is an **incomplete row**: fill it or split the row.
+- **Traceability (enforced).** Every sub-task's *Serves* cell names the story (`US-n`) or
+  requirement (`REQ-n`) it serves, so `REQ-n → US-n → T-n` is followable; `[CONFIRM: source]`
+  if none was supplied.
+- Every task has a Definition of Done observable by someone other than its author, and an
+  *Owner* cell holding a name or `[CONFIRM: owner]`, never a role title.
+- IDs follow `shared/system-conventions.md` §ID prefixes: this design mints `T-n`, `FM-n` and
+  `Q-n`, and references `REQ-n`, `US-n` and `DEP-n`.

@@ -61,7 +61,8 @@ shown, never vibes.
 
 ## Import target
 
-Confluence — the decision log. Jira — the ranked asks as candidate backlog.
+Confluence — the intake / prioritization page for this product area.
+Also: each ranked row can seed a Jira candidate ticket, copied by hand.
 
 ## Worked example
 

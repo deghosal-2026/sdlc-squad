@@ -1,39 +1,51 @@
 # Output schema — Sprint plan and capacity
 
-Bound by: `sdm/sprint-planning-and-capacity`. Also the export format of
-`sdm/scope-cut-and-tradeoffs` when the cut lands in a sprint commitment.
+Bound by: `sdm/sprint-planning-and-capacity`.
 
 ## Canonical shape
 
 ```markdown
-# Sprint [n] plan — [team], YYYY-MM-DD to YYYY-MM-DD
+# Sprint [CONFIRM: number] plan — [team], YYYY-MM-DD to YYYY-MM-DD
 
 ## Capacity
 | Engineer | Gross days | − PTO | − Meetings & ceremonies | − On-call / support / toil | = Net focus days |
 |---|---|---|---|---|---|
 
-[Every subtraction shows the input behind it; no assumed averages.]
+Team net focus: [the sum, written out — e.g. 7.5 + 7.5 + 5.5 = 20.5] days.
+
+[Every subtraction shows the input behind it; no assumed averages. On-call is charged to the
+engineer on call in each week, not spread across the team.]
 
 ## Proposed commitment
 | Bucket | Items | Net focus days |
 |---|---|---|
 | Carry-over | [items] | ... |
-| Core / milestone work | [items] | ... |
+| Core / milestone work | [items, by US-n / MS-n] | ... |
 | Tech debt / reliability / buffer | [items] | ... |
-| **Total committed** | | [must be ≤ total net focus days] |
+| **Total committed** | | [sum] ≤ [team net focus] |
+
+Uncommitted capacity: [team net focus − total committed] days — [what is pulled next, or why
+it stays open].
 
 ## Flagged risks
 - [Unestimated items, hidden dependencies, single-point-of-failure tasks,
    over-allocated engineers — each with the number that flags it.]
 
 ## Import target
-Confluence — the sprint planning note. Jira — the sprint backlog after grooming.
+Confluence — the sprint planning note.
+Also: the committed items move into the Jira sprint, by hand.
 ```
 
 ## Rules
 
 - The arithmetic is shown, all of it: each capacity cell traces to an input (roster, PTO
-  calendar, meeting list, on-call schedule) or is `[CONFIRM]`.
-- Net focus is never padded up. Committed total never exceeds net focus total.
-- Over-allocation is flagged, never smoothed over.
-- No velocity claims without the user's own historical data supplied in the session.
+  calendar, meeting list, on-call schedule) or is `[CONFIRM]`. Hours become days only with
+  the user's own hours-per-day, stated.
+- Net focus is never padded up. Committed total never exceeds net focus total; both sums are
+  written out so a reader can re-add them.
+- Over-allocation is flagged, never smoothed over: an engineer's allocation % is assigned days
+  ÷ net focus days, and needs a supplied assignee per item (otherwise `[CONFIRM: assignment]`).
+- No velocity claims without the user's own historical data supplied in the session. A
+  points estimate is converted to days only from that history, otherwise
+  `[CONFIRM: points-to-days]`.
+- The sprint number and dates come from the user; never invent them.

@@ -24,12 +24,14 @@ Buffer, and flagged risks.
 ## Inputs required
 
 - Team roster
-- Sprint length and dates
+- Sprint number, length and dates (never invented)
+- Focus hours per working day (needed to turn meeting hours into days)
 - PTO/holiday calendar
-- On-call rotation and support/interrupt expectations
+- On-call rotation **by week** (who is on call when) and support/interrupt expectations
 - Known incident/review overhead this sprint
 - Carry-over items
 - Candidate backlog items with estimates (or the request to flag them as unestimated)
+- Proposed assignee per item, if known (over-allocation % needs it)
 
 ## Clarifying questions when inputs are missing
 
@@ -43,22 +45,30 @@ Ask up to 3, then build with `[CONFIRM]`:
 
 1. **Build the capacity table.** One row per engineer: Gross days (sprint working days)
    − PTO − Meetings & ceremonies − On-call/support/toil = Net focus days. **Show every
-   subtraction's input.** A cell with no traceable input is `[CONFIRM: input]`, never a
-   guessed average.
-2. **Sum the team's net focus.** State it. This is the ceiling — everything below it.
+   subtraction's input.** Meeting hours become days only with the user's hours-per-day.
+   On-call is charged to the engineer on call that week, not spread across the team. A cell
+   with no traceable input is `[CONFIRM: input]`, never a guessed average.
+2. **Sum the team's net focus.** Write the sum out (`7.5 + 7.5 + … = N`) on the schema's
+   *Team net focus* line. This is the ceiling — everything below it.
 3. **Ring-fence carry-over first.** Carried items are committed at their old sizes, or
    explicitly re-estimated — stated either way, never silently resized.
 4. **Fit the candidates.** Largest agreed value first (the backlog's own order, or PMT's
-   `prioritize-asks` output). Stop at the ceiling. Committed total never exceeds net focus —
-   padding capacity to fit a wish is the classic drift.
+   `prioritize-asks` output). Skip any item that would breach the ceiling and continue down
+   the order; list skipped items under Flagged risks. Committed total never exceeds net
+   focus — padding capacity to fit a wish is the classic drift. A points estimate becomes
+   days only from the team's supplied history, otherwise `[CONFIRM: points-to-days]`.
 5. **Flag the unestimated.** Any candidate without a size appears in Flagged risks, not in
    the commitment.
 6. **Split the buckets.** Carry-over / Core-milestone work / Debt-buffer, with the
-   net-focus-days per bucket shown.
-7. **Flag risks with numbers.** Over-allocated engineers (named, with their %), hidden
-   dependencies, single-point-of-failure tasks (named engineer + task).
-8. **Read-back pass.** Every cell traces; sums correct; no velocity claims without the
-   team's own supplied history; over-allocation not smoothed.
+   net-focus-days per bucket shown, the **Total committed** row, and the *Uncommitted
+   capacity* line (net focus − committed, with what is pulled next or why it stays open).
+7. **Flag risks with numbers.** Over-allocated engineers (named, with their %: assigned
+   days ÷ net focus days, which needs a supplied assignee per item, else
+   `[CONFIRM: assignment]`), hidden dependencies, single-point-of-failure tasks (named
+   engineer + task).
+8. **Read-back pass.** Every cell traces; **re-add every row and both totals and state the
+   sums**; no velocity claims without the team's own supplied history; over-allocation not
+   smoothed; sprint number and dates from the user.
 9. **Hand over.** Emit the plan ending with its Import-target block. Answer questions. Wait.
 
 ## Output binding
@@ -67,7 +77,8 @@ Ask up to 3, then build with `[CONFIRM]`:
 
 ## Import target
 
-Confluence — the sprint planning note. Jira — the sprint backlog after grooming.
+Confluence — the sprint planning note.
+Also: the committed items move into the Jira sprint, by hand.
 
 ## Worked example
 

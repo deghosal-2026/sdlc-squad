@@ -65,8 +65,8 @@ program-visible.
 
 ## Import target
 
-Confluence — the team's standup page. Jira — escalated blockers as comments/tickets on the
-blocked items.
+Confluence — the team's standup page.
+Also: an escalated blocker is copied as a comment on its Jira ticket.
 
 ## Worked example
 

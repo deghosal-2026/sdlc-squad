@@ -7,39 +7,65 @@ Bound by: `sde/technical-design-and-breakdown`.
 ```markdown
 # Design: [Title]
 
-> Status: Draft · Author: [CONFIRM: name] · Last updated: YYYY-MM-DD
+> Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · Serves: [REQ-n / US-n]
 
 ## Affected modules / services
 | Service / repo / path | Change | Risk |
 |---|---|---|
 
-[Every claim about existing code carries its source: the file/repo it was read from, or
-CONFIRM.]
+[Every claim about existing code carries its source: the file path and symbol it was read
+from, or [CONFIRM: read the code].]
 
 ## Data model & API / contract changes
-[Schema before/after; endpoint or event signatures; backwards-compatibility notes.]
+[Schema before/after; endpoint or event signatures; backwards-compatibility notes. Breaking
+changes are named as such.]
 
 ## Flow
 [Numbered sequence, text only: actor → step → observable state change.]
 
+## External dependencies
+| DEP-n (from the program roadmap) | What this design needs | Owning team |
+|---|---|---|
+
+[Reference the roadmap's `DEP-n`; never mint one here. A dependency the roadmap lacks is
+listed as `[CONFIRM: DEP-n from the program roadmap]`.]
+
 ## Failure modes & edge cases
 | ID | Trigger | Behavior | Detection |
 |---|---|---|---|
+| FM-1 | ... | ... | [metric, condition, log, or event] |
 
 ## Observability
-[What is logged/metric'd/alerted, and the query or dashboard that shows it.]
+[What is logged/metric'd/alerted, and the query or dashboard that shows it. This is where the
+**engineering** metric lives (latency, error rate, saturation); the PRD carries the product
+metric.]
+
+## Security & privacy
+[Data touched, who can reach it, what is exposed unauthenticated, and the abuse case. "None"
+only with the reason.]
 
 ## Rollback
-[Named steps, in order, back to the last good state. "Revert the PR" is a step, not a plan.]
+[Named steps, in order, back to the last good state — including what rollback does **not**
+undo (data written, caches, consumers). "Revert the PR" is a step, not a plan.]
+
+## Alternatives considered
+| Option | Why not |
+|---|---|
+
+[A choice worth recording on its own becomes a decision record (`decision-record.md`).]
+
+## Open questions
+| ID | Question | Owner | Needed by |
+|---|---|---|---|
 
 ## Sub-tasks (Jira-ready)
-| ID | Task | Scope | DoD | Depends on |
-|---|---|---|---|---|
-| T-1 | ... | [files/services] | [observable completion] | — |
+| ID | Task | Scope | DoD | Depends on | Serves | Owner |
+|---|---|---|---|---|---|---|
+| T-1 | ... | [files/services] | [observable completion] | — | [US-n / REQ-n] | [name or CONFIRM: owner] |
 
 ## Import target
-Confluence — the RFC / tech design page. GitHub — the tracking issue. Jira — the T-table
-as sub-tasks.
+Confluence — the RFC / tech design page.
+Also: the Sub-tasks table imports as Jira sub-tasks; link the page from the GitHub tracking issue.
 ```
 
 ## Rules
@@ -49,8 +75,12 @@ as sub-tasks.
   service — no path, no symbol — is **incomplete**: add the path/symbol, or mark
   `[CONFIRM: read the code]`. A design with **zero file paths and zero `[CONFIRM]`s** is a defect.
 - **Detection is mandatory (enforced).** Every failure-mode row carries a **detection path** — a
-  metric, condition, log, or event. A row whose *Detection* cell is `—` is an **incomplete row**:
-  fill it or split the row.
-- **Traceability.** Every sub-task names the **story (`US-n`)** or **requirement (`REQ-n`)** it
-  serves, so `REQ-n → US-n → T-n` is followable; `[CONFIRM: source]` if none was supplied.
-- Every task has a Definition of Done that is observable by someone other than its author.
+  metric, condition, log, or event. A test is not a detection path. A row whose *Detection*
+  cell is `—` is an **incomplete row**: fill it or split the row.
+- **Traceability (enforced).** Every sub-task's *Serves* cell names the story (`US-n`) or
+  requirement (`REQ-n`) it serves, so `REQ-n → US-n → T-n` is followable; `[CONFIRM: source]`
+  if none was supplied.
+- Every task has a Definition of Done observable by someone other than its author, and an
+  *Owner* cell holding a name or `[CONFIRM: owner]`, never a role title.
+- IDs follow `shared/system-conventions.md` §ID prefixes: this design mints `T-n`, `FM-n` and
+  `Q-n`, and references `REQ-n`, `US-n` and `DEP-n`.

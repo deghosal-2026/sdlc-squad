@@ -11,18 +11,23 @@ One paste for the whole session load. For real runs, use **your** filled
 
 # System conventions — tool mapping and Markdown standards
 
-Shared context for every role and skill. Load this file first in every session.
+Shared context for every role and skill. It is the first kit file in every session load
+(`sdlc_squad/__init__.py` `LOAD_ORDER`); an agent reading the repo reads the charter before it.
 
 ## Source-of-truth mapping
 
 | System | Holds | The kit writes |
 |---|---|---|
 | **GitHub** | code, PRs, issues, ADRs, releases | PR descriptions, issue bodies, RFCs/ADRs, test plans |
-| **Jira** | epics, stories, tasks, dependencies, sprints | epic summaries, story tables (Given/When/Then), sub-task breakdowns, RAID rows |
-| **Confluence** | specs, PRDs/RFCs, runbooks, program pages, decision logs | PRD/RFC pages, roadmaps, sprint planning notes, launch checklists |
+| **Jira** | epics, stories, tasks, dependencies, sprints | epic summaries, story tables (Given/When/Then), sub-task breakdowns, remediation and action-item tickets |
+| **Confluence** | specs, PRDs/RFCs, runbooks, program pages, decision logs | PRD/RFC pages, roadmaps, RAID logs, status reports, sprint planning notes, launch checklists, decision records |
 
-One artifact, one import target. If a run's output belongs in two systems, it is two artifacts,
-run separately.
+**One primary import target per artifact.** The `## Import target` block names exactly one
+destination for the artifact as a whole. Where a schema offers a choice ("choose one per
+run"), the artifact names the one chosen. It may add **one** `Also:` line naming a section
+that is pasted elsewhere by hand (for example, the design's Sub-tasks table imported as Jira
+sub-tasks), never a second full destination. Output that belongs whole in two systems is two
+artifacts, run separately.
 
 ## Markdown standards
 
@@ -352,9 +357,10 @@ metadata:
 ## What it produces
 
 A test plan bound to `shared/output-schemas/test-plan-and-cases.md`: a test matrix by layer —
-Unit · Integration · Contract/API · End-to-End/Smoke · Non-Functional/Failure Injection — with
-Scenario, Preconditions/Input, Expected Result, and Verification type per case, plus coverage
-notes stating what is deliberately not covered.
+Unit · Integration · Contract / API · End-to-end / smoke · Non-functional / failure
+injection — with Scenario, Preconditions/Input, Expected Result, Verification type and the
+`REQ-n`/`AC-n`/`FM-n` it serves per case, plus coverage notes stating what is deliberately
+not covered.
 
 ## RACI row
 
@@ -379,21 +385,24 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 1. **Pin the scope.** Feature + design revision + what is explicitly out of test (with the
    reason — cost, flake, environment).
-2. **Enumerate per layer.** Rows in the fixed layers — Unit, Integration, Contract/API,
-   E2E/Smoke, Non-Functional/Failure Injection. Every layer heading appears even when empty:
+2. **Enumerate per layer.** Rows in the fixed layers, spelled as the schema spells them —
+   `Unit`, `Integration`, `Contract / API`, `End-to-end / smoke`, `Non-functional / failure
+   injection`. Every layer appears at least once; an empty layer is one row
    "none — <reason>", never a silent gap.
 3. **Happy paths first, then their shadows.** Every happy-path `TC-n` implies at least one
    failure-path row, or a stated reason why not. Negative paths are not optional.
 4. **Name the injected fault.** Failure-injection cases name the fault: timeout, 5xx,
    partial write, poison message, flag flipped mid-read. "Failure occurs" is not a case.
-5. **Assign verification.** Automated (framework + job) / manual (steps) / review (who).
-   Each case states its type — "hopefully" is not a type.
-6. **Trace to requirements.** Every `REQ-n`/`AC-n` from the input maps to ≥ 1 `TC-n`, or is
-   listed in coverage notes as uncovered (with the reason).
+5. **Assign verification.** One of `automated: <framework or job>` / `manual: <steps>` /
+   `review: <who>`. Each case states its type — "hopefully" is not a type.
+6. **Trace to requirements.** Each case's *Serves* cell names the `REQ-n`/`AC-n`/`FM-n` it
+   checks. Every `REQ-n`/`AC-n` from the input maps to ≥ 1 `TC-n`, or is listed in coverage
+   notes as uncovered (with the reason). Never trace to an ID the input does not contain.
 7. **Coverage notes.** What is not covered and why: cost, flake risk, environment. Silence
    here is the failure mode.
-8. **Read-back pass.** Layers all present; every happy path shadowed or excused; every case
-   typed; no case asserting a number the inputs never supplied.
+8. **Read-back pass.** Layers all present and spelled exactly; every happy path shadowed or
+   excused (contract cases included); every case typed from the allowed set; every *Serves*
+   cell an ID from the input; no case asserting a number the inputs never supplied.
 9. **Hand over.** Emit the matrix ending with its Import-target block. Answer questions. Wait.
 
 ## Output binding
@@ -402,8 +411,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Import target
 
-Jira — the QA/test checklist. GitHub — the PR test plan / issue body. Confluence — the test
-spec page.
+Jira — the QA / test checklist.
+Also: the Test matrix pastes into the PR's test-plan section.
 
 ## Worked example
 
@@ -429,8 +438,8 @@ Unit: pytest. Contract: schema tests in CI. E2E: playwright. Alerts: Grafana."
 
 # Output schema — Test plan and cases
 
-Bound by: `sde/generate-test-ideas-and-cases`. Also the test-matrix export of
-`tpm/release-readiness-check`.
+Bound by: `sde/generate-test-ideas-and-cases`. Other skills (PR plan, deploy plan, launch
+checklist) reuse its `TC-n` row form for their verification rows; they do not bind this schema.
 
 ## Canonical shape
 
@@ -440,30 +449,35 @@ Bound by: `sde/generate-test-ideas-and-cases`. Also the test-matrix export of
 > Scope: [what is in test] · Out of scope: [what is not, and why]
 
 ## Test matrix
-| ID | Layer | Scenario | Preconditions / input | Expected result | Verification |
-|---|---|---|---|---|---|
-| TC-1 | Unit | ... | ... | ... | automated / manual / review |
-| TC-n | Integration | ... | ... | ... | ... |
-| | Contract / API | ... | ... | ... | ... |
-| | End-to-end / smoke | ... | ... | ... | ... |
-| | Non-functional / failure injection | ... | ... | ... | ... |
+| ID | Layer | Scenario | Preconditions / input | Expected result | Verification | Serves |
+|---|---|---|---|---|---|---|
+| TC-1 | Unit | ... | ... | ... | automated: [framework / job] | REQ-n / AC-n / FM-n |
+| TC-2 | Integration | ... | ... | ... | ... | ... |
+| TC-3 | Contract / API | ... | ... | ... | ... | ... |
+| TC-4 | End-to-end / smoke | ... | ... | ... | ... | ... |
+| TC-5 | Non-functional / failure injection | ... | ... | ... | ... | ... |
 
-[One row per case. Every layer heading appears even when empty, with "none" and the reason.]
+[One row per case. Every layer appears at least once; an empty layer is one row
+`none — [reason]`.]
 
 ## Coverage notes
 [What the matrix does not cover, each with the reason: cost, flakiness, environment.]
 
 ## Import target
-Jira — the QA/test checklist. GitHub — the PR test plan / issue body. Confluence — the test
-spec page.
+Jira — the QA / test checklist.
+Also: the Test matrix pastes into the PR's test-plan section.
 ```
 
 ## Rules
 
-- Layers are fixed: Unit · Integration · Contract/API · End-to-End/Smoke ·
-  Non-Functional/Failure Injection.
-- A case states its verification type. "Manual" and "review" are allowed; "hopefully" is not.
+- Layers are fixed, spelled exactly: `Unit` · `Integration` · `Contract / API` ·
+  `End-to-end / smoke` · `Non-functional / failure injection`.
+- A case states its verification type, one of `automated: <framework or job>`,
+  `manual: <steps>`, `review: <who>`. "Hopefully" is not a verification.
 - Failure injection cases name the injected fault (timeout, 5xx, partial write, poison
-  message).
+  message). Detecting a fault is not injecting one.
 - Negative paths are not optional: every happy-path row implies at least one failure-path row,
-  or a stated reason.
+  or a stated reason — contract cases included.
+- **Traceability.** Every case's *Serves* cell names the `REQ-n`, `AC-n` or `FM-n` it checks,
+  or `[CONFIRM: source]`.
+- IDs follow `shared/system-conventions.md` §ID prefixes: this plan mints `TC-n`.

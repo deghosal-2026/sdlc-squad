@@ -5,7 +5,7 @@ metadata:
   role: sdm
   status: built
   created: 2026-11-22
-  output-schema: shared/output-schemas/sprint-plan-and-capacity.md
+  output-schema: shared/output-schemas/decision-record.md
 ---
 
 # scope-cut-and-tradeoffs — ranked keep/defer/cut options
@@ -46,10 +46,14 @@ Ask up to 3, then draft with `[CONFIRM]`:
 4. **Cost each option.** Per item: customer value (which AC or north-star it touches),
    technical risk (half-built states, stranded migrations, what a half-run change leaves in
    the data), milestone impact (which `MS-n`/`DEP-n` moves, cross-checked with the roadmap).
-5. **Rank by total damage, ascending.** State the ranking basis; a rank without its basis is
-   a preference.
-6. **Present the package.** The recommended set, what it costs, and what survives it —
-   ending in the decision the user owns. The user decides; SDM prices.
+4a. **Count the days freed.** Per item, the net focus days its move frees (from the sprint
+   plan's sizes, or `[CONFIRM: size]`).
+5. **Rank, with the order stated.** By milestone/`DEP-n` impact, then customer value lost,
+   then technical risk; ties broken by days freed. Say that order in the artifact — a rank
+   without its basis is a preference.
+6. **Present the package.** The recommended set, the days it frees (at least the gap; any
+   surplus stated), what it costs, and what survives it — ending in the decision the user
+   owns: the *Decision* reads "pending: the user decides". The user decides; SDM prices.
 7. **Read-back pass.** No silent cuts; no "small" trim that is not in a move; every moved item
    names all three costs or says which does not apply.
 8. **Hand over.** Emit the artifact ending with its Import-target block. Answer questions.
@@ -57,11 +61,13 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Output binding
 
-`shared/output-schemas/sprint-plan-and-capacity.md` §commitment (options as bucket rows).
+`shared/output-schemas/decision-record.md` — a scope decision, using its **Options** table
+(Rank · Move · Item · Days freed · Customer value · Technical risk · Milestone / DEP impact).
 
 ## Import target
 
-Confluence — the decision log. Jira — the epic scope update.
+Confluence — the decision log.
+Also: the chosen option's moves update the Jira epic scope, by hand.
 
 ## Worked example
 

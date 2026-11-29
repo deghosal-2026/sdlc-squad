@@ -49,18 +49,28 @@ Ask up to 3, then draft with `[CONFIRM]`:
 4. **Data model & contract changes.** Before/after shapes — schema, endpoint or event
    signatures, backwards-compatibility notes. Breaking changes are named as such.
 5. **Flow.** Numbered sequence: actor → step → observable state change. Text only.
+5a. **External dependencies.** Each cross-team need, by the program roadmap's `DEP-n`; a need
+   the roadmap lacks is `[CONFIRM: DEP-n from the program roadmap]`. Never mint a `DEP-n`.
 6. **Failure modes.** `FM-n` table: trigger · behavior · detection. Every success path names
    its failure paths; a failure without a detection path is an incomplete row.
 7. **Observability.** What is logged/metric'd/alerted + the query or dashboard that shows
-   it. "We'll notice" is not detection.
+   it, including the **engineering** metric (latency, error rate, saturation). "We'll
+   notice" is not detection.
+7a. **Security & privacy.** Data touched, who can reach it, what is exposed unauthenticated,
+   and the abuse case. "None" only with the reason.
 8. **Rollback.** Ordered, named steps back to the last good state — including what rollback
    does *not* undo (data written under the flag, caches, consumers). "Revert the PR" is a
    step, not a plan.
+8a. **Alternatives and open questions.** Each option not taken, with why not (a choice worth
+   recording on its own becomes a decision record); open questions as `Q-n` with owner and
+   needed-by date.
 9. **Sub-tasks.** `T-n`: task · scope (files/services) · DoD observable by someone other than
-   the author · depends-on. A task whose done-ness only its author can check is not
-   done-defined.
+   the author · depends-on · serves (`US-n` / `REQ-n`, or `[CONFIRM: source]`) · owner (a name
+   or `[CONFIRM: owner]`). A task whose done-ness only its author can check is not
+   done-defined. Every change in the design has a task (migration, flag, emitted event).
 10. **Read-back pass.** Every existing-code claim quoted or `[CONFIRM]`; every `FM` has
-    detection; every `T` has a checkable DoD; rollback names its data effects.
+    detection (a test is not detection); every `T` has a checkable DoD, a *Serves* and an
+    *Owner*; rollback names its data effects; every `DEP-n` is the roadmap's.
 11. **Hand over.** Emit the design ending with its Import-target block. Answer questions. Wait.
 
 ## Output binding
@@ -69,8 +79,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Import target
 
-Confluence — the RFC / tech design page. GitHub — the tracking issue. Jira — the `T-n`
-table as sub-tasks.
+Confluence — the RFC / tech design page.
+Also: the Sub-tasks table imports as Jira sub-tasks; link the page from the GitHub tracking issue.
 
 ## Worked example
 

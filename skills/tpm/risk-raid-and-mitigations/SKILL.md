@@ -60,7 +60,7 @@ and owner.
 
 ## Import target
 
-Confluence — the weekly program status page.
+Confluence — the program RAID page.
 
 ## Worked example
 

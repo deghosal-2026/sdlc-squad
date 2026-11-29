@@ -58,7 +58,7 @@ instrumentation events each needs, and post-launch evaluation criteria.
 
 ## Import target
 
-Confluence — PRD §Rollout & metrics, or the launch-readiness doc.
+Confluence — the PRD page, as its §Rollout & metrics section.
 
 ## Worked example
 

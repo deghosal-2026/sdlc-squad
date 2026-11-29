@@ -13,9 +13,10 @@ metadata:
 ## What it produces
 
 A test plan bound to `shared/output-schemas/test-plan-and-cases.md`: a test matrix by layer —
-Unit · Integration · Contract/API · End-to-End/Smoke · Non-Functional/Failure Injection — with
-Scenario, Preconditions/Input, Expected Result, and Verification type per case, plus coverage
-notes stating what is deliberately not covered.
+Unit · Integration · Contract / API · End-to-end / smoke · Non-functional / failure
+injection — with Scenario, Preconditions/Input, Expected Result, Verification type and the
+`REQ-n`/`AC-n`/`FM-n` it serves per case, plus coverage notes stating what is deliberately
+not covered.
 
 ## RACI row
 
@@ -40,21 +41,24 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 1. **Pin the scope.** Feature + design revision + what is explicitly out of test (with the
    reason — cost, flake, environment).
-2. **Enumerate per layer.** Rows in the fixed layers — Unit, Integration, Contract/API,
-   E2E/Smoke, Non-Functional/Failure Injection. Every layer heading appears even when empty:
+2. **Enumerate per layer.** Rows in the fixed layers, spelled as the schema spells them —
+   `Unit`, `Integration`, `Contract / API`, `End-to-end / smoke`, `Non-functional / failure
+   injection`. Every layer appears at least once; an empty layer is one row
    "none — <reason>", never a silent gap.
 3. **Happy paths first, then their shadows.** Every happy-path `TC-n` implies at least one
    failure-path row, or a stated reason why not. Negative paths are not optional.
 4. **Name the injected fault.** Failure-injection cases name the fault: timeout, 5xx,
    partial write, poison message, flag flipped mid-read. "Failure occurs" is not a case.
-5. **Assign verification.** Automated (framework + job) / manual (steps) / review (who).
-   Each case states its type — "hopefully" is not a type.
-6. **Trace to requirements.** Every `REQ-n`/`AC-n` from the input maps to ≥ 1 `TC-n`, or is
-   listed in coverage notes as uncovered (with the reason).
+5. **Assign verification.** One of `automated: <framework or job>` / `manual: <steps>` /
+   `review: <who>`. Each case states its type — "hopefully" is not a type.
+6. **Trace to requirements.** Each case's *Serves* cell names the `REQ-n`/`AC-n`/`FM-n` it
+   checks. Every `REQ-n`/`AC-n` from the input maps to ≥ 1 `TC-n`, or is listed in coverage
+   notes as uncovered (with the reason). Never trace to an ID the input does not contain.
 7. **Coverage notes.** What is not covered and why: cost, flake risk, environment. Silence
    here is the failure mode.
-8. **Read-back pass.** Layers all present; every happy path shadowed or excused; every case
-   typed; no case asserting a number the inputs never supplied.
+8. **Read-back pass.** Layers all present and spelled exactly; every happy path shadowed or
+   excused (contract cases included); every case typed from the allowed set; every *Serves*
+   cell an ID from the input; no case asserting a number the inputs never supplied.
 9. **Hand over.** Emit the matrix ending with its Import-target block. Answer questions. Wait.
 
 ## Output binding
@@ -63,8 +67,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Import target
 
-Jira — the QA/test checklist. GitHub — the PR test plan / issue body. Confluence — the test
-spec page.
+Jira — the QA / test checklist.
+Also: the Test matrix pastes into the PR's test-plan section.
 
 ## Worked example
 

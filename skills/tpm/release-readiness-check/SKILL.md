@@ -66,7 +66,8 @@ of `shared/output-schemas/test-plan-and-cases.md`.
 
 ## Import target
 
-Confluence — the launch doc. Jira — the release ticket.
+Confluence — the launch doc.
+Also: the decision line and open blockers are copied to the Jira release ticket.
 
 ## Worked example
 

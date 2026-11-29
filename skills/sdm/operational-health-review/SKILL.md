@@ -64,7 +64,8 @@ of `shared/output-schemas/technical-design-doc.md`.
 
 ## Import target
 
-Confluence — the team retro/ops doc. Jira — the maintenance tickets.
+Confluence — the team ops-health page.
+Also: each `T-n` remediation row becomes a Jira ticket, copied by hand.
 
 ## Worked example
 

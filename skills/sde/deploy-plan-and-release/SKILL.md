@@ -67,7 +67,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Import target
 
-GitHub — the release issue / PR description. Confluence — the runbook page.
+GitHub — the release issue.
+Also: the runbook-order section pastes into the Confluence runbook page.
 
 ## Worked example
 

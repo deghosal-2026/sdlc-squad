@@ -44,8 +44,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
    No market claims.
 3. **Target users — behavior, not persona fluff.** Name the segment and their current
    workaround (what they do today, in their words if pasted).
-4. **Goals — outcomes, ≤ 5.** Each goal names a metric and a direction ("cut status
-   tickets ≥ 50%", not "improve CX").
+4. **Goals — outcomes, ≤ 5.** Each `G-n` names a metric and a direction ("cut status tickets
+   by [target]", not "improve CX"); the target is user-supplied or `[CONFIRM: target]`, never
+   proposed.
 5. **Non-goals — same specificity as goals.** What is out this phase, and why it stays out.
    A courtesy non-goal ("be all things") is a defect.
 6. **User journeys.** Table per schema: Step · User action · System behavior · Notes. Every row
@@ -54,13 +55,13 @@ Ask up to 3, then draft with `[CONFIRM]`:
 7. **Requirements.** Functional `REQ-n` — each testable as an observable behavior.
    Non-functional — performance, privacy, cost, compliance — each with its source or
    `[CONFIRM]`. "Seamless" is not a requirement.
-8. **Edge cases.** `EC-n` table: trigger · expected behavior. Required section: state "none
+8. **Edge cases.** `EC-n` table: ID · trigger · expected behavior. Required section: state "none
    identified yet — [CONFIRM]" only after asking, never by skipping the section.
-9. **Open questions.** `Q-n`: question · owner · needed-by. Questions are deliverables, not
+9. **Open questions.** `Q-n` table: ID · question · owner · needed-by (ISO date). Questions are deliverables, not
    apologies.
 10. **Rollout & metrics.** Phasing and the flag; the **product** metric this ships against
     (with baseline or `[CONFIRM: baseline]`) and the guardrail that must not degrade.
-    **Milestones are TPM-owned** — reference the program roadmap
+    **Milestones are TPM-owned** — reference the program roadmap's `MS-n`
     (`shared/output-schemas/program-roadmap.md`); the **engineering** metric belongs in the
     design, not here.
 11. **Read-back pass.** Every number sourced or `[CONFIRM]`; every REQ testable; non-goals as

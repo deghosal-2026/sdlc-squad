@@ -63,7 +63,8 @@ never extrapolated.
 
 ## Import target
 
-Confluence — the research page; the survey tool (paste-ready).
+Confluence — the research page for this initiative.
+Also: the instrument's question table is paste-ready for the survey tool.
 
 ## Worked example
 

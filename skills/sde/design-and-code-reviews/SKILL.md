@@ -66,7 +66,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Import target
 
-GitHub — the PR template / review guide. Confluence — the team review-standards page.
+GitHub — the pull request under review.
 
 ## Worked example
 

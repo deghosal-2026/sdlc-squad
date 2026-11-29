@@ -26,6 +26,8 @@ both (`shared/raci.md`); one skill, two rows.
 - The initiative's PRDs/designs (link or paste)
 - Participating teams and their calendars/PTO windows/freeze dates
 - Known dependencies, with owners and dates where they exist
+- Each team's own duration or ready date for its move (slack is computed only from these)
+- The RAID log, if one exists (its `R-n` IDs are reused for the top risks)
 
 ## Clarifying questions when inputs are missing
 
@@ -39,33 +41,38 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 1. **Pin the initiative.** Name it from the PRD; list participating teams. If teams are
    unknown, ask before drafting — the whole artifact is team-shaped.
-2. **Enumerate milestones.** `MS-n` from the PRD's phasing, each with: definition of done for
-   the milestone, target date, and the team that owns the date. A date with no team behind it
+2. **Enumerate milestones.** `MS-n` from the PRD's phasing, per the schema's columns: milestone,
+   target date, owning team, definition of done, source. A date with no team behind it
    is `[CONFIRM: date from <team>]`.
-3. **Build the dependency table.** `DEP-n`: what · from (team, named owner or `[CONFIRM]`) ·
-   blocks (which `MS-n`) · target date · status (`agreed / in-conversation / not-started`).
-   Every row an owner or `[CONFIRM]`; "TBD" is not a status.
+3. **Build the dependency table.** `DEP-n` per the schema's columns: depends on · owning team
+   (named owner or `[CONFIRM]`) · needed by (ISO date) · blocks (which `MS-n`) · status
+   (`agreed / in-conversation / not-started`) · slack · notes. Every row an owner or
+   `[CONFIRM]`; "TBD" is not a status.
 4. **Trace the critical path.** The longest dependent chain through the milestones. Name it
    end to end (`MS-1 → MS-2 → MS-3`), and say what it blocks.
-5. **Compute slack per link.** For each milestone: days between its earliest-possible finish
-   and its target. Zero-slack links are flagged in the plan, every time — silently accepting
-   zero slack is the classic drift.
-6. **Cross-check against risks.** Open risks that touch the path become `R-n` rows
-   (`risk-raid-and-mitigations` is the full skill); the roadmap carries the top ones with
-   their early-warning signals.
+5. **Compute slack per link.** Slack = target − earliest ready date, **only** when both dates
+   were supplied; otherwise `[CONFIRM: slack]` and the link is flagged **unknown slack**.
+   Zero-slack links are flagged every time — silently accepting zero slack is the classic
+   drift — but a link is called zero-slack only from supplied dates.
+6. **Cross-check against risks.** Open risks that touch the path go in the Program risks table
+   by their RAID log `R-n` (`risk-raid-and-mitigations` mints them); with no RAID log yet, the
+   ID cell is `[CONFIRM: R-n once the RAID log exists]`. Each carries likelihood, impact,
+   owner, early-warning signal, mitigation and fallback.
 7. **Read-back pass.** No date without a team behind it; every `DEP` has an owner; every
-   zero-slack link called out; no invented team names or calendar facts.
+   zero-slack and unknown-slack link called out; no slack figure without both dates; no
+   invented team names or calendar facts.
 8. **Hand over.** Emit the roadmap artifact ending with its Import-target block. Answer
    questions. Wait.
 
 ## Output binding
 
 `shared/output-schemas/program-roadmap.md` — verbatim structure, all rules. This page **owns**
-the milestones and the `DEP-n` IDs; the PRD and downstream artifacts reference them.
+the milestone (`MS-n`) and `DEP-n` IDs; the PRD and downstream artifacts reference them.
 
 ## Import target
 
-Confluence — the program page. Jira — dependency links on the epic issues.
+Confluence — the program page.
+Also: each Dependencies row becomes a Jira issue link on the epics, by hand.
 
 ## Worked example
 

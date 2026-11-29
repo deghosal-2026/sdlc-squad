@@ -1,7 +1,7 @@
 # Output schema — Test plan and cases
 
-Bound by: `sde/generate-test-ideas-and-cases`. Also the test-matrix export of
-`tpm/release-readiness-check`.
+Bound by: `sde/generate-test-ideas-and-cases`. Other skills (PR plan, deploy plan, launch
+checklist) reuse its `TC-n` row form for their verification rows; they do not bind this schema.
 
 ## Canonical shape
 
@@ -11,30 +11,35 @@ Bound by: `sde/generate-test-ideas-and-cases`. Also the test-matrix export of
 > Scope: [what is in test] · Out of scope: [what is not, and why]
 
 ## Test matrix
-| ID | Layer | Scenario | Preconditions / input | Expected result | Verification |
-|---|---|---|---|---|---|
-| TC-1 | Unit | ... | ... | ... | automated / manual / review |
-| TC-n | Integration | ... | ... | ... | ... |
-| | Contract / API | ... | ... | ... | ... |
-| | End-to-end / smoke | ... | ... | ... | ... |
-| | Non-functional / failure injection | ... | ... | ... | ... |
+| ID | Layer | Scenario | Preconditions / input | Expected result | Verification | Serves |
+|---|---|---|---|---|---|---|
+| TC-1 | Unit | ... | ... | ... | automated: [framework / job] | REQ-n / AC-n / FM-n |
+| TC-2 | Integration | ... | ... | ... | ... | ... |
+| TC-3 | Contract / API | ... | ... | ... | ... | ... |
+| TC-4 | End-to-end / smoke | ... | ... | ... | ... | ... |
+| TC-5 | Non-functional / failure injection | ... | ... | ... | ... | ... |
 
-[One row per case. Every layer heading appears even when empty, with "none" and the reason.]
+[One row per case. Every layer appears at least once; an empty layer is one row
+`none — [reason]`.]
 
 ## Coverage notes
 [What the matrix does not cover, each with the reason: cost, flakiness, environment.]
 
 ## Import target
-Jira — the QA/test checklist. GitHub — the PR test plan / issue body. Confluence — the test
-spec page.
+Jira — the QA / test checklist.
+Also: the Test matrix pastes into the PR's test-plan section.
 ```
 
 ## Rules
 
-- Layers are fixed: Unit · Integration · Contract/API · End-to-End/Smoke ·
-  Non-Functional/Failure Injection.
-- A case states its verification type. "Manual" and "review" are allowed; "hopefully" is not.
+- Layers are fixed, spelled exactly: `Unit` · `Integration` · `Contract / API` ·
+  `End-to-end / smoke` · `Non-functional / failure injection`.
+- A case states its verification type, one of `automated: <framework or job>`,
+  `manual: <steps>`, `review: <who>`. "Hopefully" is not a verification.
 - Failure injection cases name the injected fault (timeout, 5xx, partial write, poison
-  message).
+  message). Detecting a fault is not injecting one.
 - Negative paths are not optional: every happy-path row implies at least one failure-path row,
-  or a stated reason.
+  or a stated reason — contract cases included.
+- **Traceability.** Every case's *Serves* cell names the `REQ-n`, `AC-n` or `FM-n` it checks,
+  or `[CONFIRM: source]`.
+- IDs follow `shared/system-conventions.md` §ID prefixes: this plan mints `TC-n`.

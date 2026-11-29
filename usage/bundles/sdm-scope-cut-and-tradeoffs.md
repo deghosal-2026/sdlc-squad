@@ -11,18 +11,23 @@ One paste for the whole session load. For real runs, use **your** filled
 
 # System conventions — tool mapping and Markdown standards
 
-Shared context for every role and skill. Load this file first in every session.
+Shared context for every role and skill. It is the first kit file in every session load
+(`sdlc_squad/__init__.py` `LOAD_ORDER`); an agent reading the repo reads the charter before it.
 
 ## Source-of-truth mapping
 
 | System | Holds | The kit writes |
 |---|---|---|
 | **GitHub** | code, PRs, issues, ADRs, releases | PR descriptions, issue bodies, RFCs/ADRs, test plans |
-| **Jira** | epics, stories, tasks, dependencies, sprints | epic summaries, story tables (Given/When/Then), sub-task breakdowns, RAID rows |
-| **Confluence** | specs, PRDs/RFCs, runbooks, program pages, decision logs | PRD/RFC pages, roadmaps, sprint planning notes, launch checklists |
+| **Jira** | epics, stories, tasks, dependencies, sprints | epic summaries, story tables (Given/When/Then), sub-task breakdowns, remediation and action-item tickets |
+| **Confluence** | specs, PRDs/RFCs, runbooks, program pages, decision logs | PRD/RFC pages, roadmaps, RAID logs, status reports, sprint planning notes, launch checklists, decision records |
 
-One artifact, one import target. If a run's output belongs in two systems, it is two artifacts,
-run separately.
+**One primary import target per artifact.** The `## Import target` block names exactly one
+destination for the artifact as a whole. Where a schema offers a choice ("choose one per
+run"), the artifact names the one chosen. It may add **one** `Also:` line naming a section
+that is pasted elsewhere by hand (for example, the design's Sub-tasks table imported as Jira
+sub-tasks), never a second full destination. Output that belongs whole in two systems is two
+artifacts, run separately.
 
 ## Markdown standards
 
@@ -217,7 +222,7 @@ the product should be, nor the order of work across teams.
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
 | Capacity table + sprint commitment (carry-over / core / debt-buffer) | `shared/output-schemas/sprint-plan-and-capacity.md` | TPM — milestone feasibility; the team — the commitment |
-| Ranked scope-cut options with costs | same schema, §commitment | PMT — value trade-offs; TPM — milestone impact |
+| Ranked scope-cut options with costs | `shared/output-schemas/decision-record.md` (Options table) | PMT — value trade-offs; TPM — milestone impact |
 | Ops-health review + remediation tickets | `shared/output-schemas/technical-design-doc.md` `T-n` rows | the team — next sprint's maintenance items |
 | Standup blocker log (aging, escalations, carry-risk flags) | `shared/system-conventions.md` table rules; `R-n` prefix when program-visible | the next sprint plan + `sprint-retro`; TPM — program status |
 | Sprint retro + `T-n` action items | `T-n` rows per `technical-design-doc.md` | the team — next sprint's debt-buffer; PMT — value-adjacent asks |
@@ -341,7 +346,7 @@ metadata:
   role: sdm
   status: built
   created: 2026-11-22
-  output-schema: shared/output-schemas/sprint-plan-and-capacity.md
+  output-schema: shared/output-schemas/decision-record.md
 ---
 
 # scope-cut-and-tradeoffs — ranked keep/defer/cut options
@@ -382,10 +387,14 @@ Ask up to 3, then draft with `[CONFIRM]`:
 4. **Cost each option.** Per item: customer value (which AC or north-star it touches),
    technical risk (half-built states, stranded migrations, what a half-run change leaves in
    the data), milestone impact (which `MS-n`/`DEP-n` moves, cross-checked with the roadmap).
-5. **Rank by total damage, ascending.** State the ranking basis; a rank without its basis is
-   a preference.
-6. **Present the package.** The recommended set, what it costs, and what survives it —
-   ending in the decision the user owns. The user decides; SDM prices.
+4a. **Count the days freed.** Per item, the net focus days its move frees (from the sprint
+   plan's sizes, or `[CONFIRM: size]`).
+5. **Rank, with the order stated.** By milestone/`DEP-n` impact, then customer value lost,
+   then technical risk; ties broken by days freed. Say that order in the artifact — a rank
+   without its basis is a preference.
+6. **Present the package.** The recommended set, the days it frees (at least the gap; any
+   surplus stated), what it costs, and what survives it — ending in the decision the user
+   owns: the *Decision* reads "pending: the user decides". The user decides; SDM prices.
 7. **Read-back pass.** No silent cuts; no "small" trim that is not in a move; every moved item
    names all three costs or says which does not apply.
 8. **Hand over.** Emit the artifact ending with its Import-target block. Answer questions.
@@ -393,11 +402,13 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Output binding
 
-`shared/output-schemas/sprint-plan-and-capacity.md` §commitment (options as bucket rows).
+`shared/output-schemas/decision-record.md` — a scope decision, using its **Options** table
+(Rank · Move · Item · Days freed · Customer value · Technical risk · Milestone / DEP impact).
 
 ## Import target
 
-Confluence — the decision log. Jira — the epic scope update.
+Confluence — the decision log.
+Also: the chosen option's moves update the Jira epic scope, by hand.
 
 ## Worked example
 
@@ -406,44 +417,56 @@ Recorded run: `tests/results/run-2026-11-22-v0.1.0.md`.
 
 ---
 
-<!-- shared/output-schemas/sprint-plan-and-capacity.md — the output schema this skill binds to -->
+<!-- shared/output-schemas/decision-record.md — the output schema this skill binds to -->
 
-# Output schema — Sprint plan and capacity
+# Output schema — Decision record (ADR)
 
-Bound by: `sdm/sprint-planning-and-capacity`. Also the export format of
-`sdm/scope-cut-and-tradeoffs` when the cut lands in a sprint commitment.
+Bound by: `sdm/scope-cut-and-tradeoffs` (a scope decision, using the Options table). Any
+role may also write one by hand for a decision its RACI row governs; a dedicated ADR skill
+is planned for 0.1.3 (`docs/0.1.3-plans/05-coverage.md` K3).
 
 ## Canonical shape
 
 ```markdown
-# Sprint [n] plan — [team], YYYY-MM-DD to YYYY-MM-DD
+# Decision: [title]
 
-## Capacity
-| Engineer | Gross days | − PTO | − Meetings & ceremonies | − On-call / support / toil | = Net focus days |
-|---|---|---|---|---|---|
+> Status: Proposed · Date: YYYY-MM-DD · Owner: [CONFIRM: name] · Deciders: [CONFIRM: names]
 
-[Every subtraction shows the input behind it; no assumed averages.]
+## Context
+[The forces at play — the problem, the constraints, and what forced a decision.]
 
-## Proposed commitment
-| Bucket | Items | Net focus days |
-|---|---|---|
-| Carry-over | [items] | ... |
-| Core / milestone work | [items] | ... |
-| Tech debt / reliability / buffer | [items] | ... |
-| **Total committed** | | [must be ≤ total net focus days] |
+## Options
+| Rank | Move | Item | Days freed | Customer value | Technical risk | Milestone / DEP impact |
+|---|---|---|---|---|---|---|
 
-## Flagged risks
-- [Unestimated items, hidden dependencies, single-point-of-failure tasks,
-   over-allocated engineers — each with the number that flags it.]
+[Used when the decision chooses among costed options (a scope cut). Otherwise omit this
+section and use Alternatives considered.]
+
+## Decision
+[The choice, in one or two sentences — or "pending: the user decides" when the record
+presents options for a decision not yet taken.]
+
+## Consequences
+[What becomes easier; what becomes harder; follow-ups.]
+
+## Alternatives considered
+| Option | Why not |
+|---|---|
 
 ## Import target
-Confluence — the sprint planning note. Jira — the sprint backlog after grooming.
+Confluence — the decision log.
 ```
 
 ## Rules
 
-- The arithmetic is shown, all of it: each capacity cell traces to an input (roster, PTO
-  calendar, meeting list, on-call schedule) or is `[CONFIRM]`.
-- Net focus is never padded up. Committed total never exceeds net focus total.
-- Over-allocation is flagged, never smoothed over.
-- No velocity claims without the user's own historical data supplied in the session.
+- **One decision per record.** A decision to **do nothing** is still a decision — record it.
+- The **Decision** is one or two sentences; the **Context** explains *why*.
+- **Alternatives** each carry the reason they were not chosen. An empty table means none were
+  considered — say so, don't leave it blank.
+- **Options** (scope cuts): *Move* is one of Must-ship / Defer / Cut. Rank by milestone/DEP
+  impact, then customer value lost, then technical risk, ties broken by days freed; state that
+  order. The chosen package frees at least the gap and states any surplus.
+- The record captures a decision already governed by a `shared/raci.md` row; the **deciding role**
+  owns the record (the RACI says who that is). This artifact adds no new decision right.
+- A team that keeps ADRs in Git saves this as `docs/adr/NNNN-<slug>.md` instead; the import
+  target then names that path. One target per run either way.

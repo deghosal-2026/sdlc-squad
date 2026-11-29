@@ -58,8 +58,8 @@ and end at CP4 with the release-readiness check.
 | 0d | 0 Decide | D11: reopen G4 | [06](06-open-decisions.md) | — | — | ✅ |
 | 0e | 0 Decide | D12–D22 | [06](06-open-decisions.md) | — | — | ✅ |
 | 1 | 1 Evidence | E9: versioning section | [01](01-evidence-repair.md) | `CONVENTIONS.md` | link check | ✅ |
-| 2 | 1 Evidence | E3: `Serves` on design T-table | [01](01-evidence-repair.md) | `shared/output-schemas/technical-design-doc.md`, `skills/sde/technical-design-and-breakdown/SKILL.md` | `make check-bundles` | ❌ |
-| 3 | 1 Evidence | E4: label `decision-record.md` | [01](01-evidence-repair.md) | `shared/output-schemas/decision-record.md` | link check | ❌ |
+| 2 | 1 Evidence | E3: `Serves` on design T-table | [01](01-evidence-repair.md) | `shared/output-schemas/technical-design-doc.md`, `skills/sde/technical-design-and-breakdown/SKILL.md` | `make check-bundles` | ✅ |
+| 3 | 1 Evidence | E4: label `decision-record.md` | [01](01-evidence-repair.md) | `shared/output-schemas/decision-record.md` | link check | ✅ |
 | 4 | 1 Evidence | E1: realign the 4 known fixtures | [01](01-evidence-repair.md) | `tests/pmt/draft-prd/`, `tests/pmt/slice-mvp-and-stories/`, `tests/tpm/program-roadmap-and-deps/`, `tests/sde/technical-design-and-breakdown/` | manual diff vs schema (L5 later) | ❌ |
 | 5 | 1 Evidence | E1: audit the other 16 fixtures | [01](01-evidence-repair.md) | `tests/*/*/fixture.md` | audit list in the run log | ❌ |
 | 6 | 1 Evidence | E2: re-run affected skills | [01](01-evidence-repair.md) | `tests/results/run-YYYY-MM-DD-v0.1.3.md` *(new)* | recorded run | ❌ |
@@ -69,8 +69,8 @@ and end at CP4 with the release-readiness check.
 | 10 | 1 Evidence | Phase verify | — | — | `make gate` | ❌ |
 | 10a | 1b Full review | F1: schema as load step 5 *(D22)* | [11](11-full-review.md) | `sdlc_squad/__init__.py`, `cli.py`, `scripts/build-bundles.sh`, `AGENTS.md`, `usage/USER-GUIDE.md`, `docs/TROUBLESHOOTING.md` | **new test**: each bundle and `prompt` output contains its bound schema | ✅ |
 | 10b | 1b Full review | F5: ID-prefix registry + who-mints-what | [11](11-full-review.md) | `shared/system-conventions.md`, `CONVENTIONS.md`, schemas, skills | L1 U-ID rule (later) | ✅ |
-| 10c | 1b Full review | F6: one-primary-import-target rule | [11](11-full-review.md) | `shared/system-conventions.md`, 6 schemas, skills | link check | ❌ |
-| 10d | 1b Full review | F8: schema fixes (design T-table Serves+Owner, roadmap, test plan, sprint plan, scope-cut rebind) | [11](11-full-review.md) | `shared/output-schemas/*.md`, `roles/sdm.md` | bundles regenerated | ❌ |
+| 10c | 1b Full review | F6: one-primary-import-target rule | [11](11-full-review.md) | `shared/system-conventions.md`, 6 schemas, skills | link check | ✅ |
+| 10d | 1b Full review | F8: schema fixes (design T-table Serves+Owner, roadmap, test plan, sprint plan, scope-cut rebind) | [11](11-full-review.md) | `shared/output-schemas/*.md`, `roles/sdm.md` | bundles regenerated | ✅ |
 | 10e | 1b Full review | F9: skill template + frontmatter *(D21)* + 20 descriptions | [11](11-full-review.md) | `skills/_TEMPLATE.md`, `skills/*/*/SKILL.md`, `scripts/check-frontmatter.py` | `make check-frontmatter`; **new test** for `metadata:` parsing | ❌ |
 | 10f | 1b Full review | F7 + F10 + F11: split two-artifact skills; per-skill body fixes; remove numeric seeds | [11](11-full-review.md) | 20 `SKILL.md`, `usage/prompts-pmt.md` | bundles regenerated | ❌ |
 | 10g | 1b Full review | F12: RACI + role-file fixes | [11](11-full-review.md) | `shared/raci.md`, `roles/*.md`, `skills/sdm/sprint-retro/SKILL.md` | L5 RACI check incl. SKILL rows | ❌ |
