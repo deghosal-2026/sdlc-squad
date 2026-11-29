@@ -9,8 +9,7 @@ paste once. By hand: `shared/system-conventions.md` → `shared/glossary-and-org
 your real facts; anything you leave out comes back as `[CONFIRM: ...]`, never invented.
 The example company (Meridian Outfitters) and every fact here are fictional, taken from the
 kit's canonical story ([`../docs/0.1.3-plans/14-canonical-story.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/0.1.3-plans/14-canonical-story.md)).
-`instrumentation-and-dashboard-spec` is built; `design-experiment-and-readback` is
-`planned` (its last recorded run did not pass every check).
+Both DAT skills are built.
 
 ## 1a. design-experiment-and-readback — design run
 

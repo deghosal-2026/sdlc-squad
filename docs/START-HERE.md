@@ -10,8 +10,7 @@ skill's own `## Import target`. Ready-to-paste prompts live in
 [UXD](../usage/prompts-uxd.md) · [SRE](../usage/prompts-sre.md) ·
 [SEC](../usage/prompts-sec.md) · [DAT](../usage/prompts-dat.md)).
 
-Skills marked **(planned)** have a prompt and a fixture but are not built
-(`metadata.status: planned`); [`LIMITATIONS.md`](LIMITATIONS.md) says what their runs showed.
+All 30 skills are built; [`LIMITATIONS.md`](LIMITATIONS.md) says what their runs showed.
 
 ## By task
 
@@ -33,19 +32,19 @@ Skills marked **(planned)** have a prompt and a fixture but are not built
 | A sprint retrospective | SDM · [`sprint-retro`](../skills/sdm/sprint-retro/SKILL.md) | last 2 sprints' done tickets | done-ticket exports | Confluence |
 | A standup format + blocker log | SDM · [`standup-execution`](../skills/sdm/standup-execution/SKILL.md) | board state | — | Confluence |
 | A technical design + breakdown | SDE · [`technical-design-and-breakdown`](../skills/sde/technical-design-and-breakdown/SKILL.md) | requirements + code excerpts | requirements | Confluence |
-| One technical decision on record (ADR) (planned) | SDE · [`record-decision`](../skills/sde/record-decision/SKILL.md) | the decision + its forces + alternatives | a design | Confluence |
+| One technical decision on record (ADR) | SDE · [`record-decision`](../skills/sde/record-decision/SKILL.md) | the decision + its forces + alternatives | a design | Confluence |
 | Test cases | SDE · [`generate-test-ideas-and-cases`](../skills/sde/generate-test-ideas-and-cases/SKILL.md) | the design + automation surface | a design | Jira |
 | A PR plan + rollback notes | SDE · [`pr-plan-and-rollback-notes`](../skills/sde/pr-plan-and-rollback-notes/SKILL.md) | the design + verification | a design | GitHub |
 | Review checklists | SDE · [`design-and-code-reviews`](../skills/sde/design-and-code-reviews/SKILL.md) | a diff (or team norms) | a diff | GitHub |
 | A deploy / release plan | SDE · [`deploy-plan-and-release`](../skills/sde/deploy-plan-and-release/SKILL.md) | flag, migration, dashboards, on-call | a change to ship | GitHub |
-| A UX flow + interaction spec | UXD · [`design-flows-and-specs`](../skills/uxd/design-flows-and-specs/SKILL.md) (planned) | an accepted PRD + the screens in scope | a PRD | Confluence |
-| A usability test plan, or its read-back | UXD · [`plan-usability-test`](../skills/uxd/plan-usability-test/SKILL.md) (planned) | the decision + the flows; session notes for a read-back | the flows | Confluence |
+| A UX flow + interaction spec | UXD · [`design-flows-and-specs`](../skills/uxd/design-flows-and-specs/SKILL.md) | an accepted PRD + the screens in scope | a PRD | Confluence |
+| A usability test plan, or its read-back | UXD · [`plan-usability-test`](../skills/uxd/plan-usability-test/SKILL.md) | the decision + the flows; session notes for a read-back | the flows | Confluence |
 | SLOs + an error budget | SRE · [`define-slos-and-error-budgets`](../skills/sre/define-slos-and-error-budgets/SKILL.md) | the service + a metrics export over a stated window | a metrics export | Confluence |
 | A blameless postmortem | SRE · [`incident-postmortem`](../skills/sre/incident-postmortem/SKILL.md) | the incident's logs, chat and ticket exports | the incident record | Confluence |
-| A runbook, or an on-call handoff | SRE · [`write-runbook-and-handoff`](../skills/sre/write-runbook-and-handoff/SKILL.md) (planned) | alert config (runbook) or open incidents + recent alerts (handoff) | alert config | Confluence |
+| A runbook, or an on-call handoff | SRE · [`write-runbook-and-handoff`](../skills/sre/write-runbook-and-handoff/SKILL.md) | alert config (runbook) or open incidents + recent alerts (handoff) | alert config | Confluence |
 | A threat model + security review | SEC · [`threat-model-and-security-review`](../skills/sec/threat-model-and-security-review/SKILL.md) | the design (`FM-n`, `T-n`) + auth mechanisms | a design | Confluence |
-| A privacy review | SEC · [`privacy-review`](../skills/sec/privacy-review/SKILL.md) (planned) | the design + the data each surface carries | a design | Confluence |
-| An experiment design, or its read-back | DAT · [`design-experiment-and-readback`](../skills/dat/design-experiment-and-readback/SKILL.md) (planned) | the decision + metrics block; baseline + traffic, or results per arm | a metrics block | Confluence |
+| A privacy review | SEC · [`privacy-review`](../skills/sec/privacy-review/SKILL.md) | the design + the data each surface carries | a design | Confluence |
+| An experiment design, or its read-back | DAT · [`design-experiment-and-readback`](../skills/dat/design-experiment-and-readback/SKILL.md) | the decision + metrics block; baseline + traffic, or results per arm | a metrics block | Confluence |
 | An instrumentation + dashboard spec | DAT · [`instrumentation-and-dashboard-spec`](../skills/dat/instrumentation-and-dashboard-spec/SKILL.md) | the metrics block + events emitted today | a metrics block | Confluence |
 
 ## Scenario recipes
@@ -60,9 +59,9 @@ Named chains for the common jobs — read each hop's hand-off in
   `release-readiness-check` → `deploy-plan-and-release`
 - **Sprint recovery** — `operational-health-review` → `scope-cut-and-tradeoffs` → `sprint-retro`
 - **After an incident** — `incident-postmortem` →
-  `write-runbook-and-handoff` (planned) → `operational-health-review`
+  `write-runbook-and-handoff` → `operational-health-review`
 - **Before launch, the specialist reviews** — `technical-design-and-breakdown` →
-  `threat-model-and-security-review` + `privacy-review` (planned) +
+  `threat-model-and-security-review` + `privacy-review` +
   `define-slos-and-error-budgets` → `release-readiness-check`
 
 ## Not sure?
@@ -71,10 +70,10 @@ Named chains for the common jobs — read each hop's hand-off in
 - Multiple teams, sequencing, launch → **TPM**.
 - Commitments, capacity, trade-offs, ops → **SDM**.
 - Design, tests, PRs, deploys → **SDE**.
-- Flows, states, accessibility, usability tests → **UXD** (planned skills).
-- SLOs, incidents, runbooks, on-call → **SRE** (runbooks: planned).
-- Threat models, personal data, security sign-off → **SEC** (privacy review: planned).
-- Experiments, events, dashboards → **DAT** (experiments: planned).
+- Flows, states, accessibility, usability tests → **UXD**.
+- SLOs, incidents, runbooks, on-call → **SRE**.
+- Threat models, personal data, security sign-off → **SEC**.
+- Experiments, events, dashboards → **DAT**.
 - Still unsure? Load [`TOOLS.md`](TOOLS.md) and [`../README.md`](../README.md).
 
 ## Related

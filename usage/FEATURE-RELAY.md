@@ -30,8 +30,7 @@ checklist (SDE → TPM) — on the same IDs.
 ## The newer roles' steps
 
 The four new roles (UXD, SRE, SEC, DAT) join the same chain on the same IDs. Each skill has a
-prompt in its book and a fixture built on the canonical story; some are still
-`status: planned`. No artifact excerpt is shown here. The IDs listed are the ones each
+prompt in its book and a fixture built on the canonical story. No artifact excerpt is shown here. The IDs listed are the ones each
 fixture's expected artifact defines (14-canonical-story.md, *Derived IDs*); the transitions
 are the rows of [`RELAY.md`](RELAY.md) §Transitions for the four newer roles.
 

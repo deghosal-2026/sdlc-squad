@@ -10,8 +10,7 @@ your real facts; anything you leave out comes back as `[CONFIRM: ...]`, never in
 The example company (Meridian Outfitters) and every fact here are fictional, taken from the
 kit's canonical story ([`../docs/0.1.3-plans/14-canonical-story.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/0.1.3-plans/14-canonical-story.md)).
 
-`define-slos-and-error-budgets` and `incident-postmortem` are built;
-`write-runbook-and-handoff` is `planned` (its last recorded run did not pass every check).
+All three SRE skills are built.
 
 ## 1. define-slos-and-error-budgets — SLIs, SLOs, error budget, burn-rate alerts
 

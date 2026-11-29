@@ -21,6 +21,14 @@ metrics `Tier` header, and a response table in the survey read-back.
 
 ### Changed
 
+- **All 30 skills built** (owner, 2026-11-29): `uxd/design-flows-and-specs`, `uxd/plan-usability-test`,
+  `sre/write-runbook-and-handoff`, `sec/privacy-review`, `dat/design-experiment-and-readback`,
+  `sde/record-decision` promoted, and role `uxd`, on the final field test
+  (`tests/results/run-2026-11-29-v0.1.3-field-final.md`): every skill works as claimed on one judged
+  run. Further rule fixes from it: instrumentation uses component metrics for system measures;
+  design labels proposed behaviour; metrics engineering guardrails are labelled or "none
+  supplied"; usability test proposes the decision and method; scope cut states no unsupplied
+  timing and keeps its rank order.
 - **Expanded field test** (`tests/results/run-2026-11-29-v0.1.3-field-expanded.md`): Kubernetes
   (15 skills, chained), Grafana (4), and 13 synthetic cases with planted traps for the skills
   with no field data. Fixes from it: "Propose, don't blank" and "Ask once" rules; technical

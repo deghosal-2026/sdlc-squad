@@ -3,7 +3,7 @@ name: plan-usability-test
 description: "Produces either a task-based usability test plan (one decision, method and logistics, participant criteria, UT-n scenario tasks tied to FL-n flows with observable success criteria, measures and the severity scale) or a read-back of pasted session notes (task results as counts, UI-n issues rated by severity with verbatim evidence, proposed changes to the flow spec) — one artifact per run, never generalised beyond the sample. Use when a designer says \"plan a usability test\", \"write the test tasks\", or \"read back these usability sessions\"."
 metadata:
   role: uxd
-  status: planned
+  status: built
   created: 2026-11-28
   output-schema: shared/output-schemas/usability-test.md
 ---
@@ -65,7 +65,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ### Plan run
 
-1. **State the decision.** One decision this test informs. Two decisions → two tests.
+1. **State the decision.** One decision this test informs. Two decisions → two tests. When the
+   input names no decision, propose the one the flows leave open (`Proposed:`); propose a method
+   and participant profile the same way, and mark only dates, names and counts `[CONFIRM]`.
 2. **Header.** Status · Owner (the user's name or `[CONFIRM: name]`) · Last updated (the input's ISO
    date, or `[CONFIRM: date]`) · Run: plan · Tests (the `FL-n` / `ST-n` in scope).
 3. **Method & logistics.** Method, prototype or build, session length, dates, moderator,

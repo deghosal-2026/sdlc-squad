@@ -7,8 +7,8 @@ paste once. By hand: `shared/system-conventions.md` → `shared/glossary-and-org
 `usage/bundles/sec-<skill>.md` (pip users: bundles ship pre-built; `make bundles` is for clones).
 **Redact personal data, secrets and tokens before pasting anything.** Paste field names and
 schemas, never real records. Every prompt below is a sample — swap in your real facts;
-anything you leave out comes back as `[CONFIRM: ...]`, never invented. The threat model
-skill is built; `privacy-review` is `planned` (its last recorded run did not pass every check). The example paths are
+anything you leave out comes back as `[CONFIRM: ...]`, never invented. Both SEC skills
+are built. The example paths are
 synthetic and every fact here is fictional, taken from the kit's canonical story
 ([`../docs/0.1.3-plans/14-canonical-story.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/0.1.3-plans/14-canonical-story.md)).
 

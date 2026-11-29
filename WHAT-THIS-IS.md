@@ -16,9 +16,8 @@ bundles.) This charter overrides every other file in the repo, including `AGENTS
   persona: objective, lens, source-of-truth mapping, consumes/produces/depends-on contracts,
   decision rights (its RACI column), boundaries. One role per session — personas blur in a
   shared context.
-- **Thirty skills.** PMT 6 · TPM 4 · SDM 5 · SDE 6 · UXD 2 · SRE 3 · SEC 2 · DAT 2. Five
-  skills of the newer roles and `sde/record-decision` stay `metadata.status: planned` until a
-  recorded run passes them. Each skill is a step-by-step playbook:
+- **Thirty skills.** PMT 6 · TPM 4 · SDM 5 · SDE 6 · UXD 2 · SRE 3 · SEC 2 · DAT 2. All are
+  `metadata.status: built`; a skill is built only after a recorded run passes it. Each skill is a step-by-step playbook:
   required inputs, clarifying questions, execution steps, and one exact output structure:
   a canonical schema in `shared/output-schemas/` (loaded with the skill), or, for skills
   without one yet, the tables listed in the skill's own Output skeleton.

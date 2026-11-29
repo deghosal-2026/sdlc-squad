@@ -533,3 +533,12 @@ or two sentences.
 - **Lesson:** "never invent" protects facts, not thinking. A rule that forbids guessing a date
   must not also forbid proposing a design. A day of lint and fixture grading found none of this;
   one real input did.
+
+**L-53 · 2026-11-29 · evidence (final field test)**
+- **Found:** after "Propose, don't blank" and nine skill fixes, 5 of 6 Kubernetes rewrites became
+  light edits on the first rerun; the last three misses (instrumentation shape, unlabelled design
+  behaviour, unlabelled metric guardrails, invented scope-cut timing) each closed with one rule.
+  All 30 skills work as claimed on one judged run; synthetic 101/101 traps.
+- **How:** reruns on the same real and synthetic inputs, judged against held-back answer keys.
+- **Lesson:** each remaining failure was a rule that named the general case but not the exact
+  one the model hit. The judge's quote of the failing line was the whole fix spec.

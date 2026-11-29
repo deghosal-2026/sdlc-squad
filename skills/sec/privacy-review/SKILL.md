@@ -3,7 +3,7 @@ name: privacy-review
 description: "Produces one privacy and data-protection review for a change: a PD-n data inventory (what, where, who can reach it, retention), purpose with lawful basis left as [CONFIRM: legal], every surface exposed without authentication, personal data in logs, events and caches, the deletion path per sink, proposals for the design, and a sign-off line that stays not signed until a written sign-off is supplied. Never claims legal compliance or invents a retention period. Use when a design touches customer data and someone asks for a \"privacy review\", \"data protection review\", \"DPIA input\", \"what PII does this touch\", \"PII in logs\", or \"how is this deleted\"."
 metadata:
   role: sec
-  status: planned
+  status: built
   created: 2026-11-28
   output-schema: shared/output-schemas/privacy-review.md
 ---

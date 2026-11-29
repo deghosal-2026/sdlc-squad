@@ -497,7 +497,10 @@ Ask up to 3, then draft with `[CONFIRM]`:
    the `[CONFIRM]`.
 5. **Count the days freed.** Per item, the net focus days its move frees (from the sprint
    plan's sizes, or `[CONFIRM: size]`).
-6. **Rank, with the order stated.** By milestone / `DEP-n` impact, then customer value lost,
+   A consequence states only what the input supplies: never a schedule, sequence or date for
+   kept work the input does not give (write "timing [CONFIRM]").
+6. **Rank, with the order stated.** The Rank column follows the stated order exactly; a package
+   that departs from it says so in the package, not by renumbering. By milestone / `DEP-n` impact, then customer value lost,
    then technical risk; ties broken by days freed. Say that order in the artifact — a rank
    without its basis is a preference.
 7. **Present the package.** The recommended set, the days it frees written as a sum (at

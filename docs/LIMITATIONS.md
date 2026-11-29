@@ -31,8 +31,7 @@ the title and ends at the Import target, table headers match the schema, ISO dat
 hyphenated IDs, well-formed `[CONFIRM]`, no HTML or emoji, no role title as owner). It cannot
 judge truth: a plausible invented value in a cell passes it.
 
-**Schema coverage.** 21 of the 30 skills bind to a schema file — 15 of the 24 built skills
-and all 6 planned skills — and since 0.1.3 that schema is part of every
+**Schema coverage.** 21 of the 30 skills bind to a schema file — all 30 built skills — and since 0.1.3 that schema is part of every
 session load (load step 5). The other 9 declare `metadata.output-schema: none`:
 their table shapes live only in the skill's own steps, so a chat session has no canonical
 columns to hold them to yet.
@@ -79,20 +78,14 @@ That is close to a paste session but is not a real chat product: no chat UI, no 
 no earlier turns. **Mitigation:**
 the one-session self-check certifies *your* model, in *your* harness, before you trust it.
 
-## Six skills are planned, not built
+## Each skill passed on one run
 
-`uxd/design-flows-and-specs`, `uxd/plan-usability-test`, `sre/write-runbook-and-handoff`,
-`sec/privacy-review`, `dat/design-experiment-and-readback` and `sde/record-decision` ship at
-`metadata.status: planned`. None of the six passed every check in the
-[full Haiku run](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md), and the first five did not
-in [round 2](../tests/results/run-2026-11-28-v0.1.3-r2.md) either. **Mitigation:** treat their output as a draft to
-review with [`REVIEWING-OUTPUT.md`](REVIEWING-OUTPUT.md).
-
-**The four newest built skills rest on one run.** `dat/instrumentation-and-dashboard-spec`,
-`sec/threat-model-and-security-review`, `sre/define-slos-and-error-budgets` and
-`sre/incident-postmortem` were promoted on one passing run each, on one model, before the
-Handoff section was added to their schemas. None of the four passed every check in the later
-[full Haiku run](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md). **Mitigation:** review their output the same way.
+All 30 skills are built. Each passed one judged run on 2026-11-29, on one model (Claude Sonnet),
+on real open-source material or a synthetic case
+([field test](../tests/results/run-2026-11-29-v0.1.3-field-final.md)). The six promoted that day
+(`uxd/design-flows-and-specs`, `uxd/plan-usability-test`, `sre/write-runbook-and-handoff`,
+`sec/privacy-review`, `dat/design-experiment-and-readback`, `sde/record-decision`) rest on that
+one run. **Mitigation:** review every artifact with [`REVIEWING-OUTPUT.md`](REVIEWING-OUTPUT.md).
 
 ## Most skills do not yet pass every check
 

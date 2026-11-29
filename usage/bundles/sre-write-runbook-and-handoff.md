@@ -437,7 +437,7 @@ name: write-runbook-and-handoff
 description: "Produces one of two artifacts per run: a runbook with one RB-n entry per paging alert (meaning, diagnosis, mitigation, escalation, verification), or an on-call handoff (open incidents, alerts to watch, carried risk, changes in flight). Every step is executable by whoever is on call; unknown commands and links are marked [CONFIRM]. Use when an SRE or on-call engineer asks to \"write the runbook\", \"what do I do when this alert fires\", \"prepare the on-call handoff\", or \"hand over the pager\"."
 metadata:
   role: sre
-  status: planned
+  status: built
   created: 2026-11-28
   output-schema: shared/output-schemas/runbook.md
 ---

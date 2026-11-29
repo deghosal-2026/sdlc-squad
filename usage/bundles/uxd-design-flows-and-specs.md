@@ -220,7 +220,7 @@ Never fill a slot with a guess.
 ---
 name: uxd
 role: uxd
-status: planned
+status: built
 created: 2026-11-28
 ---
 
@@ -422,7 +422,7 @@ name: design-flows-and-specs
 description: "Produces one UX flow and interaction spec from an accepted PRD and its stories: FL-n flows that start at the user's trigger, a screen and state inventory (ST-n) covering loading, content, empty, error and edge-case states, interaction rules with their sources, and observable A11Y-n accessibility requirements, with the accessibility standard left to the user. Use when a designer says \"spec the flows\", \"what states does this screen need\", \"write the interaction spec\", or \"list the accessibility requirements\"."
 metadata:
   role: uxd
-  status: planned
+  status: built
   created: 2026-11-28
   output-schema: shared/output-schemas/ux-flow-spec.md
 ---

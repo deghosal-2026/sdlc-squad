@@ -3,7 +3,7 @@ name: record-decision
 description: "Produces one architecture decision record (ADR) for one technical decision: the context and forces with their sources, the choice in one or two sentences (or \"pending: the user decides\" when the decision is still open), its consequences, and every alternative with the reason it was not chosen. Use when a design choice deserves its own record, or an SDE says \"write an ADR\", \"record this decision\", \"decision log entry\", or \"why did we pick X over Y\"."
 metadata:
   role: sde
-  status: planned
+  status: built
   created: 2026-11-28
   output-schema: shared/output-schemas/decision-record.md
 ---

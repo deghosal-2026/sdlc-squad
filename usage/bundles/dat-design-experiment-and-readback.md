@@ -425,7 +425,7 @@ name: design-experiment-and-readback
 description: "Produces either an experiment design (EXP-n hypothesis, primary and guardrail metrics referenced from the PMT's M-n, randomization unit and split, a sample size computed from the user's own baseline and traffic with the formula shown, fixed stop rules, risks to validity) or a read-back of pasted results (rates per arm, difference, guardrails, validity checks, no significance claim without the numbers to compute it) — one artifact per run. Use when someone asks to \"design an A/B test\", \"how many users do we need\", \"set up the experiment for this flag\", or \"read back these experiment results\"."
 metadata:
   role: dat
-  status: planned
+  status: built
   created: 2026-11-28
   output-schema: shared/output-schemas/experiment.md
 ---

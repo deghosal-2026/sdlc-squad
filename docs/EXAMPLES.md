@@ -7,7 +7,7 @@ The first 20 skills' fixtures were rebuilt for the 0.1.3 schemas and re-run
 ([`EVIDENCE.md`](EVIDENCE.md)). The last 9 belong to
 the four new roles' skills, written on the canonical story; in the latest recorded run
 ([`run-2026-11-28-v0.1.3-r2`](../tests/results/run-2026-11-28-v0.1.3-r2.md)) four of the nine
-passed every check and are built. Rows marked (planned) are not.
+passed every check and are built. Rows marked are not.
 
 | Role | Skill | Sample input | Artifact | Lands in |
 |---|---|---|---|---|
@@ -31,15 +31,15 @@ passed every check and are built. Rows marked (planned) are not.
 | SDE | `pr-plan-and-rollback-notes` | the design + verification + migration | PR checklist + rollback steps | GitHub |
 | SDE | `design-and-code-reviews` | a 1,400-line diff + team norms | author + reviewer checklists | GitHub |
 | SDE | `deploy-plan-and-release` | flag + migration + dashboards + on-call | deploy/release split + canary + flags | GitHub |
-| SDE | `record-decision` (planned) | one taken decision + REQ-1/REQ-2 + design alternatives and rollback | ADR: context, decision, consequences, alternatives | Confluence |
-| UXD | `design-flows-and-specs` (planned) | the guest status page, one entry point, three accessibility asks | flows + screen/state inventory + accessibility requirements | Confluence |
-| UXD | `plan-usability-test` (planned) | plan run: 5 participants, four tasks, the flows | test plan: tasks with success criteria (no read-back fixture yet) | Confluence |
+| SDE | `record-decision` | one taken decision + REQ-1/REQ-2 + design alternatives and rollback | ADR: context, decision, consequences, alternatives | Confluence |
+| UXD | `design-flows-and-specs` | the guest status page, one entry point, three accessibility asks | flows + screen/state inventory + accessibility requirements | Confluence |
+| UXD | `plan-usability-test` | plan run: 5 participants, four tasks, the flows | test plan: tasks with success criteria (no read-back fixture yet) | Confluence |
 | SRE | `define-slos-and-error-budgets` | a 28-day route metrics export + the team's 99.5% target | SLIs + SLOs + error budget + burn-rate alerts | Confluence |
 | SRE | `incident-postmortem` | a stale-cache incident timeline + logs + ticket counts | blameless postmortem + action items | Confluence |
-| SRE | `write-runbook-and-handoff` (planned) | runbook mode: two paging alerts + known procedures | one runbook entry per alert (no handoff fixture yet) | Confluence |
+| SRE | `write-runbook-and-handoff` | runbook mode: two paging alerts + known procedures | one runbook entry per alert (no handoff fixture yet) | Confluence |
 | SEC | `threat-model-and-security-review` | the design + the status link, request log, cache | trust boundaries + STRIDE + threats mapped to tasks | Confluence |
-| SEC | `privacy-review` (planned) | the design + the status email, order record, request log | data inventory + exposure + logs + deletion path | Confluence |
-| DAT | `design-experiment-and-readback` (planned) | design run: a 50/50 split + baseline + effect, significance, power | hypothesis + metrics + sample size + stop rules (no read-back fixture yet) | Confluence |
+| SEC | `privacy-review` | the design + the status email, order record, request log | data inventory + exposure + logs + deletion path | Confluence |
+| DAT | `design-experiment-and-readback` | design run: a 50/50 split + baseline + effect, significance, power | hypothesis + metrics + sample size + stop rules (no read-back fixture yet) | Confluence |
 | DAT | `instrumentation-and-dashboard-spec` | the metrics block + today's exports | events per metric + panels + data-quality checks | Confluence |
 
 ## Scenarios by company size

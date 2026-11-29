@@ -1,7 +1,7 @@
 ---
 name: uxd
 role: uxd
-status: planned
+status: built
 created: 2026-11-28
 ---
 

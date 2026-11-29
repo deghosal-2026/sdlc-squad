@@ -9,7 +9,6 @@ paste once. By hand: `shared/system-conventions.md` → `shared/glossary-and-org
 your real facts; anything you leave out comes back as `[CONFIRM: ...]`, never invented.
 The example company (Meridian Outfitters) and every fact here are fictional, taken from the
 kit's canonical story ([`../docs/0.1.3-plans/14-canonical-story.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/0.1.3-plans/14-canonical-story.md)).
-Both UXD skills are `planned`: their last recorded run did not pass every check.
 
 ## 1. design-flows-and-specs — UX flow & interaction spec
 

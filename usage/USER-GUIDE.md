@@ -97,7 +97,7 @@ How these were checked: [`../docs/EVIDENCE.md`](../docs/EVIDENCE.md).
 [`prompts-sdm.md`](prompts-sdm.md) · [`prompts-sde.md`](prompts-sde.md) ·
 [`prompts-uxd.md`](prompts-uxd.md) · [`prompts-sre.md`](prompts-sre.md) ·
 [`prompts-sec.md`](prompts-sec.md) · [`prompts-dat.md`](prompts-dat.md) — one ready-to-paste
-prompt per skill (all 30; 6 are planned), with sample input and the import target. Start from the sample,
+prompt per skill (all 30), with sample input and the import target. Start from the sample,
 swap in your real (redacted) facts.
 
 ## Choosing a role
@@ -115,7 +115,6 @@ swap in your real (redacted) facts.
 - You need an experiment design or read-back, or an instrumentation and dashboard spec →
   **DAT**.
 
-Some UXD, SRE, SEC and DAT skills are still `planned`; the README skills table says which.
 Not sure? Paste [`../README.md`](../README.md) and ask the chat. It lists all eight with their
 ownership.
 
@@ -135,8 +134,7 @@ of this repo, use the git-ignored `output/` folder — its contents are never co
 
 ## Skill status
 
-Thirty skills: 24 are `built`, 6 are `planned`. Each `SKILL.md` says which in its frontmatter
-(`metadata.status`), and `sdlc-squad list` shows them all.
+All thirty skills are `built` (`metadata.status` in each `SKILL.md`; `sdlc-squad list` shows them).
 
 ## Extending and customizing
 

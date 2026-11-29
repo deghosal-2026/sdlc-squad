@@ -104,7 +104,7 @@ Inside the PRD's `## Rollout & metrics` section:
 
 Tier is one of: north star, supporting, guardrail.
 
-Engineering guardrails for the design's §Observability: [names only].
+Engineering guardrails for the design's §Observability: [names the input or design gives; any other is `Proposed:` with a reason, or "none supplied"].
 
 | Event | Fires when | Properties | Exists today? | Serves (M-n) | Emitting owner |
 |---|---|---|---|---|---|

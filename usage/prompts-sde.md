@@ -110,7 +110,7 @@ gates align to the TPM go/no-go checklist. Every flag gets an owner and a remova
 **Import target:** GitHub — the release issue.
 Also: the runbook-order section pastes into the Confluence runbook page.
 
-## 6. record-decision — one ADR (planned)
+## 6. record-decision — one ADR
 
 **Paste with:** `skills/sde/record-decision/SKILL.md`
 

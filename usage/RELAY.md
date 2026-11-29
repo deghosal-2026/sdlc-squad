@@ -5,8 +5,7 @@ crosses roles. It is a loop, not a straight line:
 
 **PMT → TPM → SDE (design, sizes) → SDM (commit) → SDE (tests, PR, deploy) → TPM (launch)**
 
-Four more roles join the loop at fixed points; some of their
-skills are still `status: planned` (README skills table):
+Four more roles join the loop at fixed points:
 
 - **UXD** after the PRD: the flow spec feeds the SDE's design and tests.
 - **SEC** and **SRE** after the design: the threat model, privacy review, SLOs and runbook

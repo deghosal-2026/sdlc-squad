@@ -515,7 +515,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 2. **Read what was supplied.** When no code is pasted, still design: propose the API, data
    model, flow and states as `Proposed:` rows and mark only the facts about existing code
    `[CONFIRM: read the code]`. Carry the PRD's `REQ-n`, the stories' `US-n` and the metrics'
-   `M-n` into Serves. Quote the pasted code/schema lines the design relies on. Every
+   `M-n` into Serves. Label every cell that states proposed behaviour (a failure mode's
+   Behavior, a state, a retry) `Proposed:` too, unless the input states it. Quote the pasted code/schema lines the design relies on. Every
    claim about existing behavior carries its path and symbol. Unread code is `[CONFIRM]` —
    describing a file you never saw is the classic drift.
 3. **Affected modules table.** Path/service · change · risk. Each risk cell ties to a failure
