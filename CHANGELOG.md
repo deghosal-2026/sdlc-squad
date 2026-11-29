@@ -21,6 +21,9 @@ metrics `Tier` header, and a response table in the survey read-back.
 
 ### Changed
 
+- Doc audit fixes: MODELS lists the field-test runs and current bundle sizes; LIMITATIONS schema
+  sentence and heading; EVIDENCE leads with the field test; copilot instructions say all 30 built;
+  USER-GUIDE "four files when no schema"; CLI script tables both marked clone-only, duplicate removed.
 - Docs point to the final field tests (Sonnet and Haiku) as the evidence behind `built`: LIMITATIONS,
   EVIDENCE, EXAMPLES, README results tree; EXTENDING states the `Proposed:` rule for skill authors.
 - **All 30 skills pass on Claude Haiku** (`tests/results/run-2026-11-29-v0.1.3-field-haiku.md`):

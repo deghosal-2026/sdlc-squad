@@ -27,7 +27,7 @@ A secret scan (`sdlc_squad/scrub.py`) runs first. Any secret-shaped string refus
 pack and nothing is emitted, unless you pass `--allow-findings`. `--max-lines N` keeps the
 first `N` lines per file and adds a truncation note.
 
-## Scripts (source checkout)
+## Scripts (clone of the kit only; not in the installed package)
 
 | Script | Input | Output |
 |---|---|---|
@@ -49,11 +49,8 @@ first `N` lines per file and adds a truncation note.
 
 ## Calculators and checks (clone of the kit only)
 
-These are not in the installed package.
-
 | Command | What it does |
 |---|---|
-| `python3 scripts/calc-capacity.py ROSTER.md` | net focus days per engineer and the team total |
 | `python3 scripts/calc-rice.py ASKS.md` | RICE scores from your reach, impact, confidence and effort |
 | `python3 scripts/calc-dates.py --start YYYY-MM-DD --days 14 --sprints 3` | sprint boundaries and business days |
 | `python3 scripts/calc-throughput.py HISTORY.md` | median and range of done work, carry-over rate |

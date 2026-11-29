@@ -34,7 +34,7 @@ the title and ends at the Import target, table headers match the schema, ISO dat
 hyphenated IDs, well-formed `[CONFIRM]`, no HTML or emoji, no role title as owner). It cannot
 judge truth: a plausible invented value in a cell passes it.
 
-**Schema coverage.** 21 of the 30 skills bind to a schema file — all 30 built skills — and since 0.1.3 that schema is part of every
+**Schema coverage.** 21 of the 30 skills bind to a schema file, and since 0.1.3 that schema is part of every
 session load (load step 5). The other 9 declare `metadata.output-schema: none`:
 their table shapes live only in the skill's own steps, so a chat session has no canonical
 columns to hold them to yet.
@@ -72,7 +72,7 @@ unplanned PTO. The kit drafts the artifact; it does not keep it in sync. **Mitig
 revision path ([`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) §5) and re-running the skill on
 fresh exports; a diff-aware update mode is future work (0.2.0).
 
-## One recorded runner, and the paste path is unevidenced
+## Recorded runs are agent sessions, not a chat product
 
 Each recorded run names its model ([`MODELS.md`](MODELS.md)). Before 0.1.3 the paste load did
 not include the schema, so the v0.1.0 checks do not show the paste path. The 0.1.3 runs fed

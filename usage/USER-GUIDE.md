@@ -40,7 +40,7 @@ The sample is fictional (Meridian Outfitters is invented), so a first run needs 
    ```
 
    macOS shown; on Windows end with `| clip`, on Linux with `| xclip -sel c`, or use
-   `--out load.md` and open the file. The paste is the five files in load order
+   `--out load.md` and open the file. The paste is the five files in load order (four when a skill declares no schema)
    (`shared/system-conventions.md`, the glossary, `roles/sdm.md`, the skill, its bound schema)
    followed by the fictional request from [`prompts-sdm.md`](prompts-sdm.md) §1.
 3. Paste it into any AI chat and send.

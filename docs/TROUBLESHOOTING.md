@@ -41,7 +41,7 @@ current artifact, and continue — still one role. Long sessions drift; a clean 
 cheaper than nursing one.
 
 **When the load itself is too big (the long-load recipe).** A full load is four files plus
-the bound schema — one bundle of 548–743 lines (measured 2026-11-29). If that plus your input exceeds the model's context, drop in
+the bound schema — one bundle of 560–759 lines (measured 2026-11-29). If that plus your input exceeds the model's context, drop in
 this order — **never the last two**:
 
 | Drop first | Keep always |

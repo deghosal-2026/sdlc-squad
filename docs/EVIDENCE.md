@@ -1,7 +1,10 @@
 # Evidence — how the kit catches itself
 
-The honesty discipline is the product. Here is proof it works: the catches recorded in the
-kit's own v0.1.0 run. Every row traces to
+The honesty discipline is the product. **The evidence behind `built` today** is the 0.1.3 field
+test: every skill worked as claimed on real or synthetic input, on Claude Sonnet
+([record](../tests/results/run-2026-11-29-v0.1.3-field-final.md)) and Claude Haiku
+([record](../tests/results/run-2026-11-29-v0.1.3-field-haiku.md)). Below, the earliest proof: the
+catches recorded in the kit's own v0.1.0 run. Every row traces to
 [`../tests/results/run-2026-11-22-v0.1.0.md`](../tests/results/run-2026-11-22-v0.1.0.md) —
 the run log is the source of record.
 
