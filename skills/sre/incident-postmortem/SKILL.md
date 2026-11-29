@@ -54,7 +54,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Steps
 
-0. **Redact first.** Remind the user to remove customer names, emails, account IDs and
+0. **Redact first.** Never as a note outside the artifact: if the paste still carries personal data, add a `Q-n` inside the artifact asking the user to remove customer names, emails, account IDs and
    hostnames before pasting (`docs/EXPORTS.md` §Redaction); customers become P-1 … P-n.
    Responders keep the names or letters the team uses.
 1. **Mint the incident.** `INC-n`, its date, severity from the team's scale or
@@ -62,18 +62,23 @@ Ask up to 3, then draft with `[CONFIRM]`:
 2. **Build the timeline.** One row per event, time with its zone, a source per row. Nothing
    enters the timeline without a record behind it.
 3. **Compute the durations.** Start → acknowledge, start → mitigate, start → resolve,
-   acknowledge → mitigate; from → to written out; minutes from the timeline only.
+   acknowledge → mitigate; from → to written out; minutes from the timeline only. Also each
+   detection signal the timeline records (first customer report, first raise in a channel)
+   → acknowledge: every interval the timeline supports gets a row.
 4. **State the impact.** Supplied counts with their source. A measure not counted is
    `not measured` and becomes an open question or an action item.
 5. **Name the contributing factors.** System and process conditions, each with its evidence.
    Never a person. A missing signal that would have detected it sooner is a factor.
 6. **Rule out, with the record.** Each hypothesis raised in chat, and what the logs show; a
-   hypothesis nothing settles goes to Open questions.
+   hypothesis nothing settles goes to Open questions. Only hypotheses the record shows were
+   raised during the incident; one the review thinks of afterwards is not listed here.
 7. **Write what went well and where the team got lucky.** From the record, one line each.
 8. **Draft the action items.** `T-n` in the design schema's T-table columns, numbered within
    this artifact; *Serves* names `Factor #n`; DoD checkable by someone else; owner a person
    or `[CONFIRM: owner]`. Work another artifact already owns is referenced there, not
-   re-minted.
+   re-minted. A DoD names an environment only when the input does; otherwise
+   `[CONFIRM: environment]`. A factor states a status code only when the record gives it
+   ("0 5xx" does not say which code was returned).
 9. **Read-back pass.** Every timeline row sourced, times with zone; durations re-derived; no
    person named as a cause anywhere; speculation never stated as a factor; every action item
    has owner and DoD and serves a factor. Plus: every number sourced or `[CONFIRM]`; ISO

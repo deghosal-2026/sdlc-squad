@@ -63,7 +63,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
 ## Steps
 
 0. **Redact first.** [Only when inputs can carry customer or personal data:]
-   remind the user to remove names, emails, account IDs and hostnames before
+   never as a note outside the artifact — if the paste still carries personal data, add a `Q-n` inside it asking the user to remove names, emails, account IDs and hostnames before
    pasting (`docs/EXPORTS.md` §Redaction); refer to people as P-1 … P-n.
 1. **[Verb.]** [One step. Each step is checkable. No numbers in step text —
    write `[target]` / `[CONFIRM: …]`, because examples in steps get copied

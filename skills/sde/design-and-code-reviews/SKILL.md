@@ -57,7 +57,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ### PR review
 
-0. **Redact first.** Remind the user to remove customer data, credentials and internal
+0. **Redact first.** Never as a note outside the artifact: if the paste still carries personal data, add a `Q-n` inside the artifact asking the user to remove customer data, credentials and internal
    hostnames from the diff and logs before pasting (`docs/EXPORTS.md` §Redaction).
 1. **Author gate: one concern.** One concern per PR; a refactor PR sets the stage before the
    feature PR. More than one concern fails the gate, with the split and its merge order
@@ -68,7 +68,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 3. **Author gate: self-review and description.** The author has walked the diff line by
    line; the description is one a stranger can follow — what changes, why, how it was
    verified, what is out of scope. Open the PR only when you would approve it yourself
-   (GitHub blocks self-approval, so the author's own bar is the first review).
+   (GitHub blocks self-approval, so the author's own bar is the first review). The
+   description gate's *Pass?* is `yes` or `no`, never "partly": `yes` only when all four
+   are in the pasted description; otherwise `no`, naming what is missing.
 4. **Author gate: flags and tests.** Both flag states verified — flag on, and flag off
    restores prior behavior — and tests green, with the evidence pasted or
    `[CONFIRM: evidence]`.
@@ -77,9 +79,11 @@ Ask up to 3, then draft with `[CONFIRM]`:
    pass. Design disagreements go in comments, not hidden inside a bot failure.
 6. **Every confusion is a finding.** "I don't understand this" is a real comment — it means
    the next owner won't either. Each finding cites file:line from the paste, or
-   `[CONFIRM: line]`.
+   `[CONFIRM: line]`. The file is always one in the paste (`router.py:[CONFIRM: line]`); a
+   gap in the PR description belongs in its Author gate row, not in Findings.
 7. **Label each finding blocking or nit.** Nits carry `nit:` — polish never blocks. Praise
-   named, not implied by silence. The standard is what the next owner can change safely,
+   is never a finding or a nit: the Findings table holds only what should change. The
+   standard is what the next owner can change safely,
    not perfection.
 8. **Verdict.** Any blocking finding → request changes; nits only → approve; open questions
    with nothing blocking → comment. One line, with the reason. Turnaround is the team's norm

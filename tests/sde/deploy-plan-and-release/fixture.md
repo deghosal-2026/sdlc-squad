@@ -114,7 +114,7 @@ Also: the runbook-order section pastes into the Confluence runbook page.
 - [ ] Window inside the input freeze (2026-12-21); go/no-go rows `[CONFIRM]`
 - [ ] Migration 0431 gate carries verification (TC-7) and reversibility
 - [ ] Smoke rows are TC-n from the input, named by risk
-- [ ] Every stage has measurable promote criteria and an approver; ramp %, bake and thresholds `[CONFIRM]`
+- [ ] Every stage has measurable promote criteria and an approver; ramp %, bake and thresholds `[CONFIRM]` (the Full stage's bake may be "—", as in the skill's worked example)
 - [ ] Bake matched to the slowest signal named (FM-3)
 - [ ] The FM-2 trigger cites the M-3 guardrail, threshold 0 (Rina Shah), from the input
 - [ ] Every trigger has an FM-n (or `[CONFIRM: FM-n]`), a threshold, an action and an executor

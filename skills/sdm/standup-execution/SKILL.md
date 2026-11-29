@@ -47,7 +47,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Steps
 
-0. **Redact first.** Remind the user to remove customer names, emails, account IDs and
+0. **Redact first.** Never as a note outside the artifact: if the paste still carries personal data, add a `Q-n` inside the artifact asking the user to remove customer names, emails, account IDs and
    hostnames before pasting (`docs/EXPORTS.md` §Redaction). Teammates who own work keep their
    real names (or `[CONFIRM: owner]`); customers and reporters become P-1 … P-n.
 1. **Pin the round.** Timebox = the team's norm, or `[CONFIRM: minutes]`; order = board order
@@ -58,7 +58,10 @@ Ask up to 3, then draft with `[CONFIRM]`:
    board already says what happened; recaps are progress theater, and the log does not
    collect them.
 3. **Capture every blocker as a row.** Blocker · item · owner · since · next step · by when.
-   A blocker without a next step is a complaint, not a row.
+   A blocker without a next step is a complaint, not a row. The owner is the person the
+   board names for that blocker; anyone else (a contact on another team, a risk owner) is
+   `[CONFIRM: blocker owner]`. A next step is assigned only to a squad member on the board
+   or to the row's escalation target.
 4. **Age and escalate.** Age = working days since the blocker opened. A row with age ≥ the
    team's threshold (the team's norm, or `[CONFIRM: threshold in working days]`) escalates
    in the row — escalation target and by-when filled. A program-visible escalation is

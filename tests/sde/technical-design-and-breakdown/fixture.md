@@ -33,6 +33,9 @@ anything the input lacks is `[CONFIRM]` in the artifact.
 > Undo mechanics: the flag above; migration 0431 is reversible; rollback purges the status
 > cache (cache name not supplied). Rollback does not undo status emails already sent.
 > Constraints (performance, compliance, cost): not supplied.
+>
+> Metrics need: the PRD's metrics need a new "status-read event" when the status page is
+> served (event name not final).
 
 ## Expected artifact
 

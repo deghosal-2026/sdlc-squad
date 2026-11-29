@@ -59,6 +59,23 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
   added scope and ID drift. The 9 new-role skills stay `planned`. LIMITATIONS and the docs that
   said "no recorded run" now point to this run.
 
+- **Artifact linter (L1, L2, L6):** `scripts/lint-artifact.py REPLY.md --skill ROLE/SKILL`
+  (`make lint FILE=… SKILL=…`). It checks shape, not truth: the reply opens at the artifact's
+  title and ends at its Import target, every table header matches the bound schema or Output
+  skeleton, plus ISO dates, hyphenated IDs, well-formed `[CONFIRM]` (counted), no HTML or
+  emoji, no role title as an owner. `make gate` lints every fixture's expected artifact; the
+  stored 2026-11-28 replies serve as a known-bad corpus. REVIEWING-OUTPUT and LIMITATIONS
+  describe it.
+- **Reply shape rule** in `shared/system-conventions.md`: the reply is the artifact (first
+  line its title, last block its Import target); questions and gaps go inside it; a
+  `[CONFIRM]` is never filled with a plausible value; today's date is not the artifact's date;
+  verbatim text is copied exactly; nothing is added beyond the input. Step 0 of every skill
+  now asks for redaction through a `Q-n` inside the artifact, not a note before it.
+- **Fixture checks restated as rules (F3 findings):** sample size rounded up from the formula
+  shown, boundary and data-element counts as "at least, each from the input", the Full-stage
+  bake as in the skill's example, and the design fixture's input now names the status-read
+  event its check requires.
+
 ### Changed
 
 - **The bound output schema is now part of every session load (F1).** Until now, paste

@@ -47,11 +47,12 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Steps
 
-0. **Redact first.** Remind the user to remove customer names, emails, account IDs and
+0. **Redact first.** Never as a note outside the artifact: if the paste still carries personal data, add a `Q-n` inside the artifact asking the user to remove customer names, emails, account IDs and
    hostnames before pasting (`docs/EXPORTS.md` §Redaction); customers become P-1 … P-n.
 1. **Pin the decision.** From the inputs, state in one line what this PRD decides. If that line
    cannot be written, ask the clarifying questions before anything else.
-2. **Header.** Status · Owner `[CONFIRM: name]` · Last updated (ISO date of the run) ·
+2. **Header.** Status · Owner `[CONFIRM: name]` · Last updated (the input's ISO date, or
+   `[CONFIRM: date]`) ·
    Reviewers `[CONFIRM: names]` — names only as the user supplies them.
 3. **Problem & context — evidence only.** Quote the pasted tickets and threads verbatim (by
    `QT-n` where `pmt/customer-discovery-and-synthesis` supplied them), with counts from the
@@ -63,13 +64,17 @@ Ask up to 3, then draft with `[CONFIRM]`:
    `[CONFIRM: target]`, never proposed.
 6. **Non-goals — same specificity as goals.** What is out this phase, and why it stays out. A
    courtesy non-goal ("be all things") is a defect.
-7. **User journeys.** Every row names a **user action** — a system-only step goes in a System
+7. **User journeys.** Only journeys the input's needs imply; a step the input does not
+   describe is a `Q-n`, not a row. Every row names a **user action** — a system-only step goes in a System
    flow paragraph, not a journey row. The journey starts at the user's trigger, not at the
    feature. Once a UXD flow spec exists (`uxd/design-flows-and-specs`), each row's Notes cite
    the `FL-n` it follows, verbatim; before then no `FL-n` is cited, and none is minted here.
-8. **Requirements.** Functional `REQ-n` — each testable as an observable behavior.
-   Non-functional — performance, privacy, cost, compliance — each with its source or
-   `[CONFIRM]`. "Seamless" is not a requirement.
+8. **Requirements.** Functional `REQ-n` — each testable as an observable behavior, stated
+   with what an observer sees ("opening the link logged out shows the status, no login
+   prompt"); never a process gate. Non-functional — performance, privacy, cost, compliance —
+   each with its source or `[CONFIRM]`; a privacy requirement goes here, not under
+   Functional. One `REQ-n` per need the input lists, numbered in the input's order; nothing
+   beyond them (a candidate is a `Q-n`). "Seamless" is not a requirement.
 9. **Edge cases.** `EC-n` rows. Required section: write the "none identified yet" row only
    after asking, never by skipping the section.
 10. **Open questions.** `Q-n` rows with owner and needed-by (ISO date). Questions are

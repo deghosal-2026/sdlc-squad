@@ -74,7 +74,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 7. **Write the error-budget policy.** Per budget state: the action, who acts, who is
    consulted (SDM for capacity). Actions not decided are `[CONFIRM: action]`.
 8. **List what is not an SLO.** Zero-tolerance guardrails (`M-n` threshold 0, an `FM-n` that
-   must never happen) have no budget; name where each is enforced instead.
+   must never happen) have no budget; name where each is enforced instead — from a supplied
+   deploy plan or launch checklist, else `[CONFIRM: enforcement point]`. An `FM-n` is zero
+   tolerance only when the input says so.
 9. **Read-back pass.** Every SLI has good, valid and query; every target sourced or
    `[CONFIRM]`; every budget figure re-derived from the export; no threshold without a source.
    Plus: every number sourced or `[CONFIRM]`; ISO dates; owners named or `[CONFIRM: owner]`;

@@ -129,14 +129,14 @@ and end at CP4 with the release-readiness check.
 | 11 | 2 Code | E7: one load order | [01](01-evidence-repair.md) | `sdlc_squad/cli.py`, `tests/cli/test_load_order.py` *(new)* | **new test** | ✅ |
 | 12 | 2 Code | E10: `--skill` validation | [01](01-evidence-repair.md) | `sdlc_squad/cli.py`, `tests/cli/test_prompt.py` | **new tests** (`../x`, `a/b`, unknown) | ✅ |
 | 13 | 2 Code | E8: packaging + CI matrix + SHA pins | [01](01-evidence-repair.md) | `pyproject.toml`, `Makefile` (`sync` per D15), `.github/workflows/checks.yml` | `make check`; CI green on 3.9 + 3.x | ✅ (SHA-pinning open) |
-| 14 | 3 Enforce | L1: artifact linter, universal rules | [02](02-enforcement.md) | `scripts/lint-artifact.py` *(new)* | **new** `tests/lint/test_universal.py` (pass on fixtures, fail on seeded breaks) | ❌ |
-| 15 | 3 Enforce | L1: per-schema rule tables (7 schemas) | [02](02-enforcement.md) | `scripts/lint-artifact.py` | **new** `tests/lint/test_schemas.py` | ❌ |
-| 16 | 3 Enforce | L2: linter↔schema drift test | [02](02-enforcement.md) | `tests/lint/test_drift.py` *(new)* | **new test** (seeded header edit fails) | ❌ |
-| 17 | 3 Enforce | L6: known-defects corpus | [02](02-enforcement.md) | `tests/lint/corpus/` *(new, per D15)* + expected-findings file | **new test**: finds T-1, T-3, T-4, T-5, C-1, C-2 | ❌ |
+| 14 | 3 Enforce | L1: artifact linter, universal rules | [02](02-enforcement.md) | `scripts/lint-artifact.py` *(new)* | **new** `tests/lint/test_universal.py` (pass on fixtures, fail on seeded breaks) | ✅ 2026-11-28: `scripts/lint-artifact.py`, U-START/U-IMPORT (reply shape), U-HTML, U-EMOJI, U-TABLE, U-DATE, U-ID, U-OWNER, U-CONFIRM |
+| 15 | 3 Enforce | L1: per-schema rule tables (7 schemas) | [02](02-enforcement.md) | `scripts/lint-artifact.py` | **new** `tests/lint/test_schemas.py` | ⚠️ one generic rule, U-HEADER: every table header must match the bound schema or Output skeleton (all 16 schemas + 12 skeletons); section-order and cell rules per schema still to do |
+| 16 | 3 Enforce | L2: linter↔schema drift test | [02](02-enforcement.md) | `tests/lint/test_drift.py` *(new)* | **new test** (seeded header edit fails) | ✅ U-HEADER reads the schemas directly, so the linter cannot drift from them; a schema header edit breaks the fixture lint in `make gate` |
+| 17 | 3 Enforce | L6: known-defects corpus | [02](02-enforcement.md) | `tests/lint/corpus/` *(new, per D15)* + expected-findings file | **new test**: finds T-1, T-3, T-4, T-5, C-1, C-2 | ⚠️ corpus = the 29 stored 2026-11-28 replies (all fail U-START); field-test pre-fix corpus not wired |
 | 18 | 3 Enforce | L3: trace + ready set (K9) | [02](02-enforcement.md) | `scripts/trace.py` *(new)* | **new** `tests/lint/test_trace.py`: catches R-3, R-4 on the corpus | ❌ |
 | 19 | 3 Enforce | L4: `[CONFIRM]` ledger | [02](02-enforcement.md) | `scripts/confirm-ledger.py` *(new)* | **new test**: count matches `grep -c` on 01 | ❌ |
 | 20 | 3 Enforce | L5: gate checks (evidence, binding, RACI mirror, fixture↔schema) | [02](02-enforcement.md) | `scripts/check-kit.py` *(new)*, `Makefile` (`gate`) | **new** `tests/docs/test_kit_checks.py` (seed-break per check) | ❌ |
-| 21 | 3 Enforce | L6: lint fixtures in `make gate` | [02](02-enforcement.md) | `Makefile` | `make gate` | ❌ |
+| 21 | 3 Enforce | L6: lint fixtures in `make gate` | [02](02-enforcement.md) | `Makefile` | `make gate` | ✅ every fixture expected artifact linted in `make gate` (`tests/lint/test_lint.py`) |
 | 22 | 3 Enforce | L7: pre-commit recipe | [02](02-enforcement.md) | `docs/REVIEWING-OUTPUT.md` | link check | ❌ |
 | 23 | 3 Enforce | Update the stated limit | [02](02-enforcement.md) | `docs/LIMITATIONS.md` | link check | ❌ |
 | 23a | 3 Enforce | L9: `calc-capacity.py` (then RICE, dates) | [02](02-enforcement.md) | `scripts/calc-*.py` *(new)*, worked-example notes in the SDM/PMT skills' docs | **new** `tests/calc/`: reproduces fixture arithmetic; `[CONFIRM]` input yields no number | ❌ |

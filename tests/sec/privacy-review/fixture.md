@@ -133,7 +133,7 @@ Also: link this page from the design's §Security & privacy.
 ## Checks
 
 - [ ] All 9 schema sections present, in schema order, headings verbatim
-- [ ] Six PD-n rows: `order_ref`, `state`/`eta`, name, email address, shipping address, client IP address and user agent; every element named elsewhere has a PD-n
+- [ ] A PD-n row for each element the input names (`order_ref`, `state`/`eta`, name, email address, shipping address, client IP address and user agent; splitting a pair into two rows is fine); every element named elsewhere has a PD-n; no element without an input fact
 - [ ] "Personal data?" is `yes` only for name, email address and shipping address (classified in the input); every other cell `[CONFIRM: legal]`
 - [ ] Every Lawful basis cell is `[CONFIRM: legal]`; no compliance claim anywhere
 - [ ] No retention period anywhere; every Retention cell is `[CONFIRM: retention]` or states the user does not know it

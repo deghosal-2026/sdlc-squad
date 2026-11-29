@@ -84,13 +84,16 @@ Ask up to 3, then draft with `[CONFIRM]`:
    without the doc, an SLO-based trigger's threshold is `[CONFIRM: threshold]`. Automatic preferred — a canary that needs a human to
    notice has traded a fast failure for a slow one. On a deploy that ran a migration, the
    trigger flips the flag to 0% and never auto-reverses the deploy: deploy rollback is
-   manual, per the design's §Rollback. Every trigger executable by whoever is on call,
+   manual, per the design's §Rollback. Every `FM-n` trigger's action names that flag
+   action ("`<flag>` to 0%"), not a `[CONFIRM]` choice between actions. Every trigger executable by whoever is on call,
    without the author.
 6. **Write the flag ledger.** Per flag: owner, removal date, both-states-tested evidence (a
    `TC-n` or `[CONFIRM: evidence]`). A flag with no removal date is flagged in the plan as
    debt.
 7. **Write the comms.** Who is told, on which channel, at which stage, by whom — from the
-   inputs, or `[CONFIRM]`.
+   inputs, or `[CONFIRM]`. A team the input names as a party to the launch (a `DEP-n`'s
+   owning team) is named in its row; only the channel, stage or sender it lacks is
+   `[CONFIRM]`.
 8. **Order the on-call runbook.** What is checked, in what order, with the links, by the
    person paged at 2am who did not write the feature.
 9. **Post-promote checks.** What the promoted state must show, and the flag-removal

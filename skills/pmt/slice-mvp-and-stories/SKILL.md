@@ -59,7 +59,11 @@ Ask up to 3, then draft with `[CONFIRM]`:
 4. **Draw the MVP line.** On the schema's `MVP:` line, name the smallest set of `US-n` that
    moves the PRD's success metric, and what comes later and why.
 5. **Write the ACs.** `AC-n` Given/When/Then per story, testable as observable behavior — same
-   standard as `REQ-n` in the PRD.
+   standard as `REQ-n` in the PRD. An AC describes what the user or consumer sees the product
+   do; a process gate ("the flag stays off until AC-n is verified") is not an AC. Each AC
+   traces to a behavior the PRD's `REQ-n` states; a behavior the PRD does not state is not
+   an AC — note it in the story's Description as `[CONFIRM: not in the PRD — propose to
+   pmt/draft-prd]`.
 6. **Size honestly.** In the user's supplied scale only, legend stated once below the table;
    `[CONFIRM: scale legend]` if none was given. An epic with no sizes shown is a defect, not a
    plan.

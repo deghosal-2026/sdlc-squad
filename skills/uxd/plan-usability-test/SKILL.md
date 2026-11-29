@@ -60,14 +60,14 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Steps
 
-0. **Redact first.** Remind the user to remove names, emails, account IDs and hostnames before
+0. **Redact first.** Never as a note outside the artifact: if the paste still carries personal data, add a `Q-n` inside the artifact asking the user to remove names, emails, account IDs and hostnames before
    pasting session notes (`docs/EXPORTS.md` §Redaction); participants are P-1 … P-n.
 
 ### Plan run
 
 1. **State the decision.** One decision this test informs. Two decisions → two tests.
-2. **Header.** Status · Owner (the user's name or `[CONFIRM: name]`) · Last updated (ISO date
-   of the run) · Run: plan · Tests (the `FL-n` / `ST-n` in scope).
+2. **Header.** Status · Owner (the user's name or `[CONFIRM: name]`) · Last updated (the input's ISO
+   date, or `[CONFIRM: date]`) · Run: plan · Tests (the `FL-n` / `ST-n` in scope).
 3. **Method & logistics.** Method, prototype or build, session length, dates, moderator,
    observers, consent and recording terms, read-back due date — each from the inputs or
    `[CONFIRM]`.

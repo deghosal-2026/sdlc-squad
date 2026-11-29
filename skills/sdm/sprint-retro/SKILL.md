@@ -49,7 +49,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Steps
 
-0. **Redact first.** Remind the user to remove customer names, emails, account IDs and
+0. **Redact first.** Never as a note outside the artifact: if the paste still carries personal data, add a `Q-n` inside the artifact asking the user to remove customer names, emails, account IDs and
    hostnames before pasting (`docs/EXPORTS.md` §Redaction). Teammates who own work keep their
    real names (or `[CONFIRM: owner]`); customers and reporters become P-1 … P-n.
 1. **Pin the retro window.** Name the two sprints (numbers + dates, from the user). Everything
@@ -59,11 +59,15 @@ Ask up to 3, then draft with `[CONFIRM]`:
 3. **State what the data shows.** Per sprint: completion vs. commitment (from the plans, if
    supplied); carry-over count at each boundary; reopen rate = reopens ÷ done, written out;
    the biggest and smallest items shipped. Numbers first, narrative after — every number
-   traceable to the paste.
+   traceable to the paste. Per sprint, write the reconciliation line as a sum:
+   "done [n] + carried [n] = committed [n]" (or the gap, if it does not add up).
 4. **What went well — with receipts.** Each item names the tickets behind it
    ("flag flip with zero rollbacks — `<KEY-n>`, `<KEY-n>`"). No praise without a pasted ticket.
 5. **What hurt — with receipts.** Same discipline: interruptions, reopen clusters, items that
    slipped twice, unplanned work the export shows. No blame — history is input, not verdict.
+   Every hurt row cites its tickets, or says why no ticket exists. State only causes the
+   export gives; a carry with no recorded cause is written as a fact, not explained, and an
+   action item never presumes a cause the export does not give.
 6. **What we change.** Each change maps to a hurt item it addresses, and lands as a `T-n`
    action item numbered within this artifact (T-1, T-2, …): owner (a person or
    `[CONFIRM: owner]`), DoD observable by someone else, and the sprint it enters (the next

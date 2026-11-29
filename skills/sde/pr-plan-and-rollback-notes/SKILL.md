@@ -55,7 +55,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Steps
 
-0. **Redact first.** Remind the user to remove credentials, customer data and internal
+0. **Redact first.** Never as a note outside the artifact: if the paste still carries personal data, add a `Q-n` inside the artifact asking the user to remove credentials, customer data and internal
    hostnames from diffs and command output before pasting (`docs/EXPORTS.md` §Redaction).
 1. **Pin the change.** One line: what this PR does, which `REQ-n`/`T-n` it serves. One
    concern per PR — a PR serving two concerns is two PRs, and the description says which

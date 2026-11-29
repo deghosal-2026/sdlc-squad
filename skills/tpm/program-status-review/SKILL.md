@@ -56,10 +56,14 @@ Ask up to 3, then draft with `[CONFIRM]`:
      named.
    - **Red** — a milestone is missed, or no credible path to it exists today. A named risk
      with no mitigation owner is Red until an owner is named.
+   A named risk whose mitigation owner is named and whose mitigation is open is Yellow, even
+   if the input says it has happened or worsened — that is an ask to the RAID log, not a
+   re-rating.
 3. **Table every item.** Per item: `MS-n` / epic / `DEP-n` / `R-n` / `I-n` · objective · owner (or
    `[CONFIRM: owner]`) · status · **evidence** (the fact that makes the status true, with its
    source — "`MS-n` done `[ISO date]`, tagged `[release tag]` [Jira paste]") · delta since
-   last review.
+   last review. When the status rests on more than one dated source (the RAID entry and the
+   last review that shows its mitigation open), cite every one.
 4. **Never status without evidence.** Evidence must predate the review date; a fact dated
    after it is not evidence. A status with no evidence is written `[CONFIRM: evidence]` — never
    a fourth status, never smoothed to green — and the header counts those rows.

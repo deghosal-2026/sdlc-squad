@@ -55,12 +55,14 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Steps
 
-0. **Redact first.** Remind the user to paste field names and schemas, never real records:
+0. **Redact first.** Never as a note outside the artifact: if the paste still carries personal data, add a `Q-n` inside the artifact asking the user to paste field names and schemas, never real records:
    remove names, emails, addresses, account IDs and hostnames (`docs/EXPORTS.md`
    §Redaction).
 1. **Pin the scope.** Name the change and the `REQ-n` it serves in the header.
 2. **Inventory.** One `PD-n` per data element the change collects, reads, stores, sends,
-   logs or caches: where it goes, who can reach it, retention, source. *Personal data?* is
+   logs or caches: where it goes, who can reach it, retention, source. Where it is stored or
+   sent, and who can reach it, come from the input or are `[CONFIRM: storage]` /
+   `[CONFIRM: access]`. *Personal data?* is
    `yes` / `no` only when the input classifies it; otherwise `[CONFIRM: legal]`. Retention is
    the user's period with its source, or `[CONFIRM: retention]`.
 3. **Purpose & lawful basis.** For each `PD-n`, the purpose the input gives, or
@@ -77,7 +79,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
    copies that covers (cache, logs, events, sent email), and the gap. Unknown is
    `[CONFIRM: deletion path]`.
 7. **Proposals for the design.** Each gap with no `T-n`: the outcome needed, owned by the
-   team that would carry it (a name from the input or `[CONFIRM: owner]`). Never mint `T-n` or `FM-n`.
+   team that would carry it (a name from the input or `[CONFIRM: owner]`). The *For* cell
+   names the `PD-n` / `FM-n` the proposal addresses, not the skill that would carry it.
+   Never mint `T-n` or `FM-n`.
 8. **Open questions.** `Q-n` with owner and needed-by date, or `[CONFIRM]` each.
 9. **Sign-off.** Reviewer, scope, state, date. State is `not signed` unless the user supplied
    a written, dated sign-off. Then one recommendation line (ready / not ready to sign, with

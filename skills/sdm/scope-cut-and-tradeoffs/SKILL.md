@@ -62,7 +62,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 4. **Cost each option.** Per item: customer value (which AC or north-star it touches),
    technical risk (half-built states, stranded migrations, what a half-run change leaves in
    the data), milestone impact (which `MS-n` / `DEP-n` moves, cross-checked with the
-   roadmap, else `[CONFIRM: MS-n from the program roadmap]`).
+   roadmap, else `[CONFIRM: MS-n from the program roadmap]`). With no roadmap rows
+   supplied, no `MS-n` or `DEP-n` is named in any impact cell — not as a guess, not before
+   the `[CONFIRM]`.
 5. **Count the days freed.** Per item, the net focus days its move frees (from the sprint
    plan's sizes, or `[CONFIRM: size]`).
 6. **Rank, with the order stated.** By milestone / `DEP-n` impact, then customer value lost,

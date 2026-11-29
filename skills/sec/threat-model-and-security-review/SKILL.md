@@ -53,7 +53,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Steps
 
-0. **Redact first.** Remind the user to remove customer data, credentials, secrets, tokens
+0. **Redact first.** Never as a note outside the artifact: if the paste still carries personal data, add a `Q-n` inside the artifact asking the user to remove customer data, credentials, secrets, tokens
    and internal hostnames from pasted code, configs and logs (`docs/EXPORTS.md` §Redaction).
    A secret seen in a paste is reported as a finding and never repeated in the artifact.
 1. **Pin the scope.** Name the design and the `REQ-n` it serves in the header. One design per
@@ -65,7 +65,10 @@ Ask up to 3, then draft with `[CONFIRM]`:
    `[CONFIRM: auth mechanism]`. Unauthenticated surfaces first.
 4. **STRIDE coverage.** For every boundary, consider each category: spoofing, tampering,
    repudiation, information disclosure, denial of service, elevation of privilege. Each cell
-   gets the `TM-n` found, "n/a" with its reason, or `[CONFIRM: not reviewed]`.
+   gets the `TM-n` found, "n/a" with its reason, or `[CONFIRM: not reviewed]`. A cell cites
+   only a `TM-n` whose *Boundary* is that row's boundary and whose *Category* is that
+   column's category; a cell the input gives too little to judge is
+   `[CONFIRM: not reviewed]`, not "n/a".
 5. **Threats.** One `TM-n` per threat: boundary, category, the threat in one line naming the
    entry point and asset, the mitigation, *Maps to*, and *Detection*. *Maps to* copies the
    design's `T-n` / `FM-n` verbatim; if no task prevents it, write "proposal". An `FM-n` that

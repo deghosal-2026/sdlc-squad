@@ -62,7 +62,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Steps
 
-0. **Redact first.** Remind the user to remove customer names, emails, account IDs and order
+0. **Redact first.** Never as a note outside the artifact: if the paste still carries personal data, add a `Q-n` inside the artifact asking the user to remove customer names, emails, account IDs and order
    numbers before pasting results (`docs/EXPORTS.md` §Redaction).
 
 ### Design run
@@ -73,6 +73,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
    [population], because [evidence]", the evidence cited from the input.
 3. **Reference the metrics.** One primary `M-n` and every guardrail `M-n`, names verbatim
    from the metrics block, each with its unit of analysis, baseline or threshold and source.
+   The *Source* cell names where the metric is measured (an export, an `EV-n`, a query), not
+   who set its threshold; a metric with no measured source is `[CONFIRM: source]`.
    A metric that cannot differ between arms (it exists in one arm only) is a diagnostic, and
    says so.
 4. **Fix the design.** Unit of randomization, arms and split, eligibility, the exposure

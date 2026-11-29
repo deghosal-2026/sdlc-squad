@@ -52,9 +52,11 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 1. **Pin the scope.** List the screens and entry points from the inputs. A screen the inputs
    do not name is out of scope, or an Open question.
-2. **Header.** Status · Owner (the user's name or `[CONFIRM: name]`) · Last updated (ISO date
-   of the run) · Serves (the `REQ-n` / `US-n` the spec covers).
-3. **Flows.** One `FL-n` per journey. Start at the user's trigger; every step is a user
+2. **Header.** Status · Owner (the user's name or `[CONFIRM: name]`) · Last updated (the input's ISO
+   date, or `[CONFIRM: date]`) · Serves (the `REQ-n` / `US-n` the spec covers).
+3. **Flows.** One `FL-n` per journey the brief names; a flow or state the brief does not
+   name is a `Q-n`, not an `FL-n` or `ST-n` (a branch of a named flow stays in that flow).
+   Start at the user's trigger; every step is a user
    action and what the screen then shows. End each flow at an `ST-n`. Fill *Serves* from the
    inputs. A system-only step goes in the System flow paragraph.
 4. **Screen & state inventory.** For each screen, one `ST-n` per state: loading, content,
@@ -69,7 +71,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
    asked for, tied to the states it applies to, with a verification type. Never assert a
    conformance level the user did not give.
 7. **Open questions.** `Q-n` rows for every gap found: missing copy decisions, unclear
-   states, requirement gaps for the PMT. Owner and needed-by from the user or `[CONFIRM]`.
+   states, requirement gaps for the PMT. Owner and needed-by from the user or `[CONFIRM]`;
+   a name that appears in the input in another role (the PRD's author) is not an owner
+   unless the input assigns the question to them.
 8. **Read-back pass.** Every flow starts at a user trigger and ends at an `ST-n`; every screen
    has its loading, content, empty and error rows; no field beyond the contract; no copy
    written for the user; no accessibility level asserted; plus: every number sourced or

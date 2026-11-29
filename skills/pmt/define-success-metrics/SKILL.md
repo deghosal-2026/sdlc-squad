@@ -56,19 +56,29 @@ Ask up to 3, then draft with `[CONFIRM]`:
    [denominator]", not bare counts), baseline from the user or `[CONFIRM: baseline]`, target
    from the user or `[CONFIRM: target]`.
 3. **Supporting metrics.** Up to three, `M-n`, each named with the north-star relationship it
-   explains (adoption → volume → outcome). Same denominator rule; same target rule.
+   explains (adoption → volume → outcome). Same denominator rule; same target rule. Every
+   metric traces to the input's goal (`G-n`) or a guardrail the input names, measured from a
+   source the input names; "up to three" is a ceiling, not a quota.
 4. **Product guardrails.** What must not degrade for the user or the business: support load,
    trust signals, cost-to-serve. Each an `M-n` with a threshold the user supplies or
-   `[CONFIRM: threshold]` — a guardrail with no threshold is a hope.
+   `[CONFIRM: threshold]` — a guardrail with no threshold is a hope. A guardrail the input
+   names keeps the `M-n` it is given upstream (the PRD or the input); never renumber it to
+   make room for added metrics.
 5. **Engineering guardrails — name and hand off.** List latency, error rate and the like by
    name on one line for the design's §Observability. No thresholds here; no `M-n`.
 6. **Instrumentation events.** Per metric: the event name, when it fires, what it carries,
-   whether it exists today or needs emitting, and who emits it. This table is the SDE handoff;
+   whether it exists today or needs emitting, and who emits it. *Exists today?* is
+   "Yes [source: <export>]" when the input shows the event tracked today and
+   "No — needs emitting" when the input calls it new; never `[CONFIRM]` when the input says
+   which. Trigger and properties come from the input, else `[CONFIRM: trigger]` /
+   `[CONFIRM: properties]`. This table is the SDE handoff;
    its events also hand to DAT's instrumentation spec (`dat/instrumentation-and-dashboard-spec`),
    which mints their `EV-n`. This block names events, never numbers them.
 7. **Post-launch decision rule.** Per rule: "if M-n has not moved ≥ [user's target] from
    baseline by [ISO review date] → [action]", with target and date user-supplied or
-   `[CONFIRM]`, and the decider named or `[CONFIRM: owner]`.
+   `[CONFIRM]`, and the decider named or `[CONFIRM: owner]`. The action is concrete — hold,
+   widen or turn off the input's flag, revisit the flow — never `[CONFIRM: action]`; a
+   guardrail breach turns the flag off.
 8. **Read-back pass.** No metric without its denominator; no product guardrail without a
    threshold; no target or baseline invented; engineering guardrails named, not thresholded;
    every event existence-checked; plus: every number sourced or `[CONFIRM]`; ISO dates; owners

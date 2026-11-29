@@ -50,7 +50,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Steps
 
-0. **Redact first.** Remind the user to remove customer data, credentials and internal
+0. **Redact first.** Never as a note outside the artifact: if the paste still carries personal data, add a `Q-n` inside the artifact asking the user to remove customer data, credentials and internal
    hostnames from pasted designs, fixtures and logs before pasting (`docs/EXPORTS.md`
    §Redaction).
 1. **Pin the scope.** Feature + design revision + what is explicitly out of test (with the
@@ -70,7 +70,10 @@ Ask up to 3, then draft with `[CONFIRM]`:
    coverage notes as uncovered (with the reason). Never trace to an ID the input does not
    contain.
 7. **Coverage notes.** What is not covered and why: cost, flake risk, environment. Silence
-   here is the failure mode.
+   here is the failure mode. Also list each happy-path `TC-n` with its negative shadow
+   (`TC-n → TC-n`), or the reason it has none. An expected result names only status codes,
+   counts and thresholds the input gives; otherwise `[CONFIRM: status code]` /
+   `[CONFIRM: count]`.
 8. **Read-back pass.** Layers all present and spelled exactly; a negative shadow for every
    happy path, contract cases included (or the stated reason); every case typed from the
    allowed set; every *Serves* cell an ID from the input; no case asserting a number or threshold

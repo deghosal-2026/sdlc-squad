@@ -10,8 +10,11 @@ The `[CONFIRM]` discipline and the schema binding live in **instructions**. A mo
 ignores instructions can still invent a date or skip a marker — "zero `[CONFIRM]`s is a
 defect" is a useful heuristic, not a guarantee. **Mitigation:** the reviewer's checklist
 ([`REVIEWING-OUTPUT.md`](REVIEWING-OUTPUT.md)) catches what the model misses, and the
-[`ANTI-PATTERNS.md`](ANTI-PATTERNS.md) catalog names the failure modes. A deterministic
-linter is future work (0.2.0).
+[`ANTI-PATTERNS.md`](ANTI-PATTERNS.md) catalog names the failure modes. Since 0.1.3,
+`scripts/lint-artifact.py` checks an artifact's **shape** deterministically (reply starts at
+the title and ends at the Import target, table headers match the schema, ISO dates,
+hyphenated IDs, well-formed `[CONFIRM]`, no HTML or emoji, no role title as owner). It cannot
+judge truth: a plausible invented value in a cell passes it.
 
 **Schema coverage.** 17 of the 29 skills bind to a schema file — 8 of the 20 built skills and
 all 9 planned skills of the four new roles — and since 0.1.3 that schema is part of every

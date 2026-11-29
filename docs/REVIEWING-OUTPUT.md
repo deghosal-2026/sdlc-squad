@@ -4,6 +4,18 @@ A skill hands you one Markdown artifact. Your job before it ships is a short,
 mechanical review — the same discipline the kit applies to itself. Think of it as a
 **scorecard you run locally, for free, with nothing leaving your machine**.
 
+## 0. Run the linter (one command)
+
+```
+python3 scripts/lint-artifact.py reply.md --skill <role>/<skill>
+```
+
+It reports shape problems by line: chat text before the title or after the Import target,
+table headers that differ from the schema, non-ISO dates, unhyphenated IDs, malformed
+`[CONFIRM]` markers, HTML, emoji, and owner cells holding a role title. It also counts the
+`[CONFIRM]` markers. Clean output means the shape is right, not that the content is true;
+the steps below are still yours.
+
 ## 1. Triage every `[CONFIRM]`
 
 Markers are not failures — they are the kit refusing to invent. Sort them:

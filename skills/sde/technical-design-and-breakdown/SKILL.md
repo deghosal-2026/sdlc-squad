@@ -59,7 +59,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Steps
 
-0. **Redact first.** Remind the user to remove customer data, credentials and internal
+0. **Redact first.** Never as a note outside the artifact: if the paste still carries personal data, add a `Q-n` inside the artifact asking the user to remove customer data, credentials and internal
    hostnames from pasted code, logs and schemas before pasting (`docs/EXPORTS.md`
    §Redaction).
 1. **Pin the requirement.** Restate the `REQ-n` / story being served in one line. If the
@@ -91,7 +91,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
    mechanism the threat model would settle stays `[CONFIRM]`.
 10. **Rollback.** Ordered, named steps back to the last good state — including what rollback
     does *not* undo (data written under the flag, caches, consumers). Only the undo
-    mechanics the inputs name; anything else is `[CONFIRM]`. "Revert the PR" is a step,
+    mechanics the inputs name, in the order the inputs give them; anything else is
+    `[CONFIRM]`. Add no step the input does not name (a code revert, an extra purge) and
+    nothing to the "does not undo" list beyond the input. "Revert the PR" is a step,
     not a plan.
 11. **Alternatives and open questions.** Each option not taken, with why not (a choice worth
     recording on its own becomes a decision record); open questions as `Q-n` with owner and
@@ -99,7 +101,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 12. **Sub-tasks.** `T-n`: task · scope (files/services) · DoD observable by someone other than
     the author · depends-on · serves (`US-n` / `REQ-n`, or `[CONFIRM: source]`) · owner (a name
     or `[CONFIRM: owner]`). A task whose done-ness only its author can check is not
-    done-defined. Every change in the design has a task (migration, flag, emitted event).
+    done-defined. Every change in the design has a task (migration, flag, emitted event):
+    one `T-n` for each event the input names as emitted, by the input's name.
 13. **Read-back pass.** Every existing-code claim quoted or `[CONFIRM]`; every `FM` has
     detection (a test is not detection); every `T` has a checkable DoD, a *Serves* and an
     *Owner*; rollback names its data effects; every `DEP-n` is the roadmap's. Plus: every

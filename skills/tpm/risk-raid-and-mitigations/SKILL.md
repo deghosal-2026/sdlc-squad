@@ -71,7 +71,10 @@ Ask up to 3, then draft with `[CONFIRM]`:
 7. **Assumptions get verifiers.** Each assumption names what breaks if it is wrong, who
    verifies it, how, and by when. Unverified assumptions that age are where programs die
    quietly.
-8. **Issues get next actions.** Each issue: impact, owner, next action, by when.
+8. **Issues get next actions.** Each issue: impact, owner, next action, by when. The impact
+   is the fact the input states; a consequence the input does not state is
+   `[CONFIRM: impact]`, never inferred. A gap that belongs to another artifact (an unnamed
+   rollback step, a missing dependency) is a proposal for that artifact, not a new `I-n`.
 9. **Read-back pass.** Every risk row has score, signal (or "no early signal", carried to the
    roadmap), mitigation, fallback, owner, status, raised and review-by; every assumption a
    verifier, method and by-when; no rating defended with adjectives alone; no `DEP-n` minted

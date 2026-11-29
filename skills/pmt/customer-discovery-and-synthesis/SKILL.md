@@ -52,7 +52,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Steps
 
-0. **Redact first.** Remind the user to remove names, emails, account IDs and hostnames before
+0. **Redact first.** Never as a note outside the artifact: if the paste still carries personal data, add a `Q-n` inside the artifact asking the user to remove names, emails, account IDs and hostnames before
    pasting (`docs/EXPORTS.md` §Redaction). Interviewees are P-1 … P-n in both runs.
 
 ### Guide run
@@ -67,7 +67,12 @@ Ask up to 3, then draft with `[CONFIRM]`:
 4. **Open questions only.** "Tell me about the last time…" / "How do you handle it today?" /
    "What did that cost you?" Never "Would you use X?" — hypotheticals flatter, history is
    evidence. Compliments and pitches get deflected with "what did you try then?"
-5. **Read-back pass.** No leading, hypothetical or double-barreled questions; the guide is
+   Each question is open (not yes/no), asks one thing (one question mark), asks about a past
+   episode (not "usually"), and does not presuppose the answer ("where did it stop working?"
+   assumes it stopped). Logistics lines (consent, follow-up) are statements, not questions.
+5. **Read-back pass.** Check every question against step 4, one by one; rewrite any that
+   fails, and never write that the guide passes a rule it breaks. No leading, hypothetical
+   or double-barreled questions; the guide is
    runnable by someone who was not in the room when it was written; plus: every number
    sourced or `[CONFIRM]`; ISO dates; owners named or `[CONFIRM: owner]`; only the registered
    ID prefixes (`shared/system-conventions.md` §ID prefixes); every table per the Output
@@ -82,10 +87,14 @@ Ask up to 3, then draft with `[CONFIRM]`:
 2. **Cluster into themes.** Each `TH-n` carries its count as "N of M sources (by type:
    interview / ticket / thread)" — counts from the paste only.
 3. **Needs, not solutions.** Each theme names the underlying need; a customer's proposed
-   solution is recorded as their words, not adopted as the requirement.
+   solution is recorded as their words, not adopted as the requirement — nor as the need
+   ("to get the tracking number" is a solution; "to know where the order is without
+   contacting us" is a need).
 4. **Signal vs. anecdote.** Signal = ≥ [CONFIRM: minimum independent sources] (the user's definition), each describing a concrete past
    episode, within the window the user stated (`[CONFIRM: window]` if not stated). Anything
    else — single source, vague, hypothetical, or outside the window — is anecdote, labeled.
+   When a counted source is unconfirmed (not quoted in the paste), state both counts — with
+   and without it — and the label each count earns.
 5. **Hand to the PRD.** Themes become §Problem & context evidence in `pmt/draft-prd`; quotes
    are cited inline there by `QT-n`, never re-numbered.
 6. **Read-back pass.** Every quote verbatim from the paste; every count traceable; every theme

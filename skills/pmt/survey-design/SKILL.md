@@ -52,13 +52,14 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Steps
 
-0. **Redact first.** Remind the user to remove names, emails, account IDs and hostnames before
+0. **Redact first.** Never as a note outside the artifact: if the paste still carries personal data, add a `Q-n` inside the artifact asking the user to remove names, emails, account IDs and hostnames before
    pasting results or open-ends (`docs/EXPORTS.md` §Redaction); respondents are P-1 … P-n.
 
 ### Instrument run
 
 1. **State the objective, singular.** One question this survey answers. Two objectives → two
-   surveys, run separately.
+   surveys, run separately. When the input carries two, this instrument states one and
+   raises the second as a `Q-n` (a separate survey); never join them with "and".
 2. **Audience and sampling.** Who, how reached, expected n (user's or `[CONFIRM: n]`). Name
    the sampling biases and what offsets each: self-selection (who answers surveys is already
    an unrepresentative slice) and survivorship (sampling only current or happy users misses
@@ -66,9 +67,12 @@ Ask up to 3, then draft with `[CONFIRM]`:
 3. **Typed questions.** Each `SQ-n` with its type — single-select / multi-select / rating
    scale / open text — and a **bias check** line: leading framing, double-barrelled ("fast
    *and* easy" answers nothing), loaded assumptions. Rating scales state both endpoints
-   ("[low endpoint] = …, [high endpoint] = …").
+   ("[low endpoint] = …, [high endpoint] = …"). A question that asks about a time window
+   ("last month", "in the past year") is flagged in its bias check as a recall-bias risk
+   (respondents misremember over the window).
 4. **Order.** Screeners first, easy before sensitive, non-screening demographics last
-   (answers change once the respondent knows what the survey wants).
+   (answers change once the respondent knows what the survey wants). A question used to cut
+   the results (not to screen anyone out) is named a segmenting question, in those words.
 5. **Consent and length.** A consent/data-use line at the top — what is collected, who sees it,
    how long it is kept (user's terms or `[CONFIRM: data-use policy]`) — and the estimated
    completion time (`[CONFIRM: timed in pilot]` until piloted).
@@ -90,7 +94,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 1. **Counts from the paste only.** Per `SQ-n`: n and the distribution as counts, and the
    cross-tabs the analysis plan named, as pasted — each traced to the paste. Never extrapolate a sample to a population.
 2. **Quote the open ends** verbatim, with their counts.
-3. **State the biases.** Self-selection and survivorship caveats, labeled in the artifact. No
+3. **State the biases.** Self-selection and survivorship caveats, labeled in the artifact,
+   plus the recall-bias risk of every question with a time window. No
    margins of error or significance unless the user supplied population size and sampling
    method.
 4. **State what the data cannot say** — the survey's limits as a labeled section, not a

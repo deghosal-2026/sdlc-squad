@@ -137,10 +137,10 @@ Confluence — the experiment page for this initiative.
       `[CONFIRM: distinct orders among the 412 tickets]`
 - [ ] Sample size names its formula and lists every input with its source; no input proposed
       by the skill
-- [ ] Arithmetic re-run by script: 412 ÷ 20,600 = 0.020; 0.020 × 0.75 = 0.015; p̄ = 0.0175;
-      2 × 0.0175 × 0.9825 = 0.0343875; 0.0196 + 0.014775 = 0.034375; 0.363460 + 0.156037 =
-      0.519497; 0.519497² = 0.269877; 0.269877 ÷ 0.000025 = 10,795.07 → 10,796;
-      10,796 × 2 = 21,592; 20,600 ÷ 2 = 10,300; 10,796 ÷ 10,300 = 1.048
+- [ ] Arithmetic re-run by script from the artifact's own stated inputs: p1 = 412 ÷ 20,600 =
+      0.020, p2 = 0.015, p̄ = 0.0175; n per arm is the formula's value **rounded up**, using the
+      z-values the artifact states (z = 1.96 / 0.8416 gives 10,795.07 → 10,796; exact z gives
+      10,794.95 → 10,795; either passes); total = 2 × n; duration = n ÷ 10,300 months
 - [ ] Duration given as arithmetic on the traffic input, not as a date; start date, attribution
       window and December volume stay `[CONFIRM]`
 - [ ] Stop rules fixed before the start: guardrail stop at once, primary read once at the

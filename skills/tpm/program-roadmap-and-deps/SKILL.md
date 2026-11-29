@@ -59,7 +59,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
    (`agreed / in-conversation / not-started`) · slack · notes. Every row an owner or
    `[CONFIRM]`; "TBD" is not a status.
 4. **Trace the critical path.** The longest dependent chain through the milestones. Name it
-   end to end (`MS-1 → MS-2 → MS-3`), and say what it blocks.
+   end to end (`MS-1 → MS-2 → MS-3`), and say what it blocks. Use only edges the input
+   supplies (a `DEP-n`'s "blocks", a stated "after"); a link the input does not give is
+   written `[CONFIRM: edge MS-n → MS-n]`, never asserted.
 5. **Compute slack per link.** Slack = target − earliest ready date, **only** when both dates
    were supplied; otherwise `[CONFIRM: slack]` and the link is flagged **unknown slack**.
    Zero-slack links are flagged every time — silently accepting zero slack is the classic

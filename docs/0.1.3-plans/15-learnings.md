@@ -283,8 +283,11 @@ or two sentences.
 - **Found:** 5 of 29 replies stamped "Last updated: 2026-11-28", the run date, where no input
   gives a date.
 - **How:** checkers flagged it; confirmed by grep over the stored replies.
-- **Lesson:** a model knows today's date and treats it as a fact. A skill that wants
-  `[CONFIRM: date]` has to say that today is not the artifact's date.
+- **Root cause, found in the fix pass:** three skills' own header lines said "Last updated
+  (ISO date of the run)". The kit told the model to stamp the run date, then its fixtures
+  marked that as invention.
+- **Lesson:** a model knows today's date and treats it as a fact, and a template can quietly
+  tell it to. Before blaming the model, grep the instructions for the behaviour.
 
 **L-26 · 2026-11-28 · fixtures**
 - **Found:** five fixture checks failed correct or reasonable runs: a pinned sample size from

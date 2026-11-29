@@ -137,7 +137,7 @@ Also: link this page from the design's §Security & privacy.
 ## Checks
 
 - [ ] All 9 schema sections present, in schema order, headings verbatim
-- [ ] Three trust boundaries (guest read, status email, status events), each with its authentication from the input or `[CONFIRM: ...]`; the guest read says none (REQ-1)
+- [ ] At least the three trust boundaries the input implies (guest read, status email, status events), each with its authentication from the input or `[CONFIRM: ...]`; the guest read says none (REQ-1); any further boundary rests on an input fact
 - [ ] Every boundary has a full STRIDE row; every cell is a TM-n whose Boundary and Category match that row and column, an "n/a" with its reason, or `[CONFIRM: not reviewed ...]`
 - [ ] Every TM-n maps to a T-n / FM-n copied verbatim from the design fixture (T-2, T-4, T-5, FM-1, FM-2, FM-6) or reads "proposal" with a Proposals row
 - [ ] FM-1 appears as detection for TM-2, never as its mitigation
