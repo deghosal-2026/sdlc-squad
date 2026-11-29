@@ -424,3 +424,11 @@ or two sentences.
 - **Fix:** stopped the run, pinned both sides to commit hashes, and stored packet hashes in
   the run manifest.
 - **Lesson:** pin every input of a comparison to a hash before the first sample.
+
+**L-41 · 2026-11-29 · tooling (L4)**
+- **Found:** the ledger's first version scanned line by line and missed a `[CONFIRM: …]` that
+  wraps onto a second line in `field-test/01-kubernetes/README.md`. The planned acceptance
+  (`grep -c`) counts lines, so it would not have noticed either.
+- **How:** the test compares against a whole-text match count, not `grep -c`.
+- **Fix:** the ledger matches over the whole text.
+- **Lesson:** an acceptance command that shares the tool's blind spot proves nothing.

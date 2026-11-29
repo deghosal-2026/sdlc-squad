@@ -12,6 +12,7 @@ test:
 	python3 tests/docs/test_frontmatter_yaml.py
 	python3 tests/docs/test_raci_mirror.py
 	python3 tests/lint/test_lint.py
+	python3 tests/lint/test_ledger.py
 
 # gate: the release gate — bundles fresh, links resolve, frontmatter valid, tests pass.
 gate: check-bundles check-links check-frontmatter test

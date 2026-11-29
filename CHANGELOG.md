@@ -37,6 +37,8 @@ Red rule, the status-code rule and the rounding rule showed no difference. Learn
 
 ### Added
 
+- `scripts/confirm-ledger.py` (L4): every `[CONFIRM]` in a file or folder as a table, owner/date/dependency
+  cells first (`tests/lint/test_ledger.py`).
 - `tests/results/run-2026-11-28-v0.1.3-baseline.md` — the pre-0.1.3 baseline (gate output,
   bundle hashes, fixture Checks counts) that every 0.1.3 run is measured against (S-3).
 - `docs/README.md` — index row for `docs/0.1.3-plans/` (S-6).
