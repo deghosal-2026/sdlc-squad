@@ -38,6 +38,9 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
 
 ### Fixed
 
+- `sdlc-squad prompt --skill` accepted any string and joined it into a path, so `../`
+  segments resolved outside `skills/<role>/`. It now accepts only an existing skill folder
+  name and lists the valid ones on a miss (exit 2) (E10).
 - `sdlc-squad prompt` in a source checkout served the stale `make sync` build copy
   (`sdlc_squad/kit/`) whenever one existed. A checkout now always uses the live files.
 

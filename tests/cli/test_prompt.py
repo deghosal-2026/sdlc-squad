@@ -61,6 +61,22 @@ class PromptAssembly(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             cli.assemble("sdm", "no-such-skill", root=ROOT)
 
+    def test_path_like_skill_rejected(self):
+        """E10: --skill accepts folder names only, never paths."""
+        for bad in ("../../WHAT-THIS-IS", "sprint-retro/../x", "a/b", ".hidden", "no-such-skill"):
+            with self.assertRaises(cli.UnknownSkill, msg=bad):
+                cli.validate_skill("sdm", bad, root=ROOT)
+        cli.validate_skill("sdm", "sprint-retro", root=ROOT)  # a real name passes
+
+    def test_prompt_exit_code_and_hint(self):
+        import contextlib, io
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            code = cli.main(["prompt", "--role", "sdm", "--skill", "../../x"])
+        self.assertEqual(code, 2)
+        self.assertIn("no paths", err.getvalue())
+        self.assertIn("sprint-planning-and-capacity", err.getvalue())
+
     def test_source_checkout_wins_over_build_copy(self):
         """A stale `make sync` copy must never shadow the live kit in a checkout."""
         self.assertEqual(cli.kit_root().resolve(), ROOT.resolve())

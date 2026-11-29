@@ -94,7 +94,7 @@ and end at CP4 with the release-readiness check.
 | 25c | 4 Distribute | U4: Jira CSV exporter | [04](04-distribution.md) | `scripts/stories-to-csv.py` *(new)*, `shared/destinations/jira.md` | **new test** + one real CSV import observation | ❌ |
 | 25d | 4 Distribute | U12: roadmap → `.ics` | [04](04-distribution.md) | `scripts/roadmap-to-ics.py` *(new)* | **new test**: `[CONFIRM]` rows skipped | ❌ |
 | 11 | 2 Code | E7: one load order | [01](01-evidence-repair.md) | `sdlc_squad/cli.py`, `tests/cli/test_load_order.py` *(new)* | **new test** | ✅ |
-| 12 | 2 Code | E10: `--skill` validation | [01](01-evidence-repair.md) | `sdlc_squad/cli.py`, `tests/cli/test_prompt.py` | **new tests** (`../x`, `a/b`, unknown) | ❌ |
+| 12 | 2 Code | E10: `--skill` validation | [01](01-evidence-repair.md) | `sdlc_squad/cli.py`, `tests/cli/test_prompt.py` | **new tests** (`../x`, `a/b`, unknown) | ✅ |
 | 13 | 2 Code | E8: packaging + CI matrix + SHA pins | [01](01-evidence-repair.md) | `pyproject.toml`, `Makefile` (`sync` per D15), `.github/workflows/checks.yml` | `make check`; CI green on 3.9 + 3.x | ❌ |
 | 14 | 3 Enforce | L1: artifact linter, universal rules | [02](02-enforcement.md) | `scripts/lint-artifact.py` *(new)* | **new** `tests/lint/test_universal.py` (pass on fixtures, fail on seeded breaks) | ❌ |
 | 15 | 3 Enforce | L1: per-schema rule tables (7 schemas) | [02](02-enforcement.md) | `scripts/lint-artifact.py` | **new** `tests/lint/test_schemas.py` | ❌ |

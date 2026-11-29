@@ -28,6 +28,26 @@ def kit_root() -> Path:
     return KIT
 
 
+def skills_for(role: str, root: Path | None = None) -> list[str]:
+    """The skill folder names under skills/<role>/ (those with a SKILL.md)."""
+    root = root or kit_root()
+    return sorted(p.parent.name for p in (root / "skills" / role).glob("*/SKILL.md"))
+
+
+class UnknownSkill(ValueError):
+    """A --skill value that is not one of the role's skill folders."""
+
+
+def validate_skill(role: str, skill: str, root: Path | None = None) -> None:
+    """Accept only an existing skill folder name; never a path (E10)."""
+    valid = skills_for(role, root)
+    if skill not in valid:
+        hint = "names only, no paths; " if ("/" in skill or "\\" in skill or skill.startswith(".")) else ""
+        raise UnknownSkill(
+            f"unknown skill '{skill}' for role '{role}' ({hint}valid: {', '.join(valid)})"
+        )
+
+
 def bound_schema(role: str, skill: str, root: Path) -> str | None:
     """The skill's declared output schema (`metadata.output-schema`), or None for `none`."""
     skill_file = root / f"skills/{role}/{skill}/SKILL.md"
@@ -96,8 +116,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "prompt":
         try:
+            validate_skill(args.role, args.skill)
             sys.stdout.write(assemble(args.role, args.skill))
-        except FileNotFoundError as exc:
+        except (UnknownSkill, FileNotFoundError) as exc:
             print(f"sdlc-squad: {exc}", file=sys.stderr)
             return 2
         return 0
