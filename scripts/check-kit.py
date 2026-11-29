@@ -35,7 +35,7 @@ def check(root: Path) -> list:
             continue
         if not (root / "tests" / role / skill / "fixture.md").is_file():
             problems.append(f"evidence: {role}/{skill} is built and has no fixture")
-        if not re.search(rf"{role}/{skill}(?![a-z0-9-])", runs):
+        if not re.search(rf"(?<![a-z0-9/-]){role}/{skill}(?![a-z0-9-])", runs):
             problems.append(f"evidence: {role}/{skill} is built and no run record names it")
     for schema in sorted(root.glob("shared/output-schemas/*.md")):
         rel = schema.relative_to(root).as_posix()
@@ -49,7 +49,11 @@ def check(root: Path) -> list:
 
 def main(argv=None) -> int:
     args = sys.argv[1:] if argv is None else argv
-    problems = check(Path(args[0]) if args else ROOT_DEFAULT)
+    root = Path(args[0]) if args else ROOT_DEFAULT
+    if not any(root.glob("skills/*/*/SKILL.md")):
+        print(f"check-kit: no skills under {root}")
+        return 1
+    problems = check(root)
     for p in problems:
         print(p)
     print(f"check-kit: {len(problems)} problem(s)")

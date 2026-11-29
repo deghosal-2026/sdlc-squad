@@ -121,6 +121,9 @@ def check(root: Path) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     root = Path(argv[0]).resolve() if argv else ROOT_DEFAULT
+    if not (root / "roles").is_dir() and not (root / "skills").is_dir():
+        print(f"check-frontmatter: no roles/ or skills/ under {root}")
+        return 1
     problems = check(root)
     if problems:
         print(f"check-frontmatter: {len(problems)} violation(s):")

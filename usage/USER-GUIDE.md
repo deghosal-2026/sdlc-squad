@@ -40,8 +40,14 @@ The sample is fictional (Meridian Outfitters is invented), so a first run needs 
    the five files in load order — `shared/system-conventions.md`, the glossary,
    `roles/sdm.md`, `skills/sdm/sprint-planning-and-capacity/SKILL.md`, and the bound schema
    `shared/output-schemas/sprint-plan-and-capacity.md`.
-3. Paste the sample input from [`prompts-sdm.md`](prompts-sdm.md) §1. Delete the
-   `[PASTE: …]` line — the sample is self-contained.
+3. Paste the sample input:
+
+   ```bash
+   sdlc-squad example --role sdm --skill sprint-planning-and-capacity | pbcopy
+   ```
+
+   (the same text as [`prompts-sdm.md`](prompts-sdm.md) §1). Delete its `[PASTE: …]` line —
+   the sample is self-contained.
 4. Answer the questions (see [Clarifying questions](#clarifying-questions)). You get one
    sprint-plan artifact, ending with an **Import target** block.
 5. Resolve its `[CONFIRM]`s with real facts, then paste it where the Import target names.
@@ -67,6 +73,14 @@ place of the template glossary · inputs redacted (recipe:
 Each skill asks **up to 3** questions when its **Inputs required** are missing, then drafts
 with `[CONFIRM]` for the rest. Separately, the glossary may ask **once** per session for the
 org slots it is missing (Jira key, sprint length…) — that is not one of the skill's three.
+
+## Who decides what
+
+Each artifact has one owning role that writes it and recommends, roles it consults first, and
+roles it informs; you ratify every decision. The README's
+[RACI section](../README.md#who-decides-what-raci) gives examples, and
+[`shared/raci.md`](../shared/raci.md) has the full matrix. When a skill's work crosses roles
+(a design that changes a milestone date), it names the role to consult in its Handoff line.
 
 ## Data path
 

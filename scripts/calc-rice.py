@@ -28,6 +28,8 @@ def number(cell: str, ask: str, column: str):
         value = Decimal(text[:-1]) / 100 if column == "confidence" and text.endswith("%") else Decimal(text)
     except InvalidOperation:
         raise SystemExit(f"calc-rice: {ask}: {column} '{cell}' is not a number")
+    if not value.is_finite():
+        raise SystemExit(f"calc-rice: {ask}: {column} '{cell}' is not a number")
     if value < 0 or (column == "confidence" and value > 1) or (column == "effort" and value == 0):
         raise SystemExit(f"calc-rice: {ask}: {column} '{cell}' is out of range")
     return value

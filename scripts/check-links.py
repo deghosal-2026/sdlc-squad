@@ -61,6 +61,9 @@ def check(root: Path) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     root = Path(argv[0]).resolve() if argv else Path(__file__).resolve().parents[1]
+    if not any(root.rglob("*.md")):
+        print(f"check-links: no Markdown files under {root}")
+        return 1
     problems = check(root)
     if problems:
         print(f"check-links: {len(problems)} broken link(s):")

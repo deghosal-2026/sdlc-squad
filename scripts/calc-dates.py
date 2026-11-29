@@ -49,7 +49,11 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.days < 1 or a.sprints < 1 or (a.check and not Path(a.check).is_file()):
         ap.error("--days and --sprints must be positive, and --check must be a file")
-    holidays = {dt.date.fromisoformat(x.strip()) for x in a.holidays.split(",") if x.strip()}
+    try:
+        holidays = {dt.date.fromisoformat(x.strip()) for x in a.holidays.split(",") if x.strip()}
+    except ValueError as exc:
+        print(f"calc-dates: --holidays needs ISO dates (YYYY-MM-DD,YYYY-MM-DD): {exc}", file=sys.stderr)
+        return 2
     rows = sprints(a.start, a.days, a.sprints, holidays)
     print("| Sprint | First day | Last day | Business days |\n|---|---|---|---|")
     for n, (first, last, business) in enumerate(rows, start=1):

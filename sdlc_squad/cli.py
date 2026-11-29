@@ -209,6 +209,21 @@ def init(target: Path, root: Path | None = None) -> list[str]:
     return report
 
 
+def example(role: str, skill: str, root: Path | None = None) -> str:
+    """The sample prompt for one skill, from usage/prompts-<role>.md (the fenced block under its heading)."""
+    root = root or kit_root()
+    book = root / "usage" / f"prompts-{role}.md"
+    lines = book.read_text(encoding="utf-8").splitlines()
+    start = next((i for i, l in enumerate(lines)
+                  if l.startswith("## ") and (f" {skill} " in l + " " or l.rstrip().endswith(skill))), None)
+    if start is None:
+        raise UnknownSkill(f"no sample prompt for {role}/{skill} in {book.name}")
+    fence = [i for i in range(start + 1, len(lines)) if lines[i].startswith("```")][:2]
+    if len(fence) < 2:
+        raise UnknownSkill(f"no sample prompt for {role}/{skill} in {book.name}")
+    return "\n".join(lines[fence[0] + 1:fence[1]]) + "\n"
+
+
 def _write_or_print(text: str, out: str | None) -> None:
     if out:
         path = Path(out)
@@ -251,6 +266,10 @@ def main(argv: list[str] | None = None) -> int:
                         help="your filled my-org.md, loaded in place of shared/glossary-and-org.md")
     prompt.add_argument("--out", metavar="FILE", help="write the load to FILE (never overwrites)")
 
+    ex = sub.add_parser("example", help="print one skill's sample prompt (fictional input) to paste after the load")
+    ex.add_argument("--role", required=True, choices=ROLES)
+    ex.add_argument("--skill", required=True, help="a skill folder under skills/<role>/")
+
     lst = sub.add_parser("list", help="list roles and skills with their status")
     lst.add_argument("--role", choices=ROLES)
 
@@ -272,6 +291,10 @@ def main(argv: list[str] | None = None) -> int:
             org = Path(args.org) if args.org else None
             _write_or_print(assemble(args.role, args.skill, org=org), args.out)
             return 0
+        if args.cmd == "example":
+            validate_skill(args.role, args.skill)
+            sys.stdout.write(example(args.role, args.skill))
+            return 0
         if args.cmd == "list":
             sys.stdout.write(render_list(catalog(role=args.role)))
             return 0
@@ -284,7 +307,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"sdlc-squad pack: {note}", file=sys.stderr)
             _write_or_print(text, args.out)
             return 0
-    except (UnknownSkill, BadOrgFile, InitRefused, FileNotFoundError, FileExistsError, packer.PackError) as exc:
+    except (UnknownSkill, BadOrgFile, InitRefused, OSError, UnicodeDecodeError, packer.PackError) as exc:
         print(f"sdlc-squad: {exc}", file=sys.stderr)
         return 2
 

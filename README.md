@@ -60,9 +60,28 @@ into a hosted chat is governed by that provider (see [SECURITY.md §Data path](S
 - **IDs** like `REQ-1`, `MS-2`, `DEP-1` — numbered items carried from one artifact to the next
   ([list](shared/system-conventions.md#id-prefixes)).
 
+## Who decides what (RACI)
+
+Every artifact has one role that writes it and recommends (**A/R**), roles it must ask first
+(**C**, consulted) and roles it keeps informed (**I**). Examples:
+
+| Artifact | Writes and recommends (A/R) | Asks first (C) |
+|---|---|---|
+| PRD | PMT | TPM, SDE, UXD, DAT |
+| Program roadmap and dependencies | TPM | PMT, SDM, SDE |
+| Sprint plan | SDM | PMT, SDE |
+| Technical design | SDE | PMT, SDM, SRE, SEC |
+| Threat model | SEC | SDE, SRE |
+
+**You decide.** "A" means the role writes the artifact and recommends; you ratify every
+decision. The full matrix, all 30 artifacts by 8 roles, is in
+[`shared/raci.md`](shared/raci.md); each role file repeats its own column.
+
 ## Quick start
 
 0. Install: `pipx install sdlc-squad` (or `pip install sdlc-squad` in a venv), or clone the repo.
+   To try a skill on its fictional sample: `sdlc-squad example --role sde --skill technical-design-and-breakdown`
+   prints a ready input to paste after the load.
 1. Open any chat, including a local model (unverified — certify yours:
    [`docs/MODELS.md`](docs/MODELS.md)).
 2. Paste one session load: `sdlc-squad prompt --role sde --skill technical-design-and-breakdown`

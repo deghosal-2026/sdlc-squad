@@ -10,10 +10,10 @@ Working plan for v0.1.3. It comes from two inputs:
    Spec Kit, OpenSpec, Kiro, Task Master, BMAD-METHOD, Agent OS, GSD and promptfoo. It is in
    [08](08-landscape-delta.md).
 
-**State:** **planning complete (2026-11-28).** All decisions are recorded
-([06](06-open-decisions.md)). Nothing is implemented, run, or committed; every
-implementation row in the tracker ([10](10-implementation-plan.md)) is ❌. Implementation
-starts on the owner's go, at checkpoint CP1, after the start conditions S-2–S-6.
+**State (2026-11-29):** implemented on branch `vfeat-0.1.3`; all 30 skills built and tested
+([final field test](../../tests/results/run-2026-11-29-v0.1.3-field-final.md)). The head-to-head
+(P1), distribution (U1, U3, U5, U8–U10) and the other proof runs moved to the next release
+(owner, 2026-11-29). Done and moved rows: tracker ([10](10-implementation-plan.md)).
 
 ## The goal for 0.1.3
 

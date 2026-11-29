@@ -38,6 +38,8 @@ def read(header, rows):
             committed, done = (Decimal(row[columns[k][0]]) for k in ("committed", "done"))
         except InvalidOperation:
             raise SystemExit(f"calc-throughput: {row[0]}: not a plain number in the {columns['done'][1]} columns")
+        if not (committed.is_finite() and done.is_finite()) or committed < 0 or done < 0:
+            raise SystemExit(f"calc-throughput: {row[0]}: numbers must be finite and not negative")
         out.append((row[0], committed, done))
     return out, columns["done"][1]
 

@@ -65,9 +65,11 @@ def allowed_headers(skill: str) -> set[tuple[str, ...]]:
     """Header rows from the skill's Output skeleton and its bound schema."""
     path = ROOT / "skills" / skill / "SKILL.md"
     if not path.exists():
-        raise SystemExit(f"lint-artifact: no such skill {skill}")
+        print(f"lint-artifact: no such skill {skill}", file=sys.stderr)
+        raise SystemExit(2)
     sources = [path.read_text(encoding="utf-8")]
-    schema = frontmatter.skill_meta(path).get("metadata", {}).get("output-schema", "none")
+    meta = frontmatter.skill_meta(path)
+    schema = meta.get("metadata", meta).get("output-schema", "none")
     if schema and schema != "none":
         sources.append((ROOT / schema).read_text(encoding="utf-8"))
     headers = set()
@@ -108,7 +110,11 @@ def fixture_artifacts(text: str) -> list[tuple[str, int]]:
 def fixture_artifact(text: str) -> tuple[str, int]:
     """The `## Expected artifact` section of a fixture, and its starting line number."""
     lines = text.splitlines()
-    start = next(i for i, l in enumerate(lines) if l.strip() == "## Expected artifact") + 1
+    hit = next((i for i, l in enumerate(lines) if l.strip() == "## Expected artifact"), None)
+    if hit is None:
+        print("lint-artifact: no '## Expected artifact' section (is this a fixture?)", file=sys.stderr)
+        raise SystemExit(2)
+    start = hit + 1
     end = next(i for i in range(start, len(lines)) if lines[i].strip() == "## Checks")
     return "\n".join(lines[start:end]), start
 

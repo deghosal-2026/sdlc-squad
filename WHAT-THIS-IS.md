@@ -38,18 +38,19 @@ not prose, not screenshots, not vendor exports.
 - **Not a client for anything.** It never authenticates to, pushes to, or reads from Jira,
   Confluence, or GitHub. It writes Markdown; the user imports it.
 - **Not a source of truth for your org.** Team names, service names, Jira project keys, SLAs,
-  escalation paths, and dates are inputs you supply. Anything missing is marked
-  `[CONFIRM: ...]`, never guessed.
+  escalation paths, and dates are inputs you supply. A missing fact is marked
+  `[CONFIRM: ...]`, never guessed. Where the input lacks a design choice, a skill may propose
+  one, labelled `Proposed:`, for you to accept or reject; a proposal is never a fact.
 - **Not a code generator.** SDE skills produce designs, contracts, and task breakdowns grounded in
-  your repository — not implementation.
+  your repository (or labelled proposals when no code is pasted) — not implementation.
 - **Not a predictor.** No story-point or date promises without your own historical data behind
   them; capacity math is arithmetic on numbers you provide, and the assumptions are shown.
 
 ## The contract every skill keeps
 
 1. One artifact per run, bound to its output schema.
-2. Every table follows its schema's columns; every claim carries its source; every unknown is
-   `[CONFIRM: ...]`.
+2. Every table follows its schema's columns; every claim carries its source; every unknown fact
+   is `[CONFIRM: ...]`; every proposal is labelled `Proposed:`.
 3. Dates are ISO (`YYYY-MM-DD`); owners are real names or `[CONFIRM]`, never invented.
 4. No network. No URL or network resource is fetched, clicked, opened, or transmitted to.
 5. The artifact ends with its import-target block — where this Markdown is meant to be pasted.

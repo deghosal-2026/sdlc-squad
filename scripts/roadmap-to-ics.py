@@ -120,7 +120,10 @@ def to_ics(text: str) -> tuple[str, list[str]]:
 
 def _fixture_section(text: str) -> str:
     lines = text.splitlines()
-    start = next(i for i, l in enumerate(lines) if l.strip() == "## Expected artifact") + 1
+    hit = next((i for i, l in enumerate(lines) if l.strip() == "## Expected artifact"), None)
+    if hit is None:
+        raise SystemExit("roadmap-to-ics: no '## Expected artifact' section (is this a fixture?)")
+    start = hit + 1
     end = next((i for i in range(start, len(lines)) if lines[i].strip() == "## Checks"), len(lines))
     return "\n".join(lines[start:end])
 

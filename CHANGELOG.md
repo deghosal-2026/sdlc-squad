@@ -21,6 +21,17 @@ metrics `Tier` header, and a response table in the survey read-back.
 
 ### Changed
 
+- **Usable on first try:** `sdlc-squad example --role R --skill S` prints any skill's sample input
+  (works for all 30); the quickstart uses it. `python -m sdlc_squad` runs the CLI. The CLI reports
+  file and encoding errors as `sdlc-squad: …` with exit 2, not a traceback.
+- **RACI explained:** "Who decides what" in the README and USER-GUIDE.
+- **Charter:** a skill may propose a missing design choice, labelled `Proposed:`; `[CONFIRM]` is for
+  facts.
+- **Code review fixes:** the linter reads the bound schema's headers; `check-links`,
+  `check-frontmatter` and `check-kit` fail on an empty or wrong root; check-kit's evidence match
+  has a leading boundary; calculators refuse NaN, Infinity and huge values; `calc-dates` bad
+  `--holidays` exits 2; unknown `--skill` and a missing Expected artifact exit 2; `make build`
+  clears `build/` and excludes `.DS_Store`; bundle build ignores `.DS_Store`.
 - **All 30 skills built** (owner, 2026-11-29): `uxd/design-flows-and-specs`, `uxd/plan-usability-test`,
   `sre/write-runbook-and-handoff`, `sec/privacy-review`, `dat/design-experiment-and-readback`,
   `sde/record-decision` promoted, and role `uxd`, on the final field test

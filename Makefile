@@ -64,7 +64,7 @@ check-bundles:
 # NOTE: no trailing slashes on the source dirs — rsync would flatten them.
 sync:
 	rm -rf sdlc_squad/kit
-	rsync -a --delete --exclude '.git/' --exclude '*-plans/' --exclude '__pycache__/' \
+	rsync -a --delete --exclude '.git/' --exclude '*-plans/' --exclude '__pycache__/' --exclude '.DS_Store' \
 		README.md WHAT-THIS-IS.md AGENTS.md CONVENTIONS.md ROADMAP.md CHANGELOG.md \
 		CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md SUPPORT.md LICENSE \
 		usage docs roles skills shared tests \
@@ -72,6 +72,7 @@ sync:
 
 # build: sync, then sdist + wheel
 build: sync
+	rm -rf build sdlc_squad.egg-info
 	python3 -m build
 
 # check: verify the wheel carries the kit before upload

@@ -93,6 +93,8 @@ def _num(cell: str) -> Decimal | None:
         value = Decimal(cell)
     except InvalidOperation:
         raise Refused(f"'{cell}' is not a number (use [CONFIRM: ...] for an unknown)") from None
+    if not value.is_finite() or abs(value) > 10**6:
+        raise Refused(f"'{cell}' is not a usable number")
     if value < 0:
         raise Refused(f"'{cell}' is negative")
     return value

@@ -53,6 +53,9 @@ def render(role: str, skill: str) -> str:
 def prepare(out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     for entry in out.iterdir():
+        if entry.name == ".DS_Store":
+            entry.unlink()
+            continue
         generated = (
             entry.is_file()
             and entry.suffix == ".md"
