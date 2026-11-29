@@ -17,6 +17,8 @@ test this plan adds.
 - **Done in CP1:** S-3, S-6, E3, E4, E7, E8, E9, E10, F1, F5–F19 (see ✅ rows below). F4
   fixtures are rebuilt and under independent check; they are committed once the check's
   blocking items are fixed.
+- **Immediately next:** fix the 20 fixtures per [16](16-fixture-check.md) (7 blocking + should-fix),
+  against the corrected canonical page; gate; recompute sums; commit F4.
 - **Next:** F3 + E2, the paste-mode re-runs of all 20 skills with each emitted artifact
   stored under `tests/results/run-<date>-v0.1.3/`.
   - Proposed defaults, not yet confirmed by the owner: fresh subagent sessions given only the

@@ -70,7 +70,7 @@ One story fixes all of that.
 - On-call: **A in week 1, B in week 2**, about **0.5 day** each.
 - Support / interrupt buffer: **0.5 day each**.
 - **D on PTO 2026-12-10 and 2026-12-11** (2 days).
-- Carry-over: **3 stories, 2d + 2d + 1d = 5d**.
+- Carry-over: **3 stories, 2d + 2d + 1d = 5d**, kept at their old sizes (ORD-101…ORD-103).
 - Candidates: **US-1 (est. 8d)**, **flaky-test fix (est. 2d)**, **dark mode (no estimate)**.
 
 | Engineer | Gross | − PTO | − Meetings | − On-call / support | = Net focus |
@@ -88,13 +88,16 @@ One story fixes all of that.
   open (`[CONFIRM: next backlog items]`).
 - **Flagged:** dark mode is unestimated, so it is listed and not committed.
 
-**Scope-cut scenario (Sprint 15).** A different, overflowing sprint, so it never contradicts
-Sprint 14:
-- Sprint 15 runs **2026-12-14 to 2026-12-18** (5 days, the last before the freeze). Net focus
-  is **20.0 days**, given.
+**Scope-cut scenario (the launch-week re-plan).** A mid-sprint re-plan of Sprint 14's final
+week, kept separate from the Sprint 14 plan so it never contradicts it:
+- The re-plan covers **2026-12-14 to 2026-12-18** (5 days, the last before the freeze). Net
+  focus for that week is **20.0 days**, given.
 - Wanted: US-3 3d + carrier deep-link 4d + launch hardening 10d + docs 2d + dark-mode spike
   3d = **22.0 days**.
 - **Gap: 2.0 days.**
+- PMT value order (Rina Shah): **US-3, launch hardening, carrier deep-link, docs, dark-mode
+  spike**.
+- Q-1's owner is still `[CONFIRM: owner]` as of 2026-12-14.
 
 ## Design facts (SDE)
 
@@ -111,7 +114,9 @@ them. When a fixture needs them, the input supplies **`{state, eta}`** and nothi
 2. read path with its tests
 3. flag wiring, default off
 
-The PR-plan fixture covers **PR 2**.
+The PR-plan fixture covers **PR 2**. In design terms, PR 1 is T-1 (migration), PR 2 is T-2,
+T-3 and T-4 (read path, archived message, status-read event), and PR 3 is T-5 (flag wiring).
+The new event is called the "status-read event" `[CONFIRM: event name]` everywhere.
 
 **Rollback** (the design's own text; every downstream artifact copies it verbatim):
 1. Flag `order_status_self_serve` off.
@@ -129,7 +134,7 @@ The pastes the skills reason over. Fixture inputs may quote these; everything el
 
 | Role | Name |
 |---|---|
-| PMT | Rina Shah |
+| PMT | Rina Shah (also the owner of M-1…M-3) |
 | TPM, program owner | Sam Ortiz |
 | SDM, Order-Status squad | Morgan Diaz |
 | Checkout contact | Dana Ruiz |
@@ -181,6 +186,7 @@ The pastes the skills reason over. Fixture inputs may quote these; everything el
   unknown.
 - **MS-3** target **2026-12-18** (owning team: the Order-Status squad).
 - **RAID, 2026-12-01:**
+  - Every RAID row is **status open** as of 2026-12-01.
   - R-1: likelihood **M**, impact **H** (score 2 × 3 = **6**). Mitigation owner Dana Ruiz.
     Signal: no event schema agreed by 2026-11-30.
   - R-2 (DEP-2 not started): likelihood **H**, impact **H** (score **9**). Mitigation owner Lee
@@ -196,16 +202,51 @@ The pastes the skills reason over. Fixture inputs may quote these; everything el
   - R-2 has its mitigation owner, Lee Park.
 - **Launch guardrail:** M-3 (personal data shown without authentication). Threshold **0**,
   given by Rina Shah.
+- **Launch sign-offs required:** PMT Rina Shah, SDM Morgan Diaz, SDE `[CONFIRM: name]`.
 
-**Squad evidence (SDM).** The facts first supplied by the SDM fixtures, now recorded here:
-- **Ticket keys.** Sprint 13 runs 2026-11-23 to 2026-12-04, keys **ORD-97…ORD-100**. The Sprint 14
-  carry-overs are **ORD-101…ORD-103**, US-1 is **ORD-110**, and the flaky-test fix is
-  **ORD-111**.
-- **Ops toil, Sprint 13, at 8 h per day:**
-  - manual status-cache purge, 6 × 2.0 h = 1.5 d
-  - "where is my order" escalations, 8 × 1.0 h = 1.0 d
-  - `test_status_guest` flaky in 8 of 40 runs, 8 × 0.5 h = 0.5 d
-- **Standup norms:** a 15-minute timebox, board order, and escalation at **2 working days**.
+**Squad evidence (SDM).**
+
+*Done-ticket exports.* Sprint 13 runs 2026-11-23 to 2026-12-04.
+
+| Key | Item | Size | Sprint | State at sprint end | Reopened |
+|---|---|---|---|---|---|
+| ORD-97 | Guest-page copy | 2d | 13 | done | yes |
+| ORD-98 | Tracking-link fix | 1d | 13 | done | no |
+| ORD-99 | Status query index | 3d | 13 | done | no |
+| ORD-100 | Error-page copy | 1d | 13 | done | yes |
+| ORD-101 | Carry-over story 1 | 2d | 14 | done | yes |
+| ORD-102 | Carry-over story 2 | 2d | 14 | done | no |
+| ORD-103 | Carry-over story 3 | 1d | 14 | done | no |
+| ORD-110 | US-1 | 8d | 14 | **in review**, carried to the next sprint | no |
+| ORD-111 | Flaky-test fix | 2d | 14 | done | no |
+
+- Sprint 13: 7.0 days done, 2 of 4 reopened.
+- Sprint 14: 7.0 days of 15.0 committed done (2.0 + 2.0 + 1.0 + 2.0), 1 of 4 reopened, ORD-110
+  (8.0 days) carried.
+
+*Standup board, 2026-12-14 (Sprint 14, day 6).*
+
+| Item | Assignee | State | Blocker |
+|---|---|---|---|
+| ORD-110 (US-1) | A | in progress | DEP-2 email template slot (Notifications, Lee Park), open since **2026-12-09**, escalate to Sam Ortiz |
+| ORD-101 | C | in review | — |
+| ORD-102 | E | done 2026-12-11 | was waiting on review since 2026-12-10; closed 2026-12-11 by F |
+| ORD-111 | D | in progress | — |
+
+- Team norms: a **15-minute** timebox, board order, a round item over **2 minutes** goes to the
+  parking lot, and escalation at **2 working days**.
+
+*Ops evidence, Sprint 13, at 8 h per day.*
+
+| Item | Count | Cost per occurrence | Counted by | Source |
+|---|---|---|---|---|
+| Manual status-cache purge | 6 | 2.0 h | A | ops log |
+| "Where is my order" escalations | 8 | 1.0 h | B | support queue export |
+| `test_status_guest` flaky | 8 of 40 runs | 0.5 h | C | CI run history; last blocked merge ORD-99, 2026-12-02 |
+| Duplicate status emails | 3 tickets | not counted | — | support queue export |
+| Review turnaround | 4 PRs: 26 h, 4 h, 30 h, 8 h | — | — | PR history |
+
+- Proposed remediation owners: A (cache purge), C (flaky test).
 
 **Derived IDs (SDE).** FM-1…FM-6, T-1…T-5 and TC-1…TC-15 are defined by the expected
 artifacts of `tests/sde/technical-design-and-breakdown/fixture.md` and

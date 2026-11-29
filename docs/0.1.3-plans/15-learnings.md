@@ -207,3 +207,15 @@ or two sentences.
   `48a8468`, `cd58f8c`).
 - **Lesson:** split parallel AI work by file ownership, not by topic, and commit by path.
 
+**L-19 · 2026-11-28 · fixtures**
+- **Found:** every fixture passed its own checks, but the set contradicted itself:
+  - the standup blocked US-1 on Checkout's events, which the roadmap fixture shows shipped on
+    2026-12-04;
+  - the retro marked US-1 done while the status review showed its dependency not started.
+- **How:** an independent checker read all 20 fixtures together against the canonical page.
+- **Evidence:** [16](16-fixture-check.md).
+- **Fix:** the canonical page was made consistent first (US-1 carries; the blocker is DEP-2);
+  fixtures follow.
+- **Lesson:** per-file checks cannot see cross-file contradictions. A shared story needs a
+  check that reads it whole.
+
