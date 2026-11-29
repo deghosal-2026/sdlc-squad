@@ -4,6 +4,10 @@
 > field-test remediation (F/C/A **+** the 11 T/R/N items), and Phase 7 release (security, docs,
 > gate, PyPI, tag). **Seq 31 (X4 landscape refresh)** is optional / not done; **Seq 38 (launch
 > article)** is parked. Master table: [`README`](README.md).
+>
+> **Correction (2026-11-28):** "all phases done" overclaimed. F-5 and A-10 were not done and
+> A-5 was partial (see the Phase 6 rows); the field test was never re-run after the kit fixes
+> landed. Tracked in [`../0.1.3-plans/11-full-review.md`](../0.1.3-plans/11-full-review.md) F17.
 
 The themed files ([01](01-verification.md)–[09](09-gaps.md)) say **what** and **why**.
 This file says **in what order, touching which files, done when** — the executable form
@@ -194,17 +198,17 @@ mechanics (S3).
 | F-2 | Reconcile §3d's recurrence list with §6 / §7.4 | `field-test/FINDINGS.md` | 0.1.2 | ✅ |
 | F-3 | De-duplicate the §4 item numbers | `field-test/FINDINGS.md` | 0.1.2 | ✅ |
 | F-4 | Drop the stale "run 02–04" action (§4.C) | `field-test/FINDINGS.md` | 0.1.2 | ✅ |
-| F-5 | Merge §3 and §7 into one review | `field-test/FINDINGS.md` | 0.1.2 | ✅ |
-| F-6 | Align the four per-repo findings with §7.4 | `field-test/0*/findings.md` | 0.1.2 | ✅ |
+| F-5 | Merge §3 and §7 into one review | `field-test/FINDINGS.md` | 0.1.2 | ❌ (corrected 2026-11-28: not done — tracked in docs/0.1.3-plans) |
+| F-6 | Align the four per-repo findings with §7.4 | `field-test/0*/findings.md` | 0.1.2 | ✅ (corrected 2026-11-28: only partly done in 0.1.2 — broken table rows in 02/04, and result lines that contradicted their RACI sections; finished in the 2026-11-28 resolution layer) |
 | C-1 | Add the missing **US-3** story block | `field-test/04-rust/artifacts/pmt-stories.md` | 0.1.2 | ✅ |
-| C-2 | Add the missing **US-5** block; re-type the `Epic` row | `field-test/02-grafana/artifacts/pmt-stories.md` | 0.1.2 | ✅ |
+| C-2 | Add the missing **US-5** block; re-type the `Epic` row | `field-test/02-grafana/artifacts/pmt-stories.md` | 0.1.2 | ✅ (corrected 2026-11-28: done by moving the epic out of the stories table, not by re-typing; US-5 no longer exists) |
 | A-2 | Fill **01's FM-5 Detection** cell | `field-test/01-kubernetes/artifacts/sde-design.md` | 0.1.2 | ✅ |
 | A-3 | Rewrite **01's journey rows 2–3** as user steps | `field-test/01-kubernetes/artifacts/pmt-prd.md` | 0.1.2 | ✅ |
-| A-5 | Real-paste half — **all 3 destinations observed** (01); 02 Confluence | `tests/results/run-2026-11-25-x2-real-paste.md` | 0.1.2 | ✅ |
+| A-5 | Real-paste half — **all 3 destinations observed** (01); 02 Confluence → corrected 2026-11-28: **partial** — observed for 01 (GitHub issue, Jira editor + CSV, Confluence) and 02 (Confluence); 03/04 owner-reported, not observed | `tests/results/run-2026-11-25-x2-real-paste.md` | 0.1.2 | ❌ (corrected 2026-11-28: partial — tracked in docs/0.1.3-plans) |
 | A-6 | Handoff Blocks added to 01 (fresh-session re-run is a recorded method caveat) | `field-test/` | 0.1.2 | ✅ |
 | A-7 | **SDM hop**: synthetic team, or scope out of OSS field tests | `field-test/` | 0.1.2 | ✅ |
-| A-8 | Record **input quality + leakage risk** per run | `field-test/0*/README.md` | 0.1.2 | ✅ |
-| A-10 | **License clearance** before publishing | `field-test/` | 0.1.2 | ✅ |
+| A-8 | Record **input quality + leakage risk** per run | `field-test/0*/README.md` | 0.1.2 | ✅ (corrected 2026-11-28: recorded, but under-rated; re-rated high for 01/03/04 and not scoreable for 02) |
+| A-10 | **License clearance** before publishing | `field-test/` | 0.1.2 | ❌ (corrected 2026-11-28: not done — tracked in docs/0.1.3-plans) |
 | T-1 | Enforce "cite paths/symbols or `[CONFIRM]`" | `shared/output-schemas/technical-design-doc.md` | 0.1.2 | ✅ |
 | T-2 | Add the **program-roadmap schema** (the sixth) | `shared/output-schemas/program-roadmap.md` *(new)* | 0.1.2 | ✅ |
 | T-3 | Make failure-mode **Detection** mandatory | `shared/output-schemas/technical-design-doc.md` | 0.1.2 | ✅ |

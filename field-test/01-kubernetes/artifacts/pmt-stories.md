@@ -125,6 +125,22 @@ container.
 | DEP-3 | Runtime `UpdateContainerResources` + status query | container runtimes (containerd, CRI-O) | US-5 | [CONFIRM] |
 | DEP-4 | API subresource + validation | sig-api-machinery | US-1 | [CONFIRM] |
 
+> **Resolution (2026-11-28) — R-3, still in this sample.** These story `DEP-n` IDs were minted
+> here and collide with [`tpm-roadmap.md`](tpm-roadmap.md)'s. Under the 0.1.2 rule the TPM owns
+> `DEP-n`, so read them as follows:
+>
+> | Story ID (this file) | Roadmap ID (`tpm-roadmap.md`) | On what |
+> |---|---|---|
+> | DEP-1 | **DEP-5** | Autoscaler integration (VPA) |
+> | DEP-2 | **DEP-2** | Scheduling fit with pending resizes |
+> | DEP-3 | **DEP-3** | Runtime `UpdateContainerResources` + status query |
+> | DEP-4 | **DEP-1** | API `/resize` subresource + validation |
+> | *(none)* | **DEP-4** | Pod-level cgroup update (`UpdatePodSandboxResources`) |
+>
+> US-1's `DEP-4` therefore means roadmap DEP-1. **Also inconsistent:** this file calls US-6 part of
+> the **alpha** cut, but the roadmap needs DEP-2 (which blocks US-6) only by **Beta**.
+> `[CONFIRM: which milestone US-6 belongs to]`. The artifact was not regenerated.
+
 ## Import target
 Jira — epic + stories via bulk import / CSV; paste each story's block into its ticket
 description.

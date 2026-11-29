@@ -1,0 +1,174 @@
+# 15 — Learnings log (living)
+
+> **Status:** updated as 0.1.3 work lands. This is the source for writing about what the
+> 0.1.3 review and fix pass taught. Each entry names **what was found**, **how it was
+> found**, and the **evidence** a reader can check (a file, a commit, a recorded run). An
+> article quotes these entries; it never adds claims they don't support. Field-test-specific
+> findings stay in [`../../field-test/FINDINGS.md`](../../field-test/FINDINGS.md), which links
+> here.
+
+## How to read an entry
+
+`L-n · date · area`. **Found:** the fact. **How:** who or what caught it. **Evidence:**
+where to check it. **Fix:** the commit or plan item. **Lesson:** the general point, in one
+or two sentences.
+
+---
+
+## The kit's own claims
+
+**L-1 · 2026-11-28 · loading**
+- **Found:** no paste session ever loaded the output schema. All 20 bundles and
+  `sdlc-squad prompt` loaded conventions, glossary, role and skill, but not the
+  schema that every skill said it was "bound to, verbatim".
+- **How:** a docs reviewer noticed the load order omits `shared/output-schemas/`. I confirmed
+  it with `grep "Canonical shape" usage/bundles/*`: 0 of 20.
+- **Evidence:** `tests/results/run-2026-11-28-v0.1.3-baseline.md` §2.
+- **Fix:** `c0ca34d` makes the schema load step 5.
+- **Lesson:** a contract the model never sees is not a contract. Check what is actually in
+  the context window, not what the instructions say is bound.
+
+**L-2 · 2026-11-28 · evidence**
+- **Found:** the recorded v0.1.0 run marked the sprint-planning fixture as passing
+  "committed ≤ net focus (39.0d)", but the fixture's own rows sum to 43.0. The v0.1.1 log
+  noticed this and deferred the fix. The WALKTHROUGH said 46.0, and the skill's own example
+  disagreed with both.
+- **How:** a reviewer re-added the rows by hand. I re-checked them.
+- **Evidence:** `tests/sdm/sprint-planning-and-capacity/fixture.md` (pre-0.1.3);
+  `tests/results/run-2026-11-22-v0.1.0.md:112`; `run-2026-11-23-v0.1.1.md:61-62`.
+- **Fix:** the canonical story with sums checked by script (45.0), and F2/F4.
+- **Lesson:** a kit that sells "arithmetic shown" needs arithmetic checked by a program. A
+  pass recorded by the same model that did the sums proves nothing.
+
+**L-3 · 2026-11-28 · evidence**
+- **Found:** 15 of 20 fixtures had no `## Import target` block, which is contract point 5,
+  yet all 20 were recorded as PASS. Several fixtures also contained facts their own Checks
+  forbid: invented effort, ramps, Jira keys, and a retro window starting on a Saturday.
+- **How:** two fixture reviewers; I verified with `grep -c "import target"` per file.
+- **Evidence:** the pre-0.1.3 fixtures in git history (`2bbae29`); `docs/0.1.3-plans/11-full-review.md`
+  §Fixtures.
+- **Fix:** F4 rebuilt all 20 fixtures from one story.
+- **Lesson:** a recorded run that stores no emitted artifact can only assert "Checks n/n".
+  Store the output, or the record is a claim, not evidence.
+
+**L-4 · 2026-11-28 · docs**
+- **Found:** shipped documentation said false things:
+  - `UPGRADING.md` told 0.1.2 users "no schema, skill, or CLI behaviour changed", when 0.1.2
+    changed three schemas and three skills.
+  - PyPI 0.1.2 still ships a Confluence "styling loss" claim retracted two commits after
+    the tag.
+  - "Nothing leaves your machine" is false for hosted chats.
+- **How:** the docs reviewer compared claims to the git log and the run files.
+- **Evidence:** `docs/UPGRADING.md` at `v0.1.2`; `git log v0.1.2..main`.
+- **Fix:** F16 and F19 (CHANGELOG `### Fixed`).
+- **Lesson:** release notes and upgrade guides drift fastest. Check them against the git log
+  at release time.
+
+**L-5 · 2026-11-28 · method**
+- **Found:** the field test's "answer key held back" method didn't hold. Artifacts for 01,
+  03 and 04 contain facts that exist only in the held-back answer keys, and 02's input *is*
+  the decision.
+- **How:** the field-test reviewer compared each artifact's facts with `input.md` and
+  `answer-key.md`.
+- **Evidence:** `field-test/FINDINGS.md` Resolution banner; per-repo READMEs.
+- **Fix:** F17 disclosure. P1's benchmark must use the originating issue as input.
+- **Lesson:** when one context sees both the input and the answer key, the test measures
+  recall, not reasoning. Isolate them physically, not by instruction.
+
+## Design and conventions
+
+**L-6 · 2026-11-28 · ids**
+- **Found:** `M-n` was defined as *metrics*, while four skills and the TPM role used it for
+  *milestones*. Theme `T1` collided with task `T-n`, and survey `Q1` with open-question
+  `Q-n`. `R-n` was minted by two artifacts, and the RAID minted `DEP-n`, which the roadmap
+  claimed to own.
+- **How:** multiple reviewers, independently.
+- **Evidence:** `shared/system-conventions.md` before `19da7ca`.
+- **Fix:** `19da7ca` adds a registry with "minted by / referenced by" columns.
+- **Lesson:** an ID scheme needs an owner per prefix, not just a list of prefixes.
+
+**L-7 · 2026-11-28 · conventions**
+- **Found:** "one artifact, one import target" was contradicted by six of seven schemas and
+  most skills.
+- **How:** the roles/shared reviewer listed every Import block.
+- **Fix:** `eaa124a` adopts "one primary target + one optional *Also:* line".
+- **Lesson:** a rule the kit's own files break is a wish. Either enforce it or restate it to
+  match practice.
+
+**L-8 · 2026-11-28 · binding**
+- **Found:** prose output bindings could not be parsed. Three skills mentioned the test-plan
+  schema only for their `TC-n` row form, and loading that schema would have pushed the model
+  to emit a test plan.
+- **How:** while wiring the schema into the load (L-1), parsing "Output binding" sections
+  gave wrong answers for 5 of 20 skills.
+- **Fix:** a declared `metadata.output-schema` per skill (`c0ca34d`).
+- **Lesson:** anything a program must act on belongs in a machine-readable field, not a
+  sentence.
+
+**L-9 · 2026-11-28 · frontmatter**
+- **Found:** the new descriptions contain `: ` and double quotes. These are invalid as plain
+  YAML scalars, so Agent Skills harnesses would reject them, even though the kit's own
+  minimal parser coped.
+- **How:** writing the descriptions; checked with PyYAML.
+- **Fix:** quoted values plus a test that loads every frontmatter block as real YAML
+  (`822e85b`).
+- **Lesson:** test against the consumer's parser, not your own.
+
+## Process: running the fix pass with AI agents
+
+**L-10 · 2026-11-28 · verification**
+- **Found:** an independent checker caught three blocking defects in a 20-skill rewrite done
+  by four separate editing sessions:
+  - a redaction step that would have pseudonymised the teammates who own the work;
+  - a rule deleted with a pointer to a file that didn't contain it;
+  - a missing CHANGELOG entry.
+- **How:** the R3 protocol: a separate session given the files and the rules, not the
+  authors' summaries.
+- **Evidence:** commit `87b16d1` message.
+- **Lesson:** "author ≠ checker" catches what authors' self-reports miss. Every author
+  reported success.
+
+**L-11 · 2026-11-28 · verification**
+- **Found:** I repeated a reviewer's claim (that the v0.1.0 checks "ran in a repo-reading
+  harness") in the CHANGELOG plan and in LIMITATIONS. The run log doesn't say that.
+- **How:** a later editing session noticed the log's own wording and flagged it.
+- **Evidence:** `tests/results/run-2026-11-22-v0.1.0.md:13`; corrected in
+  `docs/LIMITATIONS.md`.
+- **Lesson:** a reviewer's summary is a lead, not a source. Quote the primary record.
+
+**L-12 · 2026-11-28 · verification**
+- **Found:** reviewers disagreed on counts: 9 vs 8 schema-bound skills, and 11 vs 12
+  schema-less ones. The files decided each time.
+- **How:** recounting with a script.
+- **Lesson:** every count in a review or a README should be recomputed from the tree, never
+  carried over.
+
+**L-13 · 2026-11-28 · fixtures**
+- **Found:** "invent nothing" applied strictly to thin source material produces fixtures
+  that are mostly `[CONFIRM]`. They test the refusal to invent but not the skill's logic
+  (slack, yellow vs red, scores). Editors either invented supporting facts (disclosed) or
+  left the logic unexercised.
+- **How:** two of the four fixture editors reported it.
+- **Fix:** a single canonical story with a "supporting evidence" section
+  (`14-canonical-story.md`). New facts go there first, so fixtures stay consistent and
+  sourced.
+- **Lesson:** synthetic test data needs one authored source of truth, rich enough to
+  exercise every rule.
+
+## Tooling and packaging
+
+**L-14 · 2026-11-28 · cli**
+- **Found:** in a source checkout, `sdlc-squad prompt` served a stale `make sync` build copy
+  (`sdlc_squad/kit/`) instead of the live files.
+- **How:** testing the new schema step showed 0 schema matches on output that should have
+  had one.
+- **Fix:** `c0ca34d` makes the source checkout always win.
+- **Lesson:** test the actual command output, not the function in isolation.
+
+**L-15 · 2026-11-28 · packaging**
+- **Found:** after dropping `field-test/` and the plans from `make sync`, the wheel still
+  shipped them. `rsync --delete` does not remove top-level directories that are no longer in
+  its source list.
+- **How:** inspecting the built wheel's file list instead of trusting the Makefile.
+- **Fix:** `2ee97c7` regenerates the copy from scratch.
+- **Lesson:** verify the artifact, not the recipe.

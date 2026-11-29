@@ -25,6 +25,7 @@ and a well-run issue tracker.
 
 `[CONFIRM: select a feature with an issue/discussion (problem) plus a design and merged
 PRs.]`
+→ corrected 2026-11-28: selected — **deno#8327, Node-compatible module loader API**.
 
 Selection criteria:
 - a developer-facing problem with a measurable outcome (PMT);
@@ -35,6 +36,7 @@ Selection criteria:
 
 - **Input quality: medium.** A five-year issue thread with the problem and a prototype — but the **resolution was a decision** ("adopt Node's API"), not a published design.
 - **Leakage risk: medium.** The PRD's Goals state "align with the Node API" — the held-back decision is *inferable* from the thread, so the run does not cleanly separate inferred from decided.
+  → corrected 2026-11-28: **high.** "Align with the Node API", `Deno.loader`, `require(ESM)` in v2.0, and PRs #33763/#33849 appear only in `answer-key.md`; `input.md` names Node's loader as prior art only. The input header also discloses that the issue was "closed completed".
 
 ## Sources
 
@@ -43,6 +45,8 @@ Selection criteria:
 - Milestones: https://github.com/denoland/deno/milestones
 
 ## Files (to fill during the run)
+
+→ corrected 2026-11-28: filled — all four files and the six artifacts exist.
 
 - `input.md` — the raw problem (issue/discussion, cited, redacted)
 - `answer-key.md` — the merged design/PRs (cited)

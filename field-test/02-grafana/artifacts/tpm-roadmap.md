@@ -16,7 +16,7 @@
 | ID | Depends on | Owning team | Needed by | Slack | Notes |
 |---|---|---|---|---|---|
 | DEP-1 | Frontend routing / URL state | grafana frontend platform | button | [CONFIRM] | blocks US-2 |
-| DEP-2 | "Show history" epic scope | grafana frontend platform | history epic | [CONFIRM] | blocks US-5 |
+| DEP-2 | "Show history" epic scope | grafana frontend platform | history epic | [CONFIRM] | blocks US-5 → corrected 2026-11-28: blocks the Show history epic (US-5 was moved out of the stories table, C-2) |
 | DEP-3 | Design review / UX sign-off | grafana design | button | [CONFIRM] | — |
 
 ## Critical path

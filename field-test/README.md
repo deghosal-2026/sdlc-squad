@@ -1,5 +1,13 @@
 # field-test — the X2 validation run
 
+> **Resolution (2026-11-28).** The field test is a historical record of the 2026-11-25 run; the
+> text below is kept and dated corrections are appended. The sample fixes are in the artifacts
+> and the kit fixes shipped in 0.1.2, but **no artifact was regenerated against the amended
+> schemas**. **Leakage:** artifacts in 01, 03 and 04 contain facts found only in their
+> `answer-key.md` (rated high), and 02 is not scoreable, because its input is the decision.
+> **License clearance (A-10) is still open.** See the banner in [`FINDINGS.md`](FINDINGS.md) and
+> [`../docs/0.1.3-plans/11-full-review.md`](../docs/0.1.3-plans/11-full-review.md) F17.
+
 Four **real, popular, actively-maintained** open-source projects, one feature each, run
 through the kit's whole loop — PMT → TPM → SDM → SDE. This is the v0.1.x validation
 (plan item **X2**): proof the kit produces usable artifacts on real work, not just
@@ -21,6 +29,10 @@ Then we run the loop — PMT (`draft-prd`, `slice-mvp-and-stories`), TPM
 (`program-roadmap-and-deps`), SDM (`sprint-planning-and-capacity`), SDE
 (`technical-design-and-breakdown`, `generate-test-ideas-and-cases`) — and compare.
 
+→ corrected 2026-11-28: the hold-back did not hold. 01 and 04 used a section of the design doc
+(KEP/RFC Motivation) as the input, and the 01, 03 and 04 artifacts carry facts that appear only in
+the answer key. All six skills ran in one agent context, not as separate role sessions.
+
 ## The four projects
 
 Live metadata from the GitHub API, **fetched 2026-11-25**:
@@ -41,6 +53,7 @@ Every repo is public and its content is cited with a source link and a retrieval
 Quote **minimally** and link generously — especially **Grafana (AGPL-3.0)**, where only
 short quoted excerpts are used, never bulk copying. `[CONFIRM: confirm each project's
 license terms before publishing a field test that quotes its content.]`
+→ corrected 2026-11-28: still open — not cleared in 0.1.2 (A-10).
 
 ## Structure of each folder
 
@@ -57,6 +70,7 @@ license terms before publishing a field test that quotes its content.]`
 
 Before publishing this field test, confirm each project's terms — the samples quote public
 content, so keep quotes minimal and cite. `[CONFIRM: owner sign-off.]`
+→ corrected 2026-11-28: no sign-off recorded; A-10 is open (the 0.1.2 tracker's ✅ was wrong).
 
 | # | Repo | License | Action |
 |---|---|---|---|

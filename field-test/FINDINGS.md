@@ -1,7 +1,52 @@
 # FINDINGS — the field-test deep review
 
+> **Learnings log:** the lessons from the 0.1.3 review and fix pass — including this field
+> test's method flaw (L-5) — are kept, with evidence, in
+> [`../docs/0.1.3-plans/15-learnings.md`](../docs/0.1.3-plans/15-learnings.md).
+
+> **Resolution (2026-11-28).** This file is the historical record of the 2026-11-25 review. The
+> original text below is kept; where it no longer matches the repo, a dated
+> "→ corrected 2026-11-28: …" note follows it, and the tables carry a Resolution column.
+>
+> - **Fixes shipped in 0.1.2.** The **sample fixes are in the artifacts**: C-1 (04 US-3 story
+>   block), C-2 (02's "Show history" moved out of the stories table into a companion-epic
+>   section), A-2 (01 FM-5 Detection filled), A-3 (01 journey rows 2–3 rewritten as user
+>   steps), A-6 (Handoff Blocks — **01 only**, 6 of 6 artifacts; 02–04 have none), A-7 (01
+>   synthetic team). The **kit fixes** (T-1…T-5, R-1…R-4, N-1, N-2) are in
+>   `shared/output-schemas/` (incl. the new `program-roadmap.md` and `decision-record.md`) and
+>   `usage/RELAY.md` (cross-team mode).
+> - **Timing.** Every field-test file landed in one commit (`20544e0`, 2026-11-25 03:37); the 11
+>   kit-gap schema fixes landed 7 minutes later (`f66e6bd`, 03:44). The sample fixes were made
+>   before that first commit, so the unfixed state this review describes was never committed.
+> - **Not regenerated.** No artifact was regenerated against the amended schemas. All 24
+>   artifacts **predate** them and still break current rules: no `Serves` column, story-minted
+>   `DEP-n`, PRD-asserted milestones (01/03/04), components instead of paths/symbols, and tests
+>   used as Detection in the 02/03 designs.
+> - **Leakage disclosure.** Artifacts in **01, 03 and 04** contain facts found only in
+>   `answer-key.md`, not in `input.md`. 01: v1.27/v1.33/v1.35, the feature gates, the
+>   `kubelet_*` metric names, and the REQ list (the `/resize` subresource, `AllocatedResources`,
+>   `resizePolicy`, the two conditions). 03: PRs #33763/#33849, `Deno.loader`, "align with the
+>   Node API", `require(ESM)` in v2.0. 04: the RFC's expression restrictions, lints and
+>   non-goals. Leakage is re-rated **high** for 01, 03 and 04. 02 is **not scoreable**, because
+>   its input *is* the decision. The "matched the answer key" claims (§2, the per-repo findings)
+>   measure transcription, not inference.
+> - **Still open:** **A-10** license clearance (the `[CONFIRM]`s in `README.md` are still open);
+>   **F-5** merging §3 and §7 (not done); **A-5** is partial (03/04 owner-reported, not
+>   observed); the A-6 fresh-session re-run; §4 A.1 (design-led mode), C.12 and C.13. Tracked in
+>   [`../docs/0.1.3-plans/11-full-review.md`](../docs/0.1.3-plans/11-full-review.md) **F17**.
+> - **IDs.** T-n and R-n (§3), C-1/C-2 (§7.1) and A-n (§7.5) are defined in this file. **F-n**
+>   and **N-n** are defined only in the 0.1.2 plan's Phase 6 table
+>   ([`10-implementation-plan.md`](../docs/0.1.2-plans/10-implementation-plan.md)). F-n are edits
+>   to this review: F-1 reconcile §2 with §7.2 · F-2 reconcile §3d with §6/§7.4 · F-3
+>   de-duplicate the §4 numbering · F-4 drop the stale "run 02–04" action · F-5 merge §3 and §7 ·
+>   F-6 align the per-repo findings with §7.4. N-n are new kit artifacts: N-1 the
+>   decision-record (ADR) schema (§4 item 8, A-9) · N-2 the relay's cross-team mode (§4 items
+>   10–11). The finding IDs T-n and R-n here are not the artifacts' sub-task `T-n` or roadmap
+>   risk `R-n`.
+
 > **Status:** draft findings, 2026-11-25. **No fixes applied.** This document reviews what
 > the field test has produced so far; the artifacts, schemas, RACI, and plans are unchanged.
+> → corrected 2026-11-28: fixes were applied in 0.1.2 — see the Resolution banner above.
 >
 > **Scope reality check:** **all four are now run** — [`01-kubernetes`](01-kubernetes/),
 > [`02-grafana`](02-grafana/), [`03-deno`](03-deno/), [`04-rust`](04-rust/). Conclusions rest on
@@ -39,8 +84,12 @@ fresh-session load. Those are untested here.
    conformant (stories, sprint plan, test plan); the rest had **detail-level** gaps — a missing
    story block, an empty cell, an over-reaching row — all enumerated in §7.2. None invented data
    to fill a gap.
+   → corrected 2026-11-28: conformance was judged against the 2026-11-25 schemas; nothing was
+   re-checked against the amended ones (01's stories, for one, lack the `Serves` column).
 3. **The problem chain reproduced the feature's shape.** Problem → goals → non-goals →
    requirements → edge cases (EC-1…9) mapped cleanly onto the KEP's Motivation/Goals/Non-Goals.
+   → corrected 2026-11-28: the REQ list, edge-case specifics such as swap in v1.35, and the
+   rollout are in `answer-key.md`, not `input.md` — leakage, not reproduction.
 4. **The SDE half is strong.** The design's four resource states, `/resize` subresource,
    failure modes with detection, and rollback traced to the KEP; the test plan hit all five
    layers (Unit · Integration · Contract/API · E2E · Non-functional) including negative paths.
@@ -48,6 +97,8 @@ fresh-session load. Those are untested here.
    artifacts — the kit is not tuned to one feature type.
 6. **The relay was followable.** IDs, milestones, and dependencies were consistent enough to
    trace the feature across four roles without contradiction.
+   → corrected 2026-11-28: not without contradiction — 01's story DEP-1…4 and roadmap DEP-1…5
+   collide (R-3, still in the sample), and the "relay" was one agent in one context.
 
 ---
 
@@ -55,22 +106,22 @@ fresh-session load. Those are untested here.
 
 ### 3a. Template conformance
 
-| ID | Issue | Severity |
-|---|---|---|
-| **T-1** | `sde-design` broke a schema rule — `technical-design-doc.md` requires *"file paths and symbols"*; the artifact named **components only** (`kube-apiserver`, `kubelet`) | Medium |
-| **T-2** | The **TPM roadmap has no dedicated schema** — it only "follows the PRD table standards." It is the weakest-bound artifact and the only run skill without one of the five schemas | Medium |
-| **T-3** | **`sde-design` (01) left FM-5's Detection cell as `—`** — the schema says *"failure modes without detection paths are incomplete rows"* (found in the second pass, §7.2) | Medium |
-| **T-4** | **`pmt-prd` (01) journey rows 2–3 carry `—` in the User action column** — a step with no user action is a system note, not a journey (§7.2) | Low |
-| **T-5** | **`pmt-stories` (02) holds an `Epic`-typed row in the stories table** — breaks the schema and the CSV-import shape (§7.2) | Medium |
+| ID | Issue | Severity | Resolution (2026-11-28) |
+|---|---|---|---|
+| **T-1** | `sde-design` broke a schema rule — `technical-design-doc.md` requires *"file paths and symbols"*; the artifact named **components only** (`kube-apiserver`, `kubelet`) | Medium | Kit: the cite-or-`[CONFIRM]` rule is enforced in `technical-design-doc.md` (0.1.2). Sample: not regenerated — all four designs still name components or crates |
+| **T-2** | The **TPM roadmap has no dedicated schema** — it only "follows the PRD table standards." It is the weakest-bound artifact and the only run skill without one of the five schemas | Medium | Kit: `shared/output-schemas/program-roadmap.md` added (0.1.2). Sample: the four roadmaps predate it |
+| **T-3** | **`sde-design` (01) left FM-5's Detection cell as `—`** — the schema says *"failure modes without detection paths are incomplete rows"* (found in the second pass, §7.2) | Medium | Kit: Detection is mandatory, and "a test is not a detection path". Sample: 01 FM-5 filled (A-2). The 02 and 03 designs use tests and benchmarks as Detection, so they fail the current rule |
+| **T-4** | **`pmt-prd` (01) journey rows 2–3 carry `—` in the User action column** — a step with no user action is a system note, not a journey (§7.2) | Low | Kit: journey rows require a user action (`confluence-prd-or-rfc.md`). Sample: 01 rows 2–3 rewritten (A-3). **Also recurs in 03** (`pmt-prd.md:41-42`) **and 04** (`pmt-prd.md:40-42`), not fixed there |
+| **T-5** | **`pmt-stories` (02) holds an `Epic`-typed row in the stories table** — breaks the schema and the CSV-import shape (§7.2) | Medium | Kit: the stories table holds stories only. Sample: 02's epic moved to a "Companion epic (not a story)" section (C-2) |
 
 ### 3b. RACI / ownership (the most serious findings)
 
-| ID | Issue | Severity |
-|---|---|---|
-| **R-1** | **Milestone data asserted by two A/R owners.** The PRD's "Rollout" carried v1.27 → v1.33 → v1.35; the matrix assigns *"Program roadmap & milestone sequence"* to **TPM A/R** (PMT is only C) | High |
-| **R-2** | **An engineering metric on the PMT row.** *"Success metrics & guardrails"* is PMT A/R, but the PRD's metric was `kubelet_pod_resize_duration_seconds` — an SDE concern, duplicated in `sde-design`. The **product outcome** metric was missing | Medium |
-| **R-3** | **Dependency IDs collided across owners.** Stories used **DEP-1…4**, the roadmap **DEP-1…5** — same prefix, different referents. *"Cross-team dependency commitments"* is **TPM A/R** | High |
-| **R-4** | **No traceability.** Nothing mapped **REQ-n → US-n → T-n**; a reviewer cannot follow a requirement to its story to its task | Medium |
+| ID | Issue | Severity | Resolution (2026-11-28) |
+|---|---|---|---|
+| **R-1** | **Milestone data asserted by two A/R owners.** The PRD's "Rollout" carried v1.27 → v1.33 → v1.35; the matrix assigns *"Program roadmap & milestone sequence"* to **TPM A/R** (PMT is only C) | High | Kit: milestones are TPM-owned and the PRD references them (`confluence-prd-or-rfc.md`, `program-roadmap.md`). Sample: not regenerated — the 01/03/04 PRDs still assert milestones |
+| **R-2** | **An engineering metric on the PMT row.** *"Success metrics & guardrails"* is PMT A/R, but the PRD's metric was `kubelet_pod_resize_duration_seconds` — an SDE concern, duplicated in `sde-design`. The **product outcome** metric was missing | Medium | Kit: product metric in the PRD, engineering metric in the design. Sample: 01's PRD still carries the `kubelet_*` metrics |
+| **R-3** | **Dependency IDs collided across owners.** Stories used **DEP-1…4**, the roadmap **DEP-1…5** — same prefix, different referents. *"Cross-team dependency commitments"* is **TPM A/R** | High | Kit: the TPM owns `DEP-n` and stories reference it (`jira-epic-and-stories.md`). Sample: the collision is **still in 01**; a mapping note was added to `01-kubernetes/artifacts/pmt-stories.md` on 2026-11-28 |
+| **R-4** | **No traceability.** Nothing mapped **REQ-n → US-n → T-n**; a reviewer cannot follow a requirement to its story to its task | Medium | Kit: a `Serves` column (`REQ-n`) in stories, and traceability in the design's sub-tasks. Sample: not regenerated |
 
 ### 3c. Cross-artifact consistency
 
@@ -79,6 +130,9 @@ fresh-session load. Those are untested here.
   each appeared in two artifacts.
 - **The relay wasn't demonstrated.** The **Handoff Block** (kit item W7) was never emitted, so
   the "carry the artifact forward" mechanic went untested.
+  → corrected 2026-11-28: all six 01 artifacts now end with a Handoff Block (A-6); 02–04 have
+  none. The blocks were written by the same single context, so the relay itself is still
+  untested.
 - **A schema-shaped artifact can still be wrong.** The generation was fluent; the **review** is
   what caught R-1…R-4. That is the kit's own thesis, proven on itself.
 
@@ -88,15 +142,25 @@ fresh-session load. Those are untested here.
 - **Now n = 4** — all four repos are run. **T-1, T-2, R-4 recur in all four** (systemic);
   **R-1 in three** (not 02); **R-2 and R-3 in one** (01 only) — see §7.4. The recurrence is the
   strongest signal in the test.
+  → corrected 2026-11-28: **T-4 recurs in three** (01, 03, 04), not 01 only — see §3a.
 - **The answer key can leak into the input.** For an infra feature, using the design doc's
   *Motivation* as "the raw problem" is close to using the design itself. The originating
   **issue/discussion** would be a cleaner input.
+  → corrected 2026-11-28: it did leak, and not only through the input: 01, 03 and 04 artifacts
+  carry facts that exist only in `answer-key.md`. Leakage is **high** for 01, 03 and 04, and 02
+  is **not scoreable** (see the Resolution banner).
 
 ---
 
 ## 4. What needs to change
 
 Prioritized. **Nothing here is applied yet** — this is the recommendation list.
+
+→ corrected 2026-11-28: most of it shipped in 0.1.2 (`f66e6bd`). **Applied:** A.2
+(`program-roadmap.md`), A.3–A.7 (schema rules), A.8 (`decision-record.md`, N-1), B.9 (the
+Handoff Block in `usage/RELAY.md`; emitted in 01 only), B.10–11 (the cross-team mode in
+`usage/RELAY.md`, N-2), and C.14 (input quality and leakage in each `0*/README.md`). **Not
+applied:** A.1 (design-led mode), C.12 (separate sessions), C.13 (cleaner inputs).
 
 ### A. Kit / schema (candidate 0.2.0)
 
@@ -153,12 +217,16 @@ and its artifacts are mostly schema-conformant. The deep review found **template
 (T-1…T-5) and RACI violations (R-1…R-4)**; the second pass (§7) corrected the recurrence
 claims — **T-1, T-2, R-4 are systemic (all four repos)**; **R-1 in three** (not 02); **R-2 and
 R-3 in one** (01 only). Every one is a **0.2.0 candidate**, not a correctness failure.
+→ corrected 2026-11-28: all nine were folded into **0.1.2** (`f66e6bd`), not 0.2.0. T-4 recurs
+in three repos (01, 03, 04).
 
 The most important lesson is methodological, twice over: **a schema-shaped artifact can still
 violate the RACI and collide IDs — the review is the product.** And the review itself needed a
 second pass: the first findings overgeneralized ("recurred in all four") and missed two
 incomplete story blocks and a rule-violating failure-mode row. The field test should still be
 hardened (separate sessions, cleaner inputs) before its results are quoted.
+→ corrected 2026-11-28: add the leakage to that list. 01, 03 and 04 artifacts contain facts found
+only in the answer keys, so their "matched the answer key" scores are not evidence of inference.
 
 ---
 
@@ -166,32 +234,37 @@ hardened (separate sessions, cleaner inputs) before its results are quoted.
 
 A second review pass over the **actual file contents** (not the first pass's claims). Findings
 only — **no fixes applied**.
+→ corrected 2026-11-28: the sample fixes (C-1, C-2, A-2, A-3, A-6, A-7) are in the artifacts, and
+the kit fixes shipped in 0.1.2. The tables below carry a Resolution column.
 
 ### 7.1 Did all the artifacts generate?
 
 **Structurally yes — 40/40 files** (4 repos × 10). **Content-wise, two gaps inside generated
 files:**
 
-| ID | Gap | Evidence |
-|---|---|---|
-| **C-1** | **04-rust `pmt-stories.md`: US-3 has a table row but no story block** (Description/AC/Dependencies) — the "two expression restrictions" story is unelaborated | table lists US-1…US-8; blocks exist for US-1, US-2, US-4…US-8 only |
-| **C-2** | **02-grafana `pmt-stories.md`: US-5 has a table row but no story block** — and it is typed **`Epic`** inside a stories table | table lists US-1…US-5; blocks exist for US-1…US-4 only |
+| ID | Gap | Evidence | Resolution (2026-11-28) |
+|---|---|---|---|
+| **C-1** | **04-rust `pmt-stories.md`: US-3 has a table row but no story block** (Description/AC/Dependencies) — the "two expression restrictions" story is unelaborated | table lists US-1…US-8; blocks exist for US-1, US-2, US-4…US-8 only | Fixed in the sample: `04-rust/artifacts/pmt-stories.md:54-60` now has the US-3 block |
+| **C-2** | **02-grafana `pmt-stories.md`: US-5 has a table row but no story block** — and it is typed **`Epic`** inside a stories table | table lists US-1…US-5; blocks exist for US-1…US-4 only | Fixed in the sample: the table lists US-1…US-4; "Show history" is in a "Companion epic (not a story)" section. US-5 no longer exists |
 
 ### 7.2 Do they have what the templates expect? (corrected conformance)
 
 The per-repo findings tables **overstated conformance**. Corrected:
 
-| Artifact | First-pass claim | Second-pass verdict |
-|---|---|---|
-| 04 `pmt-stories.md` | "✅ full" | **⚠️ not full** — US-3 block missing (C-1) |
-| 02 `pmt-stories.md` | "✅ full" | **⚠️ not full** — US-5 block missing, and an Epic-typed row in a Story table (C-2, T-5) |
-| 01 `sde-design.md` | "⚠️ partial (T-1)" | **⚠️ also T-3** — **FM-5's Detection cell is `—`**, violating the schema rule *"failure modes without detection paths are incomplete rows"* |
-| 01 `pmt-prd.md` | "✅ full" | **⚠️ T-4** — user-journey rows 2–3 carry **`—` in the User action column**; a step without a user action is a system note, not a journey |
+| Artifact | First-pass claim | Second-pass verdict | Resolution (2026-11-28) |
+|---|---|---|---|
+| 04 `pmt-stories.md` | "✅ full" | **⚠️ not full** — US-3 block missing (C-1) | US-3 block added (C-1) |
+| 02 `pmt-stories.md` | "✅ full" | **⚠️ not full** — US-5 block missing, and an Epic-typed row in a Story table (C-2, T-5) | Epic moved out of the table (C-2) |
+| 01 `sde-design.md` | "⚠️ partial (T-1)" | **⚠️ also T-3** — **FM-5's Detection cell is `—`**, violating the schema rule *"failure modes without detection paths are incomplete rows"* | FM-5 Detection filled (A-2); T-1 remains |
+| 01 `pmt-prd.md` | "✅ full" | **⚠️ T-4** — user-journey rows 2–3 carry **`—` in the User action column**; a step without a user action is a system note, not a journey | Rows 2–3 rewritten (A-3) |
+| 03 `pmt-prd.md` | "✅ full" | *(not reviewed)* | **⚠️ T-4** — journey rows at `:41-42` are not user actions |
+| 04 `pmt-prd.md` | "✅ full" | *(not reviewed)* | **⚠️ T-4** — journey rows at `:40-42` are system behavior, not user actions |
 
 **New template findings:** **T-3** (FM-5 detection `—`, 01) · **T-4** (journey rows without user
 actions, 01) · **T-5** (an Epic row inside the stories table, 02 — also breaks the CSV-import
 shape). Standing: T-1 (components, not paths/symbols) and T-2 (no roadmap schema) **did recur
 in all four**.
+→ corrected 2026-11-28: T-4 is not 01-only; it recurs in 03 and 04 (rows added above).
 
 ### 7.3 Quality of the artifacts
 
@@ -203,10 +276,17 @@ everywhere team data was absent.
 **Weak:**
 - **The SDM artifact is contentless in all four runs** (every cell `[CONFIRM]`) — the SDM hop
   was never substantively exercised, only its refusal-to-invent behavior.
+  → corrected 2026-11-28: 01's `sdm-sprint-plan.md` now has a labeled "Synthetic team" section
+  (A-7), so the arithmetic is exercised once. That roster conflicts with `usage/RELAY.md`'s
+  cross-team mode ("Never fabricate a roster"; the SDM plan is `N/A` for a cross-team feature).
+  It is an explicit test-only exception, not a pattern to copy. 02–04 are still all `[CONFIRM]`.
 - **02's design is the kit's own inference** dressed as a design (correctly labeled, but thin).
 - **03's PRD bakes the held-back resolution into its Goals** ("align with the Node API") — that
   decision was the answer key; the input mentions Node as prior art, so it is *inferable*, but
   the run records no distinction between inferred and decided. **Answer-key leakage risk.**
+  → corrected 2026-11-28: not just a risk. The PR numbers #33763/#33849, `Deno.loader` and "align
+  with the Node API" appear only in `03-deno/answer-key.md`; `input.md` names Node's loader as
+  prior art and nothing more. The same holds for 01 and 04. Leakage is **high** for all three.
 - **Journey/step quality** (T-4) and **incomplete rows** (T-3) show fluent generation skipping
   schema details.
 
@@ -223,34 +303,43 @@ everywhere team data was absent.
 | "R-3 (DEP-ID collision) recurs" (03's findings) | **Inaccurate** — in 03 the story and roadmap DEP-1/DEP-2 **align**; the genuine collision is **01 only** |
 | Per-repo "✅ full" for 04/02 stories | **Inaccurate** — see C-1/C-2 |
 
+→ corrected 2026-11-28: the per-repo files now carry these corrections. Their Conformance
+tables, broken rows (02:34, 04:32), T-4 for 03/04, and result lines that contradicted their own
+RACI sections were fixed in each `0*/findings.md` Resolution layer (A-4, F-6).
+
 **The findings needed a second pass too** — the review artifact is itself subject to the kit's
 own read-back rule.
 
 ### 7.5 What is missing — and the remedy actions
 
-| ID | Missing | Remedy action (owner: kit owner, unless noted) |
-|---|---|---|
-| A-1 | US-3 block (04), US-5 block/typing (02) | **Add the missing story blocks**; re-type 02's US-5 or move the companion epic out of the stories table (T-5/C-2) |
-| A-2 | FM-5 detection (01 design) | **Fill the Detection cell** or split the row (T-3) |
-| A-3 | Journey user-actions (01 PRD) | **Rewrite rows 2–3 as user steps**, or re-shape as a system flow (T-4) |
-| A-4 | Findings accuracy | **Amend the per-repo findings tables** per §7.2/§7.4 on the fix pass (this doc records the corrections; the per-repo files still carry the overstatements) |
-| A-5 | **The real-paste half of X2 never ran** — no artifact has been pasted into any real Jira/Confluence/GitHub destination | Paste ≥1 artifact per repo into a real target (GitHub issue at minimum); record render results under `tests/results/` |
-| A-6 | **The relay was never exercised** — no Handoff Blocks; single-context generation throughout | Re-run one repo with **fresh single-role sessions** + Handoff Blocks; compare against this run |
-| A-7 | **The SDM hop is untestable with OSS inputs** (no roster/PTO/on-call exists publicly) | Run one SDM pass with a **synthetic team**, or scope the SDM hop out of OSS field tests explicitly |
-| A-8 | **Input quality is unrecorded** — design-rich KEP vs decision-only issue vs conversation-decided API | Record **input quality + leakage risk per run** (03's Goals embed the held-back decision; 02's input *is* the decision) |
-| A-9 | **No home for a decision** — Deno's outcome was a decision, not a design | Reaffirms the **decision-record (ADR) artifact** recommendation (§4.A) |
-| A-10 | License clearance | Confirm **AGPL-3.0** quote-minimality (02) and each project's terms **before publishing** the field test |
+| ID | Missing | Remedy action (owner: kit owner, unless noted) | Resolution (2026-11-28) |
+|---|---|---|---|
+| A-1 | US-3 block (04), US-5 block/typing (02) | **Add the missing story blocks**; re-type 02's US-5 or move the companion epic out of the stories table (T-5/C-2) | **Done** in the sample (C-1, C-2). 02's epic was moved out, not re-typed |
+| A-2 | FM-5 detection (01 design) | **Fill the Detection cell** or split the row (T-3) | **Done** — `01-kubernetes/artifacts/sde-design.md:58` |
+| A-3 | Journey user-actions (01 PRD) | **Rewrite rows 2–3 as user steps**, or re-shape as a system flow (T-4) | **Done for 01**. The same gap in 03 and 04 is not fixed |
+| A-4 | Findings accuracy | **Amend the per-repo findings tables** per §7.2/§7.4 on the fix pass (this doc records the corrections; the per-repo files still carry the overstatements) | **Done 2026-11-28** — the per-repo Resolution layers |
+| A-5 | **The real-paste half of X2 never ran** — no artifact has been pasted into any real Jira/Confluence/GitHub destination | Paste ≥1 artifact per repo into a real target (GitHub issue at minimum); record render results under `tests/results/` | **Partial.** It ran: `tests/results/run-2026-11-25-x2-real-paste.md`. Observed for 01 (GitHub issue, Jira editor + CSV, Confluence) and 02 (Confluence). 03/04 are owner-reported, not observed |
+| A-6 | **The relay was never exercised** — no Handoff Blocks; single-context generation throughout | Re-run one repo with **fresh single-role sessions** + Handoff Blocks; compare against this run | **Partial.** Handoff Blocks are in 01 only (6 of 6). The fresh-session re-run has not been done |
+| A-7 | **The SDM hop is untestable with OSS inputs** (no roster/PTO/on-call exists publicly) | Run one SDM pass with a **synthetic team**, or scope the SDM hop out of OSS field tests explicitly | **Done for 01** (the "Synthetic team" section of `sdm-sprint-plan.md`). This is a test-only exception to `usage/RELAY.md`'s cross-team mode, which says `N/A` and never a fabricated roster |
+| A-8 | **Input quality is unrecorded** — design-rich KEP vs decision-only issue vs conversation-decided API | Record **input quality + leakage risk per run** (03's Goals embed the held-back decision; 02's input *is* the decision) | **Done** in each `0*/README.md`. The leakage ratings were re-rated on 2026-11-28: high for 01/03/04, not scoreable for 02 |
+| A-9 | **No home for a decision** — Deno's outcome was a decision, not a design | Reaffirms the **decision-record (ADR) artifact** recommendation (§4.A) | **Done** in the kit: `shared/output-schemas/decision-record.md` (N-1). No field-test artifact uses it yet |
+| A-10 | License clearance | Confirm **AGPL-3.0** quote-minimality (02) and each project's terms **before publishing** the field test | **Open.** The license `[CONFIRM]`s in `README.md` and the `input.md`/README notes are still unresolved |
 
 ### 7.6 What worked well
 
 1. **`[CONFIRM]` discipline, four for four** — no invented rosters, dates, metrics, or owners
    anywhere; the kit's core promise held on every run.
+   → corrected 2026-11-28: nothing was invented, but specifics did come from the held-back
+   answer keys (01/03/04), which `[CONFIRM]` discipline does not catch. 01's roster is
+   synthetic and labeled.
 2. **Schema binding mostly took on first generation** — the PRD/stories/sprint/tests shapes
    were right without re-prompting; the failures were detail-level (a cell, a block, a row).
 3. **Four domains, one kit** — infra KEP, UI feature, runtime API, language RFC all produced
    usable artifacts; no feature-type tuning.
 4. **Honest thin-input handling** — 02 flagged its problem as *inferred*; 03's roadmap caught
    "the decision was the work"; neither dressed inference up as sourced fact.
+   → corrected 2026-11-28: 03 cited answer-key facts (PRs #33763/#33849, `require(ESM)` in v2.0)
+   to `deno#8327`, a source the input does not show for them.
 5. **Recurrence analysis worked** — running all four turned one-off issues (T-1/T-2/R-4) into
    systemic signals, and cleared two false alarms (R-2, R-3).
 6. **The review itself proved the thesis** — a fluent, schema-shaped output still needed a

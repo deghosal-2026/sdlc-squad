@@ -26,6 +26,7 @@ the cleanest example of "problem statement → design → implementation".
 
 `[CONFIRM: select an RFC that was accepted and implemented, so the design and the merged
 PRs exist to score against.]`
+→ corrected 2026-11-28: selected — **RFC 3137, `let-else`** (Rust issue #87335).
 
 Selection criteria:
 - a clear user-facing motivation (PMT);
@@ -36,6 +37,7 @@ Selection criteria:
 
 - **Input quality: rich.** The raw input is the RFC's **Motivation** — a full problem statement with examples and a measured refactor.
 - **Leakage risk: medium.** The Motivation is a section of the RFC (the design); the originating issue would be a cleaner input.
+  → corrected 2026-11-28: **high.** The artifacts carry the RFC's expression restrictions, the `irrefutable_let_patterns` lint, the or-pattern rule, the non-goals, and issue #87335, all found only in `answer-key.md`.
 
 ## Sources
 
@@ -45,7 +47,9 @@ Selection criteria:
 
 ## Files (to fill during the run)
 
-- `input.md` — the raw problem (the RFC's motivation + the originating issue, cited, redacted)
+→ corrected 2026-11-28: filled — all four files and the six artifacts exist.
+
+- `input.md` — the raw problem (the RFC's motivation + the originating issue, cited, redacted) → corrected 2026-11-28: `input.md` holds the RFC Motivation only; the originating issue was not used
 - `answer-key.md` — the RFC design + merged PRs (cited)
 - `artifacts/` — the kit's six artifacts
 - `findings.md` — kit vs. answer key

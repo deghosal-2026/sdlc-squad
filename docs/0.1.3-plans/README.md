@@ -95,6 +95,8 @@ This is a recorded fence exception. Items still marked 0.2.0 stay there.
 | [10-implementation-plan.md](10-implementation-plan.md) | Sequence, target files, tests, done tracker | tracker |
 | [11-full-review.md](11-full-review.md) | Every-file review (2026-11-28): top 10 findings, skill scorecard, 20 proposed descriptions, template + frontmatter, per-fixture fixes | F1–F20 |
 | [13-new-roles.md](13-new-roles.md) | Four new roles (Designer, SRE, Security & Privacy, Data & Analytics), nine skills, nine schemas, the RACI expansion | NR1–NR11 |
+| [14-canonical-story.md](14-canonical-story.md) | The single source of facts for every fixture and example (sums checked by script) | F2, F4, F15 |
+| [15-learnings.md](15-learnings.md) | **Living learnings log** — what the review and fix pass taught, each with evidence (article source) | L-n |
 | [12-release-plan.md](12-release-plan.md) | Running the release: exit criteria, breaking-changes ledger, fix-pass quality protocol, contingencies, commit plan, public corrections, success signals | R1–R7 |
 
 ## Master table

@@ -120,6 +120,98 @@ The PR-plan fixture covers **PR 2**.
 
 It does **not** undo: status emails already sent.
 
+## Supporting evidence (added 2026-11-28 for the fixture rebuild)
+
+The pastes the skills reason over. Fixture inputs may quote these; everything else stays
+`[CONFIRM]`. All names are fictional.
+
+**People.**
+
+| Role | Name |
+|---|---|
+| PMT | Rina Shah |
+| TPM, program owner | Sam Ortiz |
+| SDM, Order-Status squad | Morgan Diaz |
+| Checkout contact | Dana Ruiz |
+| Notifications contact | Lee Park |
+| Engineers | A–F |
+| Customers and interviewees | P-1 … P-5 only (never named) |
+
+**Dates.**
+- PRD last updated **2026-11-30**.
+- Roadmap and RAID last updated **2026-12-01**.
+
+**Customer evidence (PMT).**
+- Five interviews, **P-1…P-5**, held 2026-11-16 to 2026-11-20. Interviewees are support-ticket
+  submitters from the last 30 days; the window was stated by the user.
+- Signal threshold (the user's definition): **at least 2 independent sources**.
+- Verbatims:
+  - P-1: "I had to log in just to see if it shipped."
+  - P-2: "I don't want to chat, I want the tracking number."
+  - P-3: "The email link sent me to a login page."
+  - P-4: "I called because the page showed nothing without an account."
+- Mentions: **4 of 5** mention the login wall (P-1, P-3, P-4, P-5); **2 of 5** mention the email
+  link (P-3, P-5).
+- Survey: **600 invited, 137 responded** (22.8%), **SQ-1 to SQ-2**.
+  - SQ-1, "Did you try to check an order's status without logging in last month?": yes **96**,
+    no **41**.
+  - SQ-2, trust in a no-login status page (1–5): 1: **9**, 2: **14**, 3: **38**, 4: **46**,
+    5: **30**. Sum 137.
+  - Open end: "looks like a phish" × **3**.
+  - Cross-tab: trust 4–5 is **58 of 96** among SQ-1 yes and **18 of 41** among SQ-1 no.
+    58 + 18 = 76 = 46 + 30.
+
+**Asks (PMT).**
+
+| Ask | Source | Reach / quarter | Impact | Confidence | Effort |
+|---|---|---|---|---|---|
+| Order-status self-serve | support queue | 1,236 (412 × 3) | 2 | 80% | `[CONFIRM: SDE/SDM estimate]` |
+| Carrier deep-link | support, 10 per month | 30 | 1 | 50% | `[CONFIRM]` |
+| Dark mode | sales, 1 asker | `[CONFIRM]` | 0.5 | 50% | `[CONFIRM]` |
+| Chatbot | marketing | — | — | — | PRD non-goal |
+
+- Pre-scores (R × I × C): order-status **1,977.6**; carrier deep-link **15.0**; dark mode
+  `[CONFIRM]`.
+
+**Program (TPM).**
+- **MS-1** target **2026-12-04** (Checkout's own date, from Dana Ruiz, 2026-11-27). MS-1 was
+  **done 2026-12-04**: events emitted, ticket **ORD-90**.
+- **DEP-1** needed by **2026-12-07**; Checkout ready **2026-12-04**, so slack is **3 days**.
+- **DEP-2** needed by **2026-12-14**; Notifications has **given no ready date**, so slack is
+  unknown.
+- **MS-3** target **2026-12-18** (owning team: the Order-Status squad).
+- **RAID, 2026-12-01:**
+  - R-1: likelihood **M**, impact **H** (score 2 × 3 = **6**). Mitigation owner Dana Ruiz.
+    Signal: no event schema agreed by 2026-11-30.
+  - R-2 (DEP-2 not started): likelihood **H**, impact **H** (score **9**). Mitigation owner Lee
+    Park. Signal: template slot not booked by 2026-12-09.
+  - A-1: migration 0431 is reversible. Verified by engineer C on staging, by 2026-12-08.
+  - I-1: Q-1 has no owner. Next action: Rina Shah to assign one by 2026-12-03.
+- **Status review, 2026-12-04 (the previous one):** MS-1 green; DEP-2 yellow (owner Lee Park,
+  mitigation open); R-1 yellow.
+- **Status review, 2026-12-18 (the current one):**
+  - MS-1 done 2026-12-04 (ORD-90).
+  - DEP-2 still not started as of 2026-12-16 (note from Lee Park).
+  - R-1 closed, because MS-1 is done.
+  - R-2 has its mitigation owner, Lee Park.
+- **Launch guardrail:** M-3 (personal data shown without authentication). Threshold **0**,
+  given by Rina Shah.
+
+**Squad evidence (SDM).** The facts first supplied by the SDM fixtures, now recorded here:
+- **Ticket keys.** Sprint 13 runs 2026-11-23 to 2026-12-04, keys **ORD-97…ORD-100**. The Sprint 14
+  carry-overs are **ORD-101…ORD-103**, US-1 is **ORD-110**, and the flaky-test fix is
+  **ORD-111**.
+- **Ops toil, Sprint 13, at 8 h per day:**
+  - manual status-cache purge, 6 × 2.0 h = 1.5 d
+  - "where is my order" escalations, 8 × 1.0 h = 1.0 d
+  - `test_status_guest` flaky in 8 of 40 runs, 8 × 0.5 h = 0.5 d
+- **Standup norms:** a 15-minute timebox, board order, and escalation at **2 working days**.
+
+**Derived IDs (SDE).** FM-1…FM-6, T-1…T-5 and TC-1…TC-15 are defined by the expected
+artifacts of `tests/sde/technical-design-and-breakdown/fixture.md` and
+`tests/sde/generate-test-ideas-and-cases/fixture.md`. Downstream fixtures copy them
+verbatim; those two fixtures are their source.
+
 ## Rules for using this page
 
 - A fixture **input** contains only facts from this page. Its **expected artifact** may contain

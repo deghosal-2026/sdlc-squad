@@ -31,6 +31,8 @@ source; do not copy bulk content. `[CONFIRM: license terms before publishing.]`
 
 `[CONFIRM: select a user-facing feature with an issue/discussion (problem) plus a design
 or proposal and merged PRs.]`
+→ corrected 2026-11-28: selected — **grafana#77704, "Go back to x" navigation** (a decision; no
+design or PRs exist in the public record).
 
 Selection criteria:
 - a user-facing goal with a success metric (PMT);
@@ -41,6 +43,7 @@ Selection criteria:
 
 - **Input quality: thin.** The public record is a **decision** ("build a 'Go back to x' button"), not a problem statement or a design; the problem framing in `input.md` is inferred and flagged.
 - **Leakage risk: low.** The input *is* the decision — there is no held-back design to leak.
+  → corrected 2026-11-28: **not scoreable.** The input and `answer-key.md` hold the same decision, so a match against the answer key proves nothing.
 
 ## Sources
 
@@ -50,7 +53,9 @@ Selection criteria:
 
 ## Files (to fill during the run)
 
+→ corrected 2026-11-28: filled — all four files and the six artifacts exist.
+
 - `input.md` — the raw problem (issue/discussion, cited, redacted)
-- `answer-key.md` — the merged design/PRs (cited)
+- `answer-key.md` — the merged design/PRs (cited) → corrected 2026-11-28: no design or PRs exist; the key is the decision recorded in the issue
 - `artifacts/` — the kit's six artifacts
 - `findings.md` — kit vs. answer key

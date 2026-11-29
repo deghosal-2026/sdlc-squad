@@ -148,6 +148,15 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
   `SECURITY.md` (scope includes the package), `SUPPORT.md`, `CODE_OF_CONDUCT.md` (reporting
   contact `[CONFIRM]` for the owner), ROADMAP counts and a v0.1.3 milestone, and the issue/PR
   templates.
+- **Field-test records corrected (F17).** `field-test/FINDINGS.md` and every per-repo
+  README and findings file carry a dated Resolution layer: the sample fixes that shipped, the
+  artifacts that predate the 0.1.2 schemas, the **answer-key leakage** (high for 01/03/04;
+  02 not scoreable), T-4's recurrence in 03 and 04, the broken table rows, the dangling
+  `US-5`, and the 01 DEP collision mapped to the roadmap's IDs. A real maintainer's handle in
+  `03-deno/answer-key.md` is replaced. The 0.1.2 tracker un-ticks F-5 and A-10 (not done) and
+  marks A-5 partial; its "all phases done" banner carries a correction.
+- **Learnings log** `docs/0.1.3-plans/15-learnings.md`: a living, evidence-linked record of
+  what the 0.1.3 review and fix pass found (L-1…L-15), linked from `field-test/FINDINGS.md`.
 ### Fixed — corrections to shipped claims (F19)
 
 - **PyPI 0.1.2 carries a retracted claim.** The package was built at `030fcdf`; two commits

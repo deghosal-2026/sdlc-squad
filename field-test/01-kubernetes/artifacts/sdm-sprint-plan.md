@@ -24,6 +24,11 @@ The OSS record has no roster, so the capacity table above cannot fill. To **exer
 hop** end-to-end, here is a **synthetic** squad — clearly fictional; `[CONFIRM: replace with a
 real roster]`:
 
+> **Resolution (2026-11-28) — test-only exception.** `usage/RELAY.md`'s cross-team mode (added
+> in 0.1.2) says the SDM plan for a cross-team feature is `N/A — cross-team feature` and to
+> **never fabricate a roster**. KEP-1287 spans SIGs, so this synthetic squad breaks that rule on
+> purpose, only to exercise the arithmetic (A-7). It is not a pattern for real use.
+
 | Engineer | Gross days | − PTO | − Meetings & ceremonies | − On-call / support / toil | = Net focus days |
 |---|---|---|---|---|---|
 | PERSON-A | 10 | 0 | 1.5 | 0.5 | 8 |

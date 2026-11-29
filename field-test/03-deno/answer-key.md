@@ -6,7 +6,7 @@
 
 ## The outcome
 
-- **Closed as completed, 2026-05-05.** Maintainer (bartlomieju): *"Done in **#33763** and
+- **Closed as completed, 2026-05-05.** A maintainer: *"Done in **#33763** and
   **#33849**. We're not gonna do a bespoke API, the one from Node should work just fine."*
 - **`require(ESM)` is supported as of Deno v2.0** (maintainer, in-thread).
 

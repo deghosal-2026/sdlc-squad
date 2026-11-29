@@ -27,6 +27,7 @@ Platform / container orchestration. **The strongest X2 candidate**: Kubernetes d
 
 `[CONFIRM: select a KEP that reached beta or GA — so a design, a rollout, and merged PRs
 all exist to score against.]`
+→ corrected 2026-11-28: selected — **KEP-1287, In-place Update of Pod Resources** (`stable`).
 
 Selection criteria:
 - cross-SIG (exercises TPM dependencies);
@@ -38,6 +39,7 @@ Selection criteria:
 
 - **Input quality: rich.** The raw input is the KEP's own **Motivation** section — a full problem statement with goals, non-goals, and examples.
 - **Leakage risk: medium.** The Motivation is a *section of the design doc*; using it as "the raw problem" is close to using the design itself. The originating issue/discussion would be cleaner.
+  → corrected 2026-11-28: **high.** The artifacts carry facts found only in `answer-key.md`: the release sequence v1.27/v1.33/v1.35, the feature gates, the `kubelet_*` metric names, and the REQ list (`/resize`, `AllocatedResources`, `resizePolicy`, the two conditions).
 
 ## Sources
 
@@ -47,7 +49,9 @@ Selection criteria:
 
 ## Files (to fill during the run)
 
-- `input.md` — the raw problem (the motivating issue/discussion, cited, redacted)
-- `answer-key.md` — the KEP's design + Test Plan + the merged PRs (cited)
+→ corrected 2026-11-28: filled — all four files and the six artifacts exist.
+
+- `input.md` — the raw problem (the motivating issue/discussion, cited, redacted) → corrected 2026-11-28: `input.md` holds the KEP's Motivation/Goals/Non-Goals, not an issue or discussion
+- `answer-key.md` — the KEP's design + Test Plan + the merged PRs (cited) → corrected 2026-11-28: no implementation PRs are cited; the key is the KEP text and `kep.yaml`
 - `artifacts/` — the kit's six artifacts
 - `findings.md` — kit vs. answer key
