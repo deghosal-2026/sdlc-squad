@@ -72,6 +72,9 @@ off.
 | Show status only after login | Fails REQ-1 |
 | The chatbot | Non-goal, parked this phase |
 
+## Handoff
+To: sde/technical-design-and-breakdown — this record · Carries: REQ-1, REQ-2 (referenced) · Open: [CONFIRM: date], [CONFIRM: name], [CONFIRM: names], [CONFIRM: cache name], [CONFIRM: guest-access mechanism]
+
 ## Import target
 Confluence — the decision log.
 
@@ -87,6 +90,7 @@ Confluence — the decision log.
 - [ ] Rollback copied verbatim from the input: three ordered steps, then what it does **not** undo (status emails already sent)
 - [ ] Every alternative is from the input, each with its reason; none added
 - [ ] Sum: none (412 and 65% are quoted, not computed)
+- [ ] `## Handoff` line before the Import target; Open lists every `[CONFIRM]` marker verbatim
 - [ ] Paste-clean: no HTML, no emoji
 - [ ] Import target block present, verbatim, one destination
 - [ ] Every table has a header and alignment row, columns per the Output skeleton

@@ -27,18 +27,11 @@ test this plan adds.
   `stories-to-csv.py`, `roadmap-to-ics.py`. Open: USER-GUIDE `--help` match, one real Jira CSV
   import (25c), RICE/date calculators, L3/L4/L10–L15, distribution (U1 etc.), proof (P1–P9),
   release.
-- **Immediately next:** the fix pass the run calls for — (1) a kit-level output rule against
-  chat text around the artifact and against filling `[CONFIRM]` cells, (2) the five fixture
-  defects, (3) per-skill failures — then re-run the failing skills. Owner spot-check of 8 and
-  the oMLX run remain.
-- **Then, as before:** F3 + E2, the paste-mode re-runs of all 20 skills with each emitted artifact
-  stored under `tests/results/run-<date>-v0.1.3/`.
-  - Proposed defaults, not yet confirmed by the owner: fresh subagent sessions given only the
-    bundle and the fixture input; a separate subagent as checker; the owner spot-checks 8.
-  - Local-model runs: pending the owner (is Ollama available?).
-- **Then:** CP2 (the linter, L1–L15), then CP3 (the pulled-in items, the four new roles per
-  [13](13-new-roles.md), and distribution).
-- **Every step:** a learnings entry in [15](15-learnings.md) when the step taught something.
+- **Immediately next (owner to choose order):** (1) the round-2 residue — the status-review
+  over-correction, ID numbering across hops, four fixture/skill disagreements; (2) the rest of
+  CP2 (L3 trace, L4 ledger, L10 scrubber, L11–L15); (3) distribution (U1 Agent Skills
+  generator, U5 docs diet, P8 lite bundles); (4) proof (P1 benchmark, P9 dogfood, oMLX run,
+  owner spot-check of 8); (5) release, each step owner-approved.
 
 ## Before implementation starts
 
