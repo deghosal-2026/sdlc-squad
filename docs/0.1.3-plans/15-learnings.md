@@ -481,3 +481,26 @@ or two sentences.
   (`tests/results/run-2026-11-29-v0.1.3-fix2-haiku.md`).
 - **Lesson:** small models follow a rule that names the exact case ("reverse a migration, purge
   a cache"); they skip a rule that only implies it.
+
+**L-48 · 2026-11-29 · release (security scan)**
+- **Found:** gitleaks flagged `api_key = '…'` in `tests/cli/test_pack.py:56`. It is the fake key
+  the pack secret-gate test plants to prove `pack` refuses secrets; the test is doing its job.
+- **How:** `make security` at release time; the finding was read (redacted) before acting.
+- **Fix:** a `.gitleaksignore` entry by fingerprint, with a comment saying why. The test value
+  was left untouched.
+- **Lesson:** a secret scanner and a secret-refusal test will always meet. Allowlist the one
+  finding by fingerprint, never by rule or by path, so a real key in that file is still caught.
+
+**L-49 · 2026-11-29 · process (commit)**
+- **Found:** a script that wrote the fix-pass record, CHANGELOG entry and learnings stopped at
+  the CHANGELOG edit (the heading it matched appears twice). The commit ran anyway, without the
+  CHANGELOG entry the repo requires in the same commit.
+- **How:** the script's traceback was in the same output as the commit hash.
+- **Fix:** amended the local, unpushed commit with the entry.
+- **Lesson:** chain the commit on the script's success (`&&`), not after it (`;`).
+
+**L-50 · 2026-11-29 · method (my own check)**
+- **Found:** my stamp check reported 5 of 7 reruns with no stamp. All 7 had it; the replies put a
+  blank line after the title, and the check read line 2 literally.
+- **How:** rechecked on the second non-blank line, as the full-run check did, before reporting.
+- **Lesson:** a quick recheck should reuse the original check, not a shortened copy of it.
