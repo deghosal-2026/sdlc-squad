@@ -3,8 +3,8 @@
 Every skill ships a worked example (synthetic input + expected artifact + checks) at
 `tests/<role>/<skill>/fixture.md`. This is the index: what each one feeds and where its
 artifact lands (*Lands in* is the system named in each skill's own `## Import target`).
-The first 20 fixtures were recorded in the v0.1.0 run and predate the 0.1.3 schemas; they
-are being rebuilt and re-run in 0.1.3 ([`EVIDENCE.md`](EVIDENCE.md)). The last 9 belong to
+The 20 built skills' fixtures were rebuilt for the 0.1.3 schemas and re-run
+([`EVIDENCE.md`](EVIDENCE.md)). The last 9 belong to
 the four new roles' skills, which are `status: planned`: their fixtures are written on the
 canonical story; in the latest recorded run
 ([`run-2026-11-28-v0.1.3-r2`](../tests/results/run-2026-11-28-v0.1.3-r2.md)) four of the nine
