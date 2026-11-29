@@ -573,3 +573,19 @@ or two sentences.
 `my-org.md` slot — approved. L-32: `pack` per the spec, the tracker's script names, and the
 test locations — approved. L-16 (a fixture risk with no early-warning signal) and L-38 (token
 cost outside the agent harness) move to the next release.
+
+**L-57 · 2026-11-29 · release**
+- **Found:** the release went out with `git push origin vfeat-0.1.3:main`, which updated GitHub's
+  `main` but left the local checkout on the feature branch and the local `main` stale. The owner
+  had to ask "are we on main?" three times before it was clear.
+- **Also:** the release-time gitleaks scan flagged the scrubber tests' own fake keys (as in L-48);
+  allowlisted by fingerprint. Release: tag `v0.1.3`, GitHub release, PyPI 0.1.3, verified by a
+  clean `pip install` from PyPI; feature branch deleted after merge.
+- **Lesson:** after releasing, check out `main`, sync it, and say where the checkout is. Once the
+  owner approves a known list of release steps, run them through; one ask per step stalls it.
+
+**L-58 · 2026-11-29 · process (what the day showed)**
+- **Found:** most of the day's tokens went to lint, fixture grading and reruns on the kit's own
+  story; none of it found the main product gap. One real input (Kubernetes) did, in one chain.
+- **Lesson:** start a release check with real material and a judge holding an answer key; use
+  lint and fixtures only for shape. Report in short answers; the owner asked for yes/no.
