@@ -93,6 +93,9 @@ Participants are numbered P-1 to P-5 in the read-back only; no names.
 | Q-3 | Who recruits the 5 participants? | [CONFIRM: owner] | [CONFIRM: date] |
 | Q-4 | Which DAT observer attends? | [CONFIRM: owner] | 2026-12-08 (first session) |
 
+## Handoff
+To: this skill's read-back run, with the session notes · Carries: UT-1, UT-2, UT-3, UT-4 · Open: [CONFIRM: name] · [CONFIRM: consent terms] · [CONFIRM: recruiter] · [CONFIRM: pass threshold] · [CONFIRM: severity scale] · [CONFIRM: owner] · [CONFIRM: date]
+
 ## Import target
 Confluence — the research page for this initiative.
 
@@ -114,6 +117,7 @@ Confluence — the research page for this initiative.
 - [ ] Severity scale is `[CONFIRM: severity scale]` with the kit's three labels as the default
 - [ ] No read-back content: no P-n results, no counts, no UI-n
 - [ ] Import target block present
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated (UT-1..UT-4, Q-1..Q-4, FL-1, FL-2, ST-2, ST-3,
       MS-3, P-1..P-5)

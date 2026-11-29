@@ -45,6 +45,9 @@ rollback triggers, the launch checklist.]
 | ID | Question | Owner | Needed by |
 |---|---|---|---|
 
+## Handoff
+To: [role/skill — e.g. sre/write-runbook-and-handoff, or sde/deploy-plan-and-release for rollback triggers] · Carries: [SLI-n / SLO-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the service's SLO page.
 ```
@@ -68,3 +71,6 @@ Confluence — the service's SLO page.
 - IDs follow `shared/system-conventions.md` §ID prefixes: this artifact mints `SLI-n` and
   `SLO-n`; it references `M-n`, `FM-n`, `EV-n`, `DB-n` verbatim and never mints them. Open
   questions are `Q-n`, numbered within the artifact.
+- **Handoff.** The `## Handoff` line, immediately before the Import target, names the next
+  skill (`usage/RELAY.md` transitions), the IDs it carries, and every distinct `[CONFIRM]`
+  item in the artifact, verbatim — never silently dropped (`usage/RELAY.md`).

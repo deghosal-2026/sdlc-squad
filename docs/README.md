@@ -9,7 +9,7 @@ Every page under `docs/`, by the question it answers. Task-first navigation live
 | [`REVIEWING-OUTPUT.md`](REVIEWING-OUTPUT.md) | How do I check an artifact before I paste it? |
 | [`ANTI-PATTERNS.md`](ANTI-PATTERNS.md) | What failure modes exist, and what catches each? |
 | [`EVIDENCE.md`](EVIDENCE.md) | How does the kit catch itself? |
-| [`EXAMPLES.md`](EXAMPLES.md) | What do the 29 fixtures look like at a glance? |
+| [`EXAMPLES.md`](EXAMPLES.md) | What do the 30 fixtures look like at a glance? |
 | [`EXPORTS.md`](EXPORTS.md) | How do I get input in, and redact it? |
 | [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) | It went wrong — what is the one-move fix? |
 | [`MODELS.md`](MODELS.md) | Which models work, and how do I certify mine? |

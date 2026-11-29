@@ -155,6 +155,11 @@ Read-back run:
 | Check | Expected | Observed | Pass? |
 |---|---|---|---|
 
+Handoff, the `## Handoff` section just before the Import target — one per run:
+
+- (design run) To: [role/skill — e.g. sde/deploy-plan-and-release for the split, then this skill's read-back run] · Carries: [EXP-n / M-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+- (read-back run) To: [role/skill — the PMT, who decides; pmt/define-success-metrics for the metrics block] · Carries: [EXP-n / M-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 
 Confluence — the experiment page for this initiative.

@@ -31,6 +31,9 @@ supplied dates) and each **unknown-slack** link (a date is missing), and what it
 [The top risks only, by their RAID log `R-n`. If no RAID log exists yet, the ID cell is
 `[CONFIRM: R-n once the RAID log exists]`.]
 
+## Handoff
+To: [role/skill — e.g. sde/technical-design-and-breakdown for the DEP-n contracts, or sdm/sprint-planning-and-capacity] · Carries: [MS-n / DEP-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the program page.
 Also: each Dependencies row becomes a Jira issue link on the epics, by hand.
@@ -51,3 +54,6 @@ Also: each Dependencies row becomes a Jira issue link on the epics, by hand.
   flagged. A link is called zero-slack only from supplied dates.
 - Cross-team by default: a multi-team feature lives **here**, not in one squad's sprint plan
   (see `usage/RELAY.md`, cross-team mode).
+- **Handoff.** The `## Handoff` line, immediately before the Import target, names the next
+  skill (`usage/RELAY.md` transitions), the IDs it carries, and every distinct `[CONFIRM]`
+  item in the artifact, verbatim — never silently dropped (`usage/RELAY.md`).

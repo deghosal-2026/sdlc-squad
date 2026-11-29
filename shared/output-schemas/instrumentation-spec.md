@@ -30,6 +30,9 @@ this schema.
 | Check | On | Rule | Threshold | Action on failure | Owner |
 |---|---|---|---|---|---|
 
+## Handoff
+To: [role/skill — e.g. sde/technical-design-and-breakdown for event tasks, or dat/design-experiment-and-readback] · Carries: [EV-n / DB-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the analytics spec page for this initiative.
 Also: the Events table pastes into the team's tracking plan, by hand.
@@ -54,3 +57,6 @@ Also: the Events table pastes into the team's tracking plan, by hand.
 - Dates ISO `YYYY-MM-DD`; owners named or `[CONFIRM: owner]`.
 - IDs follow `shared/system-conventions.md` §ID prefixes: this spec mints `EV-n` and `DB-n`
   and references `M-n`, `T-n`, `PD-n` and `SLI-n` verbatim.
+- **Handoff.** The `## Handoff` line, immediately before the Import target, names the next
+  skill (`usage/RELAY.md` transitions), the IDs it carries, and every distinct `[CONFIRM]`
+  item in the artifact, verbatim — never silently dropped (`usage/RELAY.md`).

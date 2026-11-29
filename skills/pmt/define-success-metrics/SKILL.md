@@ -108,6 +108,10 @@ Engineering guardrails for the design's §Observability: [names only].
 | Review date | Decision rule | Decider |
 |---|---|---|
 
+Handoff, the `## Handoff` section just before the Import target:
+
+To: [role/skill — e.g. pmt/draft-prd §Rollout & metrics, or dat/instrumentation-and-dashboard-spec] · Carries: [M-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 
 Confluence — the PRD page, as its §Rollout & metrics section.

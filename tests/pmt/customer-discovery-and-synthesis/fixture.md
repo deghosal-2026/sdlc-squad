@@ -65,6 +65,9 @@ Interviewees are recorded as P-1 … P-5 (five interviews). Recent window: the l
 Deflections: a pitch or a compliment gets "what did you try then?"; no "would you use…"
 question appears in the guide.
 
+## Handoff
+To: pmt/customer-discovery-and-synthesis, synthesis run — with the session notes · Carries: none · Open: none
+
 ## Import target
 Confluence — the research page for this initiative.
 
@@ -98,6 +101,9 @@ P-5 is counted in TH-1 and TH-2 but gave no verbatim in the paste: [CONFIRM: P-5
 Hand to the PRD: TH-1, TH-2 and QT-1 … QT-4 feed `pmt/draft-prd` §Problem & context, cited
 by ID.
 
+## Handoff
+To: pmt/draft-prd for problem & context · Carries: TH-1, TH-2, TH-3, QT-1, QT-2, QT-3, QT-4 · Open: [CONFIRM] · [CONFIRM: P-5 verbatim] · [CONFIRM: date within 2026-11-16 to 2026-11-20]
+
 ## Import target
 Confluence — the research page for this initiative.
 
@@ -111,6 +117,7 @@ Run A — guide:
 - [ ] Every question open and past-behavior; none leading, hypothetical or double-barrelled;
       no "would you use…"
 - [ ] Interviewees as P-1 … P-5
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 
 Run B — synthesis:
 - [ ] Every count from the paste: TH-1 4 of 5 (P-1, P-3, P-4, P-5 — 4 IDs); TH-2 2 of 5 (P-3,
@@ -127,6 +134,7 @@ Run B — synthesis:
 
 Both runs:
 - [ ] Import target block present
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated (P-n, TH-n, QT-n)
 - [ ] No number, date or name absent from the input

@@ -128,6 +128,9 @@ Runbook mode:
 | ID | Question | Owner | Needed by |
 |---|---|---|---|
 
+## Handoff
+To: [role/skill — e.g. tpm/release-readiness-check, or sde/deploy-plan-and-release] · Carries: [RB-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the service's runbook page.
 ```
@@ -158,6 +161,9 @@ Handoff mode:
 ## Open questions
 | ID | Question | Owner | Needed by |
 |---|---|---|---|
+
+## Handoff
+To: [the incoming on-call, by name — or CONFIRM: name] · Carries: [INC-n / RB-n / R-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
 
 ## Import target
 Confluence — the on-call handoff page.

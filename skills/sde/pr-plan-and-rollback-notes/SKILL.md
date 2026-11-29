@@ -5,7 +5,7 @@ metadata:
   role: sde
   status: built
   created: 2026-11-22
-  output-schema: none
+  output-schema: shared/output-schemas/pr-description.md
 ---
 
 # pr-plan-and-rollback-notes — GitHub PR description
@@ -91,10 +91,10 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Output binding
 
-No schema yet (`metadata.output-schema: none`). Sections follow the PR template in
-`docs/GITHUB-TEMPLATES.md`; Markdown per `shared/system-conventions.md`; the Verification
-table references the test plan's `TC-n` IDs (`shared/output-schemas/test-plan-and-cases.md`);
-its own columns are fixed in the Output skeleton below.
+Bound to `shared/output-schemas/pr-description.md` (`metadata.output-schema`): its sections
+are the PR template's in `docs/GITHUB-TEMPLATES.md`, in the same order; the Verification
+table references the test plan's `TC-n` IDs (`shared/output-schemas/test-plan-and-cases.md`).
+The Output skeleton below is that shape.
 
 ## Output skeleton
 
@@ -141,6 +141,9 @@ Out of scope: [what this PR deliberately does not contain]
 - [ ] Tests cover the change
 - [ ] No secrets, no real customer data
 - [ ] `nit:` used for non-blocking comments
+
+## Handoff
+To: [role/skill — e.g. sde/deploy-plan-and-release, or tpm/release-readiness-check for the rollback] · Carries: [T-n / TC-n] · Open: [CONFIRM items, blocking first]
 
 ## Import target
 ```

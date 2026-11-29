@@ -94,6 +94,9 @@ the "archived" message instead of a status.
 | DEP-1 | Status events | Checkout | [CONFIRM: date] | US-1 (roadmap: MS-2) | in-conversation |
 | DEP-2 | Email template slot | Notifications | [CONFIRM: date] | US-1 (roadmap: MS-3) | not-started |
 
+## Handoff
+To: sdm/sprint-planning-and-capacity — with the roster, sprint length, PTO, on-call and ceremony hours · Carries: US-1, US-2, US-3, AC-1, AC-2, AC-3, AC-4 · REQ-1, REQ-2, EC-1, DEP-1, DEP-2, MS-2, MS-3 (referenced) · Open: [CONFIRM: assigned by Jira on import] · [CONFIRM: priority] · [CONFIRM: target] · [CONFIRM: archive cutoff] · [CONFIRM: what is shown instead] · [CONFIRM: personal-data fields] · [CONFIRM: date]
+
 ## Import target
 Jira — CSV bulk import of the Stories table (chosen for this run; per-ticket paste not used).
 
@@ -112,6 +115,7 @@ Jira — CSV bulk import of the Stories table (chosen for this run; per-ticket p
 - [ ] Chatbot not sliced as a story (non-goal)
 - [ ] One import path named (CSV), never both; no pipe characters inside cell bodies
 - [ ] Import target block present
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated (G-1, REQ-n, EC-1, M-1, US-n, AC-n, DEP-n, MS-n)
 - [ ] No number, date or name absent from the input

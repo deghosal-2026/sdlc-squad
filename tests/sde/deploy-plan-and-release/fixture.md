@@ -104,6 +104,9 @@ No trigger reverses the deploy. Reversing migration 0431 and purging the status 
 - At Full: FM-1, FM-2, FM-3 and FM-5 signals within the thresholds above ([CONFIRM: thresholds]); TC-10 re-run green.
 - Flag-removal reminder: remove `order_status_self_serve` by [CONFIRM: removal date].
 
+## Handoff
+To: tpm/release-readiness-check — with the SLAs/SLOs and escalation path · Carries: TC-6, TC-7, TC-8, TC-10, TC-11, FM-1, FM-2, FM-3, FM-5, DEP-1, DEP-2, MS-3, M-3 (referenced) · Open: [CONFIRM: route unreachable for guests until PR 3 deploys, or PR 2 and PR 3 deploy together] · [CONFIRM: deploy window] · [CONFIRM: TPM go/no-go checklist] · [CONFIRM: CI job] · [CONFIRM: framework and environment] · [CONFIRM: flag-off behavior] · [CONFIRM: audience %] · [CONFIRM: bake, matched to the FM-3 newest-event-age signal] · [CONFIRM: threshold] · [CONFIRM: approver] · [CONFIRM: bake] · [CONFIRM: flag platform can act] · [CONFIRM: name] · [CONFIRM: tolerance] · [CONFIRM: percentile] · [CONFIRM: FM-n] · [CONFIRM: owner] · [CONFIRM: removal date] · [CONFIRM: evidence] · [CONFIRM: channel] · [CONFIRM: flag platform link] · [CONFIRM: log link] · [CONFIRM: dashboard link] · [CONFIRM: escalation channel] · [CONFIRM: thresholds]
+
 ## Import target
 GitHub — the release issue.
 Also: the runbook-order section pastes into the Confluence runbook page.
@@ -123,6 +126,7 @@ Also: the runbook-order section pastes into the Confluence runbook page.
 - [ ] Runbook executable by on-call without the author
 - [ ] Paste-clean: no HTML, no emoji
 - [ ] Import target block present (one destination + one Also line)
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated
 - [ ] No number, date or name absent from the input

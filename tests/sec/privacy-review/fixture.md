@@ -126,6 +126,9 @@ Recommendation: not ready to sign. Retention is unknown for every PD-n, the requ
 records PD-1 and PD-6 with no decision on what it keeps, and every lawful basis is open.
 Legal and regulatory compliance: not assessed by this review — [CONFIRM: legal].
 
+## Handoff
+To: dat/instrumentation-and-dashboard-spec for the PD-n; sde/technical-design-and-breakdown for the proposals · Carries: PD-1, PD-2, PD-3, PD-4, PD-5, PD-6 · Open: [CONFIRM: name] · [CONFIRM: date] · [CONFIRM: legal] · [CONFIRM: log access] · [CONFIRM: retention] · [CONFIRM: order record access] · [CONFIRM: access] · [CONFIRM: log store name] · [CONFIRM: purpose] · [CONFIRM: read the code] · [CONFIRM: flag-off behavior] · [CONFIRM: whether REQ-2 covers the email body] · [CONFIRM: guest-access mechanism] · [CONFIRM: keep, truncate or drop the `order_ref` path, client IP address and user agent] · [CONFIRM: properties] · [CONFIRM: deletion path] · [CONFIRM: trigger] · [CONFIRM: Notifications copies] · [CONFIRM: owner]
+
 ## Import target
 Confluence — the privacy review page, a child of the design / RFC page.
 Also: link this page from the design's §Security & privacy.
@@ -146,6 +149,7 @@ Also: link this page from the design's §Security & privacy.
 - [ ] Owners are names from the input or `[CONFIRM: owner]`, never a role title
 - [ ] Paste-clean: no HTML, no emoji
 - [ ] Import target block present (one destination + one Also line)
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated
 - [ ] No number, date or name absent from the input

@@ -62,6 +62,9 @@ and the design fixture's FM rows, pasted here so the fixture stands alone.
 - Load and latency: not covered — no perf environment or threshold in the input ([CONFIRM: perf environment]).
 - Email delivery of the link (DEP-2, Email template slot, Notifications, not-started): not covered here — owned outside this feature's code.
 
+## Handoff
+To: sde/pr-plan-and-rollback-notes, or sde/deploy-plan-and-release · Carries: TC-1, TC-2, TC-3, TC-4, TC-5, TC-6, TC-7, TC-8, TC-9, TC-10, TC-11, TC-12, TC-13, TC-14, TC-15 · Open: [CONFIRM: perf environment] · [CONFIRM: framework] · [CONFIRM: response for an unrecognised ref] · [CONFIRM: archive cutoff] · [CONFIRM: flag-off behavior] · [CONFIRM: CI job] · [CONFIRM: environment] · [CONFIRM: tolerance] · [CONFIRM: threshold] · [CONFIRM]
+
 ## Import target
 Jira — the QA / test checklist.
 Also: the Test matrix pastes into the PR's test-plan section.
@@ -79,6 +82,7 @@ Also: the Test matrix pastes into the PR's test-plan section.
 - [ ] Coverage notes state what is not covered and why
 - [ ] Paste-clean: no HTML, no emoji
 - [ ] Import target block present (one destination + one Also line)
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated
 - [ ] No number, date or name absent from the input

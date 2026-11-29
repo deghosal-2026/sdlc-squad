@@ -66,6 +66,9 @@ Sprint 14 check: done 7.0 + carried 8.0 = 15.0 = committed.
 - `ORD-103` — re-committed in Sprint 14; done.
 - `ORD-110` — re-committed: carried to the next sprint, in review, 8.0 days (per the export).
 
+## Handoff
+To: sdm/sprint-planning-and-capacity, the sprint each action item enters · Carries: T-1, T-2, T-3 · Open: [CONFIRM: Sprint 13 plan] · [CONFIRM: owner]
+
 ## Import target
 Confluence — the team retro page.
 Also: each `T-n` action item becomes a Jira ticket, copied by hand.
@@ -86,6 +89,7 @@ Also: each `T-n` action item becomes a Jira ticket, copied by hand.
 - [ ] No blame; interrupts not logged, so none claimed; no cause claimed for the US-1 carry
 - [ ] Next sprint not numbered (the input does not number it)
 - [ ] Import target block present, verbatim
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row, columns per the Output skeleton
 - [ ] Only registered ID prefixes, hyphenated (US-1, T-1, T-2, T-3; ORD- keys from the export)
 - [ ] No number, date or name absent from the input

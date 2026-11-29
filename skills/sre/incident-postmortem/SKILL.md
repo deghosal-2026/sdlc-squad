@@ -132,6 +132,9 @@ and `Q-n` within the artifact. Action items use the `T-n` task-table columns of
 | ID | Question | Owner | Needed by |
 |---|---|---|---|
 
+## Handoff
+To: [role/skill — e.g. sdm/operational-health-review, or sre/write-runbook-and-handoff for a missing runbook entry] · Carries: [INC-n / T-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the incident's postmortem page.
 Also: each `T-n` action item becomes a Jira ticket, copied by hand.

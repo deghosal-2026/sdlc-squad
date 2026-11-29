@@ -7,7 +7,7 @@
 [![Changelog](https://img.shields.io/badge/changelog-0.1.2-2ea44f)](CHANGELOG.md)
 [![PyPI](https://img.shields.io/pypi/v/sdlc-squad)](https://pypi.org/project/sdlc-squad/)
 [![Roles](https://img.shields.io/badge/roles-8-2ea44f)](#the-squad)
-[![Skills](https://img.shields.io/badge/skills-20_built,_9_planned-2ea44f)](#skills)
+[![Skills](https://img.shields.io/badge/skills-20_built,_10_planned-2ea44f)](#skills)
 
 ![sdlc-squad — a software team in a box](docs/assets/social-preview.png)
 
@@ -162,7 +162,7 @@ sdlc-squad/
 │   ├── prompts-pmt.md               # Ready-to-paste prompts, all 6 PMT skills
 │   ├── prompts-tpm.md               # Ready-to-paste prompts, all 4 TPM skills
 │   ├── prompts-sdm.md               # Ready-to-paste prompts, all 5 SDM skills
-│   ├── prompts-sde.md               # Ready-to-paste prompts, all 5 SDE skills
+│   ├── prompts-sde.md               # Ready-to-paste prompts, all 6 SDE skills
 │   ├── prompts-uxd.md               # Ready-to-paste prompts, both UXD skills (planned)
 │   ├── prompts-sre.md               # Ready-to-paste prompts, all 3 SRE skills (planned)
 │   ├── prompts-sec.md               # Ready-to-paste prompts, both SEC skills (planned)
@@ -178,7 +178,7 @@ sdlc-squad/
 │   ├── MODELS.md                    # Certify your model; the 60-second benchmark
 │   ├── LIMITATIONS.md               # What the kit does not do
 │   ├── EVIDENCE.md                  # How the kit catches itself
-│   ├── EXAMPLES.md                  # All 29 fixtures + scenarios by company size
+│   ├── EXAMPLES.md                  # All 30 fixtures + scenarios by company size
 │   ├── TOOLS.md                     # Supported & adaptable matrix
 │   ├── DESTINATION-PROFILES.md      # Map the kit to your Jira/Confluence/GitHub
 │   ├── GITHUB-TEMPLATES.md          # Ready-to-copy PR/issue templates
@@ -264,6 +264,7 @@ sdlc-squad/
 │   │   ├── technical-design-and-breakdown/SKILL.md
 │   │   ├── generate-test-ideas-and-cases/SKILL.md
 │   │   ├── pr-plan-and-rollback-notes/SKILL.md
+│   │   ├── record-decision/SKILL.md      # 0.1.3, planned
 │   │   ├── design-and-code-reviews/SKILL.md
 │   │   └── deploy-plan-and-release/SKILL.md
 │   ├── uxd/                         # status: planned
@@ -322,6 +323,7 @@ sdlc-squad/
 | SDE | [technical-design-and-breakdown](skills/sde/technical-design-and-breakdown/SKILL.md) | RFC section + Jira-ready sub-tasks with Definition of Done | Confluence RFC, GitHub issue, Jira | built |
 | SDE | [generate-test-ideas-and-cases](skills/sde/generate-test-ideas-and-cases/SKILL.md) | Test matrix by layer: unit → E2E → failure injection | Jira QA checklist, PR test plan | built |
 | SDE | [pr-plan-and-rollback-notes](skills/sde/pr-plan-and-rollback-notes/SKILL.md) | PR checklist + verification + migration order + rollback steps | GitHub PR description | built |
+| SDE | [record-decision](skills/sde/record-decision/SKILL.md) | One ADR: context, decision, consequences, alternatives with reasons | Confluence decision log | planned |
 | SDE | [design-and-code-reviews](skills/sde/design-and-code-reviews/SKILL.md) | Author + reviewer checklists (split small, self-review first, nit: etiquette) | GitHub PR template; Confluence review standards | built |
 | SDE | [deploy-plan-and-release](skills/sde/deploy-plan-and-release/SKILL.md) | Deploy/release split, canary stages, rollback triggers, flag ledger | GitHub release issue; Confluence runbook | built |
 | UXD | [design-flows-and-specs](skills/uxd/design-flows-and-specs/SKILL.md) | Flows, screen & state inventory, interaction rules, accessibility requirements | Confluence design spec page | planned |

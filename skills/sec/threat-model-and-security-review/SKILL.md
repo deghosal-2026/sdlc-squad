@@ -139,6 +139,9 @@ Every `##` heading of the schema, in schema order; header rows verbatim.
 
 Recommendation: [prose]. Legal and regulatory compliance: not assessed by this review — [CONFIRM: legal].
 
+## Handoff
+To: [role/skill — e.g. sde/technical-design-and-breakdown for the proposals, sre/write-runbook-and-handoff, or tpm/release-readiness-check for the sign-off] · Carries: [TM-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the threat model page, a child of the design / RFC page.
 Also: link this page from the design's §Security & privacy.

@@ -129,6 +129,9 @@ its own columns are fixed in the Output skeleton below.
 
 Recommendation: GO / NO-GO / GO-WITH-CONDITIONS
 
+## Handoff
+To: [role/skill — e.g. sde/deploy-plan-and-release for the blocking gates, or sre/write-runbook-and-handoff / sec/threat-model-and-security-review for open sign-off rows] · Carries: [the TC-n / M-n / MS-n / DEP-n / RB-n it references, verbatim] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 ```
 

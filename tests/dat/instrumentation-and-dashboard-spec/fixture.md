@@ -77,6 +77,9 @@ status-page error rate (no panels or thresholds here).
 | Guardrail field check | EV-3 | EV-3 rows with one or more personal-data fields shown | 0 (M-3, given by Rina Shah) | Raise to Rina Shah for the M-3 decision rule (turn `order_status_self_serve` off) | [CONFIRM: owner] |
 | Export freshness | EV-1, EV-2 | Age of the newest row in each export | [CONFIRM: threshold] | Mark DB-1 to DB-4 stale | [CONFIRM: owner] |
 
+## Handoff
+To: sde/technical-design-and-breakdown for the event tasks · Carries: EV-1, EV-2, EV-3, DB-1, DB-2, DB-3, DB-4 · Open: [CONFIRM: ISO date] · [CONFIRM: other properties in the queue export] · [CONFIRM: owner] · [CONFIRM: event name] · [CONFIRM: trigger] · [CONFIRM: properties] · [CONFIRM: PD-n from the privacy review] · [CONFIRM: property name] · [CONFIRM: query; tables not supplied] · [CONFIRM: period] · [CONFIRM: baseline] · [CONFIRM: threshold] · [CONFIRM: expected count with the flag off]
+
 ## Import target
 Confluence — the analytics spec page for this initiative.
 Also: the Events table pastes into the team's tracking plan, by hand.
@@ -101,6 +104,7 @@ Also: the Events table pastes into the team's tracking plan, by hand.
       no panels or thresholds for them
 - [ ] Emitting, panel and check owners `[CONFIRM: owner]`; Avery Chen only as spec owner, as the input names her
 - [ ] Import target block present, with one `Also:` line
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated (EV-1..EV-3, DB-1..DB-4, M-1..M-3, REQ-2, T-4)
 - [ ] No number, date or name absent from the input (the only numbers are 412, 18,000, 65%,

@@ -47,6 +47,9 @@ prompt, a personal-data field). Each rule carries its input source or `[CONFIRM:
 |---|---|---|---|
 | Q-1 | ... | [name or CONFIRM: owner] | YYYY-MM-DD |
 
+## Handoff
+To: [role/skill — e.g. uxd/plan-usability-test, or sde/technical-design-and-breakdown] · Carries: [FL-n / ST-n / A11Y-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the design spec page for this initiative.
 ```
@@ -69,3 +72,6 @@ Confluence — the design spec page for this initiative.
   gap found while designing is an Open question, or a proposal for the PRD.
 - IDs follow `shared/system-conventions.md` §ID prefixes: this spec mints `FL-n`, `ST-n`,
   `A11Y-n` and `Q-n`; it references `REQ-n`, `US-n`, `AC-n`, `EC-n` and `MS-n`.
+- **Handoff.** The `## Handoff` line, immediately before the Import target, names the next
+  skill (`usage/RELAY.md` transitions), the IDs it carries, and every distinct `[CONFIRM]`
+  item in the artifact, verbatim — never silently dropped (`usage/RELAY.md`).

@@ -116,6 +116,9 @@ System flow: Checkout emits the order-status events the page shows (MS-1). The f
   authentication, threshold 0.
 - The engineering metric lives in the design's §Observability, not here.
 
+## Handoff
+To: pmt/slice-mvp-and-stories — with the estimate scale and legend · Carries: G-1, REQ-1, REQ-2, EC-1 · M-1, M-3, MS-1, MS-2, MS-3 (referenced) · Open: [CONFIRM: names] · [CONFIRM: YYYY-MM] · [CONFIRM] · [CONFIRM: P-5 verbatim] · [CONFIRM: target] · [CONFIRM: archive cutoff] · [CONFIRM: personal-data fields] · [CONFIRM: source] · [CONFIRM: owner] · [CONFIRM: date]
+
 ## Import target
 Confluence — the PRD page for the initiative.
 
@@ -138,6 +141,7 @@ Confluence — the PRD page for the initiative.
       input; TH-2's signal carries `[CONFIRM: P-5 verbatim]`, not asserted
 - [ ] Rollout names the product guardrail M-3 with threshold 0
 - [ ] Import target block present
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated (G-1, REQ-1, REQ-2, EC-1, Q-1, TH-1, TH-2, QT-1..QT-4, M-1, M-3, MS-1..MS-3)
 - [ ] No number, date or name absent from the input

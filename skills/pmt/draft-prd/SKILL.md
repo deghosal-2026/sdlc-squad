@@ -120,6 +120,10 @@ Open questions:
 
 Rollout & metrics carries the `pmt/define-success-metrics` tables when that block exists.
 
+Handoff, the `## Handoff` section just before the Import target:
+
+To: [role/skill — e.g. pmt/slice-mvp-and-stories, tpm/program-roadmap-and-deps or uxd/design-flows-and-specs for a PRD; pmt/draft-prd for a metrics block] · Carries: [REQ-n / G-n / EC-n / M-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 
 Confluence — the PRD page for the initiative.

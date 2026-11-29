@@ -41,7 +41,7 @@ glossary **outside** the kit (`my-org.md`; see [`docs/UPGRADING.md`](https://git
 ([PMT](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-pmt.md) · [TPM](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-tpm.md) · [SDM](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sdm.md) ·
 [SDE](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sde.md) ·
 [UXD](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-uxd.md) · [SRE](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sre.md) · [SEC](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sec.md) ·
-[DAT](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-dat.md)) — a ready-to-paste prompt for **every** skill (29: 20 built, 9
+[DAT](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-dat.md)) — a ready-to-paste prompt for **every** skill (30: 20 built, 10
 planned — the planned ones have fixtures and a first run that none passed in full).
 [`docs/START-HERE.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/START-HERE.md) — find your skill by task. [`docs/REVIEWING-OUTPUT.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/REVIEWING-OUTPUT.md) — the
 pre-paste checklist. [`docs/EVIDENCE.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/EVIDENCE.md) — how the kit catches itself.
@@ -57,4 +57,4 @@ safely: [`docs/UPGRADING.md`](https://github.com/deghosal-2026/sdlc-squad/blob/m
 - Never fetches, calls, or transmits anything — the kit sends nothing; what you paste into a
   hosted chat is governed by that provider ([SECURITY.md §Data path](https://github.com/deghosal-2026/sdlc-squad/blob/main/SECURITY.md#data-path)).
 
-29 skills (20 built, 9 planned) · 8 roles · 30 RACI rows · MIT — [github.com/deghosal-2026/sdlc-squad](https://github.com/deghosal-2026/sdlc-squad)
+30 skills (20 built, 10 planned) · 8 roles · 30 RACI rows · MIT — [github.com/deghosal-2026/sdlc-squad](https://github.com/deghosal-2026/sdlc-squad)

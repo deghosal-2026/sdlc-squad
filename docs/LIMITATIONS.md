@@ -16,8 +16,8 @@ the title and ends at the Import target, table headers match the schema, ISO dat
 hyphenated IDs, well-formed `[CONFIRM]`, no HTML or emoji, no role title as owner). It cannot
 judge truth: a plausible invented value in a cell passes it.
 
-**Schema coverage.** 17 of the 29 skills bind to a schema file — 8 of the 20 built skills and
-all 9 planned skills of the four new roles — and since 0.1.3 that schema is part of every
+**Schema coverage.** 21 of the 30 skills bind to a schema file — 11 of the 20 built skills
+and all 10 planned skills — and since 0.1.3 that schema is part of every
 session load (load step 5). The other 12 declare `metadata.output-schema: none`:
 their table shapes live only in the skill's own steps, so a chat session has no canonical
 columns to hold them to yet.

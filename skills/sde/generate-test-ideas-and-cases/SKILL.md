@@ -102,6 +102,9 @@ Header row verbatim from the schema.
 
 ## Coverage notes
 
+## Handoff
+To: [role/skill — e.g. sde/pr-plan-and-rollback-notes, or sde/deploy-plan-and-release] · Carries: [TC-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 ```
 

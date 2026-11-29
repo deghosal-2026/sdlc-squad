@@ -133,6 +133,9 @@ table and the Verdict line.
 
 Verdict: approve / request changes / comment — [reason]
 
+## Handoff
+To: [the PR author for the blocking findings; once approved, sde/deploy-plan-and-release] · Carries: [the REQ-n / EC-n / TC-n it references, verbatim] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 ```
 

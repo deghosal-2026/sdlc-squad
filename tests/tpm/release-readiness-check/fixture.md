@@ -80,6 +80,9 @@ SEC signers are unnamed; the flip plan is `[CONFIRM]`. MS-3 is at risk: DEP-2 (e
 slot, Notifications, Lee Park), needed by 2026-12-14, is still not started as of 2026-12-16
 [note from Lee Park]. The user decides.
 
+## Handoff
+To: sde/deploy-plan-and-release for the blocking gates · Carries: TC-5, TC-6, TC-7, TC-10, TC-11, M-3, MS-3, DEP-2 (referenced) · Open: [CONFIRM: ramp from deploy plan] · [CONFIRM: removal date] · [CONFIRM: flag-off behavior] · [CONFIRM: owner] · [CONFIRM: date] · [CONFIRM: verification] · [CONFIRM: dashboard] · [CONFIRM: alert] · [CONFIRM: cache name] · [CONFIRM: last safe abort] · [CONFIRM: name] · [CONFIRM: runbook link and status] · [CONFIRM: on-call name] · [CONFIRM: comms] · [CONFIRM: scope of sign-off] · [CONFIRM: framework] · [CONFIRM: environment] · [CONFIRM: response for an unrecognised ref] · [CONFIRM]
+
 ## Import target
 Confluence — the launch doc.
 Also: the decision line and open blockers are copied to the Jira release ticket.
@@ -101,6 +104,7 @@ Also: the decision line and open blockers are copied to the Jira release ticket.
 - [ ] No `SLO-n`, `RB-n`, `TM-n` or `PD-n` cited or minted (none pasted)
 - [ ] Owners are people or `[CONFIRM: owner]`, never team names
 - [ ] Import target block present, verbatim
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row, columns per the Output skeleton
 - [ ] Only registered ID prefixes, hyphenated (MS-3, DEP-2, M-3, TC-6, TC-7, TC-10, TC-11)
 - [ ] No number, date or name absent from the input

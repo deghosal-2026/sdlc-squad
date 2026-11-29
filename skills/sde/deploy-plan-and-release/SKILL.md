@@ -152,6 +152,9 @@ skeleton below.
 ## Post-promote checks
 [What the promoted state shows · flag-removal reminder with date.]
 
+## Handoff
+To: [role/skill — e.g. tpm/release-readiness-check, or sre/write-runbook-and-handoff] · Carries: [the TC-n / FM-n / SLO-n it references, verbatim] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 ```
 

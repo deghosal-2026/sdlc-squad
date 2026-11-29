@@ -20,7 +20,8 @@ role files' `Consumes` / `Produces` / `Depends on` tables ([`../roles/`](../role
 
 ## How a hand-off works
 
-1. Finish the current role's artifact. It ends with its `## Import target` block, as always.
+1. Finish the current role's artifact. It ends with its `## Handoff` line, then its
+   `## Import target` block, as always.
 2. Resolve the `[CONFIRM]`s the next role needs — or carry them **explicitly** as open
    (never silently drop them).
 3. Start a **fresh session**. Paste the next skill's full load — `sdlc-squad prompt`, its
@@ -92,27 +93,33 @@ named here is `status: planned`.
 - **The scope-cut loop (PMT ↔ SDM):** the PMT's value order goes in, the SDM's cut options
   come out, the PMT's decision goes back.
 - A downstream role that needs something the upstream artifact did not capture: carry it
-  explicitly, in the Handoff block below.
+  explicitly, in the artifact's Handoff section below.
 
-## The Handoff block
+## The Handoff section
 
-To make a hand-off mechanical, write a short block **after** the artifact — outside what you
-paste into the destination. The artifact still ends with its `## Import target`; the Handoff
-block is for you and the next session, not for Confluence, Jira or GitHub.
+Every output schema (`../shared/output-schemas/`) and every skill's Output skeleton ends with a
+`## Handoff` section, **immediately before** `## Import target`. The model writes it as part of
+the artifact, so the artifact still ends with its Import target (Reply shape 2,
+[`../shared/system-conventions.md`](../shared/system-conventions.md)). One line, one shape:
 
 ```
 ## Handoff
-- **From:** <role>/<skill> — <artifact name>
-- **Carried open:** [CONFIRM: …] · [CONFIRM: …]   (blocking ones first)
-- **Next:** <role>/<skill> — paste this artifact + <the glossary facts its Depends-on lists>
+To: <role/skill> — <what to paste with it> · Carries: <IDs> · Open: [CONFIRM: …] · [CONFIRM: …]
 ```
 
-- **From** names the artifact and where it came from.
-- **Carried open** lists the `[CONFIRM]`s the next role needs — resolved, or explicitly open;
-  never silently dropped (step 2 above).
-- **Next** names the recommended next role and skill and what to paste (the row above).
+- **To** names the recommended next role and skill, and the glossary facts its `Depends on`
+  lists (the transition rows above). When a person decides next (the PMT on a scope cut), it
+  names that person or role, not a skill.
+- **Carries** lists the IDs the next hop needs, verbatim: the ones this artifact mints first,
+  then any upstream IDs it references, marked `(referenced)`. `none` when there are none.
+- **Open** lists every distinct `[CONFIRM: …]` item in the artifact, verbatim, once each,
+  blocking ones first: the next hop must not treat any of them as fact (step 2 above).
+  `none` when there are none. Because it repeats markers that are in the artifact, a checker
+  can verify it against the markers actually present.
 
-You write the block by hand. See it in a full chain in [`FEATURE-RELAY.md`](FEATURE-RELAY.md).
+The Handoff line is for you and the next session. When you paste the artifact into
+Confluence, Jira or GitHub, you may leave it out; the Import target says where the rest goes.
+[`FEATURE-RELAY.md`](FEATURE-RELAY.md) shows the IDs carried hop by hop.
 
 ## Cross-team features (a mode, not a different relay)
 
@@ -129,6 +136,42 @@ in a **cross-team mode**:
 
 So a cross-team feature exercises the same relay — the TPM hop simply carries more, and
 the SDM hop says `N/A` rather than inventing a team.
+
+## Design-led features (a mode, not a different relay)
+
+Some features arrive as a **design**, not a request: a KEP, an RFC, an engineering proposal,
+or a UX flow spec. In the field test the PRD then repeated the design
+([`../field-test/FINDINGS.md`](../field-test/FINDINGS.md) §4, A1). For these, the relay
+**starts at the design** and the PRD becomes optional:
+
+1. **PMT — a problem & non-goals note, by hand.** A few lines: the problem, who has it, what is
+   out of scope, and the success signal if one is known. No skill produces it and it mints no
+   IDs. Run `pmt/draft-prd` as well only if the team still wants a PRD page.
+2. **The design comes first.** Either:
+   - **SDE-led:** paste the note into `sde/technical-design-and-breakdown` in place of the PRD
+     excerpt, and the existing design (KEP, RFC) alongside the repo paths and contracts. Claims
+     taken from that design cite it by name.
+   - **UXD-led:** paste the note into `uxd/design-flows-and-specs` in place of the accepted PRD
+     (its `REQ-n`, `EC-n` and journeys come back `[CONFIRM]`); the flow spec (`FL-n`, `ST-n`,
+     `A11Y-n`) then goes to the SDE design as in the **UXD → SDE** row.
+3. **From the design on, the relay is unchanged:** SEC and SRE after the design, then tests,
+   PR, deploy and launch, with every Handoff line as above.
+
+What changes without a PRD:
+
+- **No `REQ-n`, `G-n` or `EC-n` exist** — only `pmt/draft-prd` mints them. Cells that trace to a
+  requirement read `[CONFIRM: REQ-n from the PRD]` (or `US-n` when stories exist); never
+  number the note's lines as requirements.
+- **Non-goals come from the note**, quoted; a non-goal the note does not state is
+  `[CONFIRM: non-goal]`.
+- A disagreement between the design and the note goes back to the PMT as a question, as it
+  would for a PRD.
+
+**Open question — the owner's call.** Does the PMT drop from A on the PRD row in this mode (to C
+in [`../docs/0.1.3-plans/05-coverage.md`](../docs/0.1.3-plans/05-coverage.md) §K2; to I as
+FINDINGS §5 asks)? That is a RACI change ([`../shared/raci.md`](../shared/raci.md)), so this
+mode does not make it: until the owner decides, the PRD row stands and the PMT stays
+accountable for the problem and non-goals, now written as the note.
 
 ## Related
 

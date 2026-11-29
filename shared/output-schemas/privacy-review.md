@@ -61,6 +61,9 @@ the deletion path does not reach is a gap.]
 Recommendation: [ready to sign / not ready to sign: the open PD-n and why]. Legal and
 regulatory compliance: not assessed by this review — [CONFIRM: legal].
 
+## Handoff
+To: [role/skill — e.g. dat/instrumentation-and-dashboard-spec, sde/technical-design-and-breakdown, or tpm/release-readiness-check for the sign-off] · Carries: [PD-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the privacy review page, a child of the design / RFC page.
 Also: link this page from the design's §Security & privacy.
@@ -84,3 +87,6 @@ Also: link this page from the design's §Security & privacy.
   user supplied a written, dated sign-off.
 - IDs follow `shared/system-conventions.md` §ID prefixes: this artifact mints `PD-n` and
   `Q-n`, and references `REQ-n`, `M-n`, `DEP-n`, `T-n` and `FM-n`.
+- **Handoff.** The `## Handoff` line, immediately before the Import target, names the next
+  skill (`usage/RELAY.md` transitions), the IDs it carries, and every distinct `[CONFIRM]`
+  item in the artifact, verbatim — never silently dropped (`usage/RELAY.md`).

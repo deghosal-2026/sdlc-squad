@@ -63,6 +63,9 @@ undo (data written, caches, consumers). "Revert the PR" is a step, not a plan.]
 |---|---|---|---|---|---|---|
 | T-1 | ... | [files/services] | [observable completion] | — | [US-n / REQ-n] | [name or CONFIRM: owner] |
 
+## Handoff
+To: [role/skill — e.g. sde/generate-test-ideas-and-cases, sec/threat-model-and-security-review, or sdm/sprint-planning-and-capacity for sizes] · Carries: [FM-n / T-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the RFC / tech design page.
 Also: the Sub-tasks table imports as Jira sub-tasks; link the page from the GitHub tracking issue.
@@ -84,3 +87,6 @@ Also: the Sub-tasks table imports as Jira sub-tasks; link the page from the GitH
   *Owner* cell holding a name or `[CONFIRM: owner]`, never a role title.
 - IDs follow `shared/system-conventions.md` §ID prefixes: this design mints `T-n`, `FM-n` and
   `Q-n`, and references `REQ-n`, `US-n` and `DEP-n`.
+- **Handoff.** The `## Handoff` line, immediately before the Import target, names the next
+  skill (`usage/RELAY.md` transitions), the IDs it carries, and every distinct `[CONFIRM]`
+  item in the artifact, verbatim — never silently dropped (`usage/RELAY.md`).

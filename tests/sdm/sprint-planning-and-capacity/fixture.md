@@ -50,6 +50,9 @@ until the backlog names what follows ([CONFIRM: next backlog items]).
 - D has the lowest net focus, 6.0 days, after 2 PTO days; any item assigned to D is checked against 6.0.
 - No velocity history supplied — the plan makes no velocity claim.
 
+## Handoff
+To: tpm/program-status-review · Carries: US-1, US-2, US-3 (referenced) · Open: [CONFIRM: US-2 estimate] · [CONFIRM: next backlog items] · [CONFIRM: assignment]
+
 ## Import target
 Confluence — the sprint planning note.
 Also: the committed items move into the Jira sprint, by hand.
@@ -65,6 +68,7 @@ Also: the committed items move into the Jira sprint, by hand.
 - [ ] Over-allocation not smoothed: no assignees, so `[CONFIRM: assignment]`
 - [ ] No velocity claims (none supplied); sprint number and dates from the input
 - [ ] Import target block present, verbatim
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row, columns per the Output skeleton
 - [ ] Only registered ID prefixes, hyphenated (US-1, US-2, US-3)
 - [ ] No number, date or name absent from the input

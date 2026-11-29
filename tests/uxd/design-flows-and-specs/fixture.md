@@ -89,6 +89,9 @@ defaults to off. The page reads `GET /status/{order_ref}`.
 | Q-4 | What on the page tells the customer it is genuine? Survey: "looks like a phish" × 3; 23 of 137 rated trust 1 or 2 (9 + 14, SQ-2). | [CONFIRM: owner] | [CONFIRM: date] |
 | Q-5 | Which accessibility standard and level does Meridian hold this page to? | [CONFIRM: owner] | [CONFIRM: date] |
 
+## Handoff
+To: uxd/plan-usability-test — with the participant pool and consent terms · Carries: FL-1, FL-2, ST-1, ST-2, ST-3, ST-4, A11Y-1, A11Y-2, A11Y-3 · Open: [CONFIRM: loading copy] · [CONFIRM: archive copy] · [CONFIRM: archive cutoff] · [CONFIRM: error copy] · [CONFIRM: accessibility standard] · [CONFIRM: screen reader and browser] · [CONFIRM: owner] · [CONFIRM: date]
+
 ## Import target
 Confluence — the design spec page for this initiative.
 
@@ -115,6 +118,7 @@ Confluence — the design spec page for this initiative.
 - [ ] Q-4 cites "looks like a phish" × 3 and 23 of 137 (9 + 14) from the input; no other number
 - [ ] Every Open question has an owner and needed-by as `[CONFIRM]`
 - [ ] Import target block present
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated (FL-1, FL-2, ST-1..ST-4, A11Y-1..A11Y-3, Q-1..Q-5,
       REQ-1, REQ-2, EC-1, US-1..US-3, MS-1, MS-2)

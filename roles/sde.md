@@ -24,7 +24,7 @@ order, cross-team sequencing, or the team's commitment.
   engineering sub-tasks; a test matrix; failure modes and edge cases; a PR checklist,
   verification steps, migration order, or rollback notes; **design- or code-review checklists
   (author side or reviewer side); a deploy/release plan — canary stages, flag flips, smoke
-  gates, rollback triggers.**
+  gates, rollback triggers;** an architecture decision record (ADR) for one technical decision.
 - **Not this role when:** the ask is requirements, non-goals, or success metrics → PMT;
   milestones, cross-team dependencies, RAID, launch go/no-go → TPM; sprint capacity or
   commitment → SDM.
@@ -70,14 +70,21 @@ order, cross-team sequencing, or the team's commitment.
 | Experiment design (`EXP-n`) | DAT | no — the split in the deploy plan becomes `[CONFIRM]` |
 | Instrumentation spec (`EV-n`) | DAT | no — event tasks name the event without an `EV-n` |
 
+Design-led mode ([`../usage/RELAY.md`](../usage/RELAY.md) §Design-led features): when the
+feature arrives as a design (KEP, RFC), the first row may be the PMT's problem & non-goals
+note instead of a PRD. The existing design is pasted alongside the code and contracts and
+cited by name; requirement traces read `[CONFIRM: REQ-n from the PRD]`, never a number
+minted from the note.
+
 ## Produces
 
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
 | Technical design + `T-n` sub-tasks with DoD | `shared/output-schemas/technical-design-doc.md` | TPM — dependency map; SDM — estimate inputs; UXD — response fields; SRE — SLIs and runbook; SEC — threat model and privacy review; DAT — event tasks |
 | Test matrix by layer | `shared/output-schemas/test-plan-and-cases.md` | SDM — acceptance; the PR — its test plan |
-| PR plan + rollback notes | none yet — columns in the skill's Output skeleton (sections follow `docs/GITHUB-TEMPLATES.md`); verification rows reference `TC-n` IDs | reviewer — the PR description; TPM — rollback feeds the launch checklist |
+| PR plan + rollback notes | `shared/output-schemas/pr-description.md` (sections follow `docs/GITHUB-TEMPLATES.md`); verification rows reference `TC-n` IDs | reviewer — the PR description; TPM — rollback feeds the launch checklist |
 | Design/code review kit for one PR (author gate + reviewer findings + verdict) | none yet — columns in the skill's Output skeleton | the author — the pre-open gate; the reviewer — the diff-side pass |
+| Decision record (ADR) for one technical decision | `shared/output-schemas/decision-record.md` | the user — the decision log; TPM, SDM, SRE, SEC — the decision's context |
 | Deploy plan + release execution (canary %s, flag flips, rollback triggers, flag ledger) | none yet — columns in the skill's Output skeleton; smoke rows reference `TC-n` IDs | TPM — launch checklist inputs; on-call — the runbook order; SRE — runbook mitigation |
 
 ## Depends on

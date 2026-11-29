@@ -123,6 +123,9 @@ It does **not** undo: status emails already sent.
 
 PR split (from the input): PR 1 = T-1 · PR 2 = T-2, T-3, T-4 · PR 3 = T-5.
 
+## Handoff
+To: sde/generate-test-ideas-and-cases — with the automation surface and environment constraints · Carries: FM-1, FM-2, FM-3, FM-4, FM-5, FM-6, T-1, T-2, T-3, T-4, T-5 · Open: [CONFIRM: name] · [CONFIRM: date] · [CONFIRM: read the code] · [CONFIRM: existing clients] · [CONFIRM: flag-off behavior] · [CONFIRM: archive cutoff] · [CONFIRM: event name] · [CONFIRM: event schema] · [CONFIRM: response for an unrecognised ref] · [CONFIRM: threshold] · [CONFIRM: log name] · [CONFIRM: tolerance] · [CONFIRM: metric name] · [CONFIRM: error behavior] · [CONFIRM: percentile] · [CONFIRM: link] · [CONFIRM: guest-access mechanism] · [CONFIRM: cache name] · [CONFIRM: owner] · [CONFIRM: environment]
+
 ## Import target
 Confluence — the RFC / tech design page.
 Also: the Sub-tasks table imports as Jira sub-tasks; link the page from the GitHub tracking issue.
@@ -140,6 +143,7 @@ Also: the Sub-tasks table imports as Jira sub-tasks; link the page from the GitH
 - [ ] Response fields are `{state, eta}` only
 - [ ] Paste-clean: no HTML, no emoji
 - [ ] Import target block present (one destination + one Also line)
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated
 - [ ] No number, date or name absent from the input

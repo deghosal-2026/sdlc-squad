@@ -52,6 +52,9 @@ ORD-102 is done (2026-12-11), so it has no round row; its review blocker is clos
 ## Parking lot
 - DEP-2 template slot with Notifications — [CONFIRM: blocker owner], Lee Park, Sam Ortiz — [CONFIRM: slot]
 
+## Handoff
+To: tpm/risk-raid-and-mitigations for the escalations as RAID candidates; the TPM mints the R-n · Carries: ORD-101, ORD-111, DEP-2, MS-3, R-2 (referenced) · Open: [CONFIRM: blocker owner] · [CONFIRM: slot]
+
 ## Import target
 Confluence — the team's standup page.
 Also: an escalated blocker is copied as a comment on its Jira ticket.
@@ -70,6 +73,7 @@ Also: an escalated blocker is copied as a comment on its Jira ticket.
 - [ ] Escalation target a person from the input (Sam Ortiz)
 - [ ] Deep dive parked with people and slot
 - [ ] Import target block present, verbatim
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row, columns per the Output skeleton
 - [ ] Only registered ID prefixes, hyphenated (US-1, DEP-2, MS-3, R-2; ORD- keys from the board)
 - [ ] No number, date or name absent from the input

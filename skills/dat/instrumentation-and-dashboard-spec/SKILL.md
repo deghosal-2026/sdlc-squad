@@ -106,6 +106,10 @@ Ask up to 3, then draft with `[CONFIRM]`:
 | Check | On | Rule | Threshold | Action on failure | Owner |
 |---|---|---|---|---|---|
 
+Handoff, the `## Handoff` section just before the Import target:
+
+To: [role/skill — e.g. sde/technical-design-and-breakdown for event tasks, or dat/design-experiment-and-readback] · Carries: [EV-n / DB-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 
 Confluence — the analytics spec page for this initiative.

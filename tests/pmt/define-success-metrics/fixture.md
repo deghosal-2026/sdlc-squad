@@ -51,6 +51,9 @@ error rate (thresholds set in `sde/technical-design-and-breakdown`, not here).
 | [CONFIRM: ISO review date] | If M-1 has not moved ≥ [CONFIRM: target] from baseline 412 by [CONFIRM: ISO review date] → hold `order_status_self_serve` at its current exposure and revisit the flow before widening it | [CONFIRM: owner] |
 | [CONFIRM: ISO review date] | If M-3 rises above its threshold of 0 → turn `order_status_self_serve` off | [CONFIRM: owner] |
 
+## Handoff
+To: pmt/draft-prd §Rollout & metrics, or dat/instrumentation-and-dashboard-spec · Carries: M-1, M-2, M-3 · Open: [CONFIRM: target] · [CONFIRM: baseline] · [CONFIRM: event name] · [CONFIRM: source] · [CONFIRM: properties in the queue export] · [CONFIRM: owner] · [CONFIRM: trigger] · [CONFIRM: properties] · [CONFIRM: ISO review date]
+
 ## Import target
 Confluence — the PRD page, as its §Rollout & metrics section.
 
@@ -72,6 +75,7 @@ Confluence — the PRD page, as its §Rollout & metrics section.
       decider `[CONFIRM: owner]`
 - [ ] No release date and no MS-n asserted
 - [ ] Import target block present
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated (G-1, REQ-2, M-1..M-3)
 - [ ] No number, date or name absent from the input (the only numbers are the 412 baseline and the M-3 threshold 0)

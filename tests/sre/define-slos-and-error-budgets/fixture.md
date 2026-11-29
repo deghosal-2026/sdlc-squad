@@ -94,6 +94,9 @@ Burn rate for SLO-1 = (5xx ÷ requests over the window) ÷ 0.005. SLO-2 and SLO-
 | Q-3 | Which burn-rate thresholds and windows page someone? | [CONFIRM: owner] | [CONFIRM: date] |
 | Q-4 | What does the team do when an SLO's budget is spent? | [CONFIRM: owner] | [CONFIRM: date] |
 
+## Handoff
+To: sre/write-runbook-and-handoff — with the on-call rota, escalation contacts, severity scale and alert config · Carries: SLI-1, SLI-2, SLI-3, SLO-1, SLO-2, SLO-3 · Open: [CONFIRM: name] · [CONFIRM: guest volume] · [CONFIRM: query] · [CONFIRM: tolerance] · [CONFIRM: data] · [CONFIRM: target] · [CONFIRM: window] · [CONFIRM: threshold] · [CONFIRM: page or ticket] · [CONFIRM: paging policy] · [CONFIRM: action] · [CONFIRM: owner] · [CONFIRM: deploy plan not supplied] · [CONFIRM: date]
+
 ## Import target
 Confluence — the service's SLO page.
 
@@ -110,6 +113,7 @@ Confluence — the service's SLO page.
 - [ ] Budget policy names SDM (Morgan Diaz) as consulted; actions `[CONFIRM]`
 - [ ] Only SLI-n and SLO-n minted; FM-n, M-n, US-n referenced verbatim; Q-n numbered within
 - [ ] Import target block present, verbatim
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row, columns per the Output skeleton
 - [ ] No number, date or name absent from the input
 - [ ] ISO dates only

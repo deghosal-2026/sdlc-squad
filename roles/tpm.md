@@ -77,9 +77,9 @@ never what a team does inside its sprint, and never what the product should be.
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
 | Program roadmap + milestone/dependency tables | `shared/output-schemas/program-roadmap.md` (owns `MS-n`, `DEP-n`) | SDM — sprint mapping; SDE — dependency commitments; UXD — entry points per `MS-n`; PMT — informed |
-| RAID log (risks, assumptions, issues, dependencies) | none yet — columns in the skill's Output skeleton; mints `R-n`, `A-n`, `I-n`, references `DEP-n` | SDM — risk-adjusted scope; PMT — requirement risks; SRE — open risks in the on-call handoff |
+| RAID log (risks, assumptions, issues, dependencies) | `shared/output-schemas/raid-log.md` (mints `R-n`, `A-n`, `I-n`; references `DEP-n`) | SDM — risk-adjusted scope; PMT — requirement risks; SRE — open risks in the on-call handoff |
 | Go/no-go launch checklist | none yet — columns in the skill's Output skeleton; smoke rows reference the test plan's `TC-n` IDs | the user (sign-off record); SDM — the launch sprint; SDE — the deploy plan's gates; SRE and SEC — their sign-off rows |
-| Program status report (all items, R/Y/G vs objectives/Jira milestones) | none yet — columns in the skill's Output skeleton | stakeholders — the review's audience; SDM — items needing capacity |
+| Program status report (all items, R/Y/G vs objectives/Jira milestones) | `shared/output-schemas/program-status.md` | stakeholders — the review's audience; SDM — items needing capacity |
 
 ## Depends on
 

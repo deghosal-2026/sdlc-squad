@@ -271,7 +271,7 @@ order, cross-team sequencing, or the team's commitment.
 |---|---|---|
 | Technical design + `T-n` sub-tasks with DoD | `shared/output-schemas/technical-design-doc.md` | TPM — dependency map; SDM — estimate inputs; UXD — response fields; SRE — SLIs and runbook; SEC — threat model and privacy review; DAT — event tasks |
 | Test matrix by layer | `shared/output-schemas/test-plan-and-cases.md` | SDM — acceptance; the PR — its test plan |
-| PR plan + rollback notes | none yet — columns in the skill's Output skeleton (sections follow `docs/GITHUB-TEMPLATES.md`); verification rows reference `TC-n` IDs | reviewer — the PR description; TPM — rollback feeds the launch checklist |
+| PR plan + rollback notes | `shared/output-schemas/pr-description.md` (sections follow `docs/GITHUB-TEMPLATES.md`); verification rows reference `TC-n` IDs | reviewer — the PR description; TPM — rollback feeds the launch checklist |
 | Design/code review kit for one PR (author gate + reviewer findings + verdict) | none yet — columns in the skill's Output skeleton | the author — the pre-open gate; the reviewer — the diff-side pass |
 | Deploy plan + release execution (canary %s, flag flips, rollback triggers, flag ledger) | none yet — columns in the skill's Output skeleton; smoke rows reference `TC-n` IDs | TPM — launch checklist inputs; on-call — the runbook order; SRE — runbook mitigation |
 
@@ -421,7 +421,7 @@ metadata:
   role: sde
   status: built
   created: 2026-11-22
-  output-schema: none
+  output-schema: shared/output-schemas/pr-description.md
 ---
 
 # pr-plan-and-rollback-notes — GitHub PR description
@@ -507,10 +507,10 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Output binding
 
-No schema yet (`metadata.output-schema: none`). Sections follow the PR template in
-`docs/GITHUB-TEMPLATES.md`; Markdown per `shared/system-conventions.md`; the Verification
-table references the test plan's `TC-n` IDs (`shared/output-schemas/test-plan-and-cases.md`);
-its own columns are fixed in the Output skeleton below.
+Bound to `shared/output-schemas/pr-description.md` (`metadata.output-schema`): its sections
+are the PR template's in `docs/GITHUB-TEMPLATES.md`, in the same order; the Verification
+table references the test plan's `TC-n` IDs (`shared/output-schemas/test-plan-and-cases.md`).
+The Output skeleton below is that shape.
 
 ## Output skeleton
 
@@ -558,6 +558,9 @@ Out of scope: [what this PR deliberately does not contain]
 - [ ] No secrets, no real customer data
 - [ ] `nit:` used for non-blocking comments
 
+## Handoff
+To: [role/skill — e.g. sde/deploy-plan-and-release, or tpm/release-readiness-check for the rollback] · Carries: [T-n / TC-n] · Open: [CONFIRM items, blocking first]
+
 ## Import target
 ```
 
@@ -593,3 +596,88 @@ pytest all green locally (paste). Flag order_status_self_serve, default off."
      removal [CONFIRM: date]
   ## Import target — GitHub PR description
 ```
+
+---
+
+<!-- shared/output-schemas/pr-description.md — the output schema this skill binds to -->
+
+# Output schema — PR description and rollback notes
+
+Bound by: `sde/pr-plan-and-rollback-notes`.
+
+The section headings are the same, in the same order, as the PR template in
+`docs/GITHUB-TEMPLATES.md`. A PR body has no H1 — GitHub shows the PR title — so the
+artifact starts at `## What this changes`.
+
+## Canonical shape
+
+```markdown
+## What this changes
+
+[One line.] Serves: [REQ-n] · [T-n]
+Closes #[CONFIRM: issue]
+Out of scope: [what this PR deliberately does not contain]
+
+## Implementation checklist (merge order)
+
+- [ ] [T-n] migration: [name]
+- [ ] [T-n] code with its tests: [scope]
+- [ ] [T-n] flag wiring: [flag], default off
+
+## Verification
+
+| TC-n | Command | Expected output | Where (local / CI / staging) |
+|---|---|---|---|
+| TC-1 | [runnable command] | [from the paste, or CONFIRM: expected output] | local / CI / staging |
+
+## Migration / backfill order
+
+[Order, verification per step, reversibility — from the design; or "No data movement."]
+
+## Rollback
+
+- Rollback step: [verbatim from the design's §Rollback, in order]
+- What rollback does **not** undo: [verbatim from the design]
+- Blast radius if this is wrong (one-way or two-way door): [from the design or CONFIRM]
+
+## Deploy / release
+
+- Deploy step:
+- Release gate (flag? canary? audience?):
+- Flag owner + removal date (if flagged):
+
+## Review
+
+- [ ] Self-reviewed first (small, reviewable diff)
+- [ ] Tests cover the change
+- [ ] No secrets, no real customer data
+- [ ] `nit:` used for non-blocking comments
+
+## Handoff
+To: [role/skill — e.g. sde/deploy-plan-and-release, or tpm/release-readiness-check for the rollback] · Carries: [T-n / TC-n] · Open: [CONFIRM items, blocking first]
+
+## Import target
+GitHub — the Pull Request description.
+```
+
+## Rules
+
+- **One concern per PR.** A PR serving two concerns is two PRs; the description says which
+  concern goes in the other PR.
+- **Mints no IDs.** Checklist items are the design's `T-n`
+  (`shared/output-schemas/technical-design-doc.md`) or `[CONFIRM: T-n]`; verification rows
+  are the test plan's `TC-n` (`shared/output-schemas/test-plan-and-cases.md`) or
+  `[CONFIRM: TC-n]`.
+- **Merge order, not authoring order:** migrations → code with its tests → flag wiring
+  (default off).
+- **Verification is runnable (enforced).** Every row is a command with its expected output and
+  where it runs. "Should work" is not verification.
+- **Rollback is copied verbatim** from the design's §Rollback, or written
+  `[CONFIRM: rollback from design §Rollback]`. The **does-not-undo** line is required.
+- Migration order and Deploy / release lines are copied from the design and the deploy plan,
+  or `[CONFIRM]` each — never re-derived here.
+- Review boxes are ticked only on evidence. No H1; no HTML, no emoji (GitHub-paste clean).
+- **Handoff.** The `## Handoff` line names the next skill, the IDs it carries, and the
+  `[CONFIRM]` items still open (`usage/RELAY.md`). It is not part of the PR template body;
+  like the Import target, delete it before pasting if the team does not want it in the PR.
+- The import target is copied verbatim and is the last block of the reply.

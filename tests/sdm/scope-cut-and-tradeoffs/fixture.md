@@ -61,6 +61,9 @@ pending: the user decides.
 | Cut the dark-mode spike (frees 3.0; surplus 1.0) | same days as Defer but drops the item; the user may still prefer it |
 | Move nothing | 22.0 > 20.0 — the sprint breaches net focus by 2.0 days |
 
+## Handoff
+To: the PMT, who decides; then sdm/sprint-planning-and-capacity for the chosen moves · Carries: US-3, REQ-1, EC-1, MS-3, Q-1 (referenced) · Open: [CONFIRM: date] · [CONFIRM: name] · [CONFIRM: names] · [CONFIRM: MS-n from the program roadmap] · [CONFIRM: owner] · [CONFIRM: archive cutoff]
+
 ## Import target
 Confluence — the decision log.
 Also: the chosen option's moves update the Jira epic scope, by hand.
@@ -80,6 +83,7 @@ Also: the chosen option's moves update the Jira epic scope, by hand.
 - [ ] Decision reads "pending: the user decides"; rejected packages in Alternatives with reasons
 - [ ] Owner and deciders are people or `[CONFIRM]`
 - [ ] Import target block present, verbatim
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row, columns per the Output skeleton
 - [ ] Only registered ID prefixes, hyphenated (US-3, REQ-1, EC-1, Q-1, MS-3)
 - [ ] No number, date or name absent from the input

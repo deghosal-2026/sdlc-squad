@@ -112,6 +112,9 @@ pending: the user decides.
 | Option | Why not |
 |---|---|
 
+## Handoff
+To: [the PMT, who decides; then sdm/sprint-planning-and-capacity or tpm/program-roadmap-and-deps for the chosen moves] · Carries: [the US-n / MS-n / DEP-n the options move] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the decision log.
 Also: the chosen option's moves update the Jira epic scope, by hand.

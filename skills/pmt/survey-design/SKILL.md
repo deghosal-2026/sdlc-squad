@@ -130,6 +130,11 @@ Read-back run — distributions, cross-tabs, then open ends:
 | ID | Verbatim | Count |
 |---|---|---|
 
+Handoff, the `## Handoff` section just before the Import target — one per run:
+
+- (instrument run) To: pmt/survey-design, read-back run — with the responses export · Carries: [SQ-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+- (read-back run) To: [role/skill — e.g. uxd/design-flows-and-specs or pmt/draft-prd as trust evidence] · Carries: [SQ-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 
 Confluence — the research page for this initiative.

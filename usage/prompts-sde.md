@@ -109,3 +109,22 @@ gates align to the TPM go/no-go checklist. Every flag gets an owner and a remova
 
 **Import target:** GitHub — the release issue.
 Also: the runbook-order section pastes into the Confluence runbook page.
+
+## 6. record-decision — one ADR (planned)
+
+**Paste with:** `skills/sde/record-decision/SKILL.md`
+
+```
+Record this decision: guests see an order's status without logging in, through
+GET /status/{order_ref}, which returns {state, eta} and nothing else, behind the flag
+order_status_self_serve, default off. The choice is taken. Forces: REQ-1, REQ-2; 412
+"where is my order" tickets last month [source: queue export]; 65% of tracking visits
+logged out [source: tracking analytics export]. Alternatives: status only after login
+(fails REQ-1); the chatbot (non-goal, parked). Paste the design's Rollback verbatim.
+Owner and deciders: [CONFIRM: names]. One decision only; anything not supplied stays
+CONFIRM.
+
+[PASTE: the design's Alternatives considered + Rollback + Open questions]
+```
+
+**Import target:** Confluence — the decision log.

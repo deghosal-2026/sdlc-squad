@@ -127,6 +127,11 @@ Synthesis run — themes, then quotes:
 | ID | Source (P-n, date) | Verbatim | Theme |
 |---|---|---|---|
 
+Handoff, the `## Handoff` section just before the Import target — one per run:
+
+- (guide run) To: pmt/customer-discovery-and-synthesis, synthesis run — with the session notes · Carries: none · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+- (synthesis run) To: [role/skill — e.g. pmt/draft-prd for problem & context, or uxd/design-flows-and-specs as trust evidence] · Carries: [TH-n / QT-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 
 Confluence — the research page for this initiative.

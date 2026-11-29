@@ -130,6 +130,9 @@ Recommendation: not ready to sign. TM-1, TM-2, TM-4, TM-7 and TM-8 map to propos
 tasks; TM-3 and TM-5 hold only once T-2 and T-5 ship. Legal and regulatory compliance: not
 assessed by this review — [CONFIRM: legal].
 
+## Handoff
+To: sde/technical-design-and-breakdown for the proposals; sre/write-runbook-and-handoff for the detection rows · Carries: TM-1, TM-2, TM-3, TM-4, TM-5, TM-6, TM-7, TM-8 · Open: [CONFIRM: name] · [CONFIRM: date] · [CONFIRM: log store name] · [CONFIRM: guest-access mechanism] · [CONFIRM: sender authentication for the status email] · [CONFIRM: auth mechanism between Checkout and the status service] · [CONFIRM: not reviewed — Notifications send log not supplied] · [CONFIRM: not reviewed — email body fields not supplied; weighed in `sec/privacy-review`] · [CONFIRM: not reviewed — event schema not supplied] · [CONFIRM: detection] · [CONFIRM: limit] · [CONFIRM: flag-off behavior] · [CONFIRM: owner] · [CONFIRM: legal]
+
 ## Import target
 Confluence — the threat model page, a child of the design / RFC page.
 Also: link this page from the design's §Security & privacy.
@@ -151,6 +154,7 @@ Also: link this page from the design's §Security & privacy.
 - [ ] Owners are names from the input or `[CONFIRM: owner]`, never a role title
 - [ ] Paste-clean: no HTML, no emoji
 - [ ] Import target block present (one destination + one Also line)
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated
 - [ ] No number, date or name absent from the input

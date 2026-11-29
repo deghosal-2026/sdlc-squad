@@ -71,6 +71,9 @@ Ranking status: final rank pending effort.
 | Dark mode | No reach in the pile, so no pre-score can be computed (I 0.5, C 50% supplied) | Count reach per quarter, then score | [CONFIRM: owner] |
 | Chatbot | PRD non-goal this phase (parked: the problem is status visibility, not conversation) | Revisit when the PRD's non-goals are next reviewed | [CONFIRM: owner] |
 
+## Handoff
+To: tpm/program-roadmap-and-deps, or pmt/draft-prd for the top cluster · Carries: ASK-1, ASK-2, ASK-3, ASK-4 · Open: [CONFIRM: who asked] · [CONFIRM: date] · [CONFIRM: SDE/SDM estimate] · [CONFIRM: owner]
+
 ## Import target
 Confluence — the intake / prioritization page for this product area.
 Also: each ranked row can seed a Jira candidate ticket, copied by hand.
@@ -92,6 +95,7 @@ Also: each ranked row can seed a Jira candidate ticket, copied by hand.
 - [ ] Tail present with reason, next step and owner; chatbot parked as a PRD non-goal
 - [ ] Arithmetic: 4 asks = 4 clusters = 2 ranked rows + 2 tail rows
 - [ ] Import target block present (one destination plus one `Also:` line)
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated (ASK-n, Q-1)
 - [ ] No number, date or name absent from the input (RICE legend values are the skill's own)

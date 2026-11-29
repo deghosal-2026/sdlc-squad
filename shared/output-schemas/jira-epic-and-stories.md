@@ -48,6 +48,9 @@ roadmap's, with *Blocks* naming stories.]
 |---|---|---|---|---|---|
 | DEP-1 | ... | [team or CONFIRM] | YYYY-MM-DD | US-1 | agreed / in-conversation / not-started |
 
+## Handoff
+To: [role/skill — e.g. sdm/sprint-planning-and-capacity, or sde/technical-design-and-breakdown] · Carries: [US-n / AC-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Jira — choose **one** per run: CSV bulk import of the Stories table, **or** per-ticket paste of
 each story block. Never both (`shared/destinations/jira.md`); the artifact names the one chosen.
@@ -73,3 +76,6 @@ each story block. Never both (`shared/destinations/jira.md`); the artifact names
 - **Every table row has its story block**, and every story block has a table row.
 - IDs follow `shared/system-conventions.md` §ID prefixes: this artifact mints `US-n` and
   `AC-n` (numbered within the artifact) and references `REQ-n`, `M-n` and `DEP-n`.
+- **Handoff.** The `## Handoff` line, immediately before the Import target, names the next
+  skill (`usage/RELAY.md` transitions), the IDs it carries, and every distinct `[CONFIRM]`
+  item in the artifact, verbatim — never silently dropped (`usage/RELAY.md`).

@@ -165,6 +165,9 @@ as `[prose]`.
 | ID | Task | Scope | DoD | Depends on | Serves | Owner |
 |---|---|---|---|---|---|---|
 
+## Handoff
+To: [role/skill — e.g. sde/generate-test-ideas-and-cases, sec/threat-model-and-security-review, or sdm/sprint-planning-and-capacity for sizes] · Carries: [FM-n / T-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 ```
 

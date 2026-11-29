@@ -1,4 +1,4 @@
-# Examples — all 29 fixtures at a glance
+# Examples — all 30 fixtures at a glance
 
 Every skill ships a worked example (synthetic input + expected artifact + checks) at
 `tests/<role>/<skill>/fixture.md`. This is the index: what each one feeds and where its
@@ -32,6 +32,7 @@ full.
 | SDE | `pr-plan-and-rollback-notes` | the design + verification + migration | PR checklist + rollback steps | GitHub |
 | SDE | `design-and-code-reviews` | a 1,400-line diff + team norms | author + reviewer checklists | GitHub |
 | SDE | `deploy-plan-and-release` | flag + migration + dashboards + on-call | deploy/release split + canary + flags | GitHub |
+| SDE | `record-decision` (planned) | one taken decision + REQ-1/REQ-2 + design alternatives and rollback | ADR: context, decision, consequences, alternatives | Confluence |
 | UXD | `design-flows-and-specs` (planned) | the guest status page, one entry point, three accessibility asks | flows + screen/state inventory + accessibility requirements | Confluence |
 | UXD | `plan-usability-test` (planned) | plan run: 5 participants, four tasks, the flows | test plan: tasks with success criteria (no read-back fixture yet) | Confluence |
 | SRE | `define-slos-and-error-budgets` (planned) | a 28-day route metrics export + the team's 99.5% target | SLIs + SLOs + error budget + burn-rate alerts | Confluence |

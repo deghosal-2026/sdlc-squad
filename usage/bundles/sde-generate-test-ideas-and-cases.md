@@ -271,7 +271,7 @@ order, cross-team sequencing, or the team's commitment.
 |---|---|---|
 | Technical design + `T-n` sub-tasks with DoD | `shared/output-schemas/technical-design-doc.md` | TPM — dependency map; SDM — estimate inputs; UXD — response fields; SRE — SLIs and runbook; SEC — threat model and privacy review; DAT — event tasks |
 | Test matrix by layer | `shared/output-schemas/test-plan-and-cases.md` | SDM — acceptance; the PR — its test plan |
-| PR plan + rollback notes | none yet — columns in the skill's Output skeleton (sections follow `docs/GITHUB-TEMPLATES.md`); verification rows reference `TC-n` IDs | reviewer — the PR description; TPM — rollback feeds the launch checklist |
+| PR plan + rollback notes | `shared/output-schemas/pr-description.md` (sections follow `docs/GITHUB-TEMPLATES.md`); verification rows reference `TC-n` IDs | reviewer — the PR description; TPM — rollback feeds the launch checklist |
 | Design/code review kit for one PR (author gate + reviewer findings + verdict) | none yet — columns in the skill's Output skeleton | the author — the pre-open gate; the reviewer — the diff-side pass |
 | Deploy plan + release execution (canary %s, flag flips, rollback triggers, flag ledger) | none yet — columns in the skill's Output skeleton; smoke rows reference `TC-n` IDs | TPM — launch checklist inputs; on-call — the runbook order; SRE — runbook mitigation |
 

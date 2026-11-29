@@ -51,6 +51,9 @@ so the fixture stands alone.
 
 Verdict: request changes — the guest path's reachability before PR 3, the `{state, eta}` limit, the EC-1 cutoff and the tests are unshown, and the description lacks a why and runnable commands. Turnaround: [CONFIRM: turnaround norm].
 
+## Handoff
+To: the PR author for the blocking findings; once approved, sde/deploy-plan-and-release · Carries: REQ-2, EC-1, TC-1, TC-5, TC-8, TC-9 (referenced) · Open: [CONFIRM: number] · [CONFIRM: size norm] · [CONFIRM: diff size] · [CONFIRM: evidence] · [CONFIRM] · [CONFIRM: CODEOWNERS] · [CONFIRM: line] · [CONFIRM: archive cutoff] · [CONFIRM: PRD owner] · [CONFIRM: path] · [CONFIRM: turnaround norm]
+
 ## Import target
 GitHub — the pull request under review.
 
@@ -68,6 +71,7 @@ GitHub — the pull request under review.
 - [ ] Verdict matches the findings (any blocking → request changes); turnaround `[CONFIRM]`
 - [ ] Paste-clean: no HTML, no emoji
 - [ ] Import target block present
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated
 - [ ] No number, date or name absent from the input

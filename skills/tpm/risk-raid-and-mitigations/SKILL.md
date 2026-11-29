@@ -5,7 +5,7 @@ metadata:
   role: tpm
   status: built
   created: 2026-11-22
-  output-schema: none
+  output-schema: shared/output-schemas/raid-log.md
 ---
 
 # risk-raid-and-mitigations — RAID log
@@ -86,9 +86,10 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Output binding
 
-No schema yet (`metadata.output-schema: none`). Tables per `shared/system-conventions.md` table rules
-and §ID prefixes (`R-n`, `A-n`, `I-n` minted here; `DEP-n` referenced). The tables are fixed
-in the Output skeleton below.
+Bound to `shared/output-schemas/raid-log.md` (`metadata.output-schema`): its canonical shape
+fixes the four tables, the "Proposed for the roadmap" line and the Handoff line; its rules
+fix the scales, the sort and the ID discipline (`R-n`, `A-n`, `I-n` minted here; `DEP-n`
+referenced). The Output skeleton below is that shape.
 
 ## Output skeleton
 
@@ -112,6 +113,9 @@ in the Output skeleton below.
 |---|---|---|---|
 
 Proposed for the roadmap: [new dependency — unnumbered; `program-roadmap-and-deps` mints its DEP-n]
+
+## Handoff
+To: tpm/program-status-review (top risks) · Carries: [R-n / A-n / I-n / DEP-n] · Open: [CONFIRM items, blocking first]
 
 ## Import target
 ```

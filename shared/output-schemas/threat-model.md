@@ -61,6 +61,9 @@ supplied, or [CONFIRM: name] / [CONFIRM: date]; never filled by the reviewer.]
 Recommendation: [ready to sign / not ready to sign: the open TM-n and why]. Legal and
 regulatory compliance: not assessed by this review — [CONFIRM: legal].
 
+## Handoff
+To: [role/skill — e.g. sde/technical-design-and-breakdown for the proposals, sre/write-runbook-and-handoff, or tpm/release-readiness-check for the sign-off] · Carries: [TM-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the threat model page, a child of the design / RFC page.
 Also: link this page from the design's §Security & privacy.
@@ -86,3 +89,6 @@ Also: link this page from the design's §Security & privacy.
   come from the input or are `[CONFIRM: limit]` / `[CONFIRM: threshold]`.
 - IDs follow `shared/system-conventions.md` §ID prefixes: this artifact mints `TM-n` and
   `Q-n`, and references `REQ-n`, `M-n`, `DEP-n`, `T-n` and `FM-n`.
+- **Handoff.** The `## Handoff` line, immediately before the Import target, names the next
+  skill (`usage/RELAY.md` transitions), the IDs it carries, and every distinct `[CONFIRM]`
+  item in the artifact, verbatim — never silently dropped (`usage/RELAY.md`).

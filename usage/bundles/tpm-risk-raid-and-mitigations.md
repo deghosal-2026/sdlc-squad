@@ -272,9 +272,9 @@ never what a team does inside its sprint, and never what the product should be.
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
 | Program roadmap + milestone/dependency tables | `shared/output-schemas/program-roadmap.md` (owns `MS-n`, `DEP-n`) | SDM — sprint mapping; SDE — dependency commitments; UXD — entry points per `MS-n`; PMT — informed |
-| RAID log (risks, assumptions, issues, dependencies) | none yet — columns in the skill's Output skeleton; mints `R-n`, `A-n`, `I-n`, references `DEP-n` | SDM — risk-adjusted scope; PMT — requirement risks; SRE — open risks in the on-call handoff |
+| RAID log (risks, assumptions, issues, dependencies) | `shared/output-schemas/raid-log.md` (mints `R-n`, `A-n`, `I-n`; references `DEP-n`) | SDM — risk-adjusted scope; PMT — requirement risks; SRE — open risks in the on-call handoff |
 | Go/no-go launch checklist | none yet — columns in the skill's Output skeleton; smoke rows reference the test plan's `TC-n` IDs | the user (sign-off record); SDM — the launch sprint; SDE — the deploy plan's gates; SRE and SEC — their sign-off rows |
-| Program status report (all items, R/Y/G vs objectives/Jira milestones) | none yet — columns in the skill's Output skeleton | stakeholders — the review's audience; SDM — items needing capacity |
+| Program status report (all items, R/Y/G vs objectives/Jira milestones) | `shared/output-schemas/program-status.md` | stakeholders — the review's audience; SDM — items needing capacity |
 
 ## Depends on
 
@@ -408,7 +408,7 @@ metadata:
   role: tpm
   status: built
   created: 2026-11-22
-  output-schema: none
+  output-schema: shared/output-schemas/raid-log.md
 ---
 
 # risk-raid-and-mitigations — RAID log
@@ -489,9 +489,10 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Output binding
 
-No schema yet (`metadata.output-schema: none`). Tables per `shared/system-conventions.md` table rules
-and §ID prefixes (`R-n`, `A-n`, `I-n` minted here; `DEP-n` referenced). The tables are fixed
-in the Output skeleton below.
+Bound to `shared/output-schemas/raid-log.md` (`metadata.output-schema`): its canonical shape
+fixes the four tables, the "Proposed for the roadmap" line and the Handoff line; its rules
+fix the scales, the sort and the ID discipline (`R-n`, `A-n`, `I-n` minted here; `DEP-n`
+referenced). The Output skeleton below is that shape.
 
 ## Output skeleton
 
@@ -516,6 +517,9 @@ in the Output skeleton below.
 
 Proposed for the roadmap: [new dependency — unnumbered; `program-roadmap-and-deps` mints its DEP-n]
 
+## Handoff
+To: tpm/program-status-review (top risks) · Carries: [R-n / A-n / I-n / DEP-n] · Open: [CONFIRM items, blocking first]
+
 ## Import target
 ```
 
@@ -527,3 +531,69 @@ Confluence — the program RAID page.
 
 `tests/tpm/risk-raid-and-mitigations/fixture.md` — full input + expected artifact (synthetic).
 Recorded run: `tests/results/run-2026-11-22-v0.1.0.md`.
+
+---
+
+<!-- shared/output-schemas/raid-log.md — the output schema this skill binds to -->
+
+# Output schema — RAID log
+
+Bound by: `tpm/risk-raid-and-mitigations`.
+
+## Canonical shape
+
+```markdown
+# RAID — [program]
+
+## Risks
+| ID | Risk | Likelihood | Impact | Score | Early-warning signal | Mitigation | Fallback | Owner | Status | Raised | Review by |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R-1 | ... | H / M / L | H / M / L | [L × I, H=3 M=2 L=1] | [observable, or "no early signal"] | [reduces likelihood] | [if it happens anyway] | [name or CONFIRM: owner] | open / mitigating / closed | [YYYY-MM-DD or CONFIRM: date] | [YYYY-MM-DD or CONFIRM: date] |
+
+## Assumptions
+| ID | Assumption | If wrong | Verifier | Method | By |
+|---|---|---|---|---|---|
+| A-1 | ... | [what breaks] | [name or CONFIRM: owner] | [how it is checked] | [YYYY-MM-DD or CONFIRM: date] |
+
+## Issues
+| ID | Issue | Impact | Owner | Next action | By |
+|---|---|---|---|---|---|
+| I-1 | ... | [as the input states, or CONFIRM: impact] | [name or CONFIRM: owner] | ... | [YYYY-MM-DD or CONFIRM: date] |
+
+## Dependencies
+| DEP-n (from the roadmap) | Depends on | Owning team | Status |
+|---|---|---|---|
+| DEP-1 | ... | [team or CONFIRM] | agreed / in-conversation / not-started |
+
+Proposed for the roadmap: [new dependency — unnumbered; `program-roadmap-and-deps` mints its DEP-n]
+
+## Handoff
+To: tpm/program-status-review (top risks) · Carries: [R-n / A-n / I-n / DEP-n] · Open: [CONFIRM items, blocking first]
+
+## Import target
+Confluence — the program RAID page.
+```
+
+## Rules
+
+- **This log mints `R-n`, `A-n` and `I-n`** (`shared/system-conventions.md` §ID prefixes), in
+  order, continuing any prior RAID's numbering — prior IDs are kept, never re-numbered.
+  `DEP-n` is **referenced** verbatim from the program roadmap
+  (`shared/output-schemas/program-roadmap.md`), or written
+  `[CONFIRM: DEP-n from the program roadmap]`. A new dependency goes on the
+  "Proposed for the roadmap" line, unnumbered.
+- **One kind per row.** A row that is a risk and an issue at once is split into two rows.
+- **Fixed scales.** Likelihood and impact are H / M / L; Score = likelihood × impact with
+  H = 3, M = 2, L = 1. Risks sort by score, descending; ties by the earliest Review-by date.
+- **Every risk row is whole:** score, early-warning signal (or "no early signal", carried to
+  the roadmap's critical-path notes), mitigation **and** fallback, owner, status, raised and
+  review-by dates.
+- **Every assumption** names what breaks if it is wrong, its verifier, method and by-when.
+- **Every issue** names its impact as the input states it (otherwise `[CONFIRM: impact]`),
+  owner, next action and by-when. A gap that belongs to another artifact is a proposal for
+  that artifact, not a new `I-n`.
+- Owners are real names or `[CONFIRM: owner]`, never a team or role title. Dates are ISO or
+  `[CONFIRM: date]`.
+- **Handoff.** The `## Handoff` line names the next skill, the IDs it carries, and the
+  `[CONFIRM]` items still open — never silently dropped (`usage/RELAY.md`).
+- The import target is copied verbatim and is the last block of the reply.

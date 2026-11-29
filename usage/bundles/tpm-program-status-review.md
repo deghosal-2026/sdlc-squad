@@ -272,9 +272,9 @@ never what a team does inside its sprint, and never what the product should be.
 | Artifact | Schema binding | Consumed by |
 |---|---|---|
 | Program roadmap + milestone/dependency tables | `shared/output-schemas/program-roadmap.md` (owns `MS-n`, `DEP-n`) | SDM — sprint mapping; SDE — dependency commitments; UXD — entry points per `MS-n`; PMT — informed |
-| RAID log (risks, assumptions, issues, dependencies) | none yet — columns in the skill's Output skeleton; mints `R-n`, `A-n`, `I-n`, references `DEP-n` | SDM — risk-adjusted scope; PMT — requirement risks; SRE — open risks in the on-call handoff |
+| RAID log (risks, assumptions, issues, dependencies) | `shared/output-schemas/raid-log.md` (mints `R-n`, `A-n`, `I-n`; references `DEP-n`) | SDM — risk-adjusted scope; PMT — requirement risks; SRE — open risks in the on-call handoff |
 | Go/no-go launch checklist | none yet — columns in the skill's Output skeleton; smoke rows reference the test plan's `TC-n` IDs | the user (sign-off record); SDM — the launch sprint; SDE — the deploy plan's gates; SRE and SEC — their sign-off rows |
-| Program status report (all items, R/Y/G vs objectives/Jira milestones) | none yet — columns in the skill's Output skeleton | stakeholders — the review's audience; SDM — items needing capacity |
+| Program status report (all items, R/Y/G vs objectives/Jira milestones) | `shared/output-schemas/program-status.md` | stakeholders — the review's audience; SDM — items needing capacity |
 
 ## Depends on
 
@@ -408,7 +408,7 @@ metadata:
   role: tpm
   status: built
   created: 2026-11-22
-  output-schema: none
+  output-schema: shared/output-schemas/program-status.md
 ---
 
 # program-status-review — R/Y/G status of all items
@@ -489,8 +489,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Output binding
 
-No schema yet (`metadata.output-schema: none`). Tables per `shared/system-conventions.md` table rules
-and ID prefixes; the tables are fixed in the Output skeleton below.
+Bound to `shared/output-schemas/program-status.md` (`metadata.output-schema`): its canonical
+shape fixes the header line, the Items and Asks tables and the Handoff line; its rules fix
+the R/Y/G definitions and the evidence rule. The Output skeleton below is that shape.
 
 ## Output skeleton
 
@@ -507,6 +508,9 @@ Review date · Period · Cadence · Overall (if the org uses one) · [CONFIRM: e
 | Ask | Owner | Needed by | Cost of not deciding |
 |---|---|---|---|
 
+## Handoff
+To: [role/skill — e.g. sdm/sprint-planning-and-capacity for items needing capacity] · Carries: [MS-n / DEP-n / R-n / I-n] · Open: [CONFIRM items, blocking first]
+
 ## Import target
 ```
 
@@ -518,3 +522,58 @@ Confluence — the program status page; the review itself runs from it.
 
 `tests/tpm/program-status-review/fixture.md` — full input + expected artifact (synthetic).
 Recorded run: `tests/results/run-2026-11-22-v0.1.0.md`.
+
+---
+
+<!-- shared/output-schemas/program-status.md — the output schema this skill binds to -->
+
+# Output schema — Program status report
+
+Bound by: `tpm/program-status-review`.
+
+## Canonical shape
+
+```markdown
+# Program status — [initiative], [review date]
+
+Review date · Period · Cadence · Overall (if the org uses one) · [CONFIRM: evidence] rows: n
+
+## Items
+| Item (MS-n / epic / DEP-n / R-n / I-n) | Objective | Owner | Status | Evidence (source) | Δ since last |
+|---|---|---|---|---|---|
+| MS-1 | [objective or Jira milestone] | [name or CONFIRM: owner] | Red / Yellow / Green / [CONFIRM: evidence] | [fact, YYYY-MM-DD, source] | [moved / new / closed / no change / baseline review] |
+
+## Asks
+| Ask | Owner | Needed by | Cost of not deciding |
+|---|---|---|---|
+| [decision this review must make] | [name or CONFIRM: owner] | [YYYY-MM-DD or CONFIRM: date] | [what slips] |
+
+## Handoff
+To: [role/skill — e.g. sdm/sprint-planning-and-capacity for items needing capacity] · Carries: [MS-n / DEP-n / R-n / I-n] · Open: [CONFIRM items, blocking first]
+
+## Import target
+Confluence — the program status page; the review itself runs from it.
+```
+
+## Rules
+
+- **Mints no IDs.** `MS-n` and `DEP-n` come from the program roadmap
+  (`shared/output-schemas/program-roadmap.md`); `R-n`, `A-n` and `I-n` from the RAID log
+  (`shared/output-schemas/raid-log.md`) — referenced verbatim. A new risk or dependency
+  spotted here is an **ask** to the owning artifact.
+- **Fixed status definitions.** Green: on track against the baseline. Yellow: a named risk to
+  date or scope exists, mitigation open, mitigation owner named. Red: a milestone is missed
+  or no credible path exists today. **A named risk with no mitigation owner is Red.**
+- **Evidence on every row (enforced).** The fact that makes the status true, with its source,
+  dated before the review date. A row without it is `[CONFIRM: evidence]` — never a fourth
+  status, never smoothed to green — and the header line counts those rows.
+- **Deltas trace** to the last report; with no prior report every delta reads
+  "baseline review".
+- **Every ask** has an owner, a needed-by date (ISO or `[CONFIRM: date]`) and the cost of not
+  deciding.
+- **Overall** appears only if the org's convention asks for one, and is never greener than
+  its reddest critical-path item.
+- Owners are real names or `[CONFIRM: owner]`, never a team or role title.
+- **Handoff.** The `## Handoff` line names the next skill, the IDs it carries, and the
+  `[CONFIRM]` items still open (`usage/RELAY.md`).
+- The import target is copied verbatim and is the last block of the reply.

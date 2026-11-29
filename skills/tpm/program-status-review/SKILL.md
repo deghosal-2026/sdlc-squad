@@ -5,7 +5,7 @@ metadata:
   role: tpm
   status: built
   created: 2026-11-22
-  output-schema: none
+  output-schema: shared/output-schemas/program-status.md
 ---
 
 # program-status-review — R/Y/G status of all items
@@ -86,8 +86,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 ## Output binding
 
-No schema yet (`metadata.output-schema: none`). Tables per `shared/system-conventions.md` table rules
-and ID prefixes; the tables are fixed in the Output skeleton below.
+Bound to `shared/output-schemas/program-status.md` (`metadata.output-schema`): its canonical
+shape fixes the header line, the Items and Asks tables and the Handoff line; its rules fix
+the R/Y/G definitions and the evidence rule. The Output skeleton below is that shape.
 
 ## Output skeleton
 
@@ -103,6 +104,9 @@ Review date · Period · Cadence · Overall (if the org uses one) · [CONFIRM: e
 ## Asks
 | Ask | Owner | Needed by | Cost of not deciding |
 |---|---|---|---|
+
+## Handoff
+To: [role/skill — e.g. sdm/sprint-planning-and-capacity for items needing capacity] · Carries: [MS-n / DEP-n / R-n / I-n] · Open: [CONFIRM items, blocking first]
 
 ## Import target
 ```

@@ -110,6 +110,9 @@ named, and what it blocks.]
 | ID | Risk | Likelihood | Impact | Owner | Early-warning signal | Mitigation | Fallback |
 |---|---|---|---|---|---|---|---|
 
+## Handoff
+To: [role/skill — e.g. sde/technical-design-and-breakdown for the DEP-n contracts, or sdm/sprint-planning-and-capacity] · Carries: [MS-n / DEP-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 ```
 

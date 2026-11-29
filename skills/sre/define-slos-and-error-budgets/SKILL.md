@@ -125,6 +125,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 | ID | Question | Owner | Needed by |
 |---|---|---|---|
 
+## Handoff
+To: [role/skill — e.g. sre/write-runbook-and-handoff, or sde/deploy-plan-and-release for rollback triggers] · Carries: [SLI-n / SLO-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the service's SLO page.
 ```

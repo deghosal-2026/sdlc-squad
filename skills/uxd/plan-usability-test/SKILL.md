@@ -160,6 +160,11 @@ Verbatims:
 | Participant | Task | Verbatim |
 |---|---|---|
 
+Handoff, the `## Handoff` section just before the Import target — one per run:
+
+- (plan run) To: [role/skill — this skill's read-back run, with the session notes] · Carries: [UT-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+- (read-back run) To: [role/skill — e.g. uxd/design-flows-and-specs for the revision; the PMT decides requirement changes] · Carries: [UI-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 
 Confluence — the research page for this initiative.

@@ -110,6 +110,10 @@ Dependencies:
 | ID | Depends on | Owning team | Needed by | Blocks | Status |
 |---|---|---|---|---|---|
 
+Handoff, the `## Handoff` section just before the Import target:
+
+To: [role/skill — e.g. sdm/sprint-planning-and-capacity, or sde/technical-design-and-breakdown] · Carries: [US-n / AC-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 
 Jira — choose **one** per run: CSV bulk import of the Stories table, **or** per-ticket paste of

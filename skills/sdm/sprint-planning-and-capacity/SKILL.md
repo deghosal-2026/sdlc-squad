@@ -118,6 +118,9 @@ pulled next, or why it stays open].
 ## Flagged risks
 - [risk — the number that flags it]
 
+## Handoff
+To: [role/skill — e.g. tpm/program-status-review, or sde/technical-design-and-breakdown for the committed scope] · Carries: [US-n / T-n committed] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the sprint planning note.
 Also: the committed items move into the Jira sprint, by hand.

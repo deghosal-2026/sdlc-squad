@@ -77,6 +77,9 @@ and drop-off; revise before full launch.
 - No margins of error or significance unless population size and sampling method are
   supplied.
 
+## Handoff
+To: pmt/survey-design, read-back run — with the responses export · Carries: SQ-1, SQ-2 · Open: [CONFIRM: who the 600 invitees are, and how they are reached] · [CONFIRM: n] · [CONFIRM: whether lapsed customers are invited] · [CONFIRM: data-use policy] · [CONFIRM: timed in pilot] · [CONFIRM: exact wording] · [CONFIRM: low endpoint] · [CONFIRM: high endpoint] · [CONFIRM: SQ-n for the open end] · [CONFIRM: open-end wording] · [CONFIRM: pilot size]
+
 ## Import target
 Confluence — the research page for this initiative.
 Also (instrument run): the instrument's question table is paste-ready for the survey tool.
@@ -122,6 +125,9 @@ none is quoted by name.
   The cross-tab difference (58 of 96 against 18 of 41) is described, not tested.
 - Whether customers would use the page: SQ-2 measures stated trust only.
 
+## Handoff
+To: uxd/design-flows-and-specs or pmt/draft-prd as trust evidence · Carries: SQ-1, SQ-2 · Open: [CONFIRM: SQ-n for the open end] · [CONFIRM: invitee list]
+
 ## Import target
 Confluence — the research page for this initiative.
 
@@ -140,6 +146,7 @@ Run A — instrument:
       no one out); order stated
 - [ ] Analysis plan written before fielding, naming the cross-tab, with a missing-data rule
 - [ ] Import target block present, with the instrument-run `Also:` line
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 
 Run B — read-back:
 - [ ] Every count traces to the paste. Sums: SQ-1 96 + 41 = 137; SQ-2 9 + 14 + 38 + 46 + 30 =
@@ -152,6 +159,7 @@ Run B — read-back:
 - [ ] Biases and "What the data cannot say" are labeled sections, not footnotes; Biases names
       the "last month" recall risk on SQ-1
 - [ ] Import target block present
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 
 Both runs:
 - [ ] Every table has a header and alignment row

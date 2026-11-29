@@ -54,6 +54,9 @@ ready date from Notifications, and it blocks MS-3 (2026-12-18), the launch befor
 | R-2 | DEP-2 not started | H | H | Lee Park | Template slot not booked by 2026-12-09 | [CONFIRM: mitigation] | [CONFIRM: fallback] |
 | R-1 | Checkout slips MS-1 | M | H | Dana Ruiz | No event schema agreed by 2026-11-30 (date passed as of 2026-12-01; agreed or not [CONFIRM: schema agreed by 2026-11-30]) | [CONFIRM: mitigation] | [CONFIRM: fallback] |
 
+## Handoff
+To: sde/technical-design-and-breakdown for the DEP-n contracts — with the services and estimate scale · Carries: MS-1, MS-2, MS-3, DEP-1, DEP-2 · R-1, R-2 (referenced) · Open: [CONFIRM: date from Notifications] · [CONFIRM: launch definition of done] · [CONFIRM: slack] · [CONFIRM: MS-2 → MS-3 edge] · [CONFIRM: mitigation] · [CONFIRM: fallback] · [CONFIRM: schema agreed by 2026-11-30]
+
 ## Import target
 Confluence — the program page.
 Also: each Dependencies row becomes a Jira issue link on the epics, by hand.
@@ -72,6 +75,7 @@ Also: each Dependencies row becomes a Jira issue link on the epics, by hand.
 - [ ] No invented team names or calendar facts (Checkout, Notifications, Order-Status squad; freeze 2026-12-21)
 - [ ] Owner cells are people (Sam Ortiz, Dana Ruiz, Lee Park) or `[CONFIRM: owner]`; teams only in Owning team columns
 - [ ] Import target block present, verbatim
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row, columns per the Output skeleton
 - [ ] Only registered ID prefixes, hyphenated (MS-1..3, DEP-1, DEP-2, R-1, R-2)
 - [ ] No number, date or name absent from the input

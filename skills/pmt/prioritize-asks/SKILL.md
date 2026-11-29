@@ -116,6 +116,10 @@ Tail:
 | Cluster | Why not ranked | Next step | Owner |
 |---|---|---|---|
 
+Handoff, the `## Handoff` section just before the Import target:
+
+To: [role/skill — e.g. tpm/program-roadmap-and-deps, or pmt/draft-prd for the top cluster] · Carries: [ASK-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 
 Confluence — the intake / prioritization page for this product area.

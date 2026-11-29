@@ -121,6 +121,9 @@ Result: 10,796 orders per arm, 21,592 in all. At 10,300 orders per arm per month
 | Baseline is last month; the run falls in December | Ticket rate and order volume may differ from the 0.020 and 20,600 used here | [CONFIRM: December order volume]; the comparison is between arms in the same period |
 | M-3 source not yet defined | The guardrail cannot be checked | Source from the instrumentation spec: [CONFIRM: EV-n from dat/instrumentation-and-dashboard-spec] |
 
+## Handoff
+To: sde/deploy-plan-and-release for the split, then this skill's read-back run · Carries: EXP-1 · M-1, M-2, M-3 (referenced) · Open: [CONFIRM: ISO date] · [CONFIRM: distinct orders among the 412 tickets] · [CONFIRM: source] · [CONFIRM: baseline] · [CONFIRM: which orders are eligible] · [CONFIRM: start date] · [CONFIRM: attribution window] · [CONFIRM: December order volume] · [CONFIRM: threshold] · [CONFIRM: owner] · [CONFIRM] · [CONFIRM: DEP-2 ready date] · [CONFIRM: whether a flag split counts as a change under the freeze] · [CONFIRM: whether to randomize by customer instead] · [CONFIRM: EV-n from dat/instrumentation-and-dashboard-spec]
+
 ## Import target
 Confluence — the experiment page for this initiative.
 
@@ -148,6 +151,7 @@ Confluence — the experiment page for this initiative.
 - [ ] DEP-2 exposure dependency and the 2026-12-21 freeze named as risks
 - [ ] No significance claimed (design run: nothing has run)
 - [ ] Import target block present
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row
 - [ ] Only registered ID prefixes, hyphenated (EXP-1, M-1..M-3, REQ-2, DEP-2)
 - [ ] No number, date or name absent from the input (derived numbers shown as arithmetic on

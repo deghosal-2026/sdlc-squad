@@ -32,6 +32,7 @@ pass in full (`metadata.status: planned`); they are not built.
 | A sprint retrospective | SDM · [`sprint-retro`](../skills/sdm/sprint-retro/SKILL.md) | last 2 sprints' done tickets | done-ticket exports | Confluence |
 | A standup format + blocker log | SDM · [`standup-execution`](../skills/sdm/standup-execution/SKILL.md) | board state | — | Confluence |
 | A technical design + breakdown | SDE · [`technical-design-and-breakdown`](../skills/sde/technical-design-and-breakdown/SKILL.md) | requirements + code excerpts | requirements | Confluence |
+| One technical decision on record (ADR) (planned) | SDE · [`record-decision`](../skills/sde/record-decision/SKILL.md) | the decision + its forces + alternatives | a design | Confluence |
 | Test cases | SDE · [`generate-test-ideas-and-cases`](../skills/sde/generate-test-ideas-and-cases/SKILL.md) | the design + automation surface | a design | Jira |
 | A PR plan + rollback notes | SDE · [`pr-plan-and-rollback-notes`](../skills/sde/pr-plan-and-rollback-notes/SKILL.md) | the design + verification | a design | GitHub |
 | Review checklists | SDE · [`design-and-code-reviews`](../skills/sde/design-and-code-reviews/SKILL.md) | a diff (or team norms) | a diff | GitHub |

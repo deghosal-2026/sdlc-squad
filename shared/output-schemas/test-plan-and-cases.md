@@ -26,6 +26,9 @@ schema.
 ## Coverage notes
 [What the matrix does not cover, each with the reason: cost, flakiness, environment.]
 
+## Handoff
+To: [role/skill — e.g. sde/pr-plan-and-rollback-notes, or sde/deploy-plan-and-release] · Carries: [TC-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Jira — the QA / test checklist.
 Also: the Test matrix pastes into the PR's test-plan section.
@@ -44,3 +47,6 @@ Also: the Test matrix pastes into the PR's test-plan section.
 - **Traceability.** Every case's *Serves* cell names the `REQ-n`, `AC-n` or `FM-n` it checks,
   or `[CONFIRM: source]`.
 - IDs follow `shared/system-conventions.md` §ID prefixes: this plan mints `TC-n`.
+- **Handoff.** The `## Handoff` line, immediately before the Import target, names the next
+  skill (`usage/RELAY.md` transitions), the IDs it carries, and every distinct `[CONFIRM]`
+  item in the artifact, verbatim — never silently dropped (`usage/RELAY.md`).

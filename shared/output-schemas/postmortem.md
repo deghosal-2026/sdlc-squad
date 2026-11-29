@@ -46,6 +46,9 @@ reference its `INC-n`; they do not bind this schema.
 | ID | Question | Owner | Needed by |
 |---|---|---|---|
 
+## Handoff
+To: [role/skill — e.g. sdm/operational-health-review, or sre/write-runbook-and-handoff for a missing runbook entry] · Carries: [INC-n / T-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the incident's postmortem page.
 Also: each `T-n` action item becomes a Jira ticket, copied by hand.
@@ -71,3 +74,6 @@ Also: each `T-n` action item becomes a Jira ticket, copied by hand.
   numbers `T-n` and `Q-n` within itself; it references `SLI-n`, `SLO-n`, `FM-n`, `RB-n`
   verbatim. A runbook entry it needs is proposed for `sre/write-runbook-and-handoff`, not
   minted here.
+- **Handoff.** The `## Handoff` line, immediately before the Import target, names the next
+  skill (`usage/RELAY.md` transitions), the IDs it carries, and every distinct `[CONFIRM]`
+  item in the artifact, verbatim — never silently dropped (`usage/RELAY.md`).

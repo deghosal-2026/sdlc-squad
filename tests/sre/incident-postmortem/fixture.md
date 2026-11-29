@@ -119,6 +119,9 @@ Factor #4 is already owned by ops-health review (Sprint 13) T-1 (owner A); refer
 | Q-2 | How many reads were served a stale `state` between 08:40 and 10:55? | [CONFIRM: owner] | [CONFIRM: date] |
 | Q-3 | Which severity does INC-1 carry on the team's scale? | [CONFIRM: owner] | [CONFIRM: date] |
 
+## Handoff
+To: sdm/operational-health-review — with the roster and on-call load · Carries: INC-1, T-1, T-2, T-3, T-4 · Open: [CONFIRM: severity] · [CONFIRM: name] · [CONFIRM: broker name] · [CONFIRM: environment] · [CONFIRM: owner] · [CONFIRM: minutes] · [CONFIRM: date]
+
 ## Import target
 Confluence — the incident's postmortem page.
 Also: each `T-n` action item becomes a Jira ticket, copied by hand.
@@ -136,6 +139,7 @@ Also: each `T-n` action item becomes a Jira ticket, copied by hand.
 - [ ] The manual purge references "ops-health review (Sprint 13) T-1" (owner A), always qualified so, never a bare T-1, and not re-minted; every bare T-n is this postmortem's own
 - [ ] No RB-n or R-n minted; SLI-n / SLO-n referenced verbatim
 - [ ] Import target block present (one destination + one Also line)
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row, columns per the Output skeleton
 - [ ] No number, date or name absent from the input
 - [ ] ISO dates only

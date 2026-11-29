@@ -4,6 +4,9 @@
 test:
 	python3 tests/cli/test_prompt.py
 	python3 tests/cli/test_load_order.py
+	python3 tests/cli/test_verbs.py
+	python3 tests/cli/test_pack.py
+	python3 tests/cli/test_tools.py
 	python3 tests/docs/test_doc_checks.py
 	python3 tests/docs/test_docs_index.py
 	python3 tests/docs/test_frontmatter_yaml.py

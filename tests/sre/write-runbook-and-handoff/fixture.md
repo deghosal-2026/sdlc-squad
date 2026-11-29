@@ -126,6 +126,9 @@ Order of steps 1 and 2: [CONFIRM: order] (Q-7). INC-1 used both; the input does 
 | Q-6 | How long is recovery watched before an alert is closed? | [CONFIRM: owner] | [CONFIRM: date] |
 | Q-7 | For RB-2, is the consumer restarted before or after the manual purge? | [CONFIRM: owner] | [CONFIRM: date] |
 
+## Handoff
+To: tpm/release-readiness-check, or sde/deploy-plan-and-release · Carries: RB-1, RB-2 · Open: [CONFIRM: name] · [CONFIRM: paging tool] · [CONFIRM: flag platform link] · [CONFIRM: link] · [CONFIRM: dashboard link] · [CONFIRM: cache name] · [CONFIRM: approver] · [CONFIRM: reversible] · [CONFIRM: channel] · [CONFIRM: minutes] · [CONFIRM: command] · [CONFIRM: order] · [CONFIRM: broker owning team, name] · [CONFIRM: owner] · [CONFIRM: date]
+
 ## Import target
 Confluence — the service's runbook page.
 
@@ -144,6 +147,7 @@ Confluence — the service's runbook page.
 - [ ] No step needs the author on the call
 - [ ] Only RB-n minted; SLO-n, SLI-n, FM-n, INC-n, DEP-n referenced verbatim; Q-n numbered within
 - [ ] Import target block present, verbatim
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row, columns per the Output skeleton
 - [ ] No number, date or name absent from the input
 - [ ] ISO dates only

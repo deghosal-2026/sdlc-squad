@@ -119,6 +119,10 @@ Open questions:
 | ID | Question | Owner | Needed by |
 |---|---|---|---|
 
+Handoff, the `## Handoff` section just before the Import target:
+
+To: [role/skill — e.g. uxd/plan-usability-test, or sde/technical-design-and-breakdown] · Carries: [FL-n / ST-n / A11Y-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 
 Confluence — the design spec page for this initiative.

@@ -12,9 +12,11 @@ to the kit, not for your project.
 
 The headings below are the same, in the same order, as the
 [`pr-plan-and-rollback-notes`](../skills/sde/pr-plan-and-rollback-notes/SKILL.md) Output
-skeleton, so a PR description the skill emits drops straight into this template. (The skill's
-artifact also ends with an `## Import target` block; that names the destination and is not
-part of the PR body.)
+skeleton and its schema,
+[`pr-description.md`](../shared/output-schemas/pr-description.md), so a PR description the
+skill emits drops straight into this template. (The skill's artifact also ends with a
+`## Handoff` line and an `## Import target` block; those are for the next session and name
+the destination, and are not part of the PR body.)
 
 ```markdown
 ## What this changes

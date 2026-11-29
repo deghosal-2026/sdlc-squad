@@ -52,6 +52,9 @@ TPM**: reference the program roadmap's `MS-n` (`program-roadmap.md`); do not ass
 dates here. The **engineering** metric (latency, error rate, saturation) belongs in the
 design (`technical-design-doc.md` §Observability), not here.]
 
+## Handoff
+To: [role/skill — e.g. pmt/slice-mvp-and-stories, tpm/program-roadmap-and-deps or uxd/design-flows-and-specs for a PRD; pmt/draft-prd for a metrics block] · Carries: [REQ-n / G-n / EC-n / M-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the PRD page for this initiative.
 ```
@@ -72,3 +75,6 @@ Confluence — the PRD page for this initiative.
   guardrails* is **PMT A/R**).
 - IDs follow `shared/system-conventions.md` §ID prefixes: this page mints `G-n`, `REQ-n`,
   `EC-n` and `Q-n`.
+- **Handoff.** The `## Handoff` line, immediately before the Import target, names the next
+  skill (`usage/RELAY.md` transitions), the IDs it carries, and every distinct `[CONFIRM]`
+  item in the artifact, verbatim — never silently dropped (`usage/RELAY.md`).

@@ -50,6 +50,9 @@ until their cost is counted, and their order between them carries no cost meanin
 - T-4: median review turnaround (17 h now) — watched over [CONFIRM: weeks] weeks — source PR history
 - T-5: duplicate status email tickets (3 now) — watched over [CONFIRM: weeks] weeks — source support queue export
 
+## Handoff
+To: sdm/sprint-planning-and-capacity for the debt buffer · Carries: T-1, T-2, T-3, T-4, T-5 · Open: [CONFIRM: cost input] · [CONFIRM: shared error or path] · [CONFIRM: owner] · [CONFIRM: runs] · [CONFIRM: weeks]
+
 ## Import target
 Confluence — the team ops-health page.
 Also: each `T-n` remediation row becomes a Jira ticket, copied by hand.
@@ -67,6 +70,7 @@ Also: each `T-n` remediation row becomes a Jira ticket, copied by hand.
 - [ ] Flaky row names failure count, cost per failure and last blocked merge
 - [ ] No blame — hotspots, never culprits; no R-n minted
 - [ ] Import target block present, verbatim
+- [ ] `## Handoff` sits immediately before the Import target: To names the next skill, Carries lists IDs from the artifact verbatim, Open lists every distinct `[CONFIRM]` item in the artifact verbatim, once each
 - [ ] Every table has a header and alignment row, columns per the Output skeleton
 - [ ] Only registered ID prefixes, hyphenated (T-1 … T-5; ORD- key from the paste)
 - [ ] No number, date or name absent from the input
