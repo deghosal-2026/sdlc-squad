@@ -1,2 +1,5 @@
 # Fake key in the pack secret-gate test (tests/cli/test_pack.py), not a credential.
 cd5fa76a73fe972077e4a313c866eaa3de9cfcdb:tests/cli/test_pack.py:generic-api-key:56
+# Fake values in the scrubber tests (tests/scrub/test_scrub.py), built to prove the scanner catches them; not credentials.
+321b3739e6c6eadb23cf0970c31bd7af3ef080a7:tests/scrub/test_scrub.py:generic-api-key:38
+321b3739e6c6eadb23cf0970c31bd7af3ef080a7:tests/scrub/test_scrub.py:generic-api-key:41
