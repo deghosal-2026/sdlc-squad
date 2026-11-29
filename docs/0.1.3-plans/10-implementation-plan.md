@@ -21,11 +21,12 @@ test this plan adds.
   Avery Chen, the UX / reliability / security / data evidence).
 - **F3 first pass done (2026-11-28):** 29 runs stored, 420/488 checks (86.1%), 2 skills pass
   in full. See the run record for the six failure patterns and five fixture defects.
-- **CLI/tools checkpoint (2026-11-28, uncommitted):** 25a–25d and 23a (capacity) built and
-  tested — `list`, `prompt --org/--out`, `init`, `pack`; `scripts/calc-capacity.py`,
-  `stories-to-csv.py`, `roadmap-to-ics.py`; 29 tests in `tests/cli/`; doc `usage/CLI.md`.
-  Open: commit with a CHANGELOG entry, README link, `make bundles` (stale from parallel
-  edits), USER-GUIDE `--help` match, one real Jira CSV import (25c). L-32..L-34.
+- **Features landed (2026-11-28, committed):** F3 round 2 (451/483); K1 three schemas; K3
+  `sde/record-decision` (planned); K8 `## Handoff` in every schema, skeleton and fixture; K2
+  design-led mode (docs); CLI `list`, `--org`, `--out`, `init`, `pack`; `calc-capacity.py`,
+  `stories-to-csv.py`, `roadmap-to-ics.py`. Open: USER-GUIDE `--help` match, one real Jira CSV
+  import (25c), RICE/date calculators, L3/L4/L10–L15, distribution (U1 etc.), proof (P1–P9),
+  release.
 - **Immediately next:** the fix pass the run calls for — (1) a kit-level output rule against
   chat text around the artifact and against filling `[CONFIRM]` cells, (2) the five fixture
   defects, (3) per-skill failures — then re-run the failing skills. Owner spot-check of 8 and
@@ -118,13 +119,13 @@ and end at CP4 with the release-readiness check.
 | 10p | 1b Full review | F20: status note or flips *(D20)* | [11](11-full-review.md) | `README.md`, `docs/EVIDENCE.md`, frontmatter | `make check-frontmatter` | ✅ D20 note in `docs/EVIDENCE.md`, pointing to the stored run |
 | 10q | 1c Pulled in | K1: RAID-log, program-status, PR-description schemas; rebind the 3 skills | [05](05-coverage.md) | `shared/output-schemas/{raid-log,program-status,pr-description}.md` *(new)*, 3 `SKILL.md`, `roles/tpm.md`, `roles/sde.md`, `docs/GITHUB-TEMPLATES.md` | fixture + recorded run per skill (with F4/E2) | ✅ 2026-11-28: `raid-log.md`, `program-status.md`, `pr-description.md`; 3 skills rebound; fixtures lint clean |
 | 10r | 1c Pulled in | K3: ADR skill bound to `decision-record.md` | [05](05-coverage.md) | `skills/<role>/record-decision/SKILL.md` *(new)*, `shared/raci.md` row, role file(s), fixture | fixture + recorded run; L5 binding check | ⚠️ `sde/record-decision` built, `planned` (no run); no new RACI row (Option A: an ADR adds no decision right) |
-| 10s | 1c Pulled in | K8: `## Handoff` section in every schema | [05](05-coverage.md) | `shared/output-schemas/*.md`, `usage/RELAY.md` | L4 verifies "Carried open" | ❌ |
+| 10s | 1c Pulled in | K8: `## Handoff` section in every schema | [05](05-coverage.md) | `shared/output-schemas/*.md`, `usage/RELAY.md` | L4 verifies "Carried open" | ✅ 2026-11-28: one-line `## Handoff` (To · Carries · Open) before the Import target in all 19 schemas, skeletons and fixtures; RELAY updated |
 | 10u | 1d New roles | NR1–NR3: charter, RACI to 8 columns, four role files | [13](13-new-roles.md) | `WHAT-THIS-IS.md`, `shared/raci.md`, `roles/{uxd,sre,sec,dat}.md` | RACI mirror test with 8 roles | ✅ 2026-11-28 (codes and cells are proposals, D24/D25 open) |
 | 10v | 1d New roles | NR5–NR6: nine schemas + ID prefixes | [13](13-new-roles.md) | `shared/output-schemas/*.md`, `shared/system-conventions.md` | L5 binding; L1 rule tables | ⚠️ schemas and prefixes landed 2026-11-28; L1/L5 wait for the linter (CP2) |
 | 10w | 1d New roles | NR4 + NR11: nine skills with fixtures and paste-mode runs | [13](13-new-roles.md) | `skills/{uxd,sre,sec,dat}/`, `tests/{uxd,sre,sec,dat}/`, `tests/results/` | L5 evidence; L1 on every artifact | ⚠️ skills + fixtures landed 2026-11-28, `planned`; runs come with F3 |
 | 10x | 1d New roles | NR7: existing skills gain the new roles; re-run each | [13](13-new-roles.md) | listed in 13 §NR7 | re-runs recorded | ⚠️ edits landed 2026-11-28; re-runs come with F3 |
 | 10y | 1d New roles | NR8–NR10: CLI, tooling, usage, root docs | [13](13-new-roles.md) | `sdlc_squad/cli.py`, `usage/`, `docs/`, `README.md` | `make gate`; no hard-coded counts | ✅ 2026-11-28 |
-| 10t | 1c Pulled in | K2: design-led mode (docs only) | [05](05-coverage.md) | `usage/RELAY.md`, `roles/sde.md` input note | link check | ❌ |
+| 10t | 1c Pulled in | K2: design-led mode (docs only) | [05](05-coverage.md) | `usage/RELAY.md`, `roles/sde.md` input note | link check | ✅ 2026-11-28: design-led mode section in `usage/RELAY.md`; RACI question left to the owner |
 | 23g | 3 Enforce | L14: `calc-throughput.py` | [02](02-enforcement.md) | `scripts/calc-throughput.py` *(new)* | **new test**: median; <3 sprints; mixed-scale refusal | ❌ |
 | 23h | 3 Enforce | L15: provenance footer | [02](02-enforcement.md) | `shared/output-schemas/*.md`, `scripts/lint-artifact.py` | **new test**: footer present + matches stamp; one paste observation per destination | ❌ |
 | 25a | 4 Distribute | U2: `list`, `--org`, `init` | [04](04-distribution.md) | `sdlc_squad/cli.py`, `tests/cli/` | **new tests** per verb | ✅ `list`, `prompt --org`, `--out`, `init` (tests/cli/test_verbs.py) |

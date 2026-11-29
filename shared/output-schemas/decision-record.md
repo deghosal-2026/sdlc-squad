@@ -1,6 +1,6 @@
 # Output schema — Decision record (ADR)
 
-Bound by: `sdm/scope-cut-and-tradeoffs` (a scope decision, using the Options table). Any
+Bound by: `sdm/scope-cut-and-tradeoffs` (a scope decision, using the Options table) and `sde/record-decision` (one technical decision, without the Options table). Any
 role may also write one by hand for a decision its RACI row governs; a dedicated ADR skill
 is planned for 0.1.3 (`docs/0.1.3-plans/05-coverage.md` K3).
 
