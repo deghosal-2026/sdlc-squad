@@ -104,6 +104,8 @@ heading.
 ```markdown
 ## What this changes
 
+Kit 0.1.3 · Skill sde/pr-plan-and-rollback-notes · Schema pr-description@0.1.3
+
 [One line.] Serves: [REQ-n] · [T-n]
 Closes #[CONFIRM: issue]
 Out of scope: [what this PR deliberately does not contain]

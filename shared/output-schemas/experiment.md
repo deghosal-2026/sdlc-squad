@@ -1,5 +1,7 @@
 # Output schema — Experiment design and read-back
 
+Version: 0.1.3
+
 Bound by: `dat/design-experiment-and-readback`, in two runs: a **design run** (before the
 experiment starts) and a **read-back run** (after results are pasted). One artifact per run;
 the run is named in the title. The PRD rollout, the deploy plan and the metrics block
@@ -9,6 +11,8 @@ reference its `EXP-n`; they do not bind this schema.
 
 ```markdown
 # Experiment design: EXP-1 [title]
+
+Kit 0.1.3 · Skill [role/skill] · Schema experiment@0.1.3
 
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD ·
 > Decider: [CONFIRM: name] · Run: design

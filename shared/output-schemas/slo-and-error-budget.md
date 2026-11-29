@@ -1,5 +1,7 @@
 # Output schema — SLOs and error budgets
 
+Version: 0.1.3
+
 Bound by: `sre/define-slos-and-error-budgets`. Other skills (design §Observability, deploy
 plan rollback triggers, runbook, launch checklist) reference its `SLI-n` and `SLO-n` IDs;
 they do not bind this schema.
@@ -8,6 +10,8 @@ they do not bind this schema.
 
 ```markdown
 # SLOs and error budgets — [service / route]
+
+Kit 0.1.3 · Skill [role/skill] · Schema slo-and-error-budget@0.1.3
 
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · Data window: YYYY-MM-DD to YYYY-MM-DD · Source: [export]
 

@@ -119,6 +119,8 @@ skeleton below.
 ```markdown
 # Deploy & release plan — [release]
 
+Kit 0.1.3 · Skill sde/deploy-plan-and-release · Schema none
+
 ## Deploy / release split
 [Per change: deploys dark / released by which flag.]
 

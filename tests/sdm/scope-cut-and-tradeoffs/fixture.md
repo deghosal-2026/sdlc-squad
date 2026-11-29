@@ -22,6 +22,8 @@ scenario: the launch-week re-plan).
 
 # Decision: launch-week re-plan before the change freeze
 
+Kit 0.1.3 · Skill sdm/scope-cut-and-tradeoffs · Schema decision-record@0.1.3
+
 > Status: Proposed · Date: [CONFIRM: date] · Owner: [CONFIRM: name] · Deciders: [CONFIRM: names]
 
 ## Context
@@ -70,6 +72,7 @@ Also: the chosen option's moves update the Jira epic scope, by hand.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill sdm/scope-cut-and-tradeoffs · Schema decision-record@0.1.3`
 - [ ] Scenario is the launch-week re-plan of Sprint 14's final week (2026-12-14 to 2026-12-18), not a new sprint
 - [ ] Fixed constraint (the date) stated in Context; Defer means past the freeze
 - [ ] Sum: wanted 3.0 + 4.0 + 10.0 + 2.0 + 3.0 = 22.0; gap 22.0 − 20.0 = 2.0

@@ -13,6 +13,8 @@ know whether a quoted path exists or a number is right. Rules:
 
   U-START    the reply's first non-blank line is the artifact's `#` title (Reply shape 1)
   U-IMPORT   the reply ends with its `## Import target` block, nothing after it (Reply shape 2)
+  U-STAMP    the second line is `Kit X · Skill role/skill · Schema name@X` for --skill (Reply shape 9);
+             an artifact stamped older than the schema gets a note, not a finding (L11)
   U-HTML     no HTML tags
   U-EMOJI    no emoji
   U-TABLE    every table has an alignment row and a constant column count
@@ -111,6 +113,41 @@ def fixture_artifact(text: str) -> tuple[str, int]:
     return "\n".join(lines[start:end]), start
 
 
+STAMP = re.compile(r"^Kit (\d+\.\d+\.\d+) · Skill ([a-z]+/[a-z0-9-]+) · Schema (none|[a-z0-9-]+@\d+\.\d+\.\d+)$")
+
+
+def schema_stamp(skill: str) -> tuple[str, str]:
+    """(schema name or 'none', its Version) for a skill."""
+    meta = frontmatter.skill_meta(ROOT / "skills" / skill / "SKILL.md")
+    meta = meta.get("metadata", meta)
+    schema = meta.get("output-schema", "none")
+    if schema == "none":
+        return "none", ""
+    found = re.search(r"^Version: (\d+\.\d+\.\d+)$", (ROOT / schema).read_text(encoding="utf-8"), re.M)
+    return Path(schema).stem, found.group(1) if found else ""
+
+
+def stamp_check(lines: list[str], skill: str) -> tuple[int, str, bool]:
+    """(line index, message or '', whether the message is only a note)."""
+    nonblank = [(i, l.strip()) for i, l in enumerate(lines) if l.strip()]
+    if len(nonblank) < 2:
+        return 0, "no stamp line", False
+    i, line = nonblank[1]
+    m = STAMP.match(line)
+    if not m:
+        return i, "second line is not the stamp `Kit X · Skill role/skill · Schema name@X`", False
+    name, version = schema_stamp(skill)
+    stamped, _, stamped_version = m.group(3).partition("@")
+    if m.group(2) != skill or stamped != name:
+        return i, f"stamp names {m.group(2)} / {stamped}, expected {skill} / {name}", False
+    if version and stamped_version != version:
+        as_tuple = lambda v: tuple(int(x) for x in v.split("."))
+        if as_tuple(stamped_version) < as_tuple(version):
+            return i, f"older schema: written to {name}@{stamped_version}, now {version}; its rules changed", True
+        return i, f"stamp says {name}@{stamped_version}, the schema is {version}", False
+    return i, "", False
+
+
 def lint(text: str, skill: str, offset: int = 0) -> tuple[list[tuple[int, str, str]], int]:
     findings: list[tuple[int, str, str]] = []
     lines = text.splitlines()
@@ -133,6 +170,10 @@ def lint(text: str, skill: str, offset: int = 0) -> tuple[list[tuple[int, str, s
         tail = [l for l in lines[last + 1:] if l.strip()]
         if len(tail) > 4:
             add(last, "U-IMPORT", f"{len(tail)} lines after the Import target heading; the block is at most a target line and one 'Also:' line")
+
+    stamp_line, message, note = stamp_check(lines, skill)
+    if message and not note:
+        add(stamp_line, "U-STAMP", message)
 
     # Line rules
     in_fence = False
@@ -217,6 +258,10 @@ def main(argv=None) -> int:
         count += c
     for line, rule, msg in findings:
         print(f"{path}:{line}: {rule} {msg}")
+    for part, offset in parts:
+        i, msg, note = stamp_check(part.splitlines(), a.skill)
+        if note:
+            print(f"{path}:{i + 1 + offset}: note: {msg}")
     if not a.quiet:
         note = " (warning: zero markers — right only if the input supplied everything)" if count == 0 else ""
         print(f"{path}: U-CONFIRM {count} [CONFIRM] marker(s){note}")

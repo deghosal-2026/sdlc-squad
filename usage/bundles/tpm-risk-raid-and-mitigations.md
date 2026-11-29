@@ -51,6 +51,11 @@ The reply **is** the artifact, so the user can paste it whole:
    acceptance criteria, states or sections. A useful extra is a `Q-n` proposal, not content.
 8. Number minted IDs in the order the skill and schema give. When the input already names an
    item (a guardrail, a requirement), keep the order and wording it gives.
+9. The second line of the reply is the **stamp**, copied with your skill and schema filled in:
+   `Kit 0.1.3 · Skill role/skill · Schema name@version`, where the schema is the one bound in
+   the skill's frontmatter and its version is that schema's `Version:` line, or
+   `Schema none` for a skill with no schema. It tells a later reader which rules the artifact
+   was written to.
 
 ## Markdown standards
 
@@ -499,6 +504,8 @@ referenced). The Output skeleton below is that shape.
 ```markdown
 # RAID — [program]
 
+Kit 0.1.3 · Skill tpm/risk-raid-and-mitigations · Schema raid-log@0.1.3
+
 ## Risks
 | ID | Risk | Likelihood | Impact | Score | Early-warning signal | Mitigation | Fallback | Owner | Status | Raised | Review by |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -538,12 +545,16 @@ Recorded run: `tests/results/run-2026-11-22-v0.1.0.md`.
 
 # Output schema — RAID log
 
+Version: 0.1.3
+
 Bound by: `tpm/risk-raid-and-mitigations`.
 
 ## Canonical shape
 
 ```markdown
 # RAID — [program]
+
+Kit 0.1.3 · Skill [role/skill] · Schema raid-log@0.1.3
 
 ## Risks
 | ID | Risk | Likelihood | Impact | Score | Early-warning signal | Mitigation | Fallback | Owner | Status | Raised | Review by |

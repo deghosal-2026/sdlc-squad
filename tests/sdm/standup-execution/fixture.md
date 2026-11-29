@@ -29,6 +29,8 @@ Squad evidence standup board and team norms, DEP-2, R-2 and the People table).
 
 # Standup — Order-Status squad, 2026-12-14
 
+Kit 0.1.3 · Skill sdm/standup-execution · Schema none
+
 Timebox: 15 minutes · Order: board order · Escalation threshold: 2 working days
 
 ## Round
@@ -61,6 +63,7 @@ Also: an escalated blocker is copied as a comment on its Jira ticket.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill sdm/standup-execution · Schema none`
 - [ ] Timebox (15 minutes), board order and threshold (2 working days) from the input's norms, stated at the top
 - [ ] One round row per in-flight item, with assignee, in-progress first (ORD-110, ORD-111, then ORD-101 in review); ORD-102 done, so no round row; no yesterday recaps
 - [ ] Every blocker row: blocker, item, owner, since, age, next step, by, status; an owner not on the board is `[CONFIRM]` (DEP-2 row: the board names an assignee and an escalation, not a blocker owner)

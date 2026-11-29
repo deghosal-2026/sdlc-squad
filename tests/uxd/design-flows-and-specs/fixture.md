@@ -43,6 +43,8 @@ ST-1 to ST-4 and A11Y-1 to A11Y-3.
 
 # UX flow spec — Order-status self-serve: guest status page
 
+Kit 0.1.3 · Skill uxd/design-flows-and-specs · Schema ux-flow-spec@0.1.3
+
 > Status: Draft · Owner: Priya Nair · Last updated: 2026-12-02 · Serves: REQ-1, REQ-2, US-1, US-2, US-3
 
 ## Flows
@@ -97,6 +99,7 @@ Confluence — the design spec page for this initiative.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill uxd/design-flows-and-specs · Schema ux-flow-spec@0.1.3`
 - [ ] All schema sections present, in schema order: header, Flows, Screen & state inventory,
       Interaction rules, Accessibility requirements, Open questions, Import target
 - [ ] Header carries Owner Priya Nair and Last updated 2026-12-02 from the input; Serves names

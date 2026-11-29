@@ -33,6 +33,8 @@ Synthetic end to end (fictional Meridian Outfitters). Facts from
 
 # Instrumentation and dashboard spec: order-status self-serve
 
+Kit 0.1.3 · Skill dat/instrumentation-and-dashboard-spec · Schema instrumentation-spec@0.1.3
+
 > Status: Draft · Owner: Avery Chen · Last updated: [CONFIRM: ISO date] ·
 > Serves: M-1, M-2, M-3
 
@@ -86,6 +88,7 @@ Also: the Events table pastes into the team's tracking plan, by hand.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill dat/instrumentation-and-dashboard-spec · Schema instrumentation-spec@0.1.3`
 - [ ] Every M-n numerator and denominator (M-1, M-2, M-3) has an EV-n; gap line present
 - [ ] M-1..M-3 referenced verbatim from the input; no new M-n minted
 - [ ] Every event existence-checked: EV-1 and EV-2 "Yes" with their source; EV-3 "No — needs

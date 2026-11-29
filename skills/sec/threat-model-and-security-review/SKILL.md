@@ -103,6 +103,8 @@ Every `##` heading of the schema, in schema order; header rows verbatim.
 ```markdown
 # Threat model: [Title]
 
+Kit 0.1.3 · Skill sec/threat-model-and-security-review · Schema threat-model@0.1.3
+
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · Design: [design title] · Serves: [REQ-n]
 
 ## Scope & assets

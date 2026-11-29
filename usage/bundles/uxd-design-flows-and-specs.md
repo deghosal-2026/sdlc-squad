@@ -51,6 +51,11 @@ The reply **is** the artifact, so the user can paste it whole:
    acceptance criteria, states or sections. A useful extra is a `Q-n` proposal, not content.
 8. Number minted IDs in the order the skill and schema give. When the input already names an
    item (a guardrail, a requirement), keep the order and wording it gives.
+9. The second line of the reply is the **stamp**, copied with your skill and schema filled in:
+   `Kit 0.1.3 · Skill role/skill · Schema name@version`, where the schema is the one bound in
+   the skill's frontmatter and its version is that schema's `Version:` line, or
+   `Schema none` for a skill with no schema. It tells a later reader which rules the artifact
+   was written to.
 
 ## Markdown standards
 
@@ -534,6 +539,8 @@ check passed, so the skill stays `planned`.
 
 # Output schema — UX flow & interaction spec
 
+Version: 0.1.3
+
 Bound by: `uxd/design-flows-and-specs`. The PRD's journeys, the stories, the design, the
 tests and the usability test reference its `FL-n`, `ST-n` and `A11Y-n` IDs; they do not bind
 this schema.
@@ -542,6 +549,8 @@ this schema.
 
 ```markdown
 # UX flow spec — [Feature]
+
+Kit 0.1.3 · Skill [role/skill] · Schema ux-flow-spec@0.1.3
 
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · Serves: [REQ-n / US-n]
 

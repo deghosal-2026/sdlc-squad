@@ -27,6 +27,8 @@ Synthetic end to end (fictional Meridian Outfitters). Facts from
 
 # Metrics block: order-status self-serve
 
+Kit 0.1.3 · Skill pmt/define-success-metrics · Schema confluence-prd-or-rfc@0.1.3
+
 ## Rollout & metrics
 
 Serves **G-1**: cut order-status tickets from 412/month; target [CONFIRM: target].
@@ -59,6 +61,7 @@ Confluence — the PRD page, as its §Rollout & metrics section.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill pmt/define-success-metrics · Schema confluence-prd-or-rfc@0.1.3`
 - [ ] Restates G-1 as the outcome served
 - [ ] M-1 is the north star with its denominator stated, baseline 412 `[source: queue export]`,
       target `[CONFIRM: target]` (no target proposed)

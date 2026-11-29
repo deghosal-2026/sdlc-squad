@@ -1,11 +1,15 @@
 # Output schema — Confluence PRD page
 
+Version: 0.1.3
+
 Bound by: `pmt/draft-prd`, and `pmt/define-success-metrics` for its §Rollout & metrics block.
 
 ## Canonical shape
 
 ```markdown
 # [Title]
+
+Kit 0.1.3 · Skill [role/skill] · Schema confluence-prd-or-rfc@0.1.3
 
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD ·
 > Reviewers: [CONFIRM: names]

@@ -45,6 +45,8 @@ fixture stands alone.
 
 # Postmortem: INC-1 — order status page showed stale statuses
 
+Kit 0.1.3 · Skill sre/incident-postmortem · Schema postmortem@0.1.3
+
 > Status: Draft · Incident date: 2026-12-15 · Severity: [CONFIRM: severity] · Incident lead: [CONFIRM: name] · Last updated: 2026-12-16 · Blameless
 
 ## Summary
@@ -128,6 +130,7 @@ Also: each `T-n` action item becomes a Jira ticket, copied by hand.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill sre/incident-postmortem · Schema postmortem@0.1.3`
 - [ ] INC-1 minted; severity and incident lead `[CONFIRM]`
 - [ ] Every timeline row has a source; every time carries its zone (UTC)
 - [ ] Sum: 08:40 → 10:12 = 92 min; 09:25 → 10:12 = 47 min; 10:05 → 10:12 = 7 min; 10:12 → 10:41 = 29 min; 08:40 → 10:41 = 121 min; 08:40 → 11:25 = 165 min

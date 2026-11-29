@@ -25,6 +25,8 @@ Supporting evidence: the 2026-12-04 and 2026-12-18 reviews).
 
 # Program status — order-status self-service, 2026-12-18
 
+Kit 0.1.3 · Skill tpm/program-status-review · Schema program-status@0.1.3
+
 Review date 2026-12-18 · Period 2026-12-04 to 2026-12-18 · Cadence [CONFIRM: cadence] · Overall [CONFIRM: does the org use one] — if used, Red (DEP-2 and MS-3 on the critical path) · [CONFIRM: evidence] rows: 1
 
 ## Items
@@ -49,6 +51,7 @@ Confluence — the program status page; the review itself runs from it.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill tpm/program-status-review · Schema program-status@0.1.3`
 - [ ] Header: review date 2026-12-18, period from the previous review (2026-12-04), cadence `[CONFIRM]`, overall (if used) and the `[CONFIRM: evidence]` count, 1, matching the Items table
 - [ ] Every status has evidence dated before 2026-12-18 (2026-12-01, 2026-12-04, 2026-12-16), or `[CONFIRM: evidence]` (MS-2) — never a fourth rating, never smoothed to green; a closed item reads "closed" (R-1)
 - [ ] Fixed definitions applied: MS-1 Green (met); R-2 Yellow (named risk, mitigation owner Lee Park, mitigation open); DEP-2 Red (needed-by 2026-12-14 passed, not started); MS-3 Red (no path while DEP-2 is not started)

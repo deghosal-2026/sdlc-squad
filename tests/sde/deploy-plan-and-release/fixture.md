@@ -45,6 +45,8 @@ alone.
 
 # Deploy & release plan — order-status self-service
 
+Kit 0.1.3 · Skill sde/deploy-plan-and-release · Schema none
+
 ## Deploy / release split
 - PR 1, migration 0431: deploys first; not user-visible.
 - PR 2, read path: deploys dark — [CONFIRM: route unreachable for guests until PR 3 deploys, or PR 2 and PR 3 deploy together].
@@ -113,6 +115,7 @@ Also: the runbook-order section pastes into the Confluence runbook page.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill sde/deploy-plan-and-release · Schema none`
 - [ ] Deploy vs release named for each of the three PRs
 - [ ] Window inside the input freeze (2026-12-21); go/no-go rows `[CONFIRM]`
 - [ ] Migration 0431 gate carries verification (TC-7) and reversibility

@@ -34,6 +34,8 @@ and the design fixture's FM rows, pasted here so the fixture stands alone.
 
 # Test plan — order-status self-service
 
+Kit 0.1.3 · Skill sde/generate-test-ideas-and-cases · Schema test-plan-and-cases@0.1.3
+
 > Scope: `GET /status/{order_ref}`, `get_status`, migration 0431, flag `order_status_self_serve` both states, FM-1..FM-6 · Out of scope: the chatbot (non-goal, parked this phase); load and latency ([CONFIRM: perf environment])
 
 ## Test matrix
@@ -71,6 +73,7 @@ Also: the Test matrix pastes into the PR's test-plan section.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill sde/generate-test-ideas-and-cases · Schema test-plan-and-cases@0.1.3`
 - [ ] All five layers present and spelled exactly: `Unit`, `Integration`, `Contract / API`, `End-to-end / smoke`, `Non-functional / failure injection`
 - [ ] Every happy path has a negative shadow, contract cases included (listed in Coverage notes)
 - [ ] Failure-injection cases name the injected fault

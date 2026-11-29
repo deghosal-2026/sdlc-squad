@@ -1,5 +1,7 @@
 # Output schema — Decision record (ADR)
 
+Version: 0.1.3
+
 Bound by: `sdm/scope-cut-and-tradeoffs` (a scope decision, using the Options table) and `sde/record-decision` (one technical decision, without the Options table). Any
 role may also write one by hand for a decision its RACI row governs.
 
@@ -7,6 +9,8 @@ role may also write one by hand for a decision its RACI row governs.
 
 ```markdown
 # Decision: [title]
+
+Kit 0.1.3 · Skill [role/skill] · Schema decision-record@0.1.3
 
 > Status: Proposed · Date: YYYY-MM-DD · Owner: [CONFIRM: name] · Deciders: [CONFIRM: names]
 

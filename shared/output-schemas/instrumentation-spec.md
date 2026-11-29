@@ -1,5 +1,7 @@
 # Output schema — Instrumentation and dashboard spec
 
+Version: 0.1.3
+
 Bound by: `dat/instrumentation-and-dashboard-spec`. The metrics block, the design's
 §Observability and the experiment design reference its `EV-n` and `DB-n`; they do not bind
 this schema.
@@ -8,6 +10,8 @@ this schema.
 
 ```markdown
 # Instrumentation and dashboard spec: [feature]
+
+Kit 0.1.3 · Skill [role/skill] · Schema instrumentation-spec@0.1.3
 
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD ·
 > Serves: [M-n list, from the metrics block]

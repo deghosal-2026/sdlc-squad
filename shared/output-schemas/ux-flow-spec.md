@@ -1,5 +1,7 @@
 # Output schema — UX flow & interaction spec
 
+Version: 0.1.3
+
 Bound by: `uxd/design-flows-and-specs`. The PRD's journeys, the stories, the design, the
 tests and the usability test reference its `FL-n`, `ST-n` and `A11Y-n` IDs; they do not bind
 this schema.
@@ -8,6 +10,8 @@ this schema.
 
 ```markdown
 # UX flow spec — [Feature]
+
+Kit 0.1.3 · Skill [role/skill] · Schema ux-flow-spec@0.1.3
 
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · Serves: [REQ-n / US-n]
 

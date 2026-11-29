@@ -49,6 +49,8 @@ Synthetic end to end (fictional Meridian Outfitters). Facts from
 
 # PRD: Order-status self-serve
 
+Kit 0.1.3 · Skill pmt/draft-prd · Schema confluence-prd-or-rfc@0.1.3
+
 > Status: Draft · Owner: Rina Shah · Last updated: 2026-11-30 · Reviewers: [CONFIRM: names]
 
 ## Problem & context
@@ -124,6 +126,7 @@ Confluence — the PRD page for the initiative.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill pmt/draft-prd · Schema confluence-prd-or-rfc@0.1.3`
 - [ ] All schema sections present, in schema order: header, Problem & context, Target users,
       Goals, Non-goals, User journeys, Requirements (Functional, Non-functional), Edge cases,
       Open questions, Rollout & metrics, Import target

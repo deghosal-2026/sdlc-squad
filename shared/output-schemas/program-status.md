@@ -1,11 +1,15 @@
 # Output schema — Program status report
 
+Version: 0.1.3
+
 Bound by: `tpm/program-status-review`.
 
 ## Canonical shape
 
 ```markdown
 # Program status — [initiative], [review date]
+
+Kit 0.1.3 · Skill [role/skill] · Schema program-status@0.1.3
 
 Review date · Period · Cadence · Overall (if the org uses one) · [CONFIRM: evidence] rows: n
 

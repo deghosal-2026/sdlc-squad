@@ -1,5 +1,7 @@
 # Output schema — Postmortem (blameless)
 
+Version: 0.1.3
+
 Bound by: `sre/incident-postmortem`. The ops-health review, the RAID log and the runbook
 reference its `INC-n`; they do not bind this schema.
 
@@ -7,6 +9,8 @@ reference its `INC-n`; they do not bind this schema.
 
 ```markdown
 # Postmortem: INC-n — [what users saw, in a few words]
+
+Kit 0.1.3 · Skill [role/skill] · Schema postmortem@0.1.3
 
 > Status: Draft · Incident date: YYYY-MM-DD · Severity: [scale value or CONFIRM: severity] · Incident lead: [name or CONFIRM: name] · Last updated: YYYY-MM-DD · Blameless
 

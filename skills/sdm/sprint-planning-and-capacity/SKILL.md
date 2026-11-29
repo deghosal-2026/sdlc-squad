@@ -98,6 +98,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 ```markdown
 # Sprint [CONFIRM: number] plan — [team], YYYY-MM-DD to YYYY-MM-DD
 
+Kit 0.1.3 · Skill sdm/sprint-planning-and-capacity · Schema sprint-plan-and-capacity@0.1.3
+
 ## Capacity
 | Engineer | Gross days | − PTO | − Meetings & ceremonies | − On-call / support / toil | = Net focus days |
 |---|---|---|---|---|---|

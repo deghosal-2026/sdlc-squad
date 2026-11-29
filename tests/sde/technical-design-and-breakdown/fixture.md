@@ -41,6 +41,8 @@ anything the input lacks is `[CONFIRM]` in the artifact.
 
 # Design: order-status self-service
 
+Kit 0.1.3 · Skill sde/technical-design-and-breakdown · Schema technical-design-doc@0.1.3
+
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: [CONFIRM: date] · Serves: REQ-1, REQ-2 / US-1, US-2, US-3
 
 ## Affected modules / services
@@ -132,6 +134,7 @@ Also: the Sub-tasks table imports as Jira sub-tasks; link the page from the GitH
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill sde/technical-design-and-breakdown · Schema technical-design-doc@0.1.3`
 - [ ] All 12 schema sections present, in schema order, headings verbatim
 - [ ] Affected modules carry full path + symbol from the paste, or `[CONFIRM: read the code]`
 - [ ] Breaking/additive not asserted without the existing-clients read (`[CONFIRM]`)

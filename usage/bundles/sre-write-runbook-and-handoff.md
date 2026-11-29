@@ -51,6 +51,11 @@ The reply **is** the artifact, so the user can paste it whole:
    acceptance criteria, states or sections. A useful extra is a `Q-n` proposal, not content.
 8. Number minted IDs in the order the skill and schema give. When the input already names an
    item (a guardrail, a requirement), keep the order and wording it gives.
+9. The second line of the reply is the **stamp**, copied with your skill and schema filled in:
+   `Kit 0.1.3 · Skill role/skill · Schema name@version`, where the schema is the one bound in
+   the skill's frontmatter and its version is that schema's `Version:` line, or
+   `Schema none` for a skill with no schema. It tells a later reader which rules the artifact
+   was written to.
 
 ## Markdown standards
 
@@ -516,6 +521,8 @@ Runbook mode:
 ```markdown
 # Runbook — [service]
 
+Kit 0.1.3 · Skill sre/write-runbook-and-handoff · Schema runbook@0.1.3
+
 > Mode: runbook · Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · On-call: [rota] · Paging: [CONFIRM: paging tool]
 
 ## Alerts covered
@@ -597,6 +604,8 @@ check passed, so the skill stays `planned`.
 
 # Output schema — Runbook and on-call handoff
 
+Version: 0.1.3
+
 Bound by: `sre/write-runbook-and-handoff`. One run emits **one** of the two shapes below —
 the runbook (per alert) or the on-call handoff — and names which. The deploy plan and the
 launch checklist reference its `RB-n`; they do not bind this schema.
@@ -605,6 +614,8 @@ launch checklist reference its `RB-n`; they do not bind this schema.
 
 ```markdown
 # Runbook — [service]
+
+Kit 0.1.3 · Skill [role/skill] · Schema runbook@0.1.3
 
 > Mode: runbook · Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · On-call: [rota or CONFIRM] · Paging: [tool or CONFIRM: paging tool]
 

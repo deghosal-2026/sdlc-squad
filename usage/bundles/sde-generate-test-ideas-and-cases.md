@@ -51,6 +51,11 @@ The reply **is** the artifact, so the user can paste it whole:
    acceptance criteria, states or sections. A useful extra is a `Q-n` proposal, not content.
 8. Number minted IDs in the order the skill and schema give. When the input already names an
    item (a guardrail, a requirement), keep the order and wording it gives.
+9. The second line of the reply is the **stamp**, copied with your skill and schema filled in:
+   `Kit 0.1.3 · Skill role/skill · Schema name@version`, where the schema is the one bound in
+   the skill's frontmatter and its version is that schema's `Version:` line, or
+   `Schema none` for a skill with no schema. It tells a later reader which rules the artifact
+   was written to.
 
 ## Markdown standards
 
@@ -517,6 +522,8 @@ Header row verbatim from the schema.
 ```markdown
 # Test plan — [Feature]
 
+Kit 0.1.3 · Skill sde/generate-test-ideas-and-cases · Schema test-plan-and-cases@0.1.3
+
 > Scope: [what is in test] · Out of scope: [what is not, and why]
 
 ## Test matrix
@@ -568,6 +575,8 @@ tests in CI. E2E: playwright, staging only. Alerts: Grafana."
 
 # Output schema — Test plan and cases
 
+Version: 0.1.3
+
 Bound by: `sde/generate-test-ideas-and-cases`. Other skills (PR plan, deploy plan, launch
 checklist) reference its `TC-n` IDs in verification tables of their own; they do not bind this
 schema.
@@ -576,6 +585,8 @@ schema.
 
 ```markdown
 # Test plan — [Feature]
+
+Kit 0.1.3 · Skill [role/skill] · Schema test-plan-and-cases@0.1.3
 
 > Scope: [what is in test] · Out of scope: [what is not, and why]
 

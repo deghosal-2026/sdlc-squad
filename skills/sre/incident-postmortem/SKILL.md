@@ -98,6 +98,8 @@ and `Q-n` within the artifact. Action items use the `T-n` task-table columns of
 ```markdown
 # Postmortem: INC-n — [what users saw]
 
+Kit 0.1.3 · Skill sre/incident-postmortem · Schema postmortem@0.1.3
+
 > Status: Draft · Incident date: YYYY-MM-DD · Severity: [CONFIRM: severity] · Incident lead: [CONFIRM: name] · Last updated: YYYY-MM-DD · Blameless
 
 ## Summary

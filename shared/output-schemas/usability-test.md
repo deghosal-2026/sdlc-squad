@@ -1,5 +1,7 @@
 # Output schema — Usability test plan or read-back
 
+Version: 0.1.3
+
 Bound by: `uxd/plan-usability-test`. Two runs, one artifact each: the **plan run** mints
 `UT-n` tasks; the **read-back run** references them and mints `UI-n` issues. The flow spec and
 the stories reference `UI-n`; they do not bind this schema.
@@ -8,6 +10,8 @@ the stories reference `UI-n`; they do not bind this schema.
 
 ```markdown
 # Usability test plan — [Feature]
+
+Kit 0.1.3 · Skill [role/skill] · Schema usability-test@0.1.3
 
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · Run: plan ·
 > Tests: [FL-n / ST-n]

@@ -19,6 +19,8 @@ spec.loader.exec_module(lint)
 SKILL = "sdm/standup-execution"
 GOOD = """# Standup — Order-Status squad, 2026-12-14
 
+Kit 0.1.3 · Skill sdm/standup-execution · Schema none
+
 ## Round
 
 | Item | Assignee | Today | Blocker | Carry-risk |
@@ -50,6 +52,7 @@ class Lint(unittest.TestCase):
         cases = {
             "U-START": "Here is your standup.\n\n" + GOOD,
             "U-IMPORT": GOOD + "\n## Next steps\n\nAsk me anything.\n",
+            "U-STAMP": GOOD.replace("Kit 0.1.3 · Skill sdm/standup-execution · Schema none\n", ""),
             "U-HTML": GOOD.replace("| A | continue", "| A<br>B | continue"),
             "U-EMOJI": GOOD.replace("DEP-2 |", "DEP-2 \U0001F6A8 |"),
             "U-DATE": GOOD.replace("2026-12-14", "12/14/2026"),
@@ -60,6 +63,14 @@ class Lint(unittest.TestCase):
         }
         for rule, text in cases.items():
             self.assertIn(rule, rules(text), f"{rule} not raised on its seeded break")
+
+    def test_older_schema_stamp_is_a_note_not_a_finding(self):
+        skill = "pmt/draft-prd"
+        lines = ["# PRD", "", "Kit 0.1.2 · Skill pmt/draft-prd · Schema confluence-prd-or-rfc@0.1.2"]
+        _, message, note = lint.stamp_check(lines, skill)
+        self.assertTrue(note and "older schema" in message, message)
+        lines[2] = lines[2].replace("@0.1.2", "@9.0.0")
+        self.assertFalse(lint.stamp_check(lines, skill)[2])
 
     def test_owner_role_title(self):
         text = GOOD.replace("## Round", "## Blocker log\n\n| Blocker | Item | Owner | Since | Age (working days) | Next step | By | Escalate to | Status (open / closed / carried) |\n|---|---|---|---|---|---|---|---|---|\n| DEP-2 | ORD-110 | TPM | 2026-12-09 | 3 | escalate | 2026-12-14 | Sam Ortiz | open |\n\n## Round")

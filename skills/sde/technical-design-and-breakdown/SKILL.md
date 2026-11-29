@@ -124,6 +124,8 @@ as `[prose]`.
 ```markdown
 # Design: [Title]
 
+Kit 0.1.3 · Skill sde/technical-design-and-breakdown · Schema technical-design-doc@0.1.3
+
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · Serves: [REQ-n / US-n]
 
 ## Affected modules / services

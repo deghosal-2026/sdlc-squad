@@ -31,6 +31,8 @@ Synthetic end to end (fictional Meridian Outfitters). Facts from
 
 # Epic: Order-status self-serve
 
+Kit 0.1.3 · Skill pmt/slice-mvp-and-stories · Schema jira-epic-and-stories@0.1.3
+
 | Field | Value |
 |---|---|
 | Epic key | [CONFIRM: assigned by Jira on import] |
@@ -102,6 +104,7 @@ Jira — CSV bulk import of the Stories table (chosen for this run; per-ticket p
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill pmt/slice-mvp-and-stories · Schema jira-epic-and-stories@0.1.3`
 - [ ] Epic record is its own table (Epic key, Type, Priority, Business value, Success metric
       M-1); no epic row in the Stories table
 - [ ] US-1..US-3 each vertical, each naming the REQ-n it Serves (US-3 serves REQ-1 via EC-1)

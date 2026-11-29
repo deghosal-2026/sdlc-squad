@@ -51,6 +51,11 @@ The reply **is** the artifact, so the user can paste it whole:
    acceptance criteria, states or sections. A useful extra is a `Q-n` proposal, not content.
 8. Number minted IDs in the order the skill and schema give. When the input already names an
    item (a guardrail, a requirement), keep the order and wording it gives.
+9. The second line of the reply is the **stamp**, copied with your skill and schema filled in:
+   `Kit 0.1.3 · Skill role/skill · Schema name@version`, where the schema is the one bound in
+   the skill's frontmatter and its version is that schema's `Version:` line, or
+   `Schema none` for a skill with no schema. It tells a later reader which rules the artifact
+   was written to.
 
 ## Markdown standards
 
@@ -504,6 +509,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 ```markdown
 # Sprint [CONFIRM: number] plan — [team], YYYY-MM-DD to YYYY-MM-DD
 
+Kit 0.1.3 · Skill sdm/sprint-planning-and-capacity · Schema sprint-plan-and-capacity@0.1.3
+
 ## Capacity
 | Engineer | Gross days | − PTO | − Meetings & ceremonies | − On-call / support / toil | = Net focus days |
 |---|---|---|---|---|---|
@@ -566,12 +573,16 @@ Candidates: order-status MS-1 (est. 8d), flaky-test fix (est. 2d)."
 
 # Output schema — Sprint plan and capacity
 
+Version: 0.1.3
+
 Bound by: `sdm/sprint-planning-and-capacity`.
 
 ## Canonical shape
 
 ```markdown
 # Sprint [CONFIRM: number] plan — [team], YYYY-MM-DD to YYYY-MM-DD
+
+Kit 0.1.3 · Skill [role/skill] · Schema sprint-plan-and-capacity@0.1.3
 
 ## Capacity
 | Engineer | Gross days | − PTO | − Meetings & ceremonies | − On-call / support / toil | = Net focus days |

@@ -1,5 +1,7 @@
 # Output schema — Test plan and cases
 
+Version: 0.1.3
+
 Bound by: `sde/generate-test-ideas-and-cases`. Other skills (PR plan, deploy plan, launch
 checklist) reference its `TC-n` IDs in verification tables of their own; they do not bind this
 schema.
@@ -8,6 +10,8 @@ schema.
 
 ```markdown
 # Test plan — [Feature]
+
+Kit 0.1.3 · Skill [role/skill] · Schema test-plan-and-cases@0.1.3
 
 > Scope: [what is in test] · Out of scope: [what is not, and why]
 

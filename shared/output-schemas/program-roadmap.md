@@ -1,11 +1,15 @@
 # Output schema — Program roadmap
 
+Version: 0.1.3
+
 Bound by: `tpm/program-roadmap-and-deps`.
 
 ## Canonical shape
 
 ```markdown
 # Program plan — [initiative]
+
+Kit 0.1.3 · Skill [role/skill] · Schema program-roadmap@0.1.3
 
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD
 

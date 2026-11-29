@@ -37,6 +37,8 @@ Synthetic end to end (fictional Meridian Outfitters). Facts from
 
 # Survey instrument: trust in a no-login status page
 
+Kit 0.1.3 · Skill pmt/survey-design · Schema none
+
 ## Objective (singular)
 Would customers trust a status page that shows their order without logging in? Informs:
 whether to let customers see an order's status without logging in.
@@ -88,6 +90,8 @@ Also (instrument run): the instrument's question table is paste-ready for the su
 
 # Survey read-back: trust in a no-login status page
 
+Kit 0.1.3 · Skill pmt/survey-design · Schema none
+
 Responses: 137 of 600 invited (22.8%) [source: results paste]. Respondents are P-1 … P-n;
 none is quoted by name.
 
@@ -133,6 +137,7 @@ Confluence — the research page for this initiative.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill pmt/survey-design · Schema none`
 Run A — instrument:
 - [ ] One objective, stated before any question, tied to the decision
 - [ ] Sampling names self-selection and survivorship, each with an offset or `[CONFIRM]`;

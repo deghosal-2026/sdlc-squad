@@ -58,6 +58,8 @@ FM-1…FM-6 and T-1…T-5; anything the input lacks is `[CONFIRM]` in the artifa
 
 # Threat model: order-status self-service
 
+Kit 0.1.3 · Skill sec/threat-model-and-security-review · Schema threat-model@0.1.3
+
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: [CONFIRM: date] · Design: order-status self-service (the design page) · Serves: REQ-1, REQ-2
 
 ## Scope & assets
@@ -139,6 +141,7 @@ Also: link this page from the design's §Security & privacy.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill sec/threat-model-and-security-review · Schema threat-model@0.1.3`
 - [ ] All 9 schema sections present, in schema order, headings verbatim
 - [ ] At least the three trust boundaries the input implies (guest read, status email, status events), each with its authentication from the input or `[CONFIRM: ...]`; the guest read says none (REQ-1); any further boundary rests on an input fact
 - [ ] Every boundary has a full STRIDE row; every cell is a TM-n whose Boundary and Category match that row and column, an "n/a" with its reason, or `[CONFIRM: not reviewed ...]`

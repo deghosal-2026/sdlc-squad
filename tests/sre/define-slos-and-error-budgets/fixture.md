@@ -37,6 +37,8 @@ for the SRE fixtures) and the design fixture's FM-n rows, pasted here so the fix
 
 # SLOs and error budgets — GET /status/{order_ref}
 
+Kit 0.1.3 · Skill sre/define-slos-and-error-budgets · Schema slo-and-error-budget@0.1.3
+
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: 2026-12-14 · Data window: 2026-11-16 to 2026-12-13 · Source: route metrics export
 
 ## Scope
@@ -102,6 +104,7 @@ Confluence — the service's SLO page.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill sre/define-slos-and-error-budgets · Schema slo-and-error-budget@0.1.3`
 - [ ] Data window pinned (2026-11-16 to 2026-12-13); logged-in traffic only; guest volume `[CONFIRM]`
 - [ ] Every SLI is good ÷ valid with a query cell (`[CONFIRM: query]` where not supplied)
 - [ ] Sum: (1,200,000 − 1,080) ÷ 1,200,000 = 99.91%; 1,188,000 ÷ 1,200,000 = 99.0%

@@ -31,6 +31,8 @@ Squad evidence done-ticket export).
 
 # Sprint retro — Sprints 13 and 14, 2026-11-23 to 2026-12-18
 
+Kit 0.1.3 · Skill sdm/sprint-retro · Schema none
+
 ## What the data shows
 | Metric | Sprint 13 | Sprint 14 | Source |
 |---|---|---|---|
@@ -75,6 +77,7 @@ Also: each `T-n` action item becomes a Jira ticket, copied by hand.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill sdm/sprint-retro · Schema none`
 - [ ] Window pinned: two sprints, numbers and dates from the input
 - [ ] Sum: Sprint 13 done days 2 + 1 + 3 + 1 = 7.0; Sprint 14 done days 2 + 2 + 1 + 2 = 7.0
 - [ ] Sum: Sprint 14 committed 5.0 + 8.0 + 2.0 = 15.0; completion 7.0 ÷ 15.0 = 0.47

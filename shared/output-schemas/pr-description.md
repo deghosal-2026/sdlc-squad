@@ -1,5 +1,7 @@
 # Output schema — PR description and rollback notes
 
+Version: 0.1.3
+
 Bound by: `sde/pr-plan-and-rollback-notes`.
 
 The section headings are the same, in the same order, as the PR template in
@@ -10,6 +12,8 @@ artifact starts at `## What this changes`.
 
 ```markdown
 ## What this changes
+
+Kit 0.1.3 · Skill [role/skill] · Schema pr-description@0.1.3
 
 [One line.] Serves: [REQ-n] · [T-n]
 Closes #[CONFIRM: issue]

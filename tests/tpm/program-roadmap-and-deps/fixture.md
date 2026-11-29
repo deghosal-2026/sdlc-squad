@@ -26,6 +26,8 @@ Supporting evidence, as of 2026-12-01).
 
 # Program plan — order-status self-service
 
+Kit 0.1.3 · Skill tpm/program-roadmap-and-deps · Schema program-roadmap@0.1.3
+
 > Status: Draft · Owner: Sam Ortiz · Last updated: 2026-12-01
 
 ## Milestones
@@ -63,6 +65,7 @@ Also: each Dependencies row becomes a Jira issue link on the epics, by hand.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill tpm/program-roadmap-and-deps · Schema program-roadmap@0.1.3`
 - [ ] Title `# Program plan —` and the status line (owner Sam Ortiz, last updated 2026-12-01)
 - [ ] No date without a team behind it: MS-1 is Checkout's own date; MS-2 is `[CONFIRM: date from Notifications]`
 - [ ] Every DEP has an owning team, a needed-by date and a status from the input; "TBD" absent

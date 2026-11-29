@@ -14,7 +14,7 @@ kit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(kit)
 
 
-def tree(tmp: Path, fixture=True, run="sde/x", schema_bound=True) -> Path:
+def tree(tmp: Path, fixture=True, run="sde/x", schema_bound=True, version=True) -> Path:
     def write(rel, text):
         p = tmp / rel
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -24,7 +24,7 @@ def tree(tmp: Path, fixture=True, run="sde/x", schema_bound=True) -> Path:
     write("skills/sde/x/SKILL.md",
           f"---\nname: x\ndescription: x. Use when x.\nmetadata:\n  role: sde\n  status: built\n"
           f"  created: 2026-01-01\n  output-schema: {binding}\n---\n")
-    write("shared/output-schemas/s.md", "# s\n")
+    write("shared/output-schemas/s.md", "# s\nVersion: 0.1.3\n" if version else "# s\n")
     write("tests/results/run.md", f"ran {run}\n")
     if fixture:
         write("tests/sde/x/fixture.md", "# f\n")
@@ -47,6 +47,9 @@ class KitChecks(unittest.TestCase):
 
     def test_built_without_run(self):
         self.assertIn("no run record", " ".join(self.run_on(run="sde/x-longer-name")))
+
+    def test_schema_without_version(self):
+        self.assertIn("version", " ".join(self.run_on(version=False)))
 
     def test_unbound_schema(self):
         self.assertIn("binding", " ".join(self.run_on(schema_bound=False)))

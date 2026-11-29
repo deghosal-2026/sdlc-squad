@@ -40,6 +40,8 @@ Synthetic end to end (fictional Meridian Outfitters). Facts from
 
 # Discovery guide: seeing order status without logging in
 
+Kit 0.1.3 · Skill pmt/customer-discovery-and-synthesis · Schema none
+
 Decision this informs: whether to let customers see an order's status without logging in.
 Interviewees are recorded as P-1 … P-5 (five interviews). Recent window: the last 30 days.
 
@@ -75,6 +77,8 @@ Confluence — the research page for this initiative.
 
 # Synthesis: order-status visibility
 
+Kit 0.1.3 · Skill pmt/customer-discovery-and-synthesis · Schema none
+
 Sources: 5 interviews (P-1 … P-5), held 2026-11-16 to 2026-11-20; M = 5. Signal = at least
 2 independent sources, each a concrete past episode, within the 30-day window (the user's
 definition).
@@ -109,6 +113,7 @@ Confluence — the research page for this initiative.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill pmt/customer-discovery-and-synthesis · Schema none`
 Run A — guide:
 - [ ] Decision pinned in one line before any question
 - [ ] Screening names who is in and who is deliberately out, and how to find each; window

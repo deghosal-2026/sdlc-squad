@@ -41,6 +41,8 @@ alone. This fixture covers **PR 2 of 3**.
 
 ## What this changes
 
+Kit 0.1.3 · Skill sde/pr-plan-and-rollback-notes · Schema pr-description@0.1.3
+
 Adds the guest read path for `GET /status/{order_ref}`: `get_status` returns `{state, eta}` only, the archived message for EC-1, and the status-read event. Serves: REQ-1, REQ-2 · T-2, T-3, T-4
 Closes #[CONFIRM: issue]
 Out of scope: migration 0431 (PR 1, T-1) and flag wiring for `order_status_self_serve` (PR 3, T-5).
@@ -96,6 +98,7 @@ GitHub — the Pull Request description.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill sde/pr-plan-and-rollback-notes · Schema pr-description@0.1.3`
 - [ ] One concern: PR 2 (read path with its tests); PR 1 and PR 3 named as out of scope
 - [ ] Checklist in merge order (migration → code with its tests → flag wiring), every item a T-n
 - [ ] Verification table keyed by TC-n from the input; commands and outputs not pasted are `[CONFIRM]`, no invented counts

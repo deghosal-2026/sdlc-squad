@@ -96,6 +96,8 @@ referenced). The Output skeleton below is that shape.
 ```markdown
 # RAID — [program]
 
+Kit 0.1.3 · Skill tpm/risk-raid-and-mitigations · Schema raid-log@0.1.3
+
 ## Risks
 | ID | Risk | Likelihood | Impact | Score | Early-warning signal | Mitigation | Fallback | Owner | Status | Raised | Review by |
 |---|---|---|---|---|---|---|---|---|---|---|---|

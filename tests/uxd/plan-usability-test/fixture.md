@@ -42,6 +42,8 @@ fixture's expected artifact is the source of UT-1 to UT-4; FL-n and ST-n come fr
 
 # Usability test plan — Order-status self-serve: guest status page
 
+Kit 0.1.3 · Skill uxd/plan-usability-test · Schema usability-test@0.1.3
+
 > Status: Draft · Owner: Priya Nair · Last updated: 2026-12-02 · Run: plan ·
 > Tests: FL-1, FL-2 (ST-2, ST-3)
 
@@ -101,6 +103,7 @@ Confluence — the research page for this initiative.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill uxd/plan-usability-test · Schema usability-test@0.1.3`
 - [ ] All plan-run schema sections present, in schema order: header, Objective & decision,
       Method & logistics, Participants, Tasks, Measures & severity scale, Open questions,
       Import target

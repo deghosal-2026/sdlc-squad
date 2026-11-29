@@ -94,6 +94,8 @@ below. Action items are `T-n` remediation tickets per `shared/system-conventions
 ```markdown
 # Sprint retro — Sprints [n-1] and [n], YYYY-MM-DD to YYYY-MM-DD
 
+Kit 0.1.3 · Skill sdm/sprint-retro · Schema none
+
 ## What the data shows
 | Metric | Sprint [n-1] | Sprint [n] | Source |
 |---|---|---|---|

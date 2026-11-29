@@ -29,6 +29,8 @@ facts, Supporting evidence: RAID 2026-12-01).
 
 # RAID — order-status self-service
 
+Kit 0.1.3 · Skill tpm/risk-raid-and-mitigations · Schema raid-log@0.1.3
+
 ## Risks
 | ID | Risk | Likelihood | Impact | Score | Early-warning signal | Mitigation | Fallback | Owner | Status | Raised | Review by |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -60,6 +62,7 @@ Confluence — the program RAID page.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill tpm/risk-raid-and-mitigations · Schema raid-log@0.1.3`
 - [ ] Four tables (Risks, Assumptions, Issues, Dependencies) plus the "Proposed for the roadmap" line
 - [ ] IDs R-1, R-2, A-1, I-1 kept from the RAID entries, never re-numbered
 - [ ] A two-nature item split: DEP-2 stays in Dependencies; its slip risk is R-2

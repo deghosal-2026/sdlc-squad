@@ -95,6 +95,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 ```markdown
 # SLOs and error budgets — [service / route]
 
+Kit 0.1.3 · Skill sre/define-slos-and-error-budgets · Schema slo-and-error-budget@0.1.3
+
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · Data window: YYYY-MM-DD to YYYY-MM-DD · Source: [export]
 
 ## Scope

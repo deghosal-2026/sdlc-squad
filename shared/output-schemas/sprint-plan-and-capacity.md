@@ -1,11 +1,15 @@
 # Output schema — Sprint plan and capacity
 
+Version: 0.1.3
+
 Bound by: `sdm/sprint-planning-and-capacity`.
 
 ## Canonical shape
 
 ```markdown
 # Sprint [CONFIRM: number] plan — [team], YYYY-MM-DD to YYYY-MM-DD
+
+Kit 0.1.3 · Skill [role/skill] · Schema sprint-plan-and-capacity@0.1.3
 
 ## Capacity
 | Engineer | Gross days | − PTO | − Meetings & ceremonies | − On-call / support / toil | = Net focus days |

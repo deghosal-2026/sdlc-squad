@@ -1,11 +1,15 @@
 # Output schema — Privacy & data-protection review
 
+Version: 0.1.3
+
 Bound by: `sec/privacy-review`.
 
 ## Canonical shape
 
 ```markdown
 # Privacy review: [Title]
+
+Kit 0.1.3 · Skill [role/skill] · Schema privacy-review@0.1.3
 
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · Design: [design title] · Serves: [REQ-n]
 

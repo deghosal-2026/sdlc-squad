@@ -30,6 +30,8 @@ so the fixture stands alone.
 
 # Review — PR [CONFIRM: number]
 
+Kit 0.1.3 · Skill sde/design-and-code-reviews · Schema none
+
 ## Author gate
 | Gate | Pass? | Evidence |
 |---|---|---|
@@ -59,6 +61,7 @@ GitHub — the pull request under review.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill sde/design-and-code-reviews · Schema none`
 - [ ] PR-review run (diff + description pasted, no design doc), one PR
 - [ ] Author gate covers one concern, size, self-review, description, both flag states, tests
 - [ ] Every gate row has evidence from the paste or `[CONFIRM]`; size norm `[CONFIRM]`

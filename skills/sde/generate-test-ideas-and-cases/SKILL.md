@@ -94,6 +94,8 @@ Header row verbatim from the schema.
 ```markdown
 # Test plan — [Feature]
 
+Kit 0.1.3 · Skill sde/generate-test-ideas-and-cases · Schema test-plan-and-cases@0.1.3
+
 > Scope: [what is in test] · Out of scope: [what is not, and why]
 
 ## Test matrix

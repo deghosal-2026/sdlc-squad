@@ -1,11 +1,15 @@
 # Output schema — Jira epic and stories
 
+Version: 0.1.3
+
 Bound by: `pmt/slice-mvp-and-stories`.
 
 ## Canonical shape
 
 ```markdown
 # Epic: [Summary]
+
+Kit 0.1.3 · Skill [role/skill] · Schema jira-epic-and-stories@0.1.3
 
 | Field | Value |
 |---|---|

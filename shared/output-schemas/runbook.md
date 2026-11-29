@@ -1,5 +1,7 @@
 # Output schema — Runbook and on-call handoff
 
+Version: 0.1.3
+
 Bound by: `sre/write-runbook-and-handoff`. One run emits **one** of the two shapes below —
 the runbook (per alert) or the on-call handoff — and names which. The deploy plan and the
 launch checklist reference its `RB-n`; they do not bind this schema.
@@ -8,6 +10,8 @@ launch checklist reference its `RB-n`; they do not bind this schema.
 
 ```markdown
 # Runbook — [service]
+
+Kit 0.1.3 · Skill [role/skill] · Schema runbook@0.1.3
 
 > Mode: runbook · Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · On-call: [rota or CONFIRM] · Paging: [tool or CONFIRM: paging tool]
 

@@ -28,6 +28,8 @@ no-effort path.
 
 # Ranked asks: order area
 
+Kit 0.1.3 · Skill pmt/prioritize-asks · Schema none
+
 ## Normalized pile
 
 | ID | Source | Who asked | Verbatim | Date |
@@ -80,6 +82,7 @@ Also: each ranked row can seed a Jira candidate ticket, copied by hand.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill pmt/prioritize-asks · Schema none`
 - [ ] One ASK-n row per raw ask, verbatim as pasted (4 asks: ASK-1..ASK-4); who asked and date
       `[CONFIRM]`, never invented
 - [ ] Clusters name the ASK-n merged and the sources counted (no duplicates in this pile)

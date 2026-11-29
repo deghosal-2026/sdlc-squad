@@ -52,6 +52,8 @@ FM-1…FM-6 and T-1…T-5; anything the input lacks is `[CONFIRM]` in the artifa
 
 # Privacy review: order-status self-service
 
+Kit 0.1.3 · Skill sec/privacy-review · Schema privacy-review@0.1.3
+
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: [CONFIRM: date] · Design: order-status self-service (the design page) · Serves: REQ-1, REQ-2
 
 ## Data inventory
@@ -135,6 +137,7 @@ Also: link this page from the design's §Security & privacy.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill sec/privacy-review · Schema privacy-review@0.1.3`
 - [ ] All 9 schema sections present, in schema order, headings verbatim
 - [ ] A PD-n row for each element the input names (`order_ref`, `state`/`eta`, name, email address, shipping address, client IP address and user agent; splitting a pair into two rows is fine); every element named elsewhere has a PD-n; no element without an input fact
 - [ ] "Personal data?" is `yes` only for name, email address and shipping address (classified in the input); every other cell `[CONFIRM: legal]`

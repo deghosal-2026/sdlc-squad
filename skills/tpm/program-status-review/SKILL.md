@@ -99,6 +99,8 @@ the R/Y/G definitions and the evidence rule. The Output skeleton below is that s
 ```markdown
 # Program status — [initiative], [review date]
 
+Kit 0.1.3 · Skill tpm/program-status-review · Schema program-status@0.1.3
+
 Review date · Period · Cadence · Overall (if the org uses one) · [CONFIRM: evidence] rows: n
 
 ## Items

@@ -7,6 +7,7 @@
             a run record under tests/results/
   binding   every shared/output-schemas/*.md is bound by at least one skill, or says
             "Bound by: none"
+  version   every schema has a `Version: X.Y.Z` line (L11)
 
 The other L5 checks live in tests/docs/ (RACI mirror), tests/cli/ (load order) and
 tests/lint/ (fixture headers against schemas); check-frontmatter.py checks that a bound
@@ -38,8 +39,11 @@ def check(root: Path) -> list:
             problems.append(f"evidence: {role}/{skill} is built and no run record names it")
     for schema in sorted(root.glob("shared/output-schemas/*.md")):
         rel = schema.relative_to(root).as_posix()
-        if rel not in bound and "Bound by: none" not in schema.read_text(encoding="utf-8"):
+        text = schema.read_text(encoding="utf-8")
+        if rel not in bound and "Bound by: none" not in text:
             problems.append(f"binding: {rel} is bound by no skill")
+        if not re.search(r"^Version: \d+\.\d+\.\d+$", text, re.M):
+            problems.append(f"version: {rel} has no Version: line")
     return problems
 
 

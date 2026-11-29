@@ -115,6 +115,8 @@ its own columns are fixed in the Output skeleton below.
 ```markdown
 # Go/no-go — [release], [launch date]
 
+Kit 0.1.3 · Skill tpm/release-readiness-check · Schema none
+
 ## Checklist
 | Section | Item | State | Evidence / source | Owner | By | Blocking? |
 |---|---|---|---|---|---|---|

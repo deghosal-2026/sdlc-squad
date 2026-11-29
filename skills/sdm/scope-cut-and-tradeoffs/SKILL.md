@@ -93,6 +93,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 ```markdown
 # Decision: [title]
 
+Kit 0.1.3 · Skill sdm/scope-cut-and-tradeoffs · Schema decision-record@0.1.3
+
 > Status: Proposed · Date: YYYY-MM-DD · Owner: [CONFIRM: name] · Deciders: [CONFIRM: names]
 
 ## Context

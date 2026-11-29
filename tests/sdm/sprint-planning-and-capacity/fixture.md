@@ -20,6 +20,8 @@ Synthetic end to end. Facts from `docs/0.1.3-plans/14-canonical-story.md` (Sprin
 
 # Sprint 14 plan — Order-Status squad, 2026-12-07 to 2026-12-18
 
+Kit 0.1.3 · Skill sdm/sprint-planning-and-capacity · Schema sprint-plan-and-capacity@0.1.3
+
 ## Capacity
 | Engineer | Gross days | − PTO | − Meetings & ceremonies | − On-call / support / toil | = Net focus days |
 |---|---|---|---|---|---|
@@ -59,6 +61,7 @@ Also: the committed items move into the Jira sprint, by hand.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill sdm/sprint-planning-and-capacity · Schema sprint-plan-and-capacity@0.1.3`
 - [ ] Capacity row per engineer; every subtraction shows its input (meetings 12 h ÷ 8 h = 1.5; on-call charged to A wk 1 and B wk 2 only)
 - [ ] Sum: Team net focus 7.5 + 7.5 + 8.0 + 6.0 + 8.0 + 8.0 = 45.0
 - [ ] Sum: Total committed 5.0 + 8.0 + 2.0 = 15.0, and 15.0 ≤ 45.0

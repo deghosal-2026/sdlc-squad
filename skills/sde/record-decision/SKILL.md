@@ -104,6 +104,8 @@ table (the schema's "Otherwise omit this section and use Alternatives considered
 ```markdown
 # Decision: [title]
 
+Kit 0.1.3 · Skill sde/record-decision · Schema decision-record@0.1.3
+
 > Status: Proposed · Date: YYYY-MM-DD · Owner: [CONFIRM: name] · Deciders: [CONFIRM: names]
 
 ## Context

@@ -92,6 +92,8 @@ Verbatim from `shared/output-schemas/program-roadmap.md`:
 ```markdown
 # Program plan — [initiative]
 
+Kit 0.1.3 · Skill tpm/program-roadmap-and-deps · Schema program-roadmap@0.1.3
+
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD
 
 ## Milestones

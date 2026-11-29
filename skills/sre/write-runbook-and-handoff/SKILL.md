@@ -106,6 +106,8 @@ Runbook mode:
 ```markdown
 # Runbook — [service]
 
+Kit 0.1.3 · Skill sre/write-runbook-and-handoff · Schema runbook@0.1.3
+
 > Mode: runbook · Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · On-call: [rota] · Paging: [CONFIRM: paging tool]
 
 ## Alerts covered

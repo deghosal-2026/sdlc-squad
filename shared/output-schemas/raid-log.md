@@ -1,11 +1,15 @@
 # Output schema — RAID log
 
+Version: 0.1.3
+
 Bound by: `tpm/risk-raid-and-mitigations`.
 
 ## Canonical shape
 
 ```markdown
 # RAID — [program]
+
+Kit 0.1.3 · Skill [role/skill] · Schema raid-log@0.1.3
 
 ## Risks
 | ID | Risk | Likelihood | Impact | Score | Early-warning signal | Mitigation | Fallback | Owner | Status | Raised | Review by |

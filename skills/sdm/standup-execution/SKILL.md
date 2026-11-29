@@ -94,6 +94,8 @@ candidates for `tpm/risk-raid-and-mitigations`, which alone mints `R-n`.
 ```markdown
 # Standup — [team], YYYY-MM-DD
 
+Kit 0.1.3 · Skill sdm/standup-execution · Schema none
+
 Timebox: [team norm, or CONFIRM: minutes] · Order: board order · Escalation threshold: [team norm, or CONFIRM: working days]
 
 ## Round

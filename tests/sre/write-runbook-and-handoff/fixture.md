@@ -49,6 +49,8 @@ SLO-n rows and the postmortem fixture's INC-1, pasted here so the fixture stands
 
 # Runbook — GET /status/{order_ref}
 
+Kit 0.1.3 · Skill sre/write-runbook-and-handoff · Schema runbook@0.1.3
+
 > Mode: runbook · Status: Draft · Owner: [CONFIRM: name] · Last updated: 2026-12-17 · On-call: A in week 1, B in week 2 of Sprint 14 (2026-12-07 to 2026-12-18) · Paging: [CONFIRM: paging tool]
 
 ## Alerts covered
@@ -134,6 +136,7 @@ Confluence — the service's runbook page.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill sre/write-runbook-and-handoff · Schema runbook@0.1.3`
 - [ ] Mode named in the header (runbook); one artifact
 - [ ] One RB-n per paging alert in the input (RB-1, RB-2), in the order of Alerts covered
 - [ ] Fire conditions copied from the alert config (2% over 10 minutes; 15 minutes)

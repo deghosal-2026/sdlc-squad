@@ -51,6 +51,11 @@ The reply **is** the artifact, so the user can paste it whole:
    acceptance criteria, states or sections. A useful extra is a `Q-n` proposal, not content.
 8. Number minted IDs in the order the skill and schema give. When the input already names an
    item (a guardrail, a requirement), keep the order and wording it gives.
+9. The second line of the reply is the **stamp**, copied with your skill and schema filled in:
+   `Kit 0.1.3 · Skill role/skill · Schema name@version`, where the schema is the one bound in
+   the skill's frontmatter and its version is that schema's `Version:` line, or
+   `Schema none` for a skill with no schema. It tells a later reader which rules the artifact
+   was written to.
 
 ## Markdown standards
 
@@ -505,6 +510,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 ```markdown
 # SLOs and error budgets — [service / route]
 
+Kit 0.1.3 · Skill sre/define-slos-and-error-budgets · Schema slo-and-error-budget@0.1.3
+
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · Data window: YYYY-MM-DD to YYYY-MM-DD · Source: [export]
 
 ## Scope
@@ -558,6 +565,8 @@ check passed (it predates later changes to this skill).
 
 # Output schema — SLOs and error budgets
 
+Version: 0.1.3
+
 Bound by: `sre/define-slos-and-error-budgets`. Other skills (design §Observability, deploy
 plan rollback triggers, runbook, launch checklist) reference its `SLI-n` and `SLO-n` IDs;
 they do not bind this schema.
@@ -566,6 +575,8 @@ they do not bind this schema.
 
 ```markdown
 # SLOs and error budgets — [service / route]
+
+Kit 0.1.3 · Skill [role/skill] · Schema slo-and-error-budget@0.1.3
 
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · Data window: YYYY-MM-DD to YYYY-MM-DD · Source: [export]
 

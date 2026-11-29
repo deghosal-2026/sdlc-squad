@@ -109,6 +109,8 @@ below. Remediation tickets use the `T-n` task-table columns of
 ```markdown
 # Operational health review — [team], YYYY-MM-DD to YYYY-MM-DD
 
+Kit 0.1.3 · Skill sdm/operational-health-review · Schema none
+
 ## Hotspots
 | Rank | Hotspot | Type (bug cluster / toil / flaky / review) | Evidence (source) | Frequency | Cost arithmetic | Capacity stolen (days per period) |
 |---|---|---|---|---|---|---|

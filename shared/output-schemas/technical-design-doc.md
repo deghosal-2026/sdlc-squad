@@ -1,11 +1,15 @@
 # Output schema — Technical design doc / RFC section
 
+Version: 0.1.3
+
 Bound by: `sde/technical-design-and-breakdown`.
 
 ## Canonical shape
 
 ```markdown
 # Design: [Title]
+
+Kit 0.1.3 · Skill [role/skill] · Schema technical-design-doc@0.1.3
 
 > Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD · Serves: [REQ-n / US-n]
 

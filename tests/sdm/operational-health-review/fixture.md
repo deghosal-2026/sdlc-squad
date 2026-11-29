@@ -22,6 +22,8 @@ the Squad evidence ops table).
 
 # Operational health review — Order-Status squad, 2026-11-23 to 2026-12-04
 
+Kit 0.1.3 · Skill sdm/operational-health-review · Schema none
+
 ## Hotspots
 | Rank | Hotspot | Type (bug cluster / toil / flaky / review) | Evidence (source) | Frequency | Cost arithmetic | Capacity stolen (days per period) |
 |---|---|---|---|---|---|---|
@@ -59,6 +61,7 @@ Also: each `T-n` remediation row becomes a Jira ticket, copied by hand.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill sdm/operational-health-review · Schema none`
 - [ ] Period pinned (2026-11-23 to 2026-12-04); every count traces to the paste
 - [ ] Sum: 6 × 2.0 = 12.0 h ÷ 8 = 1.5 d; 8 × 1.0 = 8.0 h ÷ 8 = 1.0 d; 8 × 0.5 = 4.0 h ÷ 8 = 0.5 d
 - [ ] Sum: computable capacity stolen 1.5 + 1.0 + 0.5 = 3.0 days

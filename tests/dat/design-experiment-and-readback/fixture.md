@@ -40,6 +40,8 @@ the canonical story).
 
 # Experiment design: EXP-1 guest status link and order-status tickets
 
+Kit 0.1.3 · Skill dat/design-experiment-and-readback · Schema experiment@0.1.3
+
 > Status: Draft · Owner: Avery Chen · Last updated: [CONFIRM: ISO date] ·
 > Decider: Rina Shah · Run: design
 
@@ -129,6 +131,7 @@ Confluence — the experiment page for this initiative.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill dat/design-experiment-and-readback · Schema experiment@0.1.3`
 - [ ] Fixture states it covers the design run only
 - [ ] Decision and decider (Rina Shah) stated before any metric
 - [ ] One hypothesis, EXP-1, citing input evidence (65% logged out)

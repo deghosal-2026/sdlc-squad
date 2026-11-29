@@ -39,6 +39,8 @@ Synthetic end to end. Input facts come only from `docs/0.1.3-plans/14-canonical-
 
 # Decision: guest order status without login, `{state, eta}` only, behind a default-off flag
 
+Kit 0.1.3 · Skill sde/record-decision · Schema decision-record@0.1.3
+
 > Status: Proposed · Date: [CONFIRM: date] · Owner: [CONFIRM: name] · Deciders: [CONFIRM: names]
 
 ## Context
@@ -80,6 +82,7 @@ Confluence — the decision log.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill sde/record-decision · Schema decision-record@0.1.3`
 - [ ] One decision only; the guest-access mechanism is a follow-up, not decided here
 - [ ] Headings in schema order, verbatim: Context · Decision · Consequences · Alternatives considered · Import target
 - [ ] No Options table (not a costed scope cut)

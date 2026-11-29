@@ -46,6 +46,8 @@ facts, Supporting evidence) and the test plan in
 
 # Go/no-go — order-status self-service, 2026-12-18
 
+Kit 0.1.3 · Skill tpm/release-readiness-check · Schema none
+
 ## Checklist
 | Section | Item | State | Evidence / source | Owner | By | Blocking? |
 |---|---|---|---|---|---|---|
@@ -89,6 +91,7 @@ Also: the decision line and open blockers are copied to the Jira release ticket.
 
 ## Checks
 
+- [ ] Second line is the stamp: `Kit 0.1.3 · Skill tpm/release-readiness-check · Schema none`
 - [ ] All eight sections present (Flags, Migrations, Monitoring, Rollback, Support runbook, Comms, Sign-offs, Verification); an empty one says "none — reason" or is a named gap
 - [ ] Flags: default state + flip plan (`[CONFIRM: ramp from deploy plan]`) + removal date (`[CONFIRM]`, flagged as debt) + both-states evidence (TC-10 on, TC-6 off)
 - [ ] Migrations: order (PR 1 → PR 2 → PR 3) + verification (TC-7 for apply/reverse; data verification `[CONFIRM]`) + reversibility from the paste

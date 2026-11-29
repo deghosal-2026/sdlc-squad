@@ -124,6 +124,8 @@ table and the Verdict line.
 ```markdown
 # Review — PR [number or CONFIRM: number]
 
+Kit 0.1.3 · Skill sde/design-and-code-reviews · Schema none
+
 ## Author gate
 | Gate | Pass? | Evidence |
 |---|---|---|
