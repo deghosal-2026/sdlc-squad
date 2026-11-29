@@ -524,6 +524,9 @@ pulled next, or why it stays open].
 ## Flagged risks
 - [risk — the number that flags it]
 
+## Handoff
+To: [role/skill — e.g. tpm/program-status-review, or sde/technical-design-and-breakdown for the committed scope] · Carries: [US-n / T-n committed] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the sprint planning note.
 Also: the committed items move into the Jira sprint, by hand.
@@ -594,6 +597,9 @@ it stays open].
 - [Unestimated items, hidden dependencies, single-point-of-failure tasks,
    over-allocated engineers — each with the number that flags it.]
 
+## Handoff
+To: [role/skill — e.g. tpm/program-status-review, or sde/technical-design-and-breakdown for the committed scope] · Carries: [US-n / T-n committed] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the sprint planning note.
 Also: the committed items move into the Jira sprint, by hand.
@@ -612,3 +618,6 @@ Also: the committed items move into the Jira sprint, by hand.
   points estimate is converted to days only from that history, otherwise
   `[CONFIRM: points-to-days]`.
 - The sprint number and dates come from the user; never invent them.
+- **Handoff.** The `## Handoff` line, immediately before the Import target, names the next
+  skill (`usage/RELAY.md` transitions), the IDs it carries, and every distinct `[CONFIRM]`
+  item in the artifact, verbatim — never silently dropped (`usage/RELAY.md`).

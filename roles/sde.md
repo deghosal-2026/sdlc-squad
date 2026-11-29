@@ -70,7 +70,7 @@ order, cross-team sequencing, or the team's commitment.
 | Experiment design (`EXP-n`) | DAT | no — the split in the deploy plan becomes `[CONFIRM]` |
 | Instrumentation spec (`EV-n`) | DAT | no — event tasks name the event without an `EV-n` |
 
-Design-led mode ([`../usage/RELAY.md`](../usage/RELAY.md) §Design-led features): when the
+Design-led mode (`usage/RELAY.md` §Design-led features): when the
 feature arrives as a design (KEP, RFC), the first row may be the PMT's problem & non-goals
 note instead of a PRD. The existing design is pasted alongside the code and contracts and
 cited by name; requirement traces read `[CONFIRM: REQ-n from the PRD]`, never a number

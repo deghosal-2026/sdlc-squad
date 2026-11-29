@@ -555,6 +555,11 @@ Verbatims:
 | Participant | Task | Verbatim |
 |---|---|---|
 
+Handoff, the `## Handoff` section just before the Import target — one per run:
+
+- (plan run) To: [role/skill — this skill's read-back run, with the session notes] · Carries: [UT-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+- (read-back run) To: [role/skill — e.g. uxd/design-flows-and-specs for the revision; the PMT decides requirement changes] · Carries: [UI-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 
 Confluence — the research page for this initiative.
@@ -621,6 +626,9 @@ labels below.]
 | ID | Question | Owner | Needed by |
 |---|---|---|---|
 
+## Handoff
+To: [role/skill — this skill's read-back run, with the session notes] · Carries: [UT-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the research page for this initiative.
 ```
@@ -655,6 +663,9 @@ Confluence — the research page for this initiative.
 ## What this test cannot say
 [Its limits as a labeled section: the sample, the prototype, the recruit.]
 
+## Handoff
+To: [role/skill — e.g. uxd/design-flows-and-specs for the revision; the PMT decides requirement changes] · Carries: [UI-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the research page for this initiative.
 ```
@@ -678,3 +689,6 @@ Confluence — the research page for this initiative.
 - IDs follow `shared/system-conventions.md` §ID prefixes: the plan mints `UT-n` and `Q-n`; the
   read-back mints `UI-n` and numbers `P-n` within it; both reference `FL-n`, `ST-n` and
   `A11Y-n`.
+- **Handoff.** The `## Handoff` line, immediately before the Import target, names the next
+  skill (`usage/RELAY.md` transitions), the IDs it carries, and every distinct `[CONFIRM]`
+  item in the artifact, verbatim — never silently dropped (`usage/RELAY.md`).

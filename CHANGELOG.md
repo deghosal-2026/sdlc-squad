@@ -76,6 +76,25 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
   bake as in the skill's example, and the design fixture's input now names the status-read
   event its check requires.
 
+- **CLI verbs (U2, U11):** `sdlc-squad list [--role R]` (roles and skills with status, from the
+  tree); `prompt --org PATH` (the user's org file replaces the glossary template; never the
+  EXAMPLE file) and `--out FILE` (never overwrites); `init [DIR]` (a `my-org.md` copy and an
+  `output/` folder, create-only, outside the kit); `pack PATH...` (code excerpts with path
+  markers and line numbers, refused if a secret is found). Docs: `usage/CLI.md`.
+- **Offline tools (L9, U4, U12):** `scripts/calc-capacity.py` (net focus per engineer, exact
+  decimal, reproduces the fixture's 45.0; a `[CONFIRM]` input yields no number);
+  `scripts/stories-to-csv.py` (Jira create-import CSV from a linted stories artifact; never
+  calls Jira); `scripts/roadmap-to-ics.py` (one all-day event per dated milestone; `[CONFIRM]`
+  dates listed, not guessed).
+- **Three new schemas (K1):** `raid-log.md`, `program-status.md`, `pr-description.md`;
+  `tpm/risk-raid-and-mitigations`, `tpm/program-status-review` and
+  `sde/pr-plan-and-rollback-notes` now bind to them (21 of 30 skills bound).
+- **ADR skill (K3), planned:** `sde/record-decision`, bound to `decision-record.md`, with a
+  fixture on the canonical story. It reuses the `Technical design & breakdown` RACI row; an
+  ADR adds no new decision right.
+- **Second recorded run (F3 round 2):** `tests/results/run-2026-11-28-v0.1.3-r2.md`, 451 of
+  483 checks (93.4%), 12 of 29 skills in full, after the reply-shape rule and fix pass.
+
 ### Changed
 
 - **The bound output schema is now part of every session load (F1).** Until now, paste

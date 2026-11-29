@@ -516,6 +516,9 @@ Timebox: [team norm, or CONFIRM: minutes] · Order: board order · Escalation th
 ## Parking lot
 - [topic] — [people] — [slot: CONFIRM]
 
+## Handoff
+To: [role/skill — e.g. tpm/risk-raid-and-mitigations for escalations as RAID candidates; the TPM mints the R-n] · Carries: [the ticket keys / DEP-n / MS-n / R-n it references, verbatim] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the team's standup page.
 Also: an escalated blocker is copied as a comment on its Jira ticket.

@@ -518,6 +518,9 @@ pending: the user decides.
 | Option | Why not |
 |---|---|
 
+## Handoff
+To: [the PMT, who decides; then sdm/sprint-planning-and-capacity or tpm/program-roadmap-and-deps for the chosen moves] · Carries: [the US-n / MS-n / DEP-n the options move] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the decision log.
 Also: the chosen option's moves update the Jira epic scope, by hand.
@@ -571,6 +574,9 @@ presents options for a decision not yet taken.]
 | Option | Why not |
 |---|---|
 
+## Handoff
+To: [role/skill — the deciding role, or the skill that acts on the choice, e.g. sdm/sprint-planning-and-capacity for a scope cut] · Carries: [the IDs the decision moves — US-n / MS-n / DEP-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the decision log.
 ```
@@ -588,3 +594,6 @@ Confluence — the decision log.
   owns the record (the RACI says who that is). This artifact adds no new decision right.
 - A team that keeps ADRs in Git saves this as `docs/adr/NNNN-<slug>.md` instead; the import
   target then names that path. One target per run either way.
+- **Handoff.** The `## Handoff` line, immediately before the Import target, names the next
+  skill (`usage/RELAY.md` transitions), the IDs it carries, and every distinct `[CONFIRM]`
+  item in the artifact, verbatim — never silently dropped (`usage/RELAY.md`).

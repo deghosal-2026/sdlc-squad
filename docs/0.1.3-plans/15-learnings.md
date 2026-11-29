@@ -341,3 +341,29 @@ or two sentences.
 - **Fix:** the lookup handles the map `skill_meta` returns.
 - **Lesson:** a check that passes because two sources agree has not been shown to read either
   of them. Seed a case where only the second source has the right answer.
+
+**L-32 · 2026-11-28 · tooling (25a–25d, 23a)**
+- **Found:** the brief and the plan disagreed in three places. U11 `pack` is a code-excerpt
+  packer in the spec, not "write the assembled prompt to a file". The tracker names
+  `stories-to-csv.py` and `roadmap-to-ics.py`, and the brief named other files. Row 23a puts
+  calc tests in `tests/calc/`, and the brief said `tests/cli/`.
+- **How:** reading `04-distribution.md` U11/U12 and tracker rows 25b–25d before writing code.
+- **Fix:** built `pack` per the spec and used the tracker's script names. Kept the tests in
+  `tests/cli/` as briefed. All three choices are reported for the owner to confirm.
+- **Lesson:** when a brief paraphrases a spec, the spec wins. Report the gap, don't pick silently.
+
+**L-33 · 2026-11-28 · tooling**
+- **Found:** `pack` depends on L10's scrubber, which does not exist yet. A `docs/CLI.md` page
+  would fail `test_docs_index.py` unless `docs/README.md` (another editor's file) listed it.
+  Shared-tree edits also made `check-bundles` stale, so `make gate` was red for reasons outside
+  this change.
+- **Fix:** a minimal secrets-only `sdlc_squad/scrub.py` for L10 to absorb; the doc is
+  `usage/CLI.md`; bundles are left for whoever owns them (`make bundles` once edits settle).
+- **Lesson:** with parallel editors, check which gate rules touch files you don't own before
+  you choose a path. A red gate needs its cause named, not "fixed" in someone else's file.
+
+**L-34 · 2026-11-28 · process**
+- **Found:** the commit (asked for mid-run) was blocked by the permission classifier. The
+  CHANGELOG entry was in the same blocked command, so it was lost too.
+- **Lesson:** put file edits and the commit in separate steps, so a blocked commit doesn't
+  take the edits with it.

@@ -538,6 +538,9 @@ Runbook mode:
 | ID | Question | Owner | Needed by |
 |---|---|---|---|
 
+## Handoff
+To: [role/skill — e.g. tpm/release-readiness-check, or sde/deploy-plan-and-release] · Carries: [RB-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the service's runbook page.
 ```
@@ -568,6 +571,9 @@ Handoff mode:
 ## Open questions
 | ID | Question | Owner | Needed by |
 |---|---|---|---|
+
+## Handoff
+To: [the incoming on-call, by name — or CONFIRM: name] · Carries: [INC-n / RB-n / R-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
 
 ## Import target
 Confluence — the on-call handoff page.
@@ -631,6 +637,9 @@ launch checklist reference its `RB-n`; they do not bind this schema.
 | ID | Question | Owner | Needed by |
 |---|---|---|---|
 
+## Handoff
+To: [role/skill — e.g. tpm/release-readiness-check, or sde/deploy-plan-and-release] · Carries: [RB-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the service's runbook page.
 ```
@@ -662,6 +671,9 @@ Confluence — the service's runbook page.
 | ID | Question | Owner | Needed by |
 |---|---|---|---|
 
+## Handoff
+To: [the incoming on-call, by name — or CONFIRM: name] · Carries: [INC-n / RB-n / R-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the on-call handoff page.
 ```
@@ -682,3 +694,6 @@ Confluence — the on-call handoff page.
 - IDs follow `shared/system-conventions.md` §ID prefixes: the runbook mints `RB-n`; both modes
   reference `SLI-n`, `SLO-n`, `INC-n`, `FM-n`, `R-n` verbatim. Open questions are `Q-n`,
   numbered within the artifact.
+- **Handoff.** The `## Handoff` line, immediately before the Import target, names the next
+  skill (`usage/RELAY.md` transitions), the IDs it carries, and every distinct `[CONFIRM]`
+  item in the artifact, verbatim — never silently dropped (`usage/RELAY.md`).

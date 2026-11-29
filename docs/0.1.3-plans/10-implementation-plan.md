@@ -21,6 +21,11 @@ test this plan adds.
   Avery Chen, the UX / reliability / security / data evidence).
 - **F3 first pass done (2026-11-28):** 29 runs stored, 420/488 checks (86.1%), 2 skills pass
   in full. See the run record for the six failure patterns and five fixture defects.
+- **CLI/tools checkpoint (2026-11-28, uncommitted):** 25a–25d and 23a (capacity) built and
+  tested — `list`, `prompt --org/--out`, `init`, `pack`; `scripts/calc-capacity.py`,
+  `stories-to-csv.py`, `roadmap-to-ics.py`; 29 tests in `tests/cli/`; doc `usage/CLI.md`.
+  Open: commit with a CHANGELOG entry, README link, `make bundles` (stale from parallel
+  edits), USER-GUIDE `--help` match, one real Jira CSV import (25c). L-32..L-34.
 - **Immediately next:** the fix pass the run calls for — (1) a kit-level output rule against
   chat text around the artifact and against filling `[CONFIRM]` cells, (2) the five fixture
   defects, (3) per-skill failures — then re-run the failing skills. Owner spot-check of 8 and
@@ -111,8 +116,8 @@ and end at CP4 with the release-readiness check.
 | 10n | 1b Full review | F17: field test (banner, leakage disclosure, tracker truth, sample fixes, privacy) | [11](11-full-review.md) | `field-test/**`, `docs/0.1.2-plans/10-implementation-plan.md` | link check | ✅ |
 | 10o | 1b Full review | F18 + F19: packaging/CI; 0.1.3 changelog `Fixed` | [11](11-full-review.md) | `pyproject.toml`, `MANIFEST.in`, `.github/workflows/checks.yml`, `CHANGELOG.md` | `make check`; CI once per release | ✅ (SHA-pinning open) |
 | 10p | 1b Full review | F20: status note or flips *(D20)* | [11](11-full-review.md) | `README.md`, `docs/EVIDENCE.md`, frontmatter | `make check-frontmatter` | ✅ D20 note in `docs/EVIDENCE.md`, pointing to the stored run |
-| 10q | 1c Pulled in | K1: RAID-log, program-status, PR-description schemas; rebind the 3 skills | [05](05-coverage.md) | `shared/output-schemas/{raid-log,program-status,pr-description}.md` *(new)*, 3 `SKILL.md`, `roles/tpm.md`, `roles/sde.md`, `docs/GITHUB-TEMPLATES.md` | fixture + recorded run per skill (with F4/E2) | ❌ |
-| 10r | 1c Pulled in | K3: ADR skill bound to `decision-record.md` | [05](05-coverage.md) | `skills/<role>/record-decision/SKILL.md` *(new)*, `shared/raci.md` row, role file(s), fixture | fixture + recorded run; L5 binding check | ❌ |
+| 10q | 1c Pulled in | K1: RAID-log, program-status, PR-description schemas; rebind the 3 skills | [05](05-coverage.md) | `shared/output-schemas/{raid-log,program-status,pr-description}.md` *(new)*, 3 `SKILL.md`, `roles/tpm.md`, `roles/sde.md`, `docs/GITHUB-TEMPLATES.md` | fixture + recorded run per skill (with F4/E2) | ✅ 2026-11-28: `raid-log.md`, `program-status.md`, `pr-description.md`; 3 skills rebound; fixtures lint clean |
+| 10r | 1c Pulled in | K3: ADR skill bound to `decision-record.md` | [05](05-coverage.md) | `skills/<role>/record-decision/SKILL.md` *(new)*, `shared/raci.md` row, role file(s), fixture | fixture + recorded run; L5 binding check | ⚠️ `sde/record-decision` built, `planned` (no run); no new RACI row (Option A: an ADR adds no decision right) |
 | 10s | 1c Pulled in | K8: `## Handoff` section in every schema | [05](05-coverage.md) | `shared/output-schemas/*.md`, `usage/RELAY.md` | L4 verifies "Carried open" | ❌ |
 | 10u | 1d New roles | NR1–NR3: charter, RACI to 8 columns, four role files | [13](13-new-roles.md) | `WHAT-THIS-IS.md`, `shared/raci.md`, `roles/{uxd,sre,sec,dat}.md` | RACI mirror test with 8 roles | ✅ 2026-11-28 (codes and cells are proposals, D24/D25 open) |
 | 10v | 1d New roles | NR5–NR6: nine schemas + ID prefixes | [13](13-new-roles.md) | `shared/output-schemas/*.md`, `shared/system-conventions.md` | L5 binding; L1 rule tables | ⚠️ schemas and prefixes landed 2026-11-28; L1/L5 wait for the linter (CP2) |
@@ -122,10 +127,10 @@ and end at CP4 with the release-readiness check.
 | 10t | 1c Pulled in | K2: design-led mode (docs only) | [05](05-coverage.md) | `usage/RELAY.md`, `roles/sde.md` input note | link check | ❌ |
 | 23g | 3 Enforce | L14: `calc-throughput.py` | [02](02-enforcement.md) | `scripts/calc-throughput.py` *(new)* | **new test**: median; <3 sprints; mixed-scale refusal | ❌ |
 | 23h | 3 Enforce | L15: provenance footer | [02](02-enforcement.md) | `shared/output-schemas/*.md`, `scripts/lint-artifact.py` | **new test**: footer present + matches stamp; one paste observation per destination | ❌ |
-| 25a | 4 Distribute | U2: `list`, `--org`, `init` | [04](04-distribution.md) | `sdlc_squad/cli.py`, `tests/cli/` | **new tests** per verb | ❌ |
-| 25b | 4 Distribute | U11: `pack` | [04](04-distribution.md) | `sdlc_squad/cli.py` (or `scripts/pack.py`), `tests/cli/` | **new tests**: markers, scrubber gate, symlink refusal | ❌ |
-| 25c | 4 Distribute | U4: Jira CSV exporter | [04](04-distribution.md) | `scripts/stories-to-csv.py` *(new)*, `shared/destinations/jira.md` | **new test** + one real CSV import observation | ❌ |
-| 25d | 4 Distribute | U12: roadmap → `.ics` | [04](04-distribution.md) | `scripts/roadmap-to-ics.py` *(new)* | **new test**: `[CONFIRM]` rows skipped | ❌ |
+| 25a | 4 Distribute | U2: `list`, `--org`, `init` | [04](04-distribution.md) | `sdlc_squad/cli.py`, `tests/cli/` | **new tests** per verb | ✅ `list`, `prompt --org`, `--out`, `init` (tests/cli/test_verbs.py) |
+| 25b | 4 Distribute | U11: `pack` | [04](04-distribution.md) | `sdlc_squad/cli.py` (or `scripts/pack.py`), `tests/cli/` | **new tests**: markers, scrubber gate, symlink refusal | ✅ `pack` with a secrets gate (tests/cli/test_pack.py); minimal `sdlc_squad/scrub.py` until L10 |
+| 25c | 4 Distribute | U4: Jira CSV exporter | [04](04-distribution.md) | `scripts/stories-to-csv.py` *(new)*, `shared/destinations/jira.md` | **new test** + one real CSV import observation | ⚠️ `scripts/stories-to-csv.py` (lint first, never calls Jira); one real Jira import still to observe |
+| 25d | 4 Distribute | U12: roadmap → `.ics` | [04](04-distribution.md) | `scripts/roadmap-to-ics.py` *(new)* | **new test**: `[CONFIRM]` rows skipped | ✅ `scripts/roadmap-to-ics.py`; `[CONFIRM]` dates skipped and listed |
 | 11 | 2 Code | E7: one load order | [01](01-evidence-repair.md) | `sdlc_squad/cli.py`, `tests/cli/test_load_order.py` *(new)* | **new test** | ✅ |
 | 12 | 2 Code | E10: `--skill` validation | [01](01-evidence-repair.md) | `sdlc_squad/cli.py`, `tests/cli/test_prompt.py` | **new tests** (`../x`, `a/b`, unknown) | ✅ |
 | 13 | 2 Code | E8: packaging + CI matrix + SHA pins | [01](01-evidence-repair.md) | `pyproject.toml`, `Makefile` (`sync` per D15), `.github/workflows/checks.yml` | `make check`; CI green on 3.9 + 3.x | ✅ (SHA-pinning open) |
@@ -139,7 +144,7 @@ and end at CP4 with the release-readiness check.
 | 21 | 3 Enforce | L6: lint fixtures in `make gate` | [02](02-enforcement.md) | `Makefile` | `make gate` | ✅ every fixture expected artifact linted in `make gate` (`tests/lint/test_lint.py`) |
 | 22 | 3 Enforce | L7: pre-commit recipe | [02](02-enforcement.md) | `docs/REVIEWING-OUTPUT.md` | link check | ❌ |
 | 23 | 3 Enforce | Update the stated limit | [02](02-enforcement.md) | `docs/LIMITATIONS.md` | link check | ❌ |
-| 23a | 3 Enforce | L9: `calc-capacity.py` (then RICE, dates) | [02](02-enforcement.md) | `scripts/calc-*.py` *(new)*, worked-example notes in the SDM/PMT skills' docs | **new** `tests/calc/`: reproduces fixture arithmetic; `[CONFIRM]` input yields no number | ❌ |
+| 23a | 3 Enforce | L9: `calc-capacity.py` (then RICE, dates) | [02](02-enforcement.md) | `scripts/calc-*.py` *(new)*, worked-example notes in the SDM/PMT skills' docs | **new** `tests/calc/`: reproduces fixture arithmetic; `[CONFIRM]` input yields no number | ✅ `scripts/calc-capacity.py` reproduces 45.0 exactly; RICE and dates still to do |
 | 23b | 3 Enforce | L10: input scrubber | [02](02-enforcement.md) | `scripts/scrub.py` *(new)*, `docs/EXPORTS.md`, `docs/REVIEWING-OUTPUT.md` | **new** `tests/scrub/`: seeded corpus all caught; fixtures clean | ❌ |
 | 23c | 3 Enforce | L11: schema version stamp *(if D17-a)* | [02](02-enforcement.md) | `shared/output-schemas/*.md`, `scripts/lint-artifact.py`, L5 bump check | **new test**: old-stamp artifact reported as older | ❌ |
 | 23d | 3 Enforce | L12: `trace.py --stale` | [02](02-enforcement.md) | `scripts/trace.py` | **new test**: edited + removed REQ reported | ❌ |

@@ -526,6 +526,9 @@ below. Remediation tickets use the `T-n` task-table columns of
 ## Outcome signals
 - T-n: [the measure that should move] — watched over [CONFIRM: weeks] weeks — source [export / log]
 
+## Handoff
+To: [role/skill — e.g. sdm/sprint-planning-and-capacity for the debt buffer, or tpm/risk-raid-and-mitigations for a risk candidate] · Carries: [T-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the team ops-health page.
 Also: each `T-n` remediation row becomes a Jira ticket, copied by hand.

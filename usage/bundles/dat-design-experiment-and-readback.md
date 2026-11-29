@@ -553,6 +553,11 @@ Read-back run:
 | Check | Expected | Observed | Pass? |
 |---|---|---|---|
 
+Handoff, the `## Handoff` section just before the Import target — one per run:
+
+- (design run) To: [role/skill — e.g. sde/deploy-plan-and-release for the split, then this skill's read-back run] · Carries: [EXP-n / M-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+- (read-back run) To: [role/skill — the PMT, who decides; pmt/define-success-metrics for the metrics block] · Carries: [EXP-n / M-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 
 Confluence — the experiment page for this initiative.
@@ -625,6 +630,9 @@ Result: [n per arm] per arm, [total] in all; [duration as arithmetic on the traf
 | Risk | Effect on the read-back | Mitigation or [CONFIRM] |
 |---|---|---|
 
+## Handoff
+To: [role/skill — e.g. sde/deploy-plan-and-release for the split, then this skill's read-back run] · Carries: [EXP-n / M-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the experiment page for this initiative.
 ```
@@ -661,6 +669,9 @@ population and period that ran.]
 [One or two sentences. A recommendation, never the decision: the decider named in the
 header takes it.]
 
+## Handoff
+To: [role/skill — the PMT, who decides; pmt/define-success-metrics for the metrics block] · Carries: [EXP-n / M-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the experiment page for this initiative.
 ```
@@ -687,3 +698,6 @@ Confluence — the experiment page for this initiative.
 - Dates ISO `YYYY-MM-DD`; owners and deciders named or `[CONFIRM: owner]`.
 - IDs follow `shared/system-conventions.md` §ID prefixes: this artifact mints `EXP-n` and
   references `M-n`, `REQ-n`, `MS-n` and `DEP-n` verbatim.
+- **Handoff.** The `## Handoff` line, immediately before the Import target, names the next
+  skill (`usage/RELAY.md` transitions), the IDs it carries, and every distinct `[CONFIRM]`
+  item in the artifact, verbatim — never silently dropped (`usage/RELAY.md`).

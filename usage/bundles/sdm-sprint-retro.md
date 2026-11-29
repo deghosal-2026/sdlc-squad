@@ -515,6 +515,9 @@ below. Action items are `T-n` remediation tickets per `shared/system-conventions
 ## Carry-over disposition
 - `<KEY-n>` — [re-committed / deferred: reason / dropped: reason]
 
+## Handoff
+To: [role/skill — e.g. sdm/sprint-planning-and-capacity, the sprint each action item enters] · Carries: [T-n] · Open: [every CONFIRM item in the artifact, verbatim, blocking first — or none]
+
 ## Import target
 Confluence — the team retro page.
 Also: each `T-n` action item becomes a Jira ticket, copied by hand.
