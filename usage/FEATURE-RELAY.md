@@ -1,80 +1,270 @@
 # The feature relay, end to end — order-status self-serve
 
 One fictional feature — Meridian Outfitters' **order-status self-serve** — crossing all four
-roles, so you can see how the artifacts connect rather than reading each skill as an isolated
-template. Every fact traces to a committed sample: the prompt books
-([`prompts-pmt.md`](prompts-pmt.md), [`prompts-tpm.md`](prompts-tpm.md),
-[`prompts-sdm.md`](prompts-sdm.md), [`prompts-sde.md`](prompts-sde.md)) and the fixtures
-under [`../tests/`](../tests/). The feature is the same across all four artifacts.
+roles in six hops, so you can see how the artifacts connect and how each ID is **minted once
+and referenced verbatim** downstream. Every fact comes from the kit's one canonical story
+([`../docs/0.1.3-plans/14-canonical-story.md`](../docs/0.1.3-plans/14-canonical-story.md));
+anything it does not fix is `[CONFIRM: …]`. Each hop is a **fresh session**, one role
+([`../WHAT-THIS-IS.md`](../WHAT-THIS-IS.md)); the transitions are the rows of
+[`RELAY.md`](RELAY.md).
+
+The artifact blocks below are **excerpts** — the sections that carry IDs forward (`…` marks the sections left out). A real run
+emits every section of the bound schema. Each artifact ends with its `## Import target`; the
+`## Handoff` block sits **after** it, outside what you paste into the destination.
 
 ## The chain
 
-| # | Role / skill | Artifact out | Carried to the next | Relay row |
-|---|---|---|---|---|
-| 1 | PMT / `draft-prd` | the PRD (Confluence) | problem, non-goals, the G-1 metric, the Dec-15 freeze | PMT → TPM |
-| 2 | PMT / `slice-mvp-and-stories` | epic + stories (`US-n`) | stories + sizes; deps: Checkout, Notifications | PMT → SDM |
-| 3 | TPM / `program-roadmap-and-deps` | roadmap + dependency graph | milestones, critical path, zero-slack links | TPM → SDM |
-| 4 | SDM / `sprint-planning-and-capacity` | sprint plan + commitment | committed scope (MS-1 order-status) + capacity math | SDM → SDE |
-| 5 | SDE / `technical-design-and-breakdown` | RFC + sub-tasks (`T-n`) | design, rollback steps, DoD | SDE → SDM |
+| Hop | Transition | Role / skill | Artifact out | IDs minted | Consumed by |
+|---|---|---|---|---|---|
+| 1 | PMT (start) | `pmt/draft-prd` + `pmt/define-success-metrics` | the PRD (Confluence) | `REQ-1`, `REQ-2`, `EC-1`, `G-1`, `Q-1`; `M-1` (metrics block, PRD §Rollout & metrics) | TPM — milestones; SDE — feasibility |
+| 2 | PMT → TPM | `tpm/program-roadmap-and-deps` | the program roadmap (Confluence) | `MS-1`..`MS-3`, `DEP-1`, `DEP-2`; carries `R-1` from the RAID log (`tpm/risk-raid-and-mitigations` mints it) | PMT — story dependencies; SDE — dependency commitments; SDM — sprint mapping |
+| 3 | TPM → PMT | `pmt/slice-mvp-and-stories` | epic + stories (Jira) | `US-1`..`US-3`, `AC-n` | SDM — candidate backlog; SDE — the design |
+| 4 | PMT → SDE (+ TPM's `DEP-n`) | `sde/technical-design-and-breakdown` | design + sub-tasks (Confluence) | `T-1`..`T-3`, `FM-1`, `FM-2` | SDM — estimate inputs; SDE — tests; TPM — dependency map |
+| 5 | SDE → SDM | `sdm/sprint-planning-and-capacity` | Sprint 14 plan (Confluence) | — (references `US-n`) | TPM — milestone feasibility; the team — the commitment |
+| 6 | SDE → SDE (after the commit) | `sde/generate-test-ideas-and-cases` | test matrix (Jira) | `TC-n` | SDM — acceptance; the PR — its test plan |
 
-The relay rows come from [`RELAY.md`](RELAY.md); each hop is a **fresh session**, one role
-([`../WHAT-THIS-IS.md`](../WHAT-THIS-IS.md)).
+The loop continues past hop 6 — PR plan and deploy plan (SDE → SDE), then the launch
+checklist (SDE → TPM) — on the same IDs.
 
-## Hop 1 — PMT drafts the PRD (`prompts-pmt.md` §1)
+## Hop 1 — PMT drafts the PRD (`prompts-pmt.md` §1, §3)
 
-Raw input: support gets **~412 "where is my order?" tickets a month**; 65% of tracking-page
-visits are logged-out; launch **before the Dec-15 freeze**; a chatbot is a non-goal
-candidate. The PRD's success metric is **G-1 — order-status tickets −50% in 2 months**.
+Input: **412** "where is my order" tickets last month (`[source: queue export]`); **65%** of
+order-tracking page visits are logged out (`[source: tracking analytics export]`); marketing
+asks for a chatbot; the change freeze starts **2026-12-21**.
 
-## Handoff 1 → 2 (PMT → SDM)
+```markdown
+# Order-status self-serve
+…
+## Goals
+- **G-1** Cut order-status tickets — target [CONFIRM: target], from 412/month.
+
+## Non-goals
+- The chatbot (marketing ask) — parked this phase: the problem is status visibility, not
+  conversation.
+
+## Requirements
+### Functional
+- **REQ-1** A customer can see an order's status without logging in.
+### Non-functional
+- **REQ-2** No personal data is shown without authentication.
+
+## Edge cases
+| ID | Trigger | Expected behavior |
+|---|---|---|
+| EC-1 | An order older than the archive window ([CONFIRM: archive cutoff]) | Shows an "archived" message |
+
+## Open questions
+| ID | Question | Owner | Needed by |
+|---|---|---|---|
+| Q-1 | Which carriers' tracking links are in scope? | [CONFIRM: owner] | [CONFIRM: date] |
+
+## Rollout & metrics
+Flag `order_status_self_serve`, default off. Milestones: [CONFIRM: MS-n from the program
+roadmap]. **M-1** Order-status tickets per month (north star); baseline 412
+[source: queue export].
+
+## Import target
+Confluence — the PRD page for this initiative.
+```
 
 ```
 ## Handoff
-- **From:** pmt/draft-prd — the order-status PRD
-- **Carried open:** [CONFIRM: the exact G-1 baseline from the queue export] · [CONFIRM: which non-goals are fixed]
-- **Next:** pmt/slice-mvp-and-stories — paste the accepted PRD + estimate scale (T-shirt)
+- **From:** pmt/draft-prd — the order-status self-serve PRD
+- **Carried open:** [CONFIRM: MS-n from the program roadmap] · [CONFIRM: target] · [CONFIRM: archive cutoff] · Q-1 owner
+- **Next:** tpm/program-roadmap-and-deps — paste this PRD + Jira project key, Confluence space, milestone cadence
 ```
 
-One item is **resolved** on the way (the **Dec-15 freeze** came from the input, not a
-guess); one is carried **open** (the G-1 baseline is only as good as the pasted export).
-Never silently drop a carried `[CONFIRM]` — it is the next role's first question.
+The freeze date was **resolved** on the way (2026-12-21 is in the input); the milestone IDs
+are carried **open** because only the TPM mints `MS-n`.
 
-## Hop 2 — PMT slices (`prompts-pmt.md` §2)
+## Hop 2 — PMT → TPM: the program roadmap (`prompts-tpm.md` §1)
 
-The accepted PRD → an epic + **vertically sliced** stories, T-shirt scale (S=2d, M=5d,
-L=10d), with dependencies on the **Checkout** team (guest status events) and
-**Notifications** (the email template). The riskiest assumption ships first. Import: Jira.
+Input: the hop-1 PRD; Checkout owns order events, Notifications owns email templates;
+freeze 2026-12-21. Neither team has given a date yet.
 
-## Hop 3 — TPM builds the program plan (`prompts-tpm.md` §1)
+```markdown
+# Program plan — order-status self-serve
+…
+## Milestones
+| ID | Milestone | Target | Owning team | Definition of done | Source |
+|---|---|---|---|---|---|
+| MS-1 | Checkout emits order-status events | [CONFIRM: date from Checkout] | Checkout | [CONFIRM: definition of done] | PRD REQ-1 |
+| MS-2 | Guest email carries a status link | [CONFIRM: date from Notifications] | Notifications | [CONFIRM: definition of done] | PRD REQ-1 |
+| MS-3 | Launch, before the change freeze | before 2026-12-21 | [CONFIRM: owning team] | [CONFIRM: definition of done] | input (freeze date) |
 
-The PRD → milestones + a dependency graph. Teams: **Checkout** owns status events,
-**Notifications** the guest email template, **Platform** launch. Launch before the Dec-15
-freeze; show slack per link, name the critical path, and flag zero-slack links.
+## Dependencies
+| ID | Depends on | Owning team | Needed by | Blocks | Status | Slack | Notes |
+|---|---|---|---|---|---|---|---|
+| DEP-1 | Status events | Checkout | [CONFIRM: date] | MS-2 | in-conversation | [CONFIRM: slack] | — |
+| DEP-2 | Email template slot | Notifications | [CONFIRM: date] | MS-3 | not-started | [CONFIRM: slack] | — |
 
-## Hop 4 — SDM plans the sprint (`prompts-sdm.md` §1)
+## Program risks
+| ID | Risk | Likelihood | Impact | Owner | Early-warning signal | Mitigation | Fallback |
+|---|---|---|---|---|---|---|---|
+| R-1 | Checkout slips MS-1 | [CONFIRM: likelihood] | [CONFIRM: impact] | [CONFIRM: owner] | No event schema agreed by [CONFIRM: date] | [CONFIRM: mitigation] | [CONFIRM: fallback] |
 
-The committed scope → a sprint plan for **Sprint 14 (2026-12-07 → 2026-12-18, 10 working
-days)**, engineers A–F, all arithmetic shown, a commitment ≤ net focus. **MS-1 order-status**
-is 8d; **dark mode** has no estimate, so it returns as a `[CONFIRM: estimate]` that blocks
-the plan until SDE/SDM sizes it.
+## Import target
+Confluence — the program page.
+Also: each Dependencies row becomes a Jira issue link on the epics, by hand.
+```
 
-## Hop 5 — SDE designs (`prompts-sde.md` §1)
+```
+## Handoff
+- **From:** tpm/program-roadmap-and-deps — the order-status program plan
+- **Carried open:** [CONFIRM: date from Checkout] (MS-1, blocks the critical path) · [CONFIRM: date from Notifications] · DEP-1/DEP-2 slack
+- **Next:** pmt/slice-mvp-and-stories — paste the accepted PRD + this Dependencies table + the estimate scale
+```
 
-The committed item → an RFC + Jira-ready sub-tasks (`T-n`). The design touches
-`services/checkout/status/router.py` and `handler.py` — the latter renders PII when a
-session exists, a privacy note the design must carry. Rollback steps and the DoD cross back
-to the SDM.
+`R-1` is the RAID log's ID, carried here — the roadmap does not mint risks.
+
+## Hop 3 — TPM → PMT: epic + stories (`prompts-pmt.md` §2)
+
+Input: the accepted PRD (`REQ-1`, `REQ-2`, `EC-1`, `M-1`), the hop-2 Dependencies table, and
+the T-shirt scale: S = 1–2d, M = 3–5d, L = 6–10d.
+
+```markdown
+# Epic: Order-status self-serve
+…
+## Stories
+| ID | Summary | Type | Priority | Size | Dependencies | Serves |
+|---|---|---|---|---|---|---|
+| US-1 | Guest views order status via a link | Story | [CONFIRM: priority] | L (est. 8d) | DEP-1, DEP-2 | REQ-1 |
+| US-2 | The status page shows no personal data | Story | [CONFIRM: priority] | S | — | REQ-2 |
+| US-3 | An archived order shows the archived message | Story | [CONFIRM: priority] | M (est. 3d) | — | REQ-1 (EC-1) |
+
+### US-1 — Guest views order status via a link
+**Acceptance criteria:**
+- **AC-1** Given a guest holds the status link for an order, when they open it, then they see
+  the order's status without logging in.
+**Dependencies:** DEP-1 status events from Checkout · DEP-2 email template slot from Notifications
+
+## Dependencies
+| ID | Depends on | Owning team | Needed by | Blocks | Status |
+|---|---|---|---|---|---|
+| DEP-1 | Status events | Checkout | [CONFIRM: date] | US-1 | in-conversation |
+| DEP-2 | Email template slot | Notifications | [CONFIRM: date] | US-1 | not-started |
+
+## Import target
+Jira — CSV bulk import of the Stories table (chosen for this run).
+```
+
+`DEP-1` and `DEP-2` are the roadmap's, quoted verbatim — the stories mint `US-n` and `AC-n`
+only.
+
+## Hop 4 — PMT → SDE: design + sub-tasks (`prompts-sde.md` §1)
+
+Input: `US-1`..`US-3` with their `REQ-n`; the roadmap's `DEP-1`, `DEP-2`; pasted paths
+`services/checkout/status/router.py` (route `GET /status/{order_ref}`),
+`services/checkout/status/handler.py` (function `get_status`), migration
+`migrations/0431_add_state.py`, reversible (`[source: paste]`); the response fields
+`{state, eta}`.
+
+```markdown
+# Design: Order-status self-serve
+…
+## External dependencies
+| DEP-n (from the program roadmap) | What this design needs | Owning team |
+|---|---|---|
+| DEP-1 | Status events | Checkout |
+| DEP-2 | Email template slot | Notifications |
+
+## Failure modes & edge cases
+| ID | Trigger | Behavior | Detection |
+|---|---|---|---|
+| FM-1 | Order older than the archive window (EC-1; [CONFIRM: archive cutoff]) | Archived message, no status lookup | [CONFIRM: detection] |
+| FM-2 | Request without authentication (REQ-2) | Response carries `{state, eta}` only, no personal data | [CONFIRM: detection] |
+
+## Rollback
+1. Flag `order_status_self_serve` off.
+2. Reverse migration 0431.
+3. Purge the status cache ([CONFIRM: cache name]).
+It does **not** undo: status emails already sent.
+
+## Sub-tasks (Jira-ready)
+| ID | Task | Scope | DoD | Depends on | Serves | Owner |
+|---|---|---|---|---|---|---|
+| T-1 | Migration 0431 | `migrations/0431_add_state.py` | Applies and reverses cleanly | — | US-1 | [CONFIRM: owner] |
+| T-2 | Read path with its tests | `router.py`, `handler.py` `get_status` | `GET /status/{order_ref}` returns `{state, eta}` only; tests pass | T-1, DEP-1 | US-1, US-2 | [CONFIRM: owner] |
+| T-3 | Flag wiring, default off | `order_status_self_serve` | Flag off by default; both states verified | T-2 | US-1 | [CONFIRM: owner] |
+
+## Import target
+Confluence — the RFC / tech design page.
+Also: the Sub-tasks table imports as Jira sub-tasks; link the page from the GitHub tracking issue.
+```
+
+```
+## Handoff
+- **From:** sde/technical-design-and-breakdown — the order-status self-serve design
+- **Carried open:** [CONFIRM: owner] for T-1..T-3 · [CONFIRM: cache name] · [CONFIRM: detection] for FM-1, FM-2
+- **Next:** sdm/sprint-planning-and-capacity — paste the stories with sizes + these sub-tasks + roster, sprint length, PTO, on-call, ceremony hours
+```
+
+The rollback is the design's own text; the PR plan, deploy plan and launch checklist copy it
+verbatim.
+
+## Hop 5 — SDE → SDM: the Sprint 14 plan (`prompts-sdm.md` §1)
+
+Input and full artifact: [`WALKTHROUGH.md`](WALKTHROUGH.md). The commitment, by ID:
+
+```markdown
+# Sprint 14 plan — Order-Status squad, 2026-12-07 to 2026-12-18
+…
+Team net focus: 7.5 + 7.5 + 8.0 + 6.0 + 8.0 + 8.0 = 45.0 days.
+
+## Proposed commitment
+| Bucket | Items | Net focus days |
+|---|---|---|
+| Carry-over | 3 stories (2d + 2d + 1d, old sizes kept) | 5.0 |
+| Core / milestone work | US-1 Guest views order status via a link (est. 8d) | 8.0 |
+| Tech debt / reliability / buffer | flaky-test fix (est. 2d) | 2.0 |
+| **Total committed** | | 5.0 + 8.0 + 2.0 = 15.0 ≤ 45.0 |
+
+Uncommitted capacity: 45.0 − 15.0 = 30.0 days — pull US-3 (est. 3d) and US-2 (S, 1–2d)
+next; the rest stays open for [CONFIRM: next backlog items].
+
+## Flagged risks
+- Dark mode: no estimate supplied — flagged and left uncommitted.
+…
+```
+
+An unestimated item does not block the plan: it is flagged and left uncommitted.
+
+## Hop 6 — SDE → SDE: the test matrix (`prompts-sde.md` §2)
+
+Input: the hop-4 design (`FM-1`, `FM-2`, rollback), the stories' `REQ-n` / `AC-n`, and the
+automation surface (`[CONFIRM: test frameworks and CI jobs]`).
+
+```markdown
+# Test plan — Order-status self-serve
+…
+## Test matrix
+| ID | Layer | Scenario | Preconditions / input | Expected result | Verification | Serves |
+|---|---|---|---|---|---|---|
+| TC-1 | Unit | `get_status` for a guest link | Unauthenticated request, known `order_ref` | Returns `{state, eta}` | automated: [CONFIRM: framework] | REQ-1 / AC-1 |
+| TC-2 | Contract / API | No personal data unauthenticated | Unauthenticated `GET /status/{order_ref}` | Response carries `{state, eta}` only | automated: [CONFIRM: CI job] | REQ-2 / FM-2 |
+| TC-3 | Integration | Archived order | Order older than [CONFIRM: archive cutoff] | Archived message | automated: [CONFIRM: framework] | EC-1 / FM-1 |
+…
+## Import target
+Jira — the QA / test checklist.
+Also: the Test matrix pastes into the PR's test-plan section.
+```
+
+From here, the PR plan's verification rows and the deploy plan's smoke rows reference these
+`TC-n` — again verbatim.
 
 ## Why the relay works
 
 Each hop hands **one artifact** forward, not a mega-context — that is what keeps the roles
-from blurring. The [`Handoff Block`](RELAY.md) makes the carry explicit; the
-[`WALKTHROUGH.md`](WALKTHROUGH.md) shows one hop (the SDM sprint plan) in full depth.
+from blurring. Each ID has one minting hop (the registry:
+[`../shared/system-conventions.md`](../shared/system-conventions.md) §ID prefixes), and the
+Handoff block makes the carry explicit. [`WALKTHROUGH.md`](WALKTHROUGH.md) shows hop 5 in
+full depth.
 
 ## Related
 
-- [`RELAY.md`](RELAY.md) — the transition table and the Handoff Block
+- [`RELAY.md`](RELAY.md) — the transition table and the Handoff block
 - [`WALKTHROUGH.md`](WALKTHROUGH.md) — one hop, start to finish
 - [`prompts-pmt.md`](prompts-pmt.md) · [`prompts-tpm.md`](prompts-tpm.md) ·
   [`prompts-sdm.md`](prompts-sdm.md) · [`prompts-sde.md`](prompts-sde.md) — the samples
-- [`../tests/`](../tests/) — the fixtures behind each skill
+- [`../docs/0.1.3-plans/14-canonical-story.md`](../docs/0.1.3-plans/14-canonical-story.md) —
+  the story every hop draws from

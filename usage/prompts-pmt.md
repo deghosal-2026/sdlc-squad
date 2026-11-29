@@ -1,21 +1,30 @@
 # Prompt book — PMT (Product Manager, Technical)
 
-**Load first (every session):** `shared/system-conventions.md` → `shared/glossary-and-org.md`
-(fill your org slots) → `roles/pmt.md` → the skill's `SKILL.md`. Or paste the one generated
-bundle `usage/bundles/pmt-<skill>.md` (regenerate with `make bundles`).
+**Load first (every session):** `sdlc-squad prompt --role pmt --skill <skill> | pbcopy`, then
+paste once. By hand: `shared/system-conventions.md` → `shared/glossary-and-org.md`
+(your `my-org.md` in place of the template glossary) → `roles/pmt.md` → the skill's
+`SKILL.md` → its bound schema, if its frontmatter names one. Or paste the one bundle
+`usage/bundles/pmt-<skill>.md` (pip users: bundles ship pre-built; `make bundles` is for clones).
 **Redact personal data before pasting anything.** Every prompt below is a sample — swap in
 your real facts; anything you leave out comes back as `[CONFIRM: ...]`, never invented.
-The example company (Meridian Outfitters) is fictional.
+The example company (Meridian Outfitters) and every fact here are fictional, taken from the
+kit's canonical story ([`../docs/0.1.3-plans/14-canonical-story.md`](../docs/0.1.3-plans/14-canonical-story.md)).
 
 ## 1. draft-prd — Confluence-ready PRD
 
 **Paste with:** `skills/pmt/draft-prd/SKILL.md`
 
 ```
-Draft a PRD for this. Problem: support gets ~412 "where is my order?" tickets a month
-(queue export pasted below); 65% of tracking-page visits are logged-out. Target users:
-guests mid-order. Outcome wanted: cut order-status support load. Constraints: launch
-before the Dec-15 freeze. Known non-goal candidates: a chatbot (marketing ask).
+Draft a PRD for this. Problem: customers cannot see where their order is without
+logging in. Support received 412 "where is my order" tickets last month [source: queue
+export]; 65% of order-tracking page visits are logged out [source: tracking analytics
+export]. Target users: customers checking an order while logged out; today they open a
+support ticket instead. Outcome wanted: cut order-status tickets from 412/month — target
+[CONFIRM: target]. Constraints: launch before the change freeze from 2026-12-21; Checkout
+owns order events, Notifications owns email templates; ship behind the flag
+order_status_self_serve, default off. Known non-goal: a chatbot (marketing ask) — the
+problem is status visibility, not conversation. Owner: [CONFIRM: owner]. Reviewers:
+[CONFIRM: reviewers].
 
 [PASTE: ticket export rows / customer quotes / research notes]
 ```
@@ -27,27 +36,32 @@ before the Dec-15 freeze. Known non-goal candidates: a chatbot (marketing ask).
 **Paste with:** `skills/pmt/slice-mvp-and-stories/SKILL.md`
 
 ```
-Slice the attached PRD into an epic + vertically sliced stories. Estimate scale:
-T-shirt (S=2d, M=5d, L=10d, one engineer). Dependencies: guest status events come
-from the Checkout team; email template from Notifications. Order the stories so the
-riskiest assumption ships first.
+Slice the attached PRD (REQ-1, REQ-2, EC-1; success metric M-1) into an epic + vertically
+sliced stories. Estimate scale: T-shirt, one engineer — S = 1–2d, M = 3–5d, L = 6–10d.
+Dependencies: reference the program roadmap's Dependencies table pasted below — DEP-1
+status events (Checkout, in-conversation) and DEP-2 email template slot (Notifications,
+not-started); do not mint new DEP IDs. Order the stories so the riskiest assumption ships
+first.
 
-[PASTE: the accepted PRD]
+[PASTE: the accepted PRD + the roadmap's Dependencies table]
 ```
 
 **Import target:** Jira — choose **one** per run: CSV bulk import of the Stories table, **or**
-per-ticket paste of each story block. Never both.
+per-ticket paste of each story block. Never both; the artifact names the one chosen.
 
 ## 3. define-success-metrics — north star + guardrails
 
 **Paste with:** `skills/pmt/define-success-metrics/SKILL.md`
 
 ```
-Define success metrics for the order-status PRD. Goal G-1: order-status tickets −50%
-in 2 months (baseline 412/mo). Dashboards we already have: support queue volume, web
-latency. Guardrail concern: tracking p95 latency must not degrade.
+Define success metrics for the order-status PRD, goal G-1: cut order-status tickets —
+target [CONFIRM: target], from a baseline of 412/month [source: queue export]. North-star
+candidate: order-status tickets per month. Dashboards we already track:
+[CONFIRM: dashboard names + baselines]. Guardrail thresholds: [CONFIRM: thresholds] — do
+not propose them. Events we emit today: pasted below. Review date and decider:
+[CONFIRM: review date] · [CONFIRM: owner].
 
-[PASTE: PRD §Rollout & metrics / current dashboard names]
+[PASTE: PRD §Goals + §Rollout & metrics / event list or tracking plan]
 ```
 
 **Import target:** Confluence — the PRD page, as its §Rollout & metrics section.
@@ -57,9 +71,10 @@ latency. Guardrail concern: tracking p95 latency must not degrade.
 **Paste with:** `skills/pmt/customer-discovery-and-synthesis/SKILL.md`
 
 ```
-Guide run: draft a discovery interview guide. Decision it informs: should v1 include
-live carrier chat? Reachable: 5 recent order-status ticket submitters. Mom Test rules —
-past behavior only, no hypotheticals.
+Guide run: draft a discovery interview guide. Decision it informs: Q-1 from the PRD —
+which carriers' tracking links are in scope? Reachable: recent senders of "where is my
+order" tickets — [CONFIRM: how many]. Recent means [CONFIRM: window]. Follow the Mom Test
+(ask about what people did in the past, never opinions or hypotheticals about the future).
 ```
 
 **Import target:** Confluence — the research page for this initiative.
@@ -69,10 +84,11 @@ past behavior only, no hypotheticals.
 **Paste with:** `skills/pmt/customer-discovery-and-synthesis/SKILL.md`
 
 ```
-Synthesis run: synthesize these 5 interview notes into themes with verbatim quotes,
-split signal vs. anecdote.
+Synthesis run: synthesize the interview notes below into themes (TH-n) with verbatim
+quotes (QT-n), split signal vs. anecdote. Each source carries its type and date; recent
+means [CONFIRM: window].
 
-[PASTE: interview notes / call transcripts / support threads]
+[PASTE: interview notes / call transcripts / support threads, each with source type + date]
 ```
 
 **Import target:** Confluence — the research page for this initiative.
@@ -82,9 +98,10 @@ split signal vs. anecdote.
 **Paste with:** `skills/pmt/survey-design/SKILL.md`
 
 ```
-Instrument run: design a survey instrument. One objective: do guest users trust an
-unauthenticated status page? Audience: recent order-email recipients, expected n≈200.
-Bias-check every question.
+Instrument run: design a survey instrument. One decision it informs: do customers trust an
+order-status page they reach without logging in (REQ-1, REQ-2)? Audience: recent
+order-email recipients, reached by email, expected n [CONFIRM: expected n]. Data-use and
+consent terms: [CONFIRM: data-use policy]. Bias-check every question.
 ```
 
 **Import target:** Confluence — the research page for this initiative.
@@ -95,10 +112,11 @@ Also (instrument run): the instrument's question table is paste-ready for the su
 **Paste with:** `skills/pmt/survey-design/SKILL.md`
 
 ```
-Read-back run: read back these results against the instrument's SQ-n — distributions
-and the cross-tabs the analysis plan named, as pasted, no extrapolation.
+Read-back run: read back the results below against the instrument's SQ-n — distributions
+and the cross-tabs the analysis plan named, as pasted, no extrapolation. No margins of
+error unless I supply population size and sampling method.
 
-[PASTE: result tables / export rows]
+[PASTE: result tables / export rows, keyed to SQ-n]
 ```
 
 **Import target:** Confluence — the research page for this initiative.
@@ -108,15 +126,17 @@ and the cross-tabs the analysis plan named, as pasted, no extrapolation.
 **Paste with:** `skills/pmt/prioritize-asks/SKILL.md`
 
 ```
-Rank this pile of asks on RICE (or tell me if another framework fits better):
-- order-status self-serve (support paste, ~412 tickets/mo)
-- carrier deep-link (support paste, 3 tickets)
-- chatbot (marketing, one exec ask)
-- dark mode (sales, one ask)
-Reach figures from the pasted analytics where available; where not, mark CONFIRM.
-Don't invent effort numbers — flag where engineering must estimate.
+Rank this pile of asks on RICE (Reach × Impact × Confidence ÷ Effort), or tell me if another
+framework fits better. Reach is counted over last month.
+- order-status self-serve — support, 412 tickets last month [source: queue export]
+- carrier deep-link — support, [CONFIRM: ticket count]
+- chatbot — marketing ask (a PRD non-goal this phase)
+- dark mode — [CONFIRM: source and who asked]
+Effort: US-1 is est. 8d and carrier deep-link est. 4d (SDM backlog); dark mode has no
+estimate — mark it [CONFIRM: SDE/SDM estimate], do not invent one. Constraint: change
+freeze from 2026-12-21.
 
-[PASTE: raw asks — tickets, sales requests, exec asks, verbatim]
+[PASTE: raw asks — tickets, sales requests, exec asks, verbatim, with source, who and date]
 ```
 
 **Import target:** Confluence — the intake / prioritization page for this product area.

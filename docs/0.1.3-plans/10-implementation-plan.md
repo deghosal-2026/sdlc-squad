@@ -29,6 +29,10 @@ test this plan adds.
 - **R5, commit plan:** all work on `vfeat-0.1.3`, merged to `main` on the owner's word;
   commit and push only on the owner's word;
   one commit per step with its CHANGELOG entry; release steps each approved.
+- **Learnings log:** every step that teaches something (a defect, a method flaw, a false
+  claim, a process lesson) adds an entry to [15](15-learnings.md) in the same commit, with
+  evidence; field-test findings also update `field-test/FINDINGS.md`. The owner writes articles
+  from these.
 - **R7, success signals:** observed after release; targets are `[CONFIRM: owner]`.
 
 ## Checkpoints and blocking decisions
@@ -78,7 +82,7 @@ and end at CP4 with the release-readiness check.
 | 10i | 1b Full review | F2: capacity arithmetic (fixture, walkthrough, SKILL, prompts, scope-cut) | [11](11-full-review.md) | listed in F2 | L9 `calc-capacity.py` reproduces it | ❌ |
 | 10j | 1b Full review | F4: rebuild all 20 fixtures from one story (supersedes E1 scope) | [11](11-full-review.md) | `tests/*/*/fixture.md` | L5 fixture↔schema; L1 on expected artifacts | ❌ |
 | 10k | 1b Full review | F3: run evidence (store artifacts; fix v0.1.0/v0.1.1/X2/v0.1.2 logs) | [11](11-full-review.md) | `tests/results/` | E2 re-run of **all 20**, paste mode, model named | ❌ |
-| 10l | 1b Full review | F15: usage guides + prompt books + my-org rule | [11](11-full-review.md) | `usage/*.md`, `sdlc_squad/cli.py:51`, `scripts/build-bundles.sh` | link check; walkthrough re-run | ❌ |
+| 10l | 1b Full review | F15: usage guides + prompt books + my-org rule | [11](11-full-review.md) | `usage/*.md`, `sdlc_squad/cli.py:51`, `scripts/build-bundles.sh` | link check; walkthrough re-run | ✅ |
 | 10m | 1b Full review | F16: docs + root files | [11](11-full-review.md) | listed in F16 | link check · docs-index test | ❌ |
 | 10n | 1b Full review | F17: field test (banner, leakage disclosure, tracker truth, sample fixes, privacy) | [11](11-full-review.md) | `field-test/**`, `docs/0.1.2-plans/10-implementation-plan.md` | link check | ❌ |
 | 10o | 1b Full review | F18 + F19: packaging/CI; 0.1.3 changelog `Fixed` | [11](11-full-review.md) | `pyproject.toml`, `MANIFEST.in`, `.github/workflows/checks.yml`, `CHANGELOG.md` | `make check`; CI once per release | ✅ (SHA-pinning open) |

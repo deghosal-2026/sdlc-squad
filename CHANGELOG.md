@@ -136,6 +136,7 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
 - `sdlc-squad prompt` in a source checkout served the stale `make sync` build copy
   (`sdlc_squad/kit/`) whenever one existed. A checkout now always uses the live files.
 
+- **Usage guides on one story (F15, F2).** `USER-GUIDE.md` leads with the one-paste `sdlc-squad prompt … | pbcopy` route, `pipx` install, one quickstart, one data-path section, one `my-org.md` rule, and honest Jira CSV wording. `WALKTHROUGH.md` is rebuilt on the canonical Sprint 14 with correct, written-out sums (45.0 net focus; 15.0 committed; 30.0 uncommitted). `RELAY.md` describes the real loop (PMT → TPM → SDE → SDM → SDE → TPM), places the Handoff block after the artifact, and lists every transition the role files define. `FEATURE-RELAY.md` shows ID continuity hop by hop (REQ → MS/DEP → US → T → TC). The prompt books draw every input from the canonical story (`docs/0.1.3-plans/14-canonical-story.md`).
 ### Fixed — corrections to shipped claims (F19)
 
 - **PyPI 0.1.2 carries a retracted claim.** The package was built at `030fcdf`; two commits
