@@ -9,6 +9,12 @@ v0.1.0.
 ## [0.1.3] — 2026-11-29
 
 Built on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/0.1.3-plans/README.md).
+Migration notes: [`docs/UPGRADING.md`](docs/UPGRADING.md).
+
+**Exit criteria changed (owner, 2026-11-29).** X7 (the head-to-head benchmark) moves to the next
+release with P1; 0.1.3 makes no head-to-head claim. X2 asked for all 30 skills on two models; it
+was met as 29 on `claude-opus-5-5` (round 2) and 30 on Claude Haiku, at different kit versions.
+A full run on a second model at one version moves to the next release.
 
 ### Changed
 

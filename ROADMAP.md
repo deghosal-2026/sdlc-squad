@@ -80,13 +80,13 @@ per-skill notes record 14):
 - [ ] A real **GitHub PR description** paste — still unobserved
       (`shared/destinations/README.md` ledger).
 
-### v0.1.3 — fixes, enforcement, eight roles — IN PROGRESS
+### v0.1.3 — fixes, enforcement, eight roles — released 2026-11-29
 
-- [ ] The full review's fixes (bound schema in every load, ID registry, one primary import
+- [x] The full review's fixes (bound schema in every load, ID registry, one primary import
       target, rebuilt fixtures re-run in paste mode) and four new roles: **eight roles, 30
       skills planned** (20 existing + the ADR skill + 9 for the new roles). Plan, tracker and
       release criteria: [`docs/0.1.3-plans/`](docs/0.1.3-plans/README.md).
-- [ ] Nine skills for the new roles — **four built** (owner, 2026-11-29, on the 2026-11-28
+- [x] Nine skills for the new roles — **four built** (owner, 2026-11-29, on the 2026-11-28
       round-2 run), five `status: planned`:
   - Built: define-slos-and-error-budgets · incident-postmortem ·
     threat-model-and-security-review · instrumentation-and-dashboard-spec
@@ -95,6 +95,15 @@ per-skill notes record 14):
 
   In the tree on 2026-11-29: 8 role files, 30 skill folders (24 `built`, 6 `planned`,
   including the ADR skill `sde/record-decision`), 30 RACI rows in `shared/raci.md`.
+
+### Next release — moved from 0.1.3 (owner, 2026-11-29)
+
+- [ ] Head-to-head benchmark (P1) and the other proof runs: fresh-session relay, models record,
+      red-team fixtures, external pilot, dogfooding.
+- [ ] Distribution: Agent Skills generator, interop page, docs diet, lite bundles, gallery, team
+      pack, output-language slot.
+- [ ] `trace.py --stale` (L12) and `make new-skill` (U7).
+- [ ] The six planned skills to `built`; a full run on a second model at one kit version.
 
 ### Launch article — dev.to (open)
 

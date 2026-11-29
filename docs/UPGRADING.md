@@ -75,13 +75,34 @@ destination profiles are untouched (they live outside the kit), but **artifacts 
 
 ## 0.1.3 (2026-11-29)
 
-0.1.3 is not released yet. It changes more than 0.1.2 did — the session load gains the bound
-schema (load step 5), milestones become `MS-n`, IDs are registered and hyphenated, each
-artifact has one primary import target, and several schemas gain columns. Every change that
-makes an existing artifact, custom skill or habit stop matching is listed, with its
-migration, in the breaking-changes ledger:
-[`0.1.3-plans/12-release-plan.md`](0.1.3-plans/12-release-plan.md) **R2**. Those rows become
-migration notes on this page when 0.1.3 ships.
+0.1.3 changes more than 0.1.2 did. Each change below can make an existing artifact, custom skill
+or habit stop matching; the migration is next to it. The linter (`scripts/lint-artifact.py`)
+flags the ones it can detect.
+
+| Change | Who is affected | What to do |
+|---|---|---|
+| Milestones are `MS-n`; `M-n` now means metrics only | Roadmaps, status reports | Rename milestone IDs `M-n` → `MS-n` |
+| Registered ID prefixes, hyphenated only (`R-1`, not `R1`) | All artifacts, custom skills | Rename; the linter flags unhyphenated or unregistered IDs |
+| IDs are minted once, upstream (`DEP-n` in the roadmap, `R-n` in the RAID log) | Stories, RAID, standups | Replace locally minted IDs with the upstream ones |
+| One primary import target per artifact | Anyone pasting one artifact into two systems | Paste the primary; others take only the named section |
+| Designs: sub-tasks gain `Serves` and `Owner`; new sections (external deps, alternatives, security and privacy, open questions) | Designs, remediation tickets | Add the columns; `[CONFIRM]` where unknown |
+| Roadmaps: milestone ID and owning team; `DEP-n` gains `Blocks` and `Status`; risks gain owner, likelihood, impact | Roadmaps | Add the columns |
+| Test plans gain `Serves` and fixed layer names | Test plans | Add the column; rename layers |
+| Sprint plans: sprint number, a `Total committed` row, an `Uncommitted capacity` line | Sprint plans | Add the rows |
+| `scope-cut-and-tradeoffs` emits a decision record with an options table | Scope-cut artifacts | New shape; old ones stay valid as history |
+| RAID log, program status and PR description have real schemas | Those artifacts | New column sets; the linter reports differences |
+| Every artifact ends with `## Handoff` then `## Import target`, and its second line is the version stamp (`Kit 0.1.3 · Skill … · Schema …`) | All artifacts | New sections; an older stamp is a note, not a failure |
+| Discovery and survey run once per artifact; design review covers one PR | Those skills' users | Run twice; choose the run up front |
+| The session load has five files: the bound schema is step 5 | Anyone pasting files by hand; custom harnesses | Paste five files, or use the bundle or `sdlc-squad prompt` |
+| Frontmatter keys `role`, `status` and others live under `metadata:` | Custom skills; tools reading them | Move the keys; `scripts/check-frontmatter.py` says which |
+| Eight roles: `uxd sre sec dat` join; new RACI columns in every role file | Custom role files, RACI overlays, scripts assuming four roles | Re-mirror custom role files from `shared/raci.md` |
+| `--skill` rejects path-like names | Scripts | Use the folder name (`sdlc-squad list`) |
+| Your org file is `my-org.md`, loaded in place of the template (`--org`) | Anyone who edited the shipped glossary | Move edits to `my-org.md` outside the kit |
+| Output rules live in `shared/system-conventions.md` only | Contributors citing `CONVENTIONS.md` | Cite the new home |
+| Retro RACI: PMT is informed, not consulted | Teams following the old rule | Nothing required |
+| The wheel ships kit content only: no release plans, no field test | Pip users reading plans from site-packages | Read them on GitHub |
+
+Skill folder names did not change.
 
 ## After an upgrade
 
