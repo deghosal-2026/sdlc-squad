@@ -1,6 +1,6 @@
 ---
 name: customer-discovery-and-synthesis
-description: Run customer discovery — a Mom Test interview guide, and synthesis of pasted notes into themes with verbatim quotes. Use when you need customer evidence before defining a problem.
+description: "Produces either a customer-discovery interview guide (decision, screening, past-behavior questions, no leading or hypothetical prompts) or a synthesis of pasted interview notes, transcripts or support threads into themes with counts, verbatim quotes, underlying needs and signal-vs-anecdote labels — one artifact per run. Use when a PM says \"write an interview guide\", \"what should I ask customers\", \"synthesize these notes\", or \"find themes in this feedback\"."
 metadata:
   role: pmt
   status: built

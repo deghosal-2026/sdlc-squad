@@ -339,7 +339,7 @@ is there none? What date has Checkout itself committed to?
 
 ---
 name: program-status-review
-description: Produce the bi-weekly or monthly program status report — every item red/yellow/green against objectives or Jira milestones, with evidence. Use for recurring program reporting.
+description: "Produces one bi-weekly or monthly program status report: every milestone, epic, dependency and open risk rated red/yellow/green against fixed definitions and the objective it rolls up to, each status backed by evidence from the pasted Jira export, deltas since the last review, and the decisions needed with owners and dates. Use when a TPM says \"write the status report\", \"program review\", \"RYG update\", or pastes a milestone export."
 metadata:
   role: tpm
   status: built

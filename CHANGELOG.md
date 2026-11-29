@@ -71,6 +71,17 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
     generate-test-ideas-and-cases; `roles/tpm.md` and `roles/sdm.md` bindings corrected.
   - **The fixtures for these skills are not yet updated**; they are rebuilt and re-run in
     0.1.3 step F4. Until then their recorded runs predate these schemas.
+- **New descriptions for all 20 skills (F9).** Each is now third person, says what one run
+  produces **and when to use it**, with phrases a user would actually type (the drafts in
+  `docs/0.1.3-plans/11-full-review.md`, adopted as written). They are YAML-quoted so Agent
+  Skills harnesses parse them; `sdlc_squad/frontmatter.py` reads quoted values, and
+  `check-frontmatter.py` now requires a "Use when …" clause.
+- **`skills/_TEMPLATE.md` rules (F9):** a Boundaries section; a redaction step 0 for
+  person- or customer-bearing inputs; clarifying questions ask for inputs, never the skill's
+  own analysis; no numbers in step text; a mandatory read-back + hand-over pair; an Output
+  skeleton section listing every table header; one primary import target; "table rules"
+  alone no longer counts as a binding. The unused `> **Status:**` banner is dropped. The 20
+  skills adopt these sections in step F10.
 - `scripts/build-bundles.sh` now delegates to `scripts/build_bundles.py`, which reads the
   same load order as the CLI, and refuses to clean an output directory holding anything it
   did not generate (it used to `rm -rf` any directory passed in).
@@ -89,7 +100,9 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
   checkout wins over a build copy. New `tests/cli/test_load_order.py` (E7): `AGENTS.md`,
   the bundles and the CLI all follow `LOAD_ORDER`. `tests/docs/test_doc_checks.py`: the
   frontmatter tests use the new shape and add top-level-key, missing-schema and
-  leading-comment cases. `make test` runs 20 tests (was 11).
+  leading-comment cases. New `tests/docs/test_frontmatter_yaml.py`: every skill's
+  frontmatter loads as real YAML and matches the kit's parser (CI installs PyYAML for it).
+  `make test` runs 27 tests (was 11).
 
 ## [0.1.2] — 2026-11-25
 

@@ -7,7 +7,8 @@ lines, plus one level of nesting for a map such as::
       role: pmt
       output-schema: shared/output-schemas/confluence-prd-or-rfc.md
 
-Values are strings. Anything richer (lists, multi-line scalars) is out of scope on
+Values are strings; a value may be YAML-quoted ("…" or '…'), which is how a description
+containing ": " stays valid YAML. Anything richer (lists, multi-line scalars) is out of scope on
 purpose: the kit's frontmatter stays simple enough to check without a YAML library.
 """
 
@@ -16,6 +17,15 @@ from __future__ import annotations
 from pathlib import Path
 
 Frontmatter = dict[str, "str | dict[str, str]"]
+
+
+def _unquote(value: str) -> str:
+    """Strip YAML quoting from a scalar: "…" (with \\" and \\\\ escapes) or '…' ('' = ')."""
+    if len(value) >= 2 and value[0] == value[-1] == '"':
+        return value[1:-1].replace('\\"', '"').replace("\\\\", "\\")
+    if len(value) >= 2 and value[0] == value[-1] == "'":
+        return value[1:-1].replace("''", "'")
+    return value
 
 
 def parse(text: str) -> Frontmatter | None:
@@ -34,7 +44,7 @@ def parse(text: str) -> Frontmatter | None:
         if ":" not in line:
             continue
         key, value = line.split(":", 1)
-        key, value = key.strip(), value.strip()
+        key, value = key.strip(), _unquote(value.strip())
         if indented and current_map is not None:
             current_map[key] = value
             continue

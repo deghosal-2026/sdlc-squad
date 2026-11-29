@@ -344,7 +344,7 @@ on a partial write — is there an outbox? Can the schema migration run backward
 
 ---
 name: design-and-code-reviews
-description: Produce the author gate, reviewer pass, and review etiquette for a PR — small diffs, self-review, nit labels, confusion as comments. Use when reviewing or preparing a change.
+description: "Produces a review kit for one pull request: the author's pre-open gate (one concern, self-review, stranger-readable description, both flag states verified) and the reviewer's ordered pass with findings as file:line comments marked blocking or nit, ending in a verdict. Use when preparing a PR for review, pasting a diff to review, or asking \"review this PR\", \"is this PR too big\", or \"what should a reviewer check\"."
 metadata:
   role: sde
   status: built

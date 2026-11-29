@@ -341,7 +341,7 @@ load-bearing this sprint? Does carry-over keep its old sizes or re-estimate?
 
 ---
 name: sprint-retro
-description: Run a retrospective from the last two sprints' done-ticket exports — went-well, hurt, and change with receipts, plus action items. Use at the end of a sprint.
+description: "Produces a sprint retrospective from the last two sprints' pasted done-ticket exports — completion vs commitment, carry-over, reopen rate — with went-well / hurt / change items that each cite ticket keys, and T-n action items with owner, DoD and destination sprint. Use at sprint end, or when an SDM asks for a retro, \"what went wrong last sprint\", or \"lessons from sprints N–M\"."
 metadata:
   role: sdm
   status: built

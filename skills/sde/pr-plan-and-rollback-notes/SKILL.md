@@ -1,6 +1,6 @@
 ---
 name: pr-plan-and-rollback-notes
-description: Write a GitHub PR description — merge-order checklist, verification commands with expected outputs, migration order, rollback with its limits. Use when opening a PR for a risky change.
+description: "Produces a GitHub pull-request description for a risky change: the REQ-n/T-n it serves, a merge-order checklist, verification commands with expected outputs, migration order, and rollback steps copied from the design including what rollback does not undo. Use when opening a PR that touches data, flags or contracts, or an SDE asks to \"write the PR description\" or \"add rollback notes\"."
 metadata:
   role: sde
   status: built

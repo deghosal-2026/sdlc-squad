@@ -1,6 +1,6 @@
 ---
 name: operational-health-review
-description: Review ops health from pasted evidence — recurring bugs, toil, flaky tests, review bottlenecks — with remediation tickets that carry DoDs. Use when operational pain needs a review.
+description: "Produces an operational health review from pasted evidence — recurring-bug clusters, toil hours, flaky-test failures, review turnaround — ranked by capacity stolen, with T-n remediation tickets (owner, DoD) for the next sprint's debt buffer. Use when an SDM asks for an ops review or toil audit, or says \"what is eating our capacity\", \"on-call is burning us out\", or \"why are reviews slow\"."
 metadata:
   role: sdm
   status: built

@@ -57,7 +57,7 @@ def _good(name: str = "draft-prd", role: str = "pmt", **meta: str) -> str:
     fields = {"role": role, "status": "built", "created": "2026-01-01", "output-schema": "none"}
     fields.update(meta)
     lines = "".join(f"  {k}: {v}\n" for k, v in fields.items())
-    return f"---\nname: {name}\ndescription: x\nmetadata:\n{lines}---\n"
+    return f"---\nname: {name}\ndescription: Produces x. Use when y.\nmetadata:\n{lines}---\n"
 
 
 class CheckFrontmatter(unittest.TestCase):
@@ -105,6 +105,16 @@ class CheckFrontmatter(unittest.TestCase):
             result = run(FM_SCRIPT, str(root))
             self.assertEqual(result.returncode, 1)
             self.assertIn("does not exist", result.stdout)
+
+    def test_description_without_when_fails(self):
+        """F9: a description must say when to use the skill."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _skill(root, "pmt", "draft-prd",
+                   _good().replace("Produces x. Use when y.", "Produces x."))
+            result = run(FM_SCRIPT, str(root))
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("when to use", result.stdout)
 
     def test_leading_comment_fails(self):
         """Frontmatter must start on line 1 (the old _TEMPLATE.md copy trap)."""

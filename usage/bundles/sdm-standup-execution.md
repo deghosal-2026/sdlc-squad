@@ -341,7 +341,7 @@ load-bearing this sprint? Does carry-over keep its old sizes or re-estimate?
 
 ---
 name: standup-execution
-description: Run the daily standup — a board-order round plus a blocker log with aging, escalation, and carry-risk flags. Use for the daily team sync.
+description: "Produces the day's standup log: a board-order round (today / blocker / carry-risk per in-flight item and assignee), a running blocker log with age, owner, next step and escalation past the team's threshold, and a parking lot. Use for a daily standup, or when an SDM pastes the board and yesterday's blockers and asks \"run standup\", \"what's blocked\", or \"what will carry over\"."
 metadata:
   role: sdm
   status: built

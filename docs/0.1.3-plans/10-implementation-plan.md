@@ -71,7 +71,7 @@ and end at CP4 with the release-readiness check.
 | 10b | 1b Full review | F5: ID-prefix registry + who-mints-what | [11](11-full-review.md) | `shared/system-conventions.md`, `CONVENTIONS.md`, schemas, skills | L1 U-ID rule (later) | ✅ |
 | 10c | 1b Full review | F6: one-primary-import-target rule | [11](11-full-review.md) | `shared/system-conventions.md`, 6 schemas, skills | link check | ✅ |
 | 10d | 1b Full review | F8: schema fixes (design T-table Serves+Owner, roadmap, test plan, sprint plan, scope-cut rebind) | [11](11-full-review.md) | `shared/output-schemas/*.md`, `roles/sdm.md` | bundles regenerated | ✅ |
-| 10e | 1b Full review | F9: skill template + frontmatter *(D21)* + 20 descriptions | [11](11-full-review.md) | `skills/_TEMPLATE.md`, `skills/*/*/SKILL.md`, `scripts/check-frontmatter.py` | `make check-frontmatter`; **new test** for `metadata:` parsing | ❌ |
+| 10e | 1b Full review | F9: skill template + frontmatter *(D21)* + 20 descriptions | [11](11-full-review.md) | `skills/_TEMPLATE.md`, `skills/*/*/SKILL.md`, `scripts/check-frontmatter.py` | `make check-frontmatter`; **new test** for `metadata:` parsing | ✅ |
 | 10f | 1b Full review | F7 + F10 + F11: split two-artifact skills; per-skill body fixes; remove numeric seeds | [11](11-full-review.md) | 20 `SKILL.md`, `usage/prompts-pmt.md` | bundles regenerated | ❌ |
 | 10g | 1b Full review | F12: RACI + role-file fixes | [11](11-full-review.md) | `shared/raci.md`, `roles/*.md`, `skills/sdm/sprint-retro/SKILL.md` | L5 RACI check incl. SKILL rows | ❌ |
 | 10h | 1b Full review | F13 + F14: charter, conventions, agent files, destinations | [11](11-full-review.md) | `WHAT-THIS-IS.md`, `CONVENTIONS.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `shared/destinations/*` | link check | ❌ |

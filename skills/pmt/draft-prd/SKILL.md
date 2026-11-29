@@ -1,6 +1,6 @@
 ---
 name: draft-prd
-description: Draft a Confluence-ready PRD from a problem statement — goals and non-goals, requirements, edge cases, rollout and metrics. Use when a fuzzy problem needs agreed requirements.
+description: "Drafts one Confluence-ready PRD from a problem statement and pasted evidence: problem and context with sourced counts, target users and their workaround, outcome goals, specific non-goals, user journeys, testable REQ-n requirements, edge cases, open questions, and rollout with the product metric — referencing the TPM roadmap for milestones, never asserting dates. Use when a PM says \"write a PRD\", \"turn this problem into requirements\", \"spec this feature\", or \"what are the non-goals\"."
 metadata:
   role: pmt
   status: built

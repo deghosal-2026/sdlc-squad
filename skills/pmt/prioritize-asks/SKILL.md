@@ -1,6 +1,6 @@
 ---
 name: prioritize-asks
-description: Rank a raw pile of asks on a stated framework (RICE default), every score traceable, plus the not-ranked tail. Use when there are more asks than capacity.
+description: "Turns a pile of asks (tickets, sales and exec requests, survey themes, interview needs) into a deduplicated, clustered list ranked on a stated framework — RICE by default or the org's own — with the basis for every factor shown, effort from SDM/SDE or [CONFIRM], and an explicit tail of what was not ranked and why. Use when a PM says \"prioritize these requests\", \"rank the asks\", \"RICE score this\", or \"we have more asks than capacity\"."
 metadata:
   role: pmt
   status: built

@@ -345,7 +345,7 @@ which step do they hit a wall on? If this shipped and nothing changed, which num
 
 ---
 name: survey-design
-description: Design a bias-checked survey instrument and read back pasted results as distributions and quotes, never extrapolated. Use when you need to measure something at scale.
+description: "Produces either a survey instrument (one objective, audience and sampling plan with self-selection risk, typed questions each bias-checked, order, pre-written analysis plan) or a read-back of pasted results as counts, distributions and verbatim open-ends, never extrapolated beyond the sample — one artifact per run. Use when a PM says \"design a survey\", \"check my survey for bias\", or \"summarize these survey results\"."
 metadata:
   role: pmt
   status: built

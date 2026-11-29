@@ -1,6 +1,6 @@
 ---
 name: release-readiness-check
-description: Run a go/no-go launch checklist — flags, migrations, monitoring, rollback steps, support runbook, sign-offs. Use before a launch.
+description: "Produces one go/no-go launch checklist: feature flags (default, ramp, removal date, both-states evidence), migration order and verification, alerts with thresholds, rollback steps copied from the design, smoke cases, support and comms, named sign-offs with dates, and a GO / NO-GO / GO-WITH-CONDITIONS recommendation for the user to ratify. Use when a TPM says \"launch readiness\", \"go/no-go\", \"are we ready to ship\", or a launch date is near."
 metadata:
   role: tpm
   status: built

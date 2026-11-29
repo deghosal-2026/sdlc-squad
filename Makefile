@@ -6,6 +6,7 @@ test:
 	python3 tests/cli/test_load_order.py
 	python3 tests/docs/test_doc_checks.py
 	python3 tests/docs/test_docs_index.py
+	python3 tests/docs/test_frontmatter_yaml.py
 
 # gate: the release gate — bundles fresh, links resolve, frontmatter valid, tests pass.
 # Phase 7 adds the security scan and the packaging/upload steps on top of this.

@@ -1,6 +1,6 @@
 ---
 name: program-roadmap-and-deps
-description: Build a program roadmap — milestones, a cross-team dependency table, the critical path named end to end, and slack per link. Use when multiple teams must be sequenced.
+description: "Builds one program plan for a multi-team initiative: a milestones table with each owning team's own dates, the DEP-n cross-team dependency table with owners, needed-by dates and slack, the critical path with zero- or unknown-slack links flagged, and top program risks with early-warning signals; it owns the milestone and DEP-n IDs others reference. Use when a TPM says \"build the roadmap\", \"map dependencies\", \"what is the critical path\", or \"sequence these teams\"."
 metadata:
   role: tpm
   status: built

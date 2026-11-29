@@ -12,7 +12,8 @@ Skills (`skills/<role>/<skill>/SKILL.md`) use the Agent Skills shape
 - top-level keys only from the Agent Skills set: `name`, `description`, `license`,
   `compatibility`, `metadata`, `allowed-tools`;
 - `name`: 1–64 chars, lowercase letters, digits and hyphens, equal to the folder;
-- `description`: present, at most 1024 chars;
+- `description`: present, at most 1024 chars, and says when to use the skill
+  ("Use when …");
 - `metadata` holds the kit fields: `role` (equal to the role dir), `status`
   (`planned` / `in-progress` / `built`), `created` (ISO `YYYY-MM-DD`), and
   `output-schema` (an existing `shared/output-schemas/*.md` path, or `none`).
@@ -73,6 +74,8 @@ def _check_skill(path: Path, rel: Path, root: Path, fields: dict, problems: list
         problems.append(f"{rel}: missing 'description'")
     elif len(desc) > 1024:
         problems.append(f"{rel}: description is {len(desc)} chars (max 1024)")
+    elif "Use when" not in desc and "Use at" not in desc and "Use for" not in desc:
+        problems.append(f"{rel}: description must say when to use the skill ('Use when …')")
 
     meta = fields.get("metadata")
     if not isinstance(meta, dict):

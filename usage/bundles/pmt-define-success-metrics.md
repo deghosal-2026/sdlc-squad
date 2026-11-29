@@ -345,7 +345,7 @@ which step do they hit a wall on? If this shipped and nothing changed, which num
 
 ---
 name: define-success-metrics
-description: Define north-star, supporting, and guardrail metrics with the instrumentation events each needs. Use when a product goal needs measurable success and guardrails.
+description: "Defines a numbered metrics block for one product outcome: a north-star metric with its denominator, up to three supporting metrics, product guardrails with thresholds, the instrumentation events each metric needs, and a dated post-launch decision rule — baselines and targets from the user or [CONFIRM]. Use when a PM asks \"how do we measure success\", \"define KPIs / north star / guardrails\", \"what should we instrument\", or a PRD's metrics section is empty."
 metadata:
   role: pmt
   status: built

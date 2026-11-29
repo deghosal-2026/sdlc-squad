@@ -345,7 +345,7 @@ which step do they hit a wall on? If this shipped and nothing changed, which num
 
 ---
 name: slice-mvp-and-stories
-description: Slice an accepted PRD into a Jira-ready epic plus vertically sliced user stories with Given/When/Then acceptance criteria. Use when requirements are agreed and work must be planned.
+description: "Slices an accepted PRD into one Jira-ready epic and vertically sliced stories: epic value and metric, an explicit MVP line, stories ordered by risk and value, each naming the REQ-n it serves, Given/When/Then acceptance criteria, sizes in the team's own scale, and dependencies referenced from the TPM roadmap's DEP-n. Use when a PM says \"break this PRD into stories\", \"write user stories\", \"slice the MVP\", \"create the epic\", or \"write acceptance criteria\"."
 metadata:
   role: pmt
   status: built

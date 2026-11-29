@@ -344,7 +344,7 @@ on a partial write — is there an outbox? Can the schema migration run backward
 
 ---
 name: deploy-plan-and-release
-description: Write a deploy and release plan — deploy/release split, canary ladder with promote criteria, automatic-first rollback triggers, flag ledger. Use when a change is ready to ship.
+description: "Produces a deploy and release plan: deploy vs release split, ordered pre-deploy gates and migrations, a canary ladder with promote criteria, bake times and approvers, automatic-first rollback triggers per guardrail, a flag ledger with owner and removal date, and the on-call runbook order. Use when an SDE asks for a rollout or canary plan, a flag rollout, or \"how do we ship this safely\"."
 metadata:
   role: sde
   status: built

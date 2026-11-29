@@ -341,7 +341,7 @@ load-bearing this sprint? Does carry-over keep its old sizes or re-estimate?
 
 ---
 name: scope-cut-and-tradeoffs
-description: Generate ranked keep/defer/cut options when capacity misses the date, each costed on customer value, risk, and milestones. Use when a plan does not fit.
+description: "Produces ranked scope options — must-ship, defer, cut — when committed work exceeds capacity or a date is fixed, each costed on days freed, customer value, technical risk and milestone/DEP-n impact, ending in a decision the user makes. Use when a sprint or milestone does not fit, or an SDM asks \"what do we cut\", \"we can't make the date\", or \"de-scope options\"."
 metadata:
   role: sdm
   status: built

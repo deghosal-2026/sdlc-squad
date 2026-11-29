@@ -23,26 +23,30 @@ Standing rules for every SKILL.md:
   output-schema (the bound schema path, or none). It must start on line 1, so this
   comment sits below it.
 - Steps live here; persona lives in roles/<role>.md. Never restate the persona.
-- Output binds to a schema in shared/output-schemas/ or the table rules in
-  shared/system-conventions.md — never invent a second schema.
+- Output binds to the schema named in metadata.output-schema. A new skill
+  adds its schema in the same change; "table rules" alone is not a binding.
+  Never invent a second schema.
 - status flips to built only when the skill's fixture exists AND its recorded
   run is logged under tests/results/.
 -->
 
 # [skill-name] — [one-line artifact name]
 
-> **Status: [planned | built]** — planned means skeleton: contracts below are
-> binding, steps are outline only.
-
 ## What it produces
 
 [One artifact per run, named and bound. If a run could produce two, it is two
-skills or two runs — say which.]
+skills or two runs — say which, and ask which run before drafting.]
 
 ## RACI row
 
 `[row name from shared/raci.md]` — **[ROLE] A/R** (`shared/raci.md`); [other
-roles' C/I cells, verbatim from the matrix].
+roles' C/I cells, verbatim from the matrix — every cell, checked against it].
+
+## Boundaries
+
+[The neighbouring skill this one must not do, and where that work goes
+(e.g. "Gates the launch; does not author the deploy sequence — that is
+`sde/deploy-plan-and-release`").]
 
 ## Inputs required
 
@@ -51,28 +55,47 @@ roles' C/I cells, verbatim from the matrix].
 
 ## Clarifying questions when inputs are missing
 
-Ask up to 3, then draft anyway with `[CONFIRM]`:
+Ask up to 3, then draft with `[CONFIRM]`:
 
-1. [A question that fills the biggest gap — not a questionnaire]
+1. [A question that asks for a missing **input** — never for the skill's own
+   analysis or conclusion]
 
 ## Steps
 
-1. **[Verb.]** [One step. Each step is checkable; the read-back pass is
-   always the last step before hand-over.]
+0. **Redact first.** [Only when inputs can carry customer or personal data:]
+   remind the user to remove names, emails, account IDs and hostnames before
+   pasting (`docs/EXPORTS.md` §Redaction); refer to people as P-1 … P-n.
+1. **[Verb.]** [One step. Each step is checkable. No numbers in step text —
+   write `[target]` / `[CONFIRM: …]`, because examples in steps get copied
+   into artifacts.]
 […]
+N-1. **Read-back pass.** [The skill's own checks], plus: every number sourced
+   or `[CONFIRM]`; ISO dates; owners named or `[CONFIRM: owner]`; only the
+   registered ID prefixes (`shared/system-conventions.md` §ID prefixes); every
+   table per the Output skeleton.
+N. **Hand over.** Emit the artifact ending with its Import-target block.
+   Answer questions. Wait. Never auto-run the next role's skill.
+
+[A skill with two runs repeats the read-back / hand-over pair for each run.]
 
 ## Output binding
 
-[The exact schema file or table rules this artifact follows — verbatim
-reference, never a re-invention.]
+[The schema file named in `metadata.output-schema` — verbatim reference, never
+a re-invention. A skill without a schema yet says so and lists its tables in
+the Output skeleton below.]
+
+## Output skeleton
+
+[Every table the artifact emits, with its header row exactly as the schema
+gives it, so the steps, the fixture and the schema cannot drift.]
 
 ## Import target
 
-[GitHub / Jira / Confluence — the place this Markdown is pasted, per its
-schema's Import-target block.]
+[One primary destination, per `shared/system-conventions.md` (one primary
+import target); optionally one `Also:` line for a section pasted elsewhere.]
 
 ## Worked example
 
 [`tests/<role>/<skill-name>/fixture.md`] — full input + expected artifact
 (synthetic end to end). Recorded run:
-[`tests/results/run-[date].md`].
+[`tests/results/run-[date].md`] — updated whenever the bound schema changes.

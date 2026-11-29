@@ -341,7 +341,7 @@ load-bearing this sprint? Does carry-over keep its old sizes or re-estimate?
 
 ---
 name: sprint-planning-and-capacity
-description: Plan a sprint from real capacity — per-engineer net-focus arithmetic shown, commitment split, flagged risks. Use when committing a team to a sprint.
+description: "Produces a sprint plan from real capacity: per-engineer net focus days (gross − PTO − meetings − on-call/support, every subtraction sourced), a carry-over / core / debt-buffer commitment that never exceeds net focus, and risks flagged with numbers. Use at sprint planning, or when an SDM asks \"how much can we take this sprint\", \"what fits\", or pastes a roster, PTO calendar and backlog."
 metadata:
   role: sdm
   status: built

@@ -1,6 +1,6 @@
 ---
 name: generate-test-ideas-and-cases
-description: Build a layered test matrix — unit, integration, contract, E2E, failure injection — with a requirement trace and coverage notes. Use when a design needs a test plan.
+description: "Produces a layered test plan: TC-n cases across unit, integration, contract/API, end-to-end/smoke and non-functional/failure-injection layers, each with preconditions, expected result and verification type, traced to REQ-n/AC-n and design failure modes, with coverage notes for what is not tested and why. Use when a design or story needs test cases or a QA checklist, or an SDE asks \"what should we test\"."
 metadata:
   role: sde
   status: built

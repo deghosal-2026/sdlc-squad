@@ -344,7 +344,7 @@ on a partial write — is there an outbox? Can the schema migration run backward
 
 ---
 name: technical-design-and-breakdown
-description: Draft a technical design — affected modules quoted, contract changes, failure modes, rollback — plus Jira-ready T-tasks with DoDs. Use when requirements are ready for a buildable design.
+description: "Produces a technical design grounded in pasted code: affected modules cited by file path and symbol or [CONFIRM], data-model and API contract changes, flow, failure modes each with a detection path, observability, ordered rollback, and Jira-ready T-n sub-tasks with DoD traced to REQ-n/US-n. Use when a PRD or story is accepted and an SDE asks for a design doc, RFC, architecture plan, or \"break this into tasks\"."
 metadata:
   role: sde
   status: built

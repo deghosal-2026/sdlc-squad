@@ -1,6 +1,6 @@
 ---
 name: risk-raid-and-mitigations
-description: Draft a RAID log — risks with early-warning signals, mitigations and fallbacks; assumptions with verification owners. Use when a program needs risk tracking.
+description: "Drafts one RAID log: risks rated likelihood × impact on fixed scales with early-warning signals, mitigations, fallbacks and named owners; assumptions with who verifies them, how and by when; issues with next actions; and dependencies referenced from the roadmap's DEP-n. Use when a TPM says \"RAID log\", \"risk register\", \"what could go wrong\", or \"list our assumptions\"."
 metadata:
   role: tpm
   status: built
