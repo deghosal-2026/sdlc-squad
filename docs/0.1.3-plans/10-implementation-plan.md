@@ -27,6 +27,8 @@ test this plan adds.
   `stories-to-csv.py`, `roadmap-to-ics.py`. Open: USER-GUIDE `--help` match, one real Jira CSV
   import (25c), L12, distribution (U1 etc.), proof (P1–P9),
   release.
+- **Owner spot-check done (2026-11-29):** eight artifacts, "these look good". Next: release
+  steps, each with its own approval.
 - **Fix pass 2 (2026-11-29):** six rule fixes from the full run, rerun on Haiku, all changed as
   intended; one claimed failure withdrawn (L-45).
 - **Full Haiku run (2026-11-29):** 470/552 checks, 2/30 skills in full. Next: owner spot-check

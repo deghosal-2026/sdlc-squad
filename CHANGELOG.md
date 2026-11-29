@@ -10,6 +10,7 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
 
 ### Changed
 
+- Owner spot-check of eight full-run artifacts recorded ("these look good").
 - **Rules from the full run** (`tests/results/run-2026-11-29-v0.1.3-fix2-haiku.md`): three honesty
   rules in `shared/system-conventions.md` ("not supplied" is not "absent"; cite only IDs in the
   input; no skeleton text in the reply); runbook steps with data effects name their condition;
