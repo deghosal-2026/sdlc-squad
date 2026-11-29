@@ -1,0 +1,63 @@
+### dat-design-experiment-and-readback.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/dat-design-experiment-and-readback.md: U-CONFIRM 45 [CONFIRM] marker(s)
+### dat-instrumentation-and-dashboard-spec.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/dat-instrumentation-and-dashboard-spec.md: U-CONFIRM 53 [CONFIRM] marker(s)
+### pmt-customer-discovery-and-synthesis.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/pmt-customer-discovery-and-synthesis.md: U-CONFIRM 26 [CONFIRM] marker(s)
+### pmt-define-success-metrics.md exit=1
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/pmt-define-success-metrics.md:10: U-HEADER header not in the schema / Output skeleton: | ID | Tier | Name | Numerator / denominator | Baseline | Target or threshold | Source | Owner |
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/pmt-define-success-metrics.md: U-CONFIRM 31 [CONFIRM] marker(s)
+### pmt-draft-prd.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/pmt-draft-prd.md: U-CONFIRM 31 [CONFIRM] marker(s)
+### pmt-prioritize-asks.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/pmt-prioritize-asks.md: U-CONFIRM 20 [CONFIRM] marker(s)
+### pmt-slice-mvp-and-stories.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/pmt-slice-mvp-and-stories.md: U-CONFIRM 31 [CONFIRM] marker(s)
+### pmt-survey-design.md exit=1
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/pmt-survey-design.md:80: U-HEADER header not in the schema / Output skeleton: | Invited | Responded | Response rate |
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/pmt-survey-design.md: U-CONFIRM 35 [CONFIRM] marker(s)
+### sde-deploy-plan-and-release.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sde-deploy-plan-and-release.md: U-CONFIRM 85 [CONFIRM] marker(s)
+### sde-design-and-code-reviews.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sde-design-and-code-reviews.md: U-CONFIRM 18 [CONFIRM] marker(s)
+### sde-generate-test-ideas-and-cases.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sde-generate-test-ideas-and-cases.md: U-CONFIRM 52 [CONFIRM] marker(s)
+### sde-pr-plan-and-rollback-notes.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sde-pr-plan-and-rollback-notes.md: U-CONFIRM 34 [CONFIRM] marker(s)
+### sde-record-decision.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sde-record-decision.md: U-CONFIRM 10 [CONFIRM] marker(s)
+### sde-technical-design-and-breakdown.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sde-technical-design-and-breakdown.md: U-CONFIRM 95 [CONFIRM] marker(s)
+### sdm-operational-health-review.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sdm-operational-health-review.md: U-CONFIRM 23 [CONFIRM] marker(s)
+### sdm-scope-cut-and-tradeoffs.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sdm-scope-cut-and-tradeoffs.md: U-CONFIRM 31 [CONFIRM] marker(s)
+### sdm-sprint-planning-and-capacity.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sdm-sprint-planning-and-capacity.md: U-CONFIRM 21 [CONFIRM] marker(s)
+### sdm-sprint-retro.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sdm-sprint-retro.md: U-CONFIRM 22 [CONFIRM] marker(s)
+### sdm-standup-execution.md exit=1
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sdm-standup-execution.md:29: U-CONFIRM malformed marker: [slot: CONFIRM]
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sdm-standup-execution.md: U-CONFIRM 16 [CONFIRM] marker(s)
+### sec-privacy-review.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sec-privacy-review.md: U-CONFIRM 112 [CONFIRM] marker(s)
+### sec-threat-model-and-security-review.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sec-threat-model-and-security-review.md: U-CONFIRM 100 [CONFIRM] marker(s)
+### sre-define-slos-and-error-budgets.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sre-define-slos-and-error-budgets.md: U-CONFIRM 44 [CONFIRM] marker(s)
+### sre-incident-postmortem.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sre-incident-postmortem.md: U-CONFIRM 35 [CONFIRM] marker(s)
+### sre-write-runbook-and-handoff.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/sre-write-runbook-and-handoff.md: U-CONFIRM 84 [CONFIRM] marker(s)
+### tpm-program-roadmap-and-deps.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/tpm-program-roadmap-and-deps.md: U-CONFIRM 23 [CONFIRM] marker(s)
+### tpm-program-status-review.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/tpm-program-status-review.md: U-CONFIRM 21 [CONFIRM] marker(s)
+### tpm-release-readiness-check.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/tpm-release-readiness-check.md: U-CONFIRM 71 [CONFIRM] marker(s)
+### tpm-risk-raid-and-mitigations.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/tpm-risk-raid-and-mitigations.md: U-CONFIRM 16 [CONFIRM] marker(s)
+### uxd-design-flows-and-specs.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/uxd-design-flows-and-specs.md: U-CONFIRM 46 [CONFIRM] marker(s)
+### uxd-plan-usability-test.md exit=0
+tests/results/run-2026-11-29-v0.1.3-full-haiku/artifacts/uxd-plan-usability-test.md: U-CONFIRM 19 [CONFIRM] marker(s)

@@ -10,6 +10,9 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
 
 ### Changed
 
+- **Full run recorded** (all 30 skills, Claude Haiku): 470 of 552 checks, 2 of 30 skills in full;
+  `tests/results/run-2026-11-29-v0.1.3-full-haiku.md`. `docs/EVIDENCE.md` and
+  `docs/LIMITATIONS.md` report it.
 - **Four new-role skills promoted to `built`** (owner, 2026-11-29): `sre/define-slos-and-error-budgets`,
   `sre/incident-postmortem`, `sec/threat-model-and-security-review`,
   `dat/instrumentation-and-dashboard-spec`, on the round-2 run (every check passed; it predates

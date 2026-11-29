@@ -4,6 +4,13 @@ Honesty is the product, so the limits are stated as plainly as the strengths. Ev
 below is paired with the mitigation the kit ships; where there is no mitigation yet, it says
 so.
 
+## On a smaller model
+
+In the [full run on Claude Haiku](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md), 470 of
+552 checks passed and 28 of 30 skills failed at least one, including 22 of the 24 built ones.
+Failures include an ID that was not in the input, a freeze date left out and template text left
+in the reply. A clean lint does not mean the content is right: read the artifact before using it.
+
 ## Enforcement is a prompt convention, not a program
 
 The `[CONFIRM]` discipline and the schema binding live in **instructions**. A model that

@@ -441,3 +441,19 @@ or two sentences.
 - **Fix:** the deny-list is a separate file (`--deny`), and the docs say to keep it out of
   `my-org.md`. A departure from the plan for the owner to confirm.
 - **Lesson:** check where a config file travels before putting sensitive values in it.
+
+**L-43 · 2026-11-29 · evidence (full run)**
+- **Found:** on Claude Haiku, 470 of 552 checks passed but only 2 of 30 skills passed every
+  check. The version stamp held 30 of 30 and lint was clean on 27.
+- **How:** one run per skill, graded by three independent subagents
+  (`tests/results/run-2026-11-29-v0.1.3-full-haiku.md`).
+- **Fix:** none yet; recorded.
+- **Lesson:** a clean lint is not a passing artifact. The shape rules held far better than the
+  content rules.
+
+**L-44 · 2026-11-29 · method (grading)**
+- **Found:** two grader summaries said more than the artifacts did (a threshold "missing" that
+  was in the next row; owner names "replaced" that were still there in parentheses).
+- **How:** the serious claims were opened against the artifacts before being written down.
+- **Fix:** the run record states what the files show.
+- **Lesson:** a grader's one-line summary is a lead, like any reviewer's.

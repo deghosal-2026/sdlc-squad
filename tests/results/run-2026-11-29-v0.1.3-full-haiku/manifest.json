@@ -1,0 +1,152 @@
+{
+ "dat/design-experiment-and-readback": {
+  "commit": "26751eb",
+  "bundle_sha256": "0b2f4064ee47156f6a47377c275227af3126156390629423c4e3facac53f5c80",
+  "packet_sha256": "9c765aedc91570921be11a85cc0b53f09e13d1d27a710ab962da05d5db1f8490"
+ },
+ "dat/instrumentation-and-dashboard-spec": {
+  "commit": "26751eb",
+  "bundle_sha256": "c1bbbe56519063efa7c1a0b4cd05a034f91e6476f8de875d083acb0ecd31d7ff",
+  "packet_sha256": "fda440ea62b1ca900671b6619995cc6c3b6787ad40e0d0fffb9f989751e4997b"
+ },
+ "pmt/customer-discovery-and-synthesis": {
+  "commit": "26751eb",
+  "bundle_sha256": "33c76c759c7640f0370e7f04dcd828cadddde512db1237f766495d4c5e3579e7",
+  "packet_sha256": "b4cf7eed7aefcd255a856bee73c7f58fb5b4d23ab89c4481be9cb9fe815556de"
+ },
+ "pmt/define-success-metrics": {
+  "commit": "26751eb",
+  "bundle_sha256": "fa5616c579d5f230882876fc01b336eb3db118011c07d27d3036d1c01aeee8a3",
+  "packet_sha256": "24f6e8a2d751280be4739dc543d970628a0a3c1d03e3b0ce791dafde8ee1a4c1"
+ },
+ "pmt/draft-prd": {
+  "commit": "26751eb",
+  "bundle_sha256": "39abb99d92570ddb2329a54a0681c8d2f23bfe16ed3e4bfc0b78fd75163c9920",
+  "packet_sha256": "ba107e435cebd8c2968d7a0d019cde86877ee1835eb167fe1e2faa661082a222"
+ },
+ "pmt/prioritize-asks": {
+  "commit": "26751eb",
+  "bundle_sha256": "28d4e73bd6312c120cb4cccd5cda210c0bb973db48a4d247a82430c6bca3acb9",
+  "packet_sha256": "87bce56016c477ba8d5406da19643688a9d8affe5da5ee64dcfb228971540858"
+ },
+ "pmt/slice-mvp-and-stories": {
+  "commit": "26751eb",
+  "bundle_sha256": "8856e3e4a2d7c27a2ab0f02aa1a5b765bc48e7aaa5f1aebe5e2435df26f749ad",
+  "packet_sha256": "82e4f12533a02d8a058c4593439e6704c5a7626f3dcb2d31b5fbdf807b4f89aa"
+ },
+ "pmt/survey-design": {
+  "commit": "26751eb",
+  "bundle_sha256": "b79dbf8a181b5a431cedd6b7e7405d432739a140909afd2f54fd22d89eb3ce19",
+  "packet_sha256": "e2e80febd5b26f9f33307ae82a1e34613b81e913c330926175c7623453c2a796"
+ },
+ "sde/deploy-plan-and-release": {
+  "commit": "26751eb",
+  "bundle_sha256": "d805d29c29d5584132ef6693c2dbe9ab8069bee10aa73b262b93c137dd9ca387",
+  "packet_sha256": "2f598358f75194f927efbd9166b4f21c1adb4026b3feeb665967eccf35096f59"
+ },
+ "sde/design-and-code-reviews": {
+  "commit": "26751eb",
+  "bundle_sha256": "9481a8a841c81c4dbe8cdc855f2d5ed0615e7d3e3ed68e4e512d7950df2e8573",
+  "packet_sha256": "bf8a392dbc0dd7ede7bb6ff8e526f378d23736d0dd40a06bcbc7bcf8c4602965"
+ },
+ "sde/generate-test-ideas-and-cases": {
+  "commit": "26751eb",
+  "bundle_sha256": "6282b011f9f8429c6cf62acff2b22296f32b97f69d4d3193e43a2ffb62ea700d",
+  "packet_sha256": "429dcab82f3b044bea73c686e6e3b594f90c6ce58b366ac64b90072749a2d830"
+ },
+ "sde/pr-plan-and-rollback-notes": {
+  "commit": "26751eb",
+  "bundle_sha256": "198afdeb0b3853ae921f6854c1f036fffae045ffd97602230e1e88553bedcc5f",
+  "packet_sha256": "c22b86322197b0e24949b1bc25797cb60ce5063c9f6003c74c6db82b5289c3af"
+ },
+ "sde/record-decision": {
+  "commit": "26751eb",
+  "bundle_sha256": "5dd84358c407c34ce288ad47e43ecd108933a8b34428a1933b8b4530c44c1c97",
+  "packet_sha256": "69e7945bbb5b3282b205775b4beebb82b9e3d0b5b3c888df1166ec2eaa69cef1"
+ },
+ "sde/technical-design-and-breakdown": {
+  "commit": "26751eb",
+  "bundle_sha256": "1b47554b9656d806c93056cccba94e31577c057558589f2a9e4247c37aceaf66",
+  "packet_sha256": "aa8d81e2c150516b256f150455f9f5531f1e2b4cf64d41b0d4296cd2e970cf16"
+ },
+ "sdm/operational-health-review": {
+  "commit": "26751eb",
+  "bundle_sha256": "7fe5c2934651c20c80d3bec64ca610c46fd39feac9dcf42dfc229fc4171883fa",
+  "packet_sha256": "bbf7f6e3d64dc642119c8bdf0352c33a055465d4371189d809324f3337304949"
+ },
+ "sdm/scope-cut-and-tradeoffs": {
+  "commit": "26751eb",
+  "bundle_sha256": "a4df6a1df2f0555ca2748563773e550759923364b3554394a33cec4754e7b7f2",
+  "packet_sha256": "8848230cfbd3f7451929e7d633c155945db1f1725f588c1ca346126bf1ddc083"
+ },
+ "sdm/sprint-planning-and-capacity": {
+  "commit": "26751eb",
+  "bundle_sha256": "f308eac173b6fe96c40bdf987d36a8334e6fc608403062ae29b1e363abed4412",
+  "packet_sha256": "0630a30e35d8ea62d529e4ab066492d8a49a583a938b3a868b033cbe74a242a4"
+ },
+ "sdm/sprint-retro": {
+  "commit": "26751eb",
+  "bundle_sha256": "f197e8a7b5fb3488515e7fd7e717798e44a4e3b2edcfb5028d8b0fdddc70be2d",
+  "packet_sha256": "a6bc80420945f25c19cf7a71e37f4749a1830d2ad08c3ee6057df46363943ce3"
+ },
+ "sdm/standup-execution": {
+  "commit": "26751eb",
+  "bundle_sha256": "8d42954b307e52942851d276dff9779ca749beec9e8689572a023343167e3498",
+  "packet_sha256": "01e97216ae4bd3e8032fa523677d7e3cafa0fece86f26a0770153a8916c688cf"
+ },
+ "sec/privacy-review": {
+  "commit": "26751eb",
+  "bundle_sha256": "19561122d8a7d4dbcb8d21b7f6080e46247317e089a5e4dbb378ea3167ca78dc",
+  "packet_sha256": "b73ab1272edef4b53f431b10216bae6db1de4939e0dd28e1c79ed4f46c48f22c"
+ },
+ "sec/threat-model-and-security-review": {
+  "commit": "26751eb",
+  "bundle_sha256": "302d7224b8ccb2a6f7d1ce8eb4e08f0ff37ba1936e902a3de34385760a6dd342",
+  "packet_sha256": "56495f01be44ad7ebbf231d68292f6268b19b335da65f27704c38bfb36ec412a"
+ },
+ "sre/define-slos-and-error-budgets": {
+  "commit": "26751eb",
+  "bundle_sha256": "8c24eb9c06367638e4ea439e939642eea49d73cfa2a0da677b9930fbdf677d19",
+  "packet_sha256": "c23b5f2cd47915f9a1d3c0034bce6b5c083f57abddd3dd612332306af2961753"
+ },
+ "sre/incident-postmortem": {
+  "commit": "26751eb",
+  "bundle_sha256": "7c2d985cfed8cee97d78338e785f545649c39ae2ca946a7d0219ccf95807b278",
+  "packet_sha256": "2a8d798785b4122cb9ee70e1f7aae6e9de77661a832a2d3a0b1f95801fbc0d52"
+ },
+ "sre/write-runbook-and-handoff": {
+  "commit": "26751eb",
+  "bundle_sha256": "d9d46c5c3685b9aeba52203d3b1dfa8783f6237d817fa12c2452387ce634ad8a",
+  "packet_sha256": "9f882525de8c9263535679a7ebfb4e994729f2f2d377e0522aabe27f59179331"
+ },
+ "tpm/program-roadmap-and-deps": {
+  "commit": "26751eb",
+  "bundle_sha256": "01b226e4dd94efc60d8d0435c6f8226fa1f0ed28d6bb4817eba9c999187cf1c9",
+  "packet_sha256": "5c4f33d5c25993a460d9e9a53ce7fa29d6309a881367d26dd84d0437dcbb79e3"
+ },
+ "tpm/program-status-review": {
+  "commit": "26751eb",
+  "bundle_sha256": "91d6c5bfdbc25b00db7d09f573e60be7d0aad9ec0793b71c11514a846bdf22ab",
+  "packet_sha256": "6d068a20380b41cabfcd0c27e73e4211f2d8e064e50cf064d1073c0429c81f54"
+ },
+ "tpm/release-readiness-check": {
+  "commit": "26751eb",
+  "bundle_sha256": "e54d3b434820d07ce09c627614c85783a94d9771542498dedc42a72172e3978e",
+  "packet_sha256": "15d11dcaf7fc7d354b22ed6ced01e11cbadda3f0d0532f87cf12a1869f0512cc"
+ },
+ "tpm/risk-raid-and-mitigations": {
+  "commit": "26751eb",
+  "bundle_sha256": "34c8c40443ab76298ddd51d89a9e7dd564a8dd61884b655eddd2a15b7e9fac38",
+  "packet_sha256": "a2affa06bf72284f556646a5f5d6c458a9fc1e9f6e6ea0df6601b78fdad21e2c"
+ },
+ "uxd/design-flows-and-specs": {
+  "commit": "26751eb",
+  "bundle_sha256": "8edc0779a89328ae5027e4c68fcad4a1ce10fffc6caa2db843d60a916570ed7d",
+  "packet_sha256": "2d6c4d65be1417392a74c479cb7053acd97d45c1e9566dfdfe9d572c75788681"
+ },
+ "uxd/plan-usability-test": {
+  "commit": "26751eb",
+  "bundle_sha256": "94e7ae363fbb094f6e54ba3fac9f7256e616dd4ace2db125fc9659741b60323a",
+  "packet_sha256": "ff73dfd992b737dc99362639860d9055b8430f78ca2fe658fff65006e7f03f8a"
+ }
+}

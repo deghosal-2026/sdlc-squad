@@ -39,6 +39,9 @@ win — named here rather than smoothed over (the kit's own rule, applied to the
 > [round 2](../tests/results/run-2026-11-28-v0.1.3-r2.md): 451 of 483, 12 of 29. Read the
 > table above as the v0.1.0 evidence and round 2 as the latest run; skills and schemas have
 > changed again since it.
+>
+> A later [full run on Claude Haiku](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md), on a
+> smaller model and so not comparable with round 2: 470 of 552 checks, 2 of 30 skills in full.
 
 ## Caught in the field test (X2)
 

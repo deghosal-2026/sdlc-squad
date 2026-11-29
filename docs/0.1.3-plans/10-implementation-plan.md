@@ -27,6 +27,8 @@ test this plan adds.
   `stories-to-csv.py`, `roadmap-to-ics.py`. Open: USER-GUIDE `--help` match, one real Jira CSV
   import (25c), L12, distribution (U1 etc.), proof (P1–P9),
   release.
+- **Full Haiku run (2026-11-29):** 470/552 checks, 2/30 skills in full. Next: owner spot-check
+  of 8, then release steps, each with its own approval.
 - **Immediately next (owner to choose order):** (1) round-2 residue: the status-review
   over-correction, four fixture/skill disagreements and three smaller slips are fixed
   (2026-11-29; targeted Haiku check, four of seven shown); ID numbering across hops stays open; (2) the rest of
