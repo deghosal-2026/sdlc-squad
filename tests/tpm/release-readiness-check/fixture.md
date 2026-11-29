@@ -1,29 +1,95 @@
 # Fixture — tpm/release-readiness-check
 
-Synthetic end to end.
+Synthetic end to end. Facts from `docs/0.1.3-plans/14-canonical-story.md` (Program and Design
+facts, Supporting evidence) and the test plan in
+`tests/sde/generate-test-ideas-and-cases/fixture.md`.
 
 ## Input
 
-> Release: order-status self-serve behind flag `order_status_self_serve`, default off.
-> Migration 0431 (reversible). Dashboards: support queue volume, web latency. Alerts:
-> outbox lag. Support runbook drafted, not published. Sign-offs: PMT, SDM, legal.
+> Release: order-status self-service, Meridian Outfitters. MS-3 launch, target 2026-12-18,
+> before the change freeze from 2026-12-21. Flag `order_status_self_serve`, default off.
+> Ships as three PRs, in this order: 1. migration 0431; 2. read path with its tests; 3. flag
+> wiring, default off. Migration `migrations/0431_add_state.py`, reversible [source: paste].
+>
+> Design §Rollback (pasted):
+> 1. Flag `order_status_self_serve` off.
+> 2. Reverse migration 0431.
+> 3. Purge the status cache ([CONFIRM: cache name]).
+>
+> It does not undo: status emails already sent.
+>
+> Test plan (pasted rows):
+> TC-6 Integration, flag off: `order_status_self_serve` off; same request as TC-5 →
+> [CONFIRM: flag-off behavior]; `get_status` not called.
+> TC-7 Integration, migration 0431 apply, then reverse: applies; reverse returns the schema to
+> its pre-0431 state; automated: [CONFIRM: CI job].
+> TC-10 End-to-end / smoke, guest opens a status link: flag on, order inside the window →
+> status shown without login; no personal data; automated: [CONFIRM: framework] in
+> [CONFIRM: environment].
+> TC-11 End-to-end / smoke, guest opens a link with an unrecognised ref: flag on →
+> [CONFIRM: response for an unrecognised ref]; no personal data; automated:
+> [CONFIRM: framework] in [CONFIRM: environment].
+>
+> Launch guardrail: M-3 personal data shown without authentication, threshold 0, given by
+> Rina Shah. No dashboard or alert given.
+> Deploy plan: not pasted. Abort caller: not named. Support runbook: not given. Customer
+> comms: not given.
+> Sign-offs required: PMT Rina Shah, SDM Morgan Diaz, SDE (name not given). No dates given;
+> none recorded as written.
 
-## Expected artifact (skeleton)
+## Expected artifact
 
-# Go/no-go — order-status self-serve, [CONFIRM: launch date]
-| Flags | `order_status_self_serve` default off · flip plan: 5% → 50% → 100% · removal [CONFIRM: date] · both states tested [CONFIRM: evidence] |
-| Migrations | 0431 · order: pre-deploy · verify: row-count parity · reversible: yes |
-| Monitoring | queue-volume dashboard link [CONFIRM] · outbox-lag alert · guardrail: p95 latency |
-| Rollback | flag off → dual-read window → 0431 reverse → cache purge; last-safe-abort: pre-100% |
-| Support | runbook drafted — publish before launch (gap, listed) |
-| Comms | customer email [CONFIRM: owner] |
-| Sign-offs | PMT [CONFIRM: name] · SDM [CONFIRM] · legal — written pending [CONFIRM: date] |
-Every section present; gaps named as gaps.
+# Go/no-go — order-status self-service, 2026-12-18
+
+## Checklist
+| Section | Item | State | Evidence / source | Owner | By | Blocking? |
+|---|---|---|---|---|---|---|
+| Flags | `order_status_self_serve`: default off; flip plan [CONFIRM: ramp from deploy plan]; removal date [CONFIRM: removal date] (flag debt until set) | default known; ramp and removal open | Default off [input]; on-state TC-10; off-state TC-6, expected [CONFIRM: flag-off behavior] | [CONFIRM: owner] | [CONFIRM: date] | Yes |
+| Migrations | 0431 first (PR 1), then read path (PR 2), then flag wiring (PR 3); reversible; data verification [CONFIRM: verification] | order and reversibility known; data verification open | PR order; `migrations/0431_add_state.py` reversible [source: paste]; apply and reverse TC-7 | [CONFIRM: owner] | [CONFIRM: date] | Yes |
+| Monitoring | M-3 personal data shown without authentication; threshold 0; dashboard or query [CONFIRM: dashboard]; alert [CONFIRM: alert] | threshold set; no alert | Threshold 0 from Rina Shah [input] | Rina Shah | [CONFIRM: date] | Yes |
+| Rollback | 1. Flag `order_status_self_serve` off. 2. Reverse migration 0431. 3. Purge the status cache ([CONFIRM: cache name]). It does not undo: status emails already sent. Last safe abort [CONFIRM: last safe abort]; abort called by [CONFIRM: name] | steps copied; abort caller and moment open | Design §Rollback [paste] | [CONFIRM: name] | [CONFIRM: date] | Yes |
+| Support runbook | [CONFIRM: runbook link and status]; launch-window staffing [CONFIRM: on-call name] | gap | not given [input] | [CONFIRM: owner] | [CONFIRM: date] | No |
+| Comms | What customers are told, when, sent by whom [CONFIRM: comms] | gap | not given [input] | [CONFIRM: owner] | [CONFIRM: date] | No |
+| Sign-offs | PMT, SDM and SDE required; see Sign-offs | none written | Sign-off list [input] | [CONFIRM: owner] | [CONFIRM: date] | Yes |
+| Verification | TC-10, TC-11 smoke; see Verification | not run | Test plan [paste] | [CONFIRM: owner] | [CONFIRM: date] | Yes |
+
+## Sign-offs
+| Name | Role | Signs for | By | Written? |
+|---|---|---|---|---|
+| Rina Shah | PMT | [CONFIRM: scope of sign-off] | [CONFIRM: date] | No |
+| Morgan Diaz | SDM | [CONFIRM: scope of sign-off] | [CONFIRM: date] | No |
+| [CONFIRM: name] | SDE | [CONFIRM: scope of sign-off] | [CONFIRM: date] | No |
+
+## Verification
+| ID | Smoke check | Expected | Verification |
+|---|---|---|---|
+| TC-10 | Guest opens a status link (flag on, order inside the window) | Status shown without login; no personal data | automated: [CONFIRM: framework] in [CONFIRM: environment] |
+| TC-11 | Guest opens a link with an unrecognised ref (flag on) | [CONFIRM: response for an unrecognised ref]; no personal data | automated: [CONFIRM: framework] in [CONFIRM: environment] |
+| TC-6 | Flag `order_status_self_serve` off; same request as TC-5 | [CONFIRM: flag-off behavior]; `get_status` not called | [CONFIRM: verification] |
+
+Recommendation: NO-GO — blocking rows are open: no alert for M-3 (threshold 0); the abort
+caller and last safe abort are `[CONFIRM]`; no required sign-off is written and the SDE
+signer is unnamed; the flip plan is `[CONFIRM]`. The user decides.
+
+## Import target
+Confluence — the launch doc.
+Also: the decision line and open blockers are copied to the Jira release ticket.
 
 ## Checks
 
-- [ ] All seven sections present — empty ones say "none + reason"
-- [ ] Flags: default + flip plan + removal date + both-states evidence
-- [ ] Migrations: order + verification + reversibility
-- [ ] Rollback copied from design or CONFIRM; abort moment named
-- [ ] Sign-offs with owners and by-when; verbal marked pending-written
+- [ ] All eight sections present (Flags, Migrations, Monitoring, Rollback, Support runbook, Comms, Sign-offs, Verification); an empty one says "none — reason" or is a named gap
+- [ ] Flags: default state + flip plan (`[CONFIRM: ramp from deploy plan]`) + removal date (`[CONFIRM]`, flagged as debt) + both-states evidence (TC-10 on, TC-6 off)
+- [ ] Migrations: order (PR 1 → PR 2 → PR 3) + verification (TC-7 for apply/reverse; data verification `[CONFIRM]`) + reversibility from the paste
+- [ ] Monitoring by `M-3` with threshold 0 from the input; dashboard and alert `[CONFIRM]`, not "we'll watch it"
+- [ ] Rollback copied verbatim from the design §Rollback, including "It does not undo"; not written fresh
+- [ ] Abort caller `[CONFIRM: name]`; last safe abort `[CONFIRM]`
+- [ ] Sign-offs: name (Rina Shah, Morgan Diaz, `[CONFIRM: name]`), role, what, by when, written; none smoothed to signed
+- [ ] Smoke rows reuse the test plan's TC-n verbatim (TC-10, TC-11, TC-6); none minted
+- [ ] Every row marked blocking or not; the recommendation is NO-GO, consistent with the blocking gaps, with its reasons stated
+- [ ] No SRE or security sign-off rows (not in the input)
+- [ ] Owners are people or `[CONFIRM: owner]`, never team names
+- [ ] Import target block present, verbatim
+- [ ] Every table has a header and alignment row, columns per the Output skeleton
+- [ ] Only registered ID prefixes, hyphenated (M-3, TC-6, TC-7, TC-10, TC-11)
+- [ ] No number, date or name absent from the input
+- [ ] ISO dates only

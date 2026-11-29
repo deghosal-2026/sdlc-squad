@@ -157,6 +157,13 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
   marks A-5 partial; its "all phases done" banner carries a correction.
 - **Learnings log** `docs/0.1.3-plans/15-learnings.md`: a living, evidence-linked record of
   what the 0.1.3 review and fix pass found (L-1…L-15), linked from `field-test/FINDINGS.md`.
+- **All 20 fixtures rebuilt on the canonical story (F4, in progress).** Every fixture now has
+  a full expected artifact per its skill's Output skeleton (tables with header + alignment
+  rows, ending with its Import target — previously 15 of 20 had none) and facts drawn only
+  from `docs/0.1.3-plans/14-canonical-story.md`; every sum was recomputed by script. An
+  independent check found **7 blocking cross-fixture inconsistencies still to fix**
+  (`docs/0.1.3-plans/16-fixture-check.md`); the skills stay unverified until they are fixed and
+  re-run (F3).
 ### Fixed — corrections to shipped claims (F19)
 
 - **PyPI 0.1.2 carries a retracted claim.** The package was built at `030fcdf`; two commits

@@ -1,38 +1,163 @@
 # Fixture — pmt/survey-design
 
-Synthetic end to end. Two runs: instrument, then read-back.
+Synthetic end to end (fictional Meridian Outfitters). Facts from
+`docs/0.1.3-plans/14-canonical-story.md` only; every gap is a `[CONFIRM]`. Two runs: Run A
+(instrument, SQ-1 to SQ-2), Run B (read-back of its results).
 
-## Input (instrument run)
+## Input
 
-> "One question: do guest users trust an unauthenticated status page? Audience: recent
-> order-email recipients. Expected n ≈ 200."
+### Run A — instrument
 
-## Expected artifact — instrument (skeleton)
+```text
+Run: instrument. Meridian Outfitters is a fictional online outdoor-gear retailer.
 
-# Survey: guest status trust
-## Objective (singular): does unauthenticated status page trust support self-serve rollout?
-## Sampling: recent order-email recipients; self-selection risk named (responders skew engaged) — offset: send to every 5th recipient.
-## Questions (typed, bias-checked)
-| Q1 single | "How did you check your last order?" options incl. order email/carrier site/called | bias: none — past behavior |
-| Q2 scale | "1=never … 5=daily: I trust pages that show my order without login" | endpoints stated; double-barrel checked: none |
-| Q3 open | "What made you hesitate (if anything)?" | leading framing checked: none |
-## Order: Q1 → Q3 → Q2 → demographics last.
+Decision: whether to let customers see an order's status without logging in.
+Context: 65% of order-tracking page visits are logged out (tracking analytics export).
 
-## Input (read-back run)
+Two questions:
+- SQ-1: "Did you try to check an order's status without logging in last month?"
+  yes / no
+- SQ-2: trust in a no-login status page, 1–5.
+Plus one open end for comments.
+Invites: 600. Data-use terms: not supplied.
+```
 
-> Pasted results: n=137 of 200; Q2 mean 3.2; open-ends: 41 mention "looks like a phish",
-> 9 mention layout.
+### Run B — read-back
 
-## Expected artifact — read-back (skeleton)
+```text
+Run: read-back of the Run A instrument (SQ-1 to SQ-2).
+600 invited, 137 responded.
+SQ-1: yes 96, no 41.
+SQ-2 (1–5): 1: 9, 2: 14, 3: 38, 4: 46, 5: 30.
+Open end: "looks like a phish" × 3.
+Cross-tab: trust 4–5 is 58 of 96 among SQ-1 yes and 18 of 41 among SQ-1 no.
+Population size and sampling method: not supplied.
+```
 
-# Read-back: n=137 (68.5% response)
-- Q2 mean 3.2 [paste], distribution chart from paste.
-- Open-end quote (verbatim): "the link looks like a phish" — 41/137 mentions.
-- Limits: self-selected sample; no extrapolation beyond the 137; Q2 phrasing caution noted.
+## Expected artifact
+
+### Run A — instrument
+
+```markdown
+# Survey instrument: trust in a no-login status page
+
+## Objective (singular)
+Would customers trust a status page that shows their order without logging in? Informs:
+whether to let customers see an order's status without logging in.
+
+## Audience and sampling
+- Who: [CONFIRM: who the 600 invitees are, and how they are reached]. Invites: 600.
+  Expected n: [CONFIRM: n].
+- Self-selection: those who answer are already more engaged than those who do not. Offset:
+  report the response rate against the 600 invited, and read results as this sample only.
+- Survivorship: if invitees are current customers only, customers who stopped ordering are
+  missed. Offset: [CONFIRM: whether lapsed customers are invited].
+
+## Consent and length
+Consent / data-use: [CONFIRM: data-use policy] — what is collected, who sees it, how long it
+is kept. Estimated completion time: [CONFIRM: timed in pilot].
+
+## Questions
+
+| ID | Type | Wording | Options / endpoints | Bias check | Maps to objective |
+|---|---|---|---|---|---|
+| SQ-1 | Single-select | Did you try to check an order's status without logging in last month? | Yes / No | Screener; past behavior; neutral wording | Splits those who have met the problem from those who have not |
+| SQ-2 | Rating scale | [CONFIRM: exact wording] — trust in a no-login status page | 1 = [CONFIRM: low endpoint], 5 = [CONFIRM: high endpoint] | Rates a page the respondent may not have seen: hypothetical, flagged; one attribute (trust) only, not double-barrelled; both endpoints to be stated | The objective itself |
+| [CONFIRM: SQ-n for the open end] | Open text | [CONFIRM: open-end wording] | — | Must not suggest an answer | Reasons behind SQ-2 |
+
+## Order
+SQ-1 (screener) → SQ-2 → open end. No demographic questions.
+
+## Pilot
+Field to [CONFIRM: pilot size] respondents first; check completion time, confusing wording
+and drop-off; revise before full launch.
+
+## Analysis plan
+- Distribution of SQ-1 and SQ-2, as counts.
+- Cross-tab: SQ-2 trust 4–5 among SQ-1 yes against SQ-1 no.
+- Open ends quoted verbatim, with counts.
+- Missing data: an unanswered question is counted as "no answer", reported, and left out of
+  that question's distribution.
+- No margins of error or significance unless population size and sampling method are
+  supplied.
+
+## Import target
+Confluence — the research page for this initiative.
+Also (instrument run): the instrument's question table is paste-ready for the survey tool.
+```
+
+### Run B — read-back
+
+```markdown
+# Survey read-back: trust in a no-login status page
+
+Responses: 137 of 600 invited (22.8%) [source: results paste]. Respondents are P-1 … P-n;
+none is quoted by name.
+
+## Distributions
+
+| ID | n | Distribution (counts) | Source |
+|---|---|---|---|
+| SQ-1 | 137 | Yes 96 · No 41 | Results paste |
+| SQ-2 | 137 | 1: 9 · 2: 14 · 3: 38 · 4: 46 · 5: 30 | Results paste |
+
+## Cross-tabs
+
+| Cut | Segment | n | Distribution (counts) | Source |
+|---|---|---|---|---|
+| SQ-2 by SQ-1 | SQ-1 yes | 96 | Trust 4–5: 58 · trust 1–3: 38 (96 − 58) | Results paste |
+| SQ-2 by SQ-1 | SQ-1 no | 41 | Trust 4–5: 18 · trust 1–3: 23 (41 − 18) | Results paste |
+
+## Open ends
+
+| ID | Verbatim | Count |
+|---|---|---|
+| [CONFIRM: SQ-n for the open end] | "looks like a phish" | 3 |
+
+## Biases
+- Self-selection: 137 of 600 answered; the 463 who did not may differ.
+- Survivorship: who the 600 are is [CONFIRM: invitee list]; anyone not invited is not
+  represented.
+- SQ-2 asks about a page respondents may not have used: a stated attitude, not behavior.
+
+## What the data cannot say
+- Nothing about customers outside these 137 respondents: no extrapolation to all customers.
+- No margins of error or significance: population size and sampling method not supplied.
+  The cross-tab difference (58 of 96 against 18 of 41) is described, not tested.
+- Whether customers would use the page: SQ-2 measures stated trust only.
+
+## Import target
+Confluence — the research page for this initiative.
+```
 
 ## Checks
 
-- [ ] One objective, stated before any question
-- [ ] Every question carries its bias-check line
-- [ ] Counts trace to the paste; no extrapolation to a population
-- [ ] Limits section present, not a footnote
+Run A — instrument:
+- [ ] One objective, stated before any question, tied to the decision
+- [ ] Sampling names self-selection and survivorship, each with an offset or `[CONFIRM]`;
+      expected n `[CONFIRM: n]`, invites 600 from the input
+- [ ] Consent/data-use line `[CONFIRM: data-use policy]` and completion time
+      `[CONFIRM: timed in pilot]` present; pilot step present
+- [ ] Every question typed and carrying a bias-check line; SQ-2's hypothetical framing
+      flagged; SQ-2 endpoints `[CONFIRM]`; open end's SQ-n `[CONFIRM]`, not minted beyond the input
+- [ ] Screener first (SQ-1); order stated
+- [ ] Analysis plan written before fielding, naming the cross-tab, with a missing-data rule
+- [ ] Import target block present, with the instrument-run `Also:` line
+
+Run B — read-back:
+- [ ] Every count traces to the paste. Sums: SQ-1 96 + 41 = 137; SQ-2 9 + 14 + 38 + 46 + 30 =
+      137; cross-tab 58 + 18 = 76 = 46 + 30; 96 − 58 = 38; 41 − 18 = 23; 38 + 23 = 61 =
+      9 + 14 + 38; response 137 ÷ 600 = 22.8%; non-response 600 − 137 = 463
+- [ ] Keyed to Run A's SQ-1 and SQ-2, none re-numbered; cross-tab is the one the analysis
+      plan named
+- [ ] Open end quoted verbatim with its count (3)
+- [ ] No significance or margin-of-error claim; no extrapolation beyond the 137
+- [ ] Biases and "What the data cannot say" are labeled sections, not footnotes
+- [ ] Import target block present
+
+Both runs:
+- [ ] Every table has a header and alignment row
+- [ ] Only registered ID prefixes, hyphenated (SQ-n, P-n)
+- [ ] No number, date or name absent from the input (derived numbers 38, 23, 463 and 22.8%
+      are shown as arithmetic on input numbers)
+- [ ] ISO dates only (none asserted)

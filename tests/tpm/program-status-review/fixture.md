@@ -1,30 +1,66 @@
 # Fixture — tpm/program-status-review
 
-Synthetic end to end.
+Synthetic end to end. Facts from `docs/0.1.3-plans/14-canonical-story.md` (Program facts and
+Supporting evidence: the 2026-12-04 and 2026-12-18 reviews).
 
 ## Input
 
-> Monthly cadence. Last review: M1 green, M2 yellow (template unscheduled), R1
-> open. This month's Jira paste: M1 done 2026-12-11 tagged `release-14`; M2 legal
-> review scheduled; a new DEP-3 on translations.
+> Program status review for order-status self-service, Meridian Outfitters. Review date
+> 2026-12-18. Previous review 2026-12-04. Program owner: Sam Ortiz (TPM). Cadence: not given.
+> Objective reported against: G-1 cut order-status tickets, from 412/month, target
+> [CONFIRM: target].
+> Roadmap (2026-12-01): MS-1 Checkout emits order-status events, target 2026-12-04 (Dana
+> Ruiz). MS-2 guest email carries a status link, no date from Notifications. MS-3 launch,
+> target 2026-12-18, Order-Status squad, before the change freeze from 2026-12-21. DEP-2
+> email template slot, Notifications (Lee Park), blocks MS-3, needed by 2026-12-14.
+> RAID (2026-12-01): R-1 Checkout slips MS-1, mitigation owner Dana Ruiz. R-2 DEP-2 not
+> started, mitigation owner Lee Park.
+> Previous review, 2026-12-04: MS-1 green; DEP-2 yellow (owner Lee Park, mitigation open);
+> R-1 yellow.
+> This period: MS-1 done 2026-12-04 (ORD-90). DEP-2 still not started as of 2026-12-16 (note
+> from Lee Park). R-1 closed, because MS-1 is done. R-2 has its mitigation owner, Lee Park.
+> No decisions queued.
 
-## Expected artifact (skeleton)
+## Expected artifact
 
-# Program status — 2026-11-22 review
-## Fixed definitions: green on-track · yellow named risk + open mitigation · red missed/no path
-| Item | Owner | Status | Evidence | Δ last |
-| M1 status events | Checkout | green | done 2026-12-11, tagged release-14 [paste] | yellow→green |
-| M2 template | Notifications | yellow | legal review scheduled [paste]; mitigation open | yellow, persisted |
-| R1 freeze slip | [CONFIRM] | yellow | signal: M1 no longer at risk; mitigation stays open | improved |
-| DEP-3 translations | [CONFIRM] | new | [CONFIRM: evidence] | new |
-## Deltas
-M1 closed green; DEP-3 added; nothing regressed.
+# Program status — order-status self-service, 2026-12-18
+
+Review date 2026-12-18 · Period 2026-12-04 to 2026-12-18 · Cadence [CONFIRM: cadence] · Overall [CONFIRM: does the org use one] — if used, Red (DEP-2 and MS-3 on the critical path) · [CONFIRM: evidence] rows: 1
+
+## Items
+| Item (MS-n / epic / DEP-n / R-n / I-n) | Objective | Owner | Status | Evidence (source) | Δ since last |
+|---|---|---|---|---|---|
+| MS-1 Checkout emits order-status events | G-1 | Dana Ruiz | Green | MS-1 done 2026-12-04, ORD-90 [status input] | green → green; met, closed |
+| DEP-2 Email template slot | G-1 | Lee Park | Red | Needed by 2026-12-14; still not started as of 2026-12-16 [note from Lee Park] | yellow → red |
+| MS-3 Launch, before the change freeze | G-1 | [CONFIRM: owner] | Red | Target 2026-12-18; blocked by DEP-2, not started as of 2026-12-16 [note from Lee Park] | new since last review |
+| R-2 DEP-2 not started | G-1 | Lee Park | Yellow | Named risk; mitigation owner Lee Park, mitigation open [RAID 2026-12-01] | new since last review |
+| R-1 Checkout slips MS-1 | G-1 | Dana Ruiz | Green (closed) | Closed because MS-1 done 2026-12-04, ORD-90 [status input] | yellow → closed |
+| MS-2 Guest email carries a status link | G-1 | [CONFIRM: owner] | [CONFIRM: evidence] | No date from Notifications, no completion record [roadmap 2026-12-01] | new since last review |
+
 ## Asks
-| Ask: schedule DEP-3 owner | needed by: next week | cost of not deciding: M3 translation slips |
+| Ask | Owner | Needed by | Cost of not deciding |
+|---|---|---|---|
+| Decide MS-3: move the launch, or launch without DEP-2 | Sam Ortiz | [CONFIRM: date], before the 2026-12-21 freeze | MS-3 (2026-12-18) is missed and the 2026-12-21 freeze closes the window |
+| RAID log: R-2 has happened (DEP-2 past its 2026-12-14 needed-by); record it as an issue | Sam Ortiz | [CONFIRM: date] | R-2 stays Yellow while DEP-2 is Red |
+| Notifications gives a date for MS-2 | Lee Park | [CONFIRM: date] | MS-2 stays unrated |
+
+## Import target
+Confluence — the program status page; the review itself runs from it.
 
 ## Checks
 
-- [ ] Every status row carries its evidence or CONFIRM
-- [ ] Deltas reference the last review (not a fresh re-run)
-- [ ] Asks have owner + by-when + cost-of-not-deciding
-- [ ] No status greener than its reddest critical-path item
+- [ ] Header: review date 2026-12-18, period from the previous review (2026-12-04), cadence `[CONFIRM]`, overall (if used) and the `[CONFIRM: evidence]` count, 1, matching the Items table
+- [ ] Every status has evidence dated before 2026-12-18 (2026-12-01, 2026-12-04, 2026-12-16), or `[CONFIRM: evidence]` (MS-2) — never a fourth status, never smoothed to green
+- [ ] Fixed definitions applied: MS-1 Green (met); R-2 Yellow (named risk, mitigation owner Lee Park, mitigation open); DEP-2 Red (needed-by 2026-12-14 passed, not started); MS-3 Red (no path while DEP-2 is not started)
+- [ ] R-rules: every named open risk has a mitigation owner, so none is Red by that rule; R-1 closed, shown as closed, not re-rated
+- [ ] Deltas trace to the 2026-12-04 review: MS-1 green → green, DEP-2 yellow → red, R-1 yellow → closed; items not in it read "new since last review"
+- [ ] A finding for another artifact (R-2 realised) is an ask to the RAID log, not a new ID here
+- [ ] Every ask has an owner, a needed-by (ISO or `[CONFIRM: date]`) and a cost of not deciding
+- [ ] Overall, if used, is no greener than the reddest critical-path item (Red)
+- [ ] No ID minted; MS-n, DEP-n and R-n referenced verbatim
+- [ ] Owners are people or `[CONFIRM: owner]`, never team names
+- [ ] Import target block present, verbatim
+- [ ] Every table has a header and alignment row, columns per the Output skeleton
+- [ ] Only registered ID prefixes, hyphenated (G-1, MS-1..3, DEP-2, R-1, R-2)
+- [ ] No number, date or name absent from the input
+- [ ] ISO dates only
