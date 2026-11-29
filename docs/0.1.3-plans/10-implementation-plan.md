@@ -67,7 +67,7 @@ and end at CP4 with the release-readiness check.
 | 8 | 1 Evidence | E11: cross-reference in the 0.1.2 tracker | [01](01-evidence-repair.md) | `docs/0.1.2-plans/10-implementation-plan.md` | link check | ❌ |
 | 9 | 1 Evidence | E6: README status + layout | [01](01-evidence-repair.md) | `README.md` | link check | ❌ |
 | 10 | 1 Evidence | Phase verify | — | — | `make gate` | ❌ |
-| 10a | 1b Full review | F1: schema as load step 5 *(D22)* | [11](11-full-review.md) | `sdlc_squad/__init__.py`, `cli.py`, `scripts/build-bundles.sh`, `AGENTS.md`, `usage/USER-GUIDE.md`, `docs/TROUBLESHOOTING.md` | **new test**: each bundle and `prompt` output contains its bound schema | ❌ |
+| 10a | 1b Full review | F1: schema as load step 5 *(D22)* | [11](11-full-review.md) | `sdlc_squad/__init__.py`, `cli.py`, `scripts/build-bundles.sh`, `AGENTS.md`, `usage/USER-GUIDE.md`, `docs/TROUBLESHOOTING.md` | **new test**: each bundle and `prompt` output contains its bound schema | ✅ |
 | 10b | 1b Full review | F5: ID-prefix registry + who-mints-what | [11](11-full-review.md) | `shared/system-conventions.md`, `CONVENTIONS.md`, schemas, skills | L1 U-ID rule (later) | ❌ |
 | 10c | 1b Full review | F6: one-primary-import-target rule | [11](11-full-review.md) | `shared/system-conventions.md`, 6 schemas, skills | link check | ❌ |
 | 10d | 1b Full review | F8: schema fixes (design T-table Serves+Owner, roadmap, test plan, sprint plan, scope-cut rebind) | [11](11-full-review.md) | `shared/output-schemas/*.md`, `roles/sdm.md` | bundles regenerated | ❌ |
@@ -93,7 +93,7 @@ and end at CP4 with the release-readiness check.
 | 25b | 4 Distribute | U11: `pack` | [04](04-distribution.md) | `sdlc_squad/cli.py` (or `scripts/pack.py`), `tests/cli/` | **new tests**: markers, scrubber gate, symlink refusal | ❌ |
 | 25c | 4 Distribute | U4: Jira CSV exporter | [04](04-distribution.md) | `scripts/stories-to-csv.py` *(new)*, `shared/destinations/jira.md` | **new test** + one real CSV import observation | ❌ |
 | 25d | 4 Distribute | U12: roadmap → `.ics` | [04](04-distribution.md) | `scripts/roadmap-to-ics.py` *(new)* | **new test**: `[CONFIRM]` rows skipped | ❌ |
-| 11 | 2 Code | E7: one load order | [01](01-evidence-repair.md) | `sdlc_squad/cli.py`, `tests/cli/test_load_order.py` *(new)* | **new test** | ❌ |
+| 11 | 2 Code | E7: one load order | [01](01-evidence-repair.md) | `sdlc_squad/cli.py`, `tests/cli/test_load_order.py` *(new)* | **new test** | ✅ |
 | 12 | 2 Code | E10: `--skill` validation | [01](01-evidence-repair.md) | `sdlc_squad/cli.py`, `tests/cli/test_prompt.py` | **new tests** (`../x`, `a/b`, unknown) | ❌ |
 | 13 | 2 Code | E8: packaging + CI matrix + SHA pins | [01](01-evidence-repair.md) | `pyproject.toml`, `Makefile` (`sync` per D15), `.github/workflows/checks.yml` | `make check`; CI green on 3.9 + 3.x | ❌ |
 | 14 | 3 Enforce | L1: artifact linter, universal rules | [02](02-enforcement.md) | `scripts/lint-artifact.py` *(new)* | **new** `tests/lint/test_universal.py` (pass on fixtures, fail on seeded breaks) | ❌ |

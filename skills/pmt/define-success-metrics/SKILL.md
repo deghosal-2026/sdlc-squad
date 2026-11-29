@@ -1,9 +1,11 @@
 ---
 name: define-success-metrics
 description: Define north-star, supporting, and guardrail metrics with the instrumentation events each needs. Use when a product goal needs measurable success and guardrails.
-role: pmt
-status: built
-created: 2026-11-22
+metadata:
+  role: pmt
+  status: built
+  created: 2026-11-22
+  output-schema: shared/output-schemas/confluence-prd-or-rfc.md
 ---
 
 # define-success-metrics — north star, guardrails, instrumentation

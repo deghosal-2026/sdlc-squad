@@ -13,6 +13,11 @@ defect" is a useful heuristic, not a guarantee. **Mitigation:** the reviewer's c
 [`ANTI-PATTERNS.md`](ANTI-PATTERNS.md) catalog names the failure modes. A deterministic
 linter is future work (0.2.0).
 
+**Schema coverage.** 8 of the 20 skills bind to a schema file, and since 0.1.3 that schema is
+part of every session load (load step 5). The other 12 declare `metadata.output-schema: none`:
+their table shapes live only in the skill's own steps, so a chat session has no canonical
+columns to hold them to yet.
+
 ## The relay is manual (copy-paste between sessions)
 
 Running the loop PMT → TPM → SDM → SDE means pasting an artifact between single-role

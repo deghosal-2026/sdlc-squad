@@ -11,46 +11,70 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import KIT, LOAD_ORDER, __version__
+from . import KIT, LOAD_ORDER, __version__, frontmatter
 
 ROLES = ("pmt", "tpm", "sdm", "sde")
 
 
 def kit_root() -> Path:
-    """The kit on disk: the packaged copy, or the repo root in a source checkout."""
-    if KIT.exists():
-        return KIT
-    return Path(__file__).resolve().parent.parent
+    """The kit on disk: the repo root in a source checkout, else the packaged copy.
+
+    A source checkout wins even when a `make sync` build copy (sdlc_squad/kit/) is
+    lying around, so `prompt` never serves a stale kit while you edit the real one.
+    """
+    repo = Path(__file__).resolve().parent.parent
+    if (repo / "WHAT-THIS-IS.md").is_file() and (repo / "skills").is_dir():
+        return repo
+    return KIT
+
+
+def bound_schema(role: str, skill: str, root: Path) -> str | None:
+    """The skill's declared output schema (`metadata.output-schema`), or None for `none`."""
+    skill_file = root / f"skills/{role}/{skill}/SKILL.md"
+    if not skill_file.exists():
+        return None
+    schema = frontmatter.skill_meta(skill_file).get("output-schema", "none")
+    return None if schema in ("", "none") else schema
 
 
 def load_order_paths(role: str, skill: str, root: Path) -> list[Path]:
-    return [
-        root / "shared/system-conventions.md",
-        root / "shared/glossary-and-org.md",
-        root / f"roles/{role}.md",
-        root / f"skills/{role}/{skill}/SKILL.md",
+    """One skill's session load, in LOAD_ORDER; step 5 only when a schema is declared."""
+    paths = [
+        root / step.replace("<role>", role).replace("<skill>", skill)
+        for step in LOAD_ORDER[:4]
     ]
+    schema = bound_schema(role, skill, root)
+    if schema:
+        paths.append(root / schema)
+    return paths
 
 
-def assemble(role: str, skill: str, root: Path | None = None) -> str:
-    """Return one skill's full session load, concatenated in load order."""
+def session_parts(role: str, skill: str, root: Path | None = None) -> list[tuple[str, str]]:
+    """(relative path, body) for every file in the load, in order."""
     root = root or kit_root()
     parts = []
     for path in load_order_paths(role, skill, root):
         if not path.exists():
             raise FileNotFoundError(f"missing kit file: {path}")
-        body = path.read_text(encoding="utf-8").rstrip()
-        parts.append(f"<!-- {path.relative_to(root)} -->\n\n{body}")
-    return "\n\n---\n\n".join(parts) + "\n"
+        parts.append((str(path.relative_to(root)), path.read_text(encoding="utf-8").rstrip()))
+    return parts
+
+
+def assemble(role: str, skill: str, root: Path | None = None) -> str:
+    """Return one skill's full session load, concatenated in load order."""
+    parts = session_parts(role, skill, root)
+    return "\n\n---\n\n".join(f"<!-- {rel} -->\n\n{body}" for rel, body in parts) + "\n"
 
 
 def _default() -> int:
     print(f"sdlc-squad {__version__} — kit lives at:")
     print(f"  {kit_root().resolve()}")
     print()
-    print("Paste into any AI chat, in order (fill your org slots in glossary-and-org.md):")
+    print("Paste into any AI chat, in order (use your own my-org.md in place of")
+    print("glossary-and-org.md — see docs/UPGRADING.md):")
     for step in LOAD_ORDER:
-        print(f"  {step}")
+        suffix = "   (the skill's bound schema, when it declares one)" if "<schema>" in step else ""
+        print(f"  {step}{suffix}")
     print()
     print("Roles:", ", ".join(ROLES))
     print("Paste-ready prompt for every skill: usage/prompts-<role>.md")

@@ -22,10 +22,12 @@ on-call rotation, ~0.5 day load. Support/interrupt buffer ~0.5 day each. Three s
 carried over (2d + 2d + 1d). Candidates: order-status M1 (est. 8d), flaky-test fix (2d),
 dark mode (no estimate — flag it). Show all arithmetic; commit ≤ net focus.
 
-## 2. The load (four files, in order)
+## 2. The load (five files, in order)
 
 `shared/system-conventions.md` → `shared/glossary-and-org.md` (or your `my-org.md`) →
-`roles/sdm.md` → `skills/sdm/sprint-planning-and-capacity/SKILL.md`. *(Or one bundle:
+`roles/sdm.md` → `skills/sdm/sprint-planning-and-capacity/SKILL.md` →
+`shared/output-schemas/sprint-plan-and-capacity.md` (the bound schema). *(Or
+`sdlc-squad prompt --role sdm --skill sprint-planning-and-capacity`.)* *(Or one bundle:
 `usage/bundles/sdm-sprint-planning-and-capacity.md` + your glossary.)*
 
 ## 3. The questions it asks (≤3)

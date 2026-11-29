@@ -1,9 +1,11 @@
 ---
 name: program-status-review
 description: Produce the bi-weekly or monthly program status report — every item red/yellow/green against objectives or Jira milestones, with evidence. Use for recurring program reporting.
-role: tpm
-status: built
-created: 2026-11-22
+metadata:
+  role: tpm
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # program-status-review — R/Y/G status of all items

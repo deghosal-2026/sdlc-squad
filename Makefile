@@ -3,6 +3,7 @@
 # test: the CLI test + the doc tests.
 test:
 	python3 tests/cli/test_prompt.py
+	python3 tests/cli/test_load_order.py
 	python3 tests/docs/test_doc_checks.py
 	python3 tests/docs/test_docs_index.py
 

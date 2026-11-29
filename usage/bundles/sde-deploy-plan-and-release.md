@@ -2,8 +2,8 @@
 
 # Session bundle — sde / deploy-plan-and-release
 
-One paste for the whole session load. For real runs, paste **your** filled
-`my-org.md` right after this file (see docs/UPGRADING.md).
+One paste for the whole session load. For real runs, use **your** filled
+`my-org.md` in place of the glossary template below (see docs/UPGRADING.md).
 
 ---
 
@@ -312,9 +312,11 @@ on a partial write — is there an outbox? Can the schema migration run backward
 ---
 name: deploy-plan-and-release
 description: Write a deploy and release plan — deploy/release split, canary ladder with promote criteria, automatic-first rollback triggers, flag ledger. Use when a change is ready to ship.
-role: sde
-status: built
-created: 2026-11-22
+metadata:
+  role: sde
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # deploy-plan-and-release — deploy plan + execution checklist

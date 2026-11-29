@@ -45,8 +45,9 @@ The fastest path: fill the placeholders and rename nothing.
 The contribution path. In one commit:
 
 1. **Stencil it.** `cp skills/_TEMPLATE.md skills/<role>/<new-skill>/SKILL.md` — frontmatter
-   (`name`, `description` — harnesses route on it, `role`, `status: planned`,
-   `created`), then fill every section: what it produces, RACI row, inputs, ≤3
+   per `CONVENTIONS.md` §Frontmatter (`name`, `description` — harnesses route on it — and
+   under `metadata:` `role`, `status: planned`, `created`, `output-schema`), then fill every
+   section: what it produces, RACI row, inputs, ≤3
    clarifying questions, steps, output binding, import target.
 2. **RACI first, skill second.** If the skill introduces a *new decision*, add the
    row to `shared/raci.md` (exactly one **A** — the owning role), and mirror the row

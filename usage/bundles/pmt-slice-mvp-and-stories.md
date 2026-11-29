@@ -2,8 +2,8 @@
 
 # Session bundle — pmt / slice-mvp-and-stories
 
-One paste for the whole session load. For real runs, paste **your** filled
-`my-org.md` right after this file (see docs/UPGRADING.md).
+One paste for the whole session load. For real runs, use **your** filled
+`my-org.md` in place of the glossary template below (see docs/UPGRADING.md).
 
 ---
 
@@ -313,9 +313,11 @@ which step do they hit a wall on? If this shipped and nothing changed, which num
 ---
 name: slice-mvp-and-stories
 description: Slice an accepted PRD into a Jira-ready epic plus vertically sliced user stories with Given/When/Then acceptance criteria. Use when requirements are agreed and work must be planned.
-role: pmt
-status: built
-created: 2026-11-22
+metadata:
+  role: pmt
+  status: built
+  created: 2026-11-22
+  output-schema: shared/output-schemas/jira-epic-and-stories.md
 ---
 
 # slice-mvp-and-stories — epic + vertically sliced stories
@@ -378,3 +380,71 @@ Jira — bulk import / CSV, or paste each story block into its ticket descriptio
 
 `tests/pmt/slice-mvp-and-stories/fixture.md` — full input + expected artifact (synthetic).
 Recorded run: `tests/results/run-2026-11-22-v0.1.0.md`.
+
+---
+
+<!-- shared/output-schemas/jira-epic-and-stories.md — the output schema this skill binds to -->
+
+# Output schema — Jira epic and stories
+
+Bound by: `pmt/slice-mvp-and-stories`.
+
+## Canonical shape
+
+```markdown
+# Epic: [Summary]
+
+| Field | Value |
+|---|---|
+| Epic key | [CONFIRM: assigned by Jira on import] |
+| Type | Epic |
+| Priority | [per the org's scale or CONFIRM] |
+| Business value | [the outcome it serves, one line] |
+| Success metric | [link or inline] |
+
+## Why
+[Two to four sentences from the PRD. No new claims.]
+
+## Stories
+
+[**Stories only.** An Epic — or any non-story — goes in its own epic record, never a row here.
+Each story names the **requirement (`REQ-n`)** it serves.]
+
+| ID | Summary | Type | Priority | Size | Dependencies | Serves |
+|---|---|---|---|---|---|---|
+| US-1 | ... | Story | ... | [user's scale] | DEP-1 | REQ-1 |
+| US-2 | ... | Story | ... | ... | — | REQ-2 |
+
+### US-1 — [Summary]
+**Description:** [user-valued outcome, one paragraph, no implementation.]
+**Acceptance criteria:**
+- **AC-1** Given [precondition] when [action] then [observable result].
+**Dependencies:** DEP-1 [what and from whom]
+
+## Dependencies
+
+[**Reference the TPM's `DEP-n`** from the program roadmap (`program-roadmap.md`) — do not mint
+new dependency IDs here. *Cross-team dependency commitments* are **TPM A/R** (R-3).]
+
+| ID | On what | From | Blocks | Status |
+|---|---|---|---|---|
+
+## Import target
+Jira — epic + stories via bulk import / CSV; paste each story's block into its ticket
+description.
+```
+
+## Rules
+
+- Stories are vertical slices; a story that only changes a database column is a task, not a
+  story — say so instead of dressing it up.
+- Size only in the user's supplied scale (points or T-shirt); `[CONFIRM]` if none was given.
+- Every dependency row names the team/person or `[CONFIRM]`.
+- CSV-ready: keep pipe characters out of cell bodies, or export the story table as CSV on
+  request.
+- **Stories table holds stories only (T-5).** An `Epic` (or any non-story) goes in its own epic
+  record, never a row here — it breaks the schema and the CSV import.
+- **Reference the TPM's `DEP-n` (R-3).** Dependencies point at the program roadmap's IDs; do not
+  mint new ones here (*Cross-team dependency commitments* are **TPM A/R**).
+- **Traceability (R-4).** Every story names the requirement (`REQ-n`) it serves in the *Serves*
+  column, so `REQ-n → US-n → T-n` is followable.

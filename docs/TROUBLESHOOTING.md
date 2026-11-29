@@ -7,9 +7,12 @@ restates a rule the kit already ships — nothing new is invented here.
 
 **Symptom:** the artifact's sections or columns don't match the skill's output binding.
 
-**Recovery:** re-paste the skill's `SKILL.md` (or the session bundle) and say: *"Re-emit
-the artifact bound to `shared/output-schemas/<schema>.md` — exactly its sections and
-columns."* The binding is named in the skill's **Output binding** section.
+**Recovery:** first check the schema is actually in the session: it is load step 5, and a
+hand-pasted four-file load leaves it out. Re-paste the bound schema (or the whole session
+bundle) and say: *"Re-emit the artifact bound to `shared/output-schemas/<schema>.md` —
+exactly its sections and columns."* The binding is named in the skill's frontmatter
+(`metadata.output-schema`) and its **Output binding** section. A skill that declares `none`
+has no schema file yet; its columns are in the skill's own steps.
 
 ## 2. The model invented a fact
 
@@ -33,12 +36,12 @@ header row + alignment row, no HTML, no collapsible sections, no pipes in cell b
 
 **Symptom:** quality falls off, the role blurs, or the model forgets the load.
 
-**Recovery:** start a **fresh session**. Paste the four files (or the bundle) plus the
+**Recovery:** start a **fresh session**. Paste the full load (or the bundle) plus the
 current artifact, and continue — still one role. Long sessions drift; a clean reload is
 cheaper than nursing one.
 
-**When the load itself is too big (the long-load recipe).** A full load is four files
-≈ 340–370 lines, or one bundle. If that plus your input exceeds the model's context, drop in
+**When the load itself is too big (the long-load recipe).** A full load is four files plus
+the bound schema ≈ 365–475 lines, or one bundle. If that plus your input exceeds the model's context, drop in
 this order — **never the last two**:
 
 | Drop first | Keep always |

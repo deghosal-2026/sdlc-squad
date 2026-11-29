@@ -10,8 +10,8 @@ recipe — **what to paste into the next session**, derived from the role files'
 1. Finish the current role's artifact (one Markdown contract, with its `import target`).
 2. Resolve the `[CONFIRM]`s the next role needs — or carry them **explicitly** as open
    (never silently drop them).
-3. Start a **fresh session**. Paste the four files for the next role (or its bundle) +
-   the artifact.
+3. Start a **fresh session**. Paste the next skill's full load — four files plus its bound
+   schema (or its bundle, or `sdlc-squad prompt`) — + the artifact.
 4. Paste the carried facts the next role's `Depends on` table lists.
 
 ## The transitions

@@ -2,8 +2,8 @@
 
 # Session bundle — tpm / program-roadmap-and-deps
 
-One paste for the whole session load. For real runs, paste **your** filled
-`my-org.md` right after this file (see docs/UPGRADING.md).
+One paste for the whole session load. For real runs, use **your** filled
+`my-org.md` in place of the glossary template below (see docs/UPGRADING.md).
 
 ---
 
@@ -307,9 +307,11 @@ is there none? What date has Checkout itself committed to?
 ---
 name: program-roadmap-and-deps
 description: Build a program roadmap — milestones, a cross-team dependency table, the critical path named end to end, and slack per link. Use when multiple teams must be sequenced.
-role: tpm
-status: built
-created: 2026-11-22
+metadata:
+  role: tpm
+  status: built
+  created: 2026-11-22
+  output-schema: shared/output-schemas/program-roadmap.md
 ---
 
 # program-roadmap-and-deps — program plan + dependency graph
@@ -388,3 +390,50 @@ email template. Launch before the Dec-15 freeze."
   ## Critical path — M1 → M2 → M3; zero-slack link M2 → M3 — flagged
   ## Import target — Confluence program page; Jira dependency links
 ```
+
+---
+
+<!-- shared/output-schemas/program-roadmap.md — the output schema this skill binds to -->
+
+# Output schema — Program roadmap
+
+Bound by: `tpm/program-roadmap-and-deps`.
+
+## Canonical shape
+
+```markdown
+# Program plan — [initiative]
+
+> Status: Draft · Owner: [CONFIRM: name] · Last updated: YYYY-MM-DD
+
+## Milestones
+| Milestone | Target | Definition of done | Source |
+|---|---|---|---|
+
+## Dependencies
+| ID | Depends on | Owning team | Needed by | Slack | Notes |
+|---|---|---|---|---|---|
+| DEP-1 | ... | ... | ... | ... | ... |
+
+## Critical path
+[The ordered chain; name zero-slack links and the named risk.]
+
+## Program risks
+| ID | Risk | Early-warning signal | Mitigation | Fallback |
+|---|---|---|---|---|
+
+## Import target
+Confluence — the program page. Jira — dependency links on the epic.
+```
+
+## Rules
+
+- **This page owns the milestones and the `DEP-n` IDs.** The PRD **references** it; it does not
+  assert release dates (RACI: *Program roadmap & milestone sequence* and *Cross-team dependency
+  commitments* are **TPM A/R**). Downstream artifacts (`jira-epic-and-stories`,
+  `technical-design-doc`) reference these IDs — they never mint their own.
+- Every dependency names its **owning team** or `[CONFIRM]`; **slack** is shown or `[CONFIRM]` —
+  never assumed.
+- The **critical path** is named end to end; **zero-slack links** are flagged.
+- Cross-team by default: a multi-team / cross-SIG feature lives **here**, not in one squad's
+  sprint plan (see `usage/RELAY.md`, cross-team mode).

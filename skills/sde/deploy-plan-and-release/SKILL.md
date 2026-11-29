@@ -1,9 +1,11 @@
 ---
 name: deploy-plan-and-release
 description: Write a deploy and release plan — deploy/release split, canary ladder with promote criteria, automatic-first rollback triggers, flag ledger. Use when a change is ready to ship.
-role: sde
-status: built
-created: 2026-11-22
+metadata:
+  role: sde
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # deploy-plan-and-release — deploy plan + execution checklist

@@ -1,9 +1,11 @@
 ---
 name: risk-raid-and-mitigations
 description: Draft a RAID log — risks with early-warning signals, mitigations and fallbacks; assumptions with verification owners. Use when a program needs risk tracking.
-role: tpm
-status: built
-created: 2026-11-22
+metadata:
+  role: tpm
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # risk-raid-and-mitigations — RAID log

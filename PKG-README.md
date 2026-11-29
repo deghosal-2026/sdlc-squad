@@ -27,8 +27,10 @@ glossary **outside** the kit (`my-org.md`; see `docs/UPGRADING.md`) so it surviv
 ## Run a session
 
 1. Open any AI chat — a fully local model works.
-2. Paste, in order: `shared/system-conventions.md`, `shared/glossary-and-org.md` (fill your
-   org's slots), the role file (`roles/sdm.md`), then the skill (`skills/<role>/<skill>/SKILL.md`).
+2. Paste one session load: `sdlc-squad prompt --role <role> --skill <skill>` prints it. By hand:
+   `shared/system-conventions.md`, `shared/glossary-and-org.md` (fill your org's slots), the role
+   file (`roles/<role>.md`), the skill (`skills/<role>/<skill>/SKILL.md`), then the skill's bound
+   schema (`shared/output-schemas/<schema>.md`, named in its frontmatter, when it declares one).
 3. Paste the skill's inputs — redact personal data first — and answer its ≤3 clarifying questions.
 4. Take the one artifact and paste it where its **Import target** block says.
 

@@ -25,16 +25,30 @@ shared/output-schemas/<name>.md     # canonical templates; skills bind to these,
 - A **skill** file defines steps, required inputs, clarifying questions, and its output binding.
   It never redefines the persona; it inherits the role.
 
-## Frontmatter (every content file)
+## Frontmatter (skills and roles)
+
+Skills use the [Agent Skills](https://agentskills.io/specification) shape: only `name` and
+`description` (plus the optional `license`, `compatibility`, `allowed-tools`) sit at the top
+level, and the kit's own fields live under `metadata:`.
 
 ```yaml
 ---
-name: draft-prd          # kebab-case, matches the folder
-role: pmt                # owning role (skills only)
-status: planned          # planned | in-progress | built
-created: YYYY-MM-DD
+name: draft-prd          # 1–64 chars, lowercase + hyphens, equals the folder name
+description: >-          # third person: what one run produces AND when to use it (≤ 1024 chars)
+  Drafts one Confluence-ready PRD … Use when a PM says "write a PRD", …
+metadata:
+  role: pmt              # owning role, equals the role directory
+  status: planned        # planned | in-progress | built
+  created: YYYY-MM-DD
+  output-schema: shared/output-schemas/confluence-prd-or-rfc.md   # or: none
 ---
 ```
+
+`metadata.output-schema` is the binding the session load reads: it becomes load step 5
+(`sdlc_squad/__init__.py` `LOAD_ORDER`). `none` means the skill has no schema file yet.
+
+Role files keep flat frontmatter: `name` (equals the file stem), `role`, `status`, `created`.
+`scripts/check-frontmatter.py` enforces both shapes, and frontmatter must start on line 1.
 
 `status` is the honesty mechanism: `planned` files are skeletons and say so in the body; flipping
 to `built` requires the skill's fixtures/examples to exist and to have been exercised.

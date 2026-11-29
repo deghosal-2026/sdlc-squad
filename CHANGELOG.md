@@ -17,6 +17,38 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
   recorded. The 0.1.2 plans cited this rule to `CONVENTIONS.md`, but it was never written
   there (E9).
 
+### Changed
+
+- **The bound output schema is now part of every session load (F1).** Until now, paste
+  sessions loaded conventions → glossary → role → skill, and **no bundle contained its
+  schema** (0 of 20), so "bound to … verbatim structure" was unenforceable in a chat. The
+  load order is now defined once in `sdlc_squad/__init__.py` (`LOAD_ORDER`, E7) with the
+  schema as step 5; `sdlc-squad prompt`, the 20 bundles, `AGENTS.md`, the README,
+  PKG-README, USER-GUIDE, WALKTHROUGH, RELAY, TROUBLESHOOTING and MODELS follow it. 8 skills
+  bind a schema; 12 declare `none` (see `docs/LIMITATIONS.md` §Schema coverage).
+- **Skill frontmatter uses the Agent Skills shape (D21).** `name` and `description` stay
+  top-level; `role`, `status`, `created` and the new `output-schema` binding move under
+  `metadata:`. `scripts/check-frontmatter.py` enforces the Agent Skills top-level key set,
+  the name and description limits, and that a declared schema exists; `CONVENTIONS.md`
+  §Frontmatter, `skills/_TEMPLATE.md` (comment now below the frontmatter, so a copied
+  template passes), `docs/EXTENDING.md` and `.github/copilot-instructions.md` updated.
+- `scripts/build-bundles.sh` now delegates to `scripts/build_bundles.py`, which reads the
+  same load order as the CLI, and refuses to clean an output directory holding anything it
+  did not generate (it used to `rm -rf` any directory passed in).
+
+### Fixed
+
+- `sdlc-squad prompt` in a source checkout served the stale `make sync` build copy
+  (`sdlc_squad/kit/`) whenever one existed. A checkout now always uses the live files.
+
+### Tests
+
+- `tests/cli/test_prompt.py`: every skill's load carries its declared schema; the source
+  checkout wins over a build copy. New `tests/cli/test_load_order.py` (E7): `AGENTS.md`,
+  the bundles and the CLI all follow `LOAD_ORDER`. `tests/docs/test_doc_checks.py`: the
+  frontmatter tests use the new shape and add top-level-key, missing-schema and
+  leading-comment cases. `make test` runs 20 tests (was 11).
+
 ## [0.1.2] — 2026-11-25
 
 **Shipped:** https://pypi.org/project/sdlc-squad/0.1.2/ · tag `v0.1.2`. Recorded run:

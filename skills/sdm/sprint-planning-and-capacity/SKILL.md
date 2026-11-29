@@ -1,9 +1,11 @@
 ---
 name: sprint-planning-and-capacity
 description: Plan a sprint from real capacity — per-engineer net-focus arithmetic shown, commitment split, flagged risks. Use when committing a team to a sprint.
-role: sdm
-status: built
-created: 2026-11-22
+metadata:
+  role: sdm
+  status: built
+  created: 2026-11-22
+  output-schema: shared/output-schemas/sprint-plan-and-capacity.md
 ---
 
 # sprint-planning-and-capacity — net focus capacity + commitment

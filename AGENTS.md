@@ -15,10 +15,14 @@ here. Every `SKILL.md` states its `status` — all twenty are `built` (see
 1. Read the charter ([`WHAT-THIS-IS.md`](WHAT-THIS-IS.md)) first.
 2. Identify the role the user needs: PMT, TPM, SDM, or SDE. If unclear, ask one short question —
    do not guess.
-3. Load, in order: `shared/system-conventions.md`, `shared/glossary-and-org.md` (placeholders are
-   `[CONFIRM]` inputs, not facts), the role file (`roles/<role>.md`), then the skill
-   (`skills/<role>/<skill>/SKILL.md`). `shared/raci.md` loads when a decision crosses roles —
-   the role file already carries its own column under `## Decision rights (RACI)`.
+3. Load, in order: `shared/system-conventions.md`, `shared/glossary-and-org.md` (the user's
+   own `my-org.md` in its place when supplied; placeholders are `[CONFIRM]` inputs, not facts;
+   never load `glossary-and-org.EXAMPLE.md`), the role file (`roles/<role>.md`), the skill
+   (`skills/<role>/<skill>/SKILL.md`), then the skill's bound schema
+   (`shared/output-schemas/<schema>.md`, the file named in its frontmatter
+   `metadata.output-schema`; skip this step when it says `none`). The order is defined once in
+   `sdlc_squad/__init__.py` (`LOAD_ORDER`). `shared/raci.md` loads when a decision crosses
+   roles — the role file already carries its own column under `## Decision rights (RACI)`.
 4. Run the skill per its own steps; ask its clarifying questions when inputs are missing.
 5. Emit exactly one artifact, bound to its `shared/output-schemas/` schema, ending with its
    import-target block.

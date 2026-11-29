@@ -1,9 +1,11 @@
 ---
 name: customer-discovery-and-synthesis
 description: Run customer discovery — a Mom Test interview guide, and synthesis of pasted notes into themes with verbatim quotes. Use when you need customer evidence before defining a problem.
-role: pmt
-status: built
-created: 2026-11-22
+metadata:
+  role: pmt
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # customer-discovery-and-synthesis — interview guide + feedback synthesis

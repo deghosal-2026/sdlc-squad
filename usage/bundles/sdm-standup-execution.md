@@ -2,8 +2,8 @@
 
 # Session bundle — sdm / standup-execution
 
-One paste for the whole session load. For real runs, paste **your** filled
-`my-org.md` right after this file (see docs/UPGRADING.md).
+One paste for the whole session load. For real runs, use **your** filled
+`my-org.md` in place of the glossary template below (see docs/UPGRADING.md).
 
 ---
 
@@ -309,9 +309,11 @@ load-bearing this sprint? Does carry-over keep its old sizes or re-estimate?
 ---
 name: standup-execution
 description: Run the daily standup — a board-order round plus a blocker log with aging, escalation, and carry-risk flags. Use for the daily team sync.
-role: sdm
-status: built
-created: 2026-11-22
+metadata:
+  role: sdm
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # standup-execution — daily round + blocker log

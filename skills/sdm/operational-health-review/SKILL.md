@@ -1,9 +1,11 @@
 ---
 name: operational-health-review
 description: Review ops health from pasted evidence — recurring bugs, toil, flaky tests, review bottlenecks — with remediation tickets that carry DoDs. Use when operational pain needs a review.
-role: sdm
-status: built
-created: 2026-11-22
+metadata:
+  role: sdm
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # operational-health-review — ops health summary + remediation tickets

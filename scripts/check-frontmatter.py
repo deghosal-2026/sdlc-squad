@@ -3,14 +3,19 @@
 
 Usage:  python3 scripts/check-frontmatter.py [ROOT]
 
-Checks `roles/<role>.md` (except `_TEMPLATE.md`) and `skills/<role>/<skill>/SKILL.md`:
+Roles (`roles/<role>.md`, except `_TEMPLATE.md`) keep flat kit frontmatter:
+`name`, `role`, `status`, `created`; `name` matches the file stem.
 
-- a leading `---` frontmatter block exists;
-- required keys are present — `name`, `role`, `status`, `created` (skills also
-  `description`);
-- `status` is one of `planned` / `in-progress` / `built` (`CONVENTIONS.md`);
-- `created` is ISO `YYYY-MM-DD`;
-- `name` matches the folder (skills) or file stem (roles); `role` matches the role dir.
+Skills (`skills/<role>/<skill>/SKILL.md`) use the Agent Skills shape
+(`CONVENTIONS.md` §Frontmatter):
+
+- top-level keys only from the Agent Skills set: `name`, `description`, `license`,
+  `compatibility`, `metadata`, `allowed-tools`;
+- `name`: 1–64 chars, lowercase letters, digits and hyphens, equal to the folder;
+- `description`: present, at most 1024 chars;
+- `metadata` holds the kit fields: `role` (equal to the role dir), `status`
+  (`planned` / `in-progress` / `built`), `created` (ISO `YYYY-MM-DD`), and
+  `output-schema` (an existing `shared/output-schemas/*.md` path, or `none`).
 
 Exit 0 if clean; exit 1 otherwise, listing each violation.
 """
@@ -21,21 +26,70 @@ import re
 import sys
 from pathlib import Path
 
+ROOT_DEFAULT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT_DEFAULT))
+
+from sdlc_squad import frontmatter  # noqa: E402
+
 STATUSES = {"planned", "in-progress", "built"}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+SKILL_TOP_LEVEL = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+SKILL_META_REQUIRED = ("role", "status", "created", "output-schema")
 
 
-def parse_frontmatter(text: str) -> dict[str, str] | None:
-    if not text.startswith("---"):
-        return None
-    fields: dict[str, str] = {}
-    for line in text.splitlines()[1:]:
-        if line.strip() == "---":
-            return fields
-        if ":" in line:
-            key, value = line.split(":", 1)
-            fields[key.strip()] = value.strip()
-    return None
+def _check_role(path: Path, rel: Path, fields: dict, problems: list[str]) -> None:
+    for key in ("name", "role", "status", "created"):
+        if not fields.get(key):
+            problems.append(f"{rel}: missing '{key}'")
+    _check_status_date(rel, fields.get("status"), fields.get("created", ""), problems)
+    if fields.get("name") and fields["name"] != path.stem:
+        problems.append(f"{rel}: name '{fields['name']}' != file '{path.stem}'")
+
+
+def _check_status_date(rel: Path, status, created, problems: list[str]) -> None:
+    if status and status not in STATUSES:
+        problems.append(f"{rel}: status '{status}' not in {sorted(STATUSES)}")
+    if created and not DATE_RE.match(created):
+        problems.append(f"{rel}: created '{created}' is not ISO YYYY-MM-DD")
+
+
+def _check_skill(path: Path, rel: Path, root: Path, fields: dict, problems: list[str]) -> None:
+    for key in sorted(set(fields) - SKILL_TOP_LEVEL):
+        problems.append(
+            f"{rel}: top-level key '{key}' is not an Agent Skills field — move it under 'metadata:'"
+        )
+    name = fields.get("name", "")
+    folder, role_dir = path.parent.name, path.parent.parent.name
+    if not isinstance(name, str) or not name:
+        problems.append(f"{rel}: missing 'name'")
+    else:
+        if len(name) > 64 or not NAME_RE.match(name):
+            problems.append(f"{rel}: name '{name}' must be 1-64 lowercase letters, digits, hyphens")
+        if name != folder:
+            problems.append(f"{rel}: name '{name}' != folder '{folder}'")
+    desc = fields.get("description", "")
+    if not isinstance(desc, str) or not desc:
+        problems.append(f"{rel}: missing 'description'")
+    elif len(desc) > 1024:
+        problems.append(f"{rel}: description is {len(desc)} chars (max 1024)")
+
+    meta = fields.get("metadata")
+    if not isinstance(meta, dict):
+        problems.append(f"{rel}: missing 'metadata:' map (role, status, created, output-schema)")
+        return
+    for key in SKILL_META_REQUIRED:
+        if not meta.get(key):
+            problems.append(f"{rel}: missing 'metadata.{key}'")
+    if meta.get("role") and meta["role"] != role_dir:
+        problems.append(f"{rel}: metadata.role '{meta['role']}' != dir '{role_dir}'")
+    _check_status_date(rel, meta.get("status"), meta.get("created", ""), problems)
+    schema = meta.get("output-schema", "")
+    if schema and schema != "none":
+        if not schema.startswith("shared/output-schemas/") or not schema.endswith(".md"):
+            problems.append(f"{rel}: metadata.output-schema '{schema}' is not a shared/output-schemas/*.md path")
+        elif not (root / schema).is_file():
+            problems.append(f"{rel}: metadata.output-schema '{schema}' does not exist")
 
 
 def targets(root: Path):
@@ -50,37 +104,20 @@ def check(root: Path) -> list[str]:
     problems: list[str] = []
     for path, kind in targets(root):
         rel = path.relative_to(root)
-        fields = parse_frontmatter(path.read_text(encoding="utf-8"))
+        fields = frontmatter.read(path)
         if fields is None:
-            problems.append(f"{rel}: missing frontmatter block")
+            problems.append(f"{rel}: missing frontmatter block (it must start on line 1)")
             continue
-        required = ["name", "role", "status", "created"]
-        if kind == "skill":
-            required.append("description")
-        for key in required:
-            if not fields.get(key):
-                problems.append(f"{rel}: missing '{key}'")
-        status = fields.get("status")
-        if status and status not in STATUSES:
-            problems.append(f"{rel}: status '{status}' not in {sorted(STATUSES)}")
-        created = fields.get("created", "")
-        if created and not DATE_RE.match(created):
-            problems.append(f"{rel}: created '{created}' is not ISO YYYY-MM-DD")
-        if kind == "skill":
-            folder, role_dir = path.parent.name, path.parent.parent.name
-            if fields.get("name") and fields["name"] != folder:
-                problems.append(f"{rel}: name '{fields['name']}' != folder '{folder}'")
-            if fields.get("role") and fields["role"] != role_dir:
-                problems.append(f"{rel}: role '{fields['role']}' != dir '{role_dir}'")
+        if kind == "role":
+            _check_role(path, rel, fields, problems)
         else:
-            if fields.get("name") and fields["name"] != path.stem:
-                problems.append(f"{rel}: name '{fields['name']}' != file '{path.stem}'")
+            _check_skill(path, rel, root, fields, problems)
     return problems
 
 
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
-    root = Path(argv[0]).resolve() if argv else Path(__file__).resolve().parents[1]
+    root = Path(argv[0]).resolve() if argv else ROOT_DEFAULT
     problems = check(root)
     if problems:
         print(f"check-frontmatter: {len(problems)} violation(s):")

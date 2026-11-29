@@ -2,8 +2,8 @@
 
 # Session bundle — tpm / release-readiness-check
 
-One paste for the whole session load. For real runs, paste **your** filled
-`my-org.md` right after this file (see docs/UPGRADING.md).
+One paste for the whole session load. For real runs, use **your** filled
+`my-org.md` in place of the glossary template below (see docs/UPGRADING.md).
 
 ---
 
@@ -307,9 +307,11 @@ is there none? What date has Checkout itself committed to?
 ---
 name: release-readiness-check
 description: Run a go/no-go launch checklist — flags, migrations, monitoring, rollback steps, support runbook, sign-offs. Use before a launch.
-role: tpm
-status: built
-created: 2026-11-22
+metadata:
+  role: tpm
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # release-readiness-check — go/no-go launch checklist

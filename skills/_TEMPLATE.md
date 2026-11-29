@@ -1,3 +1,13 @@
+---
+name: [kebab-case-skill-name]
+description: [Third person — what one run produces AND when to use it, with trigger phrases a user would type. ≤ 1024 chars.]
+metadata:
+  role: [pmt | tpm | sdm | sde]
+  status: [planned | in-progress | built]
+  created: YYYY-MM-DD
+  output-schema: [shared/output-schemas/<schema>.md | none]
+---
+
 <!--
 SKILL TEMPLATE — the canonical skill format.
 
@@ -7,22 +17,17 @@ row(s) in shared/raci.md and add its prompt to usage/prompts-<role>.md.
 A shipped skill contains no [brackets].
 
 Standing rules for every SKILL.md:
-- Frontmatter: name (kebab-case, matches the folder), description (one line:
-  what one run produces — harnesses route on it), role, status, created.
+- Frontmatter: CONVENTIONS.md §Frontmatter. name (kebab-case, matches the folder);
+  description (third person: what one run produces AND when to use it, with the
+  phrases a user would type; ≤ 1024 chars); under metadata: role, status, created,
+  output-schema (the bound schema path, or none). It must start on line 1, so this
+  comment sits below it.
 - Steps live here; persona lives in roles/<role>.md. Never restate the persona.
 - Output binds to a schema in shared/output-schemas/ or the table rules in
   shared/system-conventions.md — never invent a second schema.
 - status flips to built only when the skill's fixture exists AND its recorded
   run is logged under tests/results/.
 -->
-
----
-name: [kebab-case-skill-name]
-description: [One line: what one run produces. Harnesses route on this.]
-role: [pmt | tpm | sdm | sde]
-status: [planned | built]
-created: YYYY-MM-DD
----
 
 # [skill-name] — [one-line artifact name]
 

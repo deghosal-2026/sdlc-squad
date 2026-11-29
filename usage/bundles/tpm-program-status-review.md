@@ -2,8 +2,8 @@
 
 # Session bundle — tpm / program-status-review
 
-One paste for the whole session load. For real runs, paste **your** filled
-`my-org.md` right after this file (see docs/UPGRADING.md).
+One paste for the whole session load. For real runs, use **your** filled
+`my-org.md` in place of the glossary template below (see docs/UPGRADING.md).
 
 ---
 
@@ -307,9 +307,11 @@ is there none? What date has Checkout itself committed to?
 ---
 name: program-status-review
 description: Produce the bi-weekly or monthly program status report — every item red/yellow/green against objectives or Jira milestones, with evidence. Use for recurring program reporting.
-role: tpm
-status: built
-created: 2026-11-22
+metadata:
+  role: tpm
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # program-status-review — R/Y/G status of all items

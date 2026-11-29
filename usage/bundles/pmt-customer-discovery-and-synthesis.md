@@ -2,8 +2,8 @@
 
 # Session bundle — pmt / customer-discovery-and-synthesis
 
-One paste for the whole session load. For real runs, paste **your** filled
-`my-org.md` right after this file (see docs/UPGRADING.md).
+One paste for the whole session load. For real runs, use **your** filled
+`my-org.md` in place of the glossary template below (see docs/UPGRADING.md).
 
 ---
 
@@ -313,9 +313,11 @@ which step do they hit a wall on? If this shipped and nothing changed, which num
 ---
 name: customer-discovery-and-synthesis
 description: Run customer discovery — a Mom Test interview guide, and synthesis of pasted notes into themes with verbatim quotes. Use when you need customer evidence before defining a problem.
-role: pmt
-status: built
-created: 2026-11-22
+metadata:
+  role: pmt
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # customer-discovery-and-synthesis — interview guide + feedback synthesis

@@ -1,9 +1,11 @@
 ---
 name: release-readiness-check
 description: Run a go/no-go launch checklist — flags, migrations, monitoring, rollback steps, support runbook, sign-offs. Use before a launch.
-role: tpm
-status: built
-created: 2026-11-22
+metadata:
+  role: tpm
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # release-readiness-check — go/no-go launch checklist

@@ -2,8 +2,8 @@
 
 # Session bundle — sde / pr-plan-and-rollback-notes
 
-One paste for the whole session load. For real runs, paste **your** filled
-`my-org.md` right after this file (see docs/UPGRADING.md).
+One paste for the whole session load. For real runs, use **your** filled
+`my-org.md` in place of the glossary template below (see docs/UPGRADING.md).
 
 ---
 
@@ -312,9 +312,11 @@ on a partial write — is there an outbox? Can the schema migration run backward
 ---
 name: pr-plan-and-rollback-notes
 description: Write a GitHub PR description — merge-order checklist, verification commands with expected outputs, migration order, rollback with its limits. Use when opening a PR for a risky change.
-role: sde
-status: built
-created: 2026-11-22
+metadata:
+  role: sde
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # pr-plan-and-rollback-notes — GitHub PR description

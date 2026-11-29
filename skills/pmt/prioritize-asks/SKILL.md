@@ -1,9 +1,11 @@
 ---
 name: prioritize-asks
 description: Rank a raw pile of asks on a stated framework (RICE default), every score traceable, plus the not-ranked tail. Use when there are more asks than capacity.
-role: pmt
-status: built
-created: 2026-11-22
+metadata:
+  role: pmt
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # prioritize-asks — ranked ask list from any pile of requests

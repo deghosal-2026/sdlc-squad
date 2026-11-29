@@ -1,9 +1,11 @@
 ---
 name: program-roadmap-and-deps
 description: Build a program roadmap — milestones, a cross-team dependency table, the critical path named end to end, and slack per link. Use when multiple teams must be sequenced.
-role: tpm
-status: built
-created: 2026-11-22
+metadata:
+  role: tpm
+  status: built
+  created: 2026-11-22
+  output-schema: shared/output-schemas/program-roadmap.md
 ---
 
 # program-roadmap-and-deps — program plan + dependency graph

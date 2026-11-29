@@ -1,9 +1,11 @@
 ---
 name: standup-execution
 description: Run the daily standup — a board-order round plus a blocker log with aging, escalation, and carry-risk flags. Use for the daily team sync.
-role: sdm
-status: built
-created: 2026-11-22
+metadata:
+  role: sdm
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # standup-execution — daily round + blocker log

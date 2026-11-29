@@ -2,8 +2,8 @@
 
 # Session bundle — pmt / survey-design
 
-One paste for the whole session load. For real runs, paste **your** filled
-`my-org.md` right after this file (see docs/UPGRADING.md).
+One paste for the whole session load. For real runs, use **your** filled
+`my-org.md` in place of the glossary template below (see docs/UPGRADING.md).
 
 ---
 
@@ -313,9 +313,11 @@ which step do they hit a wall on? If this shipped and nothing changed, which num
 ---
 name: survey-design
 description: Design a bias-checked survey instrument and read back pasted results as distributions and quotes, never extrapolated. Use when you need to measure something at scale.
-role: pmt
-status: built
-created: 2026-11-22
+metadata:
+  role: pmt
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # survey-design — instrument + results read-back

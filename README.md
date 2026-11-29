@@ -52,9 +52,12 @@ daemon, no account, no API keys. Nothing leaves your machine.
 ## Quick start
 
 1. Open any AI chat — a fully local model works.
-2. Paste, in order: `shared/system-conventions.md`, `shared/glossary-and-org.md` (or your own
-   `my-org.md`), the role file (`roles/sde.md`), and the skill
-   (`skills/sde/technical-design-and-breakdown/SKILL.md`).
+2. Paste one session load: `sdlc-squad prompt --role sde --skill technical-design-and-breakdown`
+   (or its bundle in `usage/bundles/`). By hand it is, in order:
+   `shared/system-conventions.md`, `shared/glossary-and-org.md` (or your own `my-org.md`),
+   the role file (`roles/sde.md`), the skill
+   (`skills/sde/technical-design-and-breakdown/SKILL.md`), and the skill's bound schema
+   (`shared/output-schemas/technical-design-doc.md`, named in its frontmatter).
 3. Give the inputs the skill asks for; answer its clarifying questions.
 4. Get one Markdown contract, shaped by its output schema.
 5. Paste it into Jira / Confluence / GitHub yourself. The kit never pushes anything anywhere.
@@ -64,8 +67,8 @@ its path — see [`usage/USER-GUIDE.md`](usage/USER-GUIDE.md). Cloning works the
 
 ## Two ways to run
 
-1. **Any chat (paste).** Paste the four files in order — or one generated bundle
-   (`make bundles`) — paste your inputs, answer ≤3 questions, get one artifact. Full
+1. **Any chat (paste).** Paste the session load in order (four files, plus the bound schema
+   when the skill declares one) — or one generated bundle — paste your inputs, answer ≤3 questions, get one artifact. Full
    recipe: [`usage/USER-GUIDE.md`](usage/USER-GUIDE.md), one worked run in full:
    [`usage/WALKTHROUGH.md`](usage/WALKTHROUGH.md).
 2. **A repo-reading agent.** Open this repo in an agent that reads repo files (Claude Code,

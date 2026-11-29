@@ -2,8 +2,8 @@
 
 # Session bundle — sdm / sprint-retro
 
-One paste for the whole session load. For real runs, paste **your** filled
-`my-org.md` right after this file (see docs/UPGRADING.md).
+One paste for the whole session load. For real runs, use **your** filled
+`my-org.md` in place of the glossary template below (see docs/UPGRADING.md).
 
 ---
 
@@ -309,9 +309,11 @@ load-bearing this sprint? Does carry-over keep its old sizes or re-estimate?
 ---
 name: sprint-retro
 description: Run a retrospective from the last two sprints' done-ticket exports — went-well, hurt, and change with receipts, plus action items. Use at the end of a sprint.
-role: sdm
-status: built
-created: 2026-11-22
+metadata:
+  role: sdm
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # sprint-retro — last 2 sprints' done tickets → retro + action items

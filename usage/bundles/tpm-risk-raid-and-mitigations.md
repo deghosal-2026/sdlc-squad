@@ -2,8 +2,8 @@
 
 # Session bundle — tpm / risk-raid-and-mitigations
 
-One paste for the whole session load. For real runs, paste **your** filled
-`my-org.md` right after this file (see docs/UPGRADING.md).
+One paste for the whole session load. For real runs, use **your** filled
+`my-org.md` in place of the glossary template below (see docs/UPGRADING.md).
 
 ---
 
@@ -307,9 +307,11 @@ is there none? What date has Checkout itself committed to?
 ---
 name: risk-raid-and-mitigations
 description: Draft a RAID log — risks with early-warning signals, mitigations and fallbacks; assumptions with verification owners. Use when a program needs risk tracking.
-role: tpm
-status: built
-created: 2026-11-22
+metadata:
+  role: tpm
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # risk-raid-and-mitigations — RAID log

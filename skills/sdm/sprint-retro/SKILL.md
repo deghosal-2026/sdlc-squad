@@ -1,9 +1,11 @@
 ---
 name: sprint-retro
 description: Run a retrospective from the last two sprints' done-ticket exports — went-well, hurt, and change with receipts, plus action items. Use at the end of a sprint.
-role: sdm
-status: built
-created: 2026-11-22
+metadata:
+  role: sdm
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # sprint-retro — last 2 sprints' done tickets → retro + action items

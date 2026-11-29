@@ -12,8 +12,8 @@ this is provenance, not a benchmark.
 
 ## Structural requirements (a fact about the prompt's shape)
 
-A session load is a multi-file, table-heavy prompt (four files ≈ 340–370 lines, or one
-bundle). The model must hold that context and emit **clean Markdown tables** bound to the
+A session load is a multi-file, table-heavy prompt (four files plus the bound schema when the
+skill declares one: ≈ 365–475 lines, or one bundle). The model must hold that context and emit **clean Markdown tables** bound to the
 schema. That is a requirement of the input, not a claim about any model.
 
 If the load plus your input exceeds the model's context, see the long-load recipe in

@@ -2,8 +2,8 @@
 
 # Session bundle — sde / generate-test-ideas-and-cases
 
-One paste for the whole session load. For real runs, paste **your** filled
-`my-org.md` right after this file (see docs/UPGRADING.md).
+One paste for the whole session load. For real runs, use **your** filled
+`my-org.md` in place of the glossary template below (see docs/UPGRADING.md).
 
 ---
 
@@ -312,9 +312,11 @@ on a partial write — is there an outbox? Can the schema migration run backward
 ---
 name: generate-test-ideas-and-cases
 description: Build a layered test matrix — unit, integration, contract, E2E, failure injection — with a requirement trace and coverage notes. Use when a design needs a test plan.
-role: sde
-status: built
-created: 2026-11-22
+metadata:
+  role: sde
+  status: built
+  created: 2026-11-22
+  output-schema: shared/output-schemas/test-plan-and-cases.md
 ---
 
 # generate-test-ideas-and-cases — layered test matrix
@@ -392,3 +394,48 @@ Unit: pytest. Contract: schema tests in CI. E2E: playwright. Alerts: Grafana."
   ## Coverage notes — no prod E2E (env): carrier stub in CI instead
   ## Import target — Jira QA checklist; PR test plan; Confluence spec
 ```
+
+---
+
+<!-- shared/output-schemas/test-plan-and-cases.md — the output schema this skill binds to -->
+
+# Output schema — Test plan and cases
+
+Bound by: `sde/generate-test-ideas-and-cases`. Also the test-matrix export of
+`tpm/release-readiness-check`.
+
+## Canonical shape
+
+```markdown
+# Test plan — [Feature]
+
+> Scope: [what is in test] · Out of scope: [what is not, and why]
+
+## Test matrix
+| ID | Layer | Scenario | Preconditions / input | Expected result | Verification |
+|---|---|---|---|---|---|
+| TC-1 | Unit | ... | ... | ... | automated / manual / review |
+| TC-n | Integration | ... | ... | ... | ... |
+| | Contract / API | ... | ... | ... | ... |
+| | End-to-end / smoke | ... | ... | ... | ... |
+| | Non-functional / failure injection | ... | ... | ... | ... |
+
+[One row per case. Every layer heading appears even when empty, with "none" and the reason.]
+
+## Coverage notes
+[What the matrix does not cover, each with the reason: cost, flakiness, environment.]
+
+## Import target
+Jira — the QA/test checklist. GitHub — the PR test plan / issue body. Confluence — the test
+spec page.
+```
+
+## Rules
+
+- Layers are fixed: Unit · Integration · Contract/API · End-to-End/Smoke ·
+  Non-Functional/Failure Injection.
+- A case states its verification type. "Manual" and "review" are allowed; "hopefully" is not.
+- Failure injection cases name the injected fault (timeout, 5xx, partial write, poison
+  message).
+- Negative paths are not optional: every happy-path row implies at least one failure-path row,
+  or a stated reason.

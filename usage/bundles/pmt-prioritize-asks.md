@@ -2,8 +2,8 @@
 
 # Session bundle — pmt / prioritize-asks
 
-One paste for the whole session load. For real runs, paste **your** filled
-`my-org.md` right after this file (see docs/UPGRADING.md).
+One paste for the whole session load. For real runs, use **your** filled
+`my-org.md` in place of the glossary template below (see docs/UPGRADING.md).
 
 ---
 
@@ -313,9 +313,11 @@ which step do they hit a wall on? If this shipped and nothing changed, which num
 ---
 name: prioritize-asks
 description: Rank a raw pile of asks on a stated framework (RICE default), every score traceable, plus the not-ranked tail. Use when there are more asks than capacity.
-role: pmt
-status: built
-created: 2026-11-22
+metadata:
+  role: pmt
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # prioritize-asks — ranked ask list from any pile of requests

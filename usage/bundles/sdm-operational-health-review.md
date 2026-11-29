@@ -2,8 +2,8 @@
 
 # Session bundle — sdm / operational-health-review
 
-One paste for the whole session load. For real runs, paste **your** filled
-`my-org.md` right after this file (see docs/UPGRADING.md).
+One paste for the whole session load. For real runs, use **your** filled
+`my-org.md` in place of the glossary template below (see docs/UPGRADING.md).
 
 ---
 
@@ -309,9 +309,11 @@ load-bearing this sprint? Does carry-over keep its old sizes or re-estimate?
 ---
 name: operational-health-review
 description: Review ops health from pasted evidence — recurring bugs, toil, flaky tests, review bottlenecks — with remediation tickets that carry DoDs. Use when operational pain needs a review.
-role: sdm
-status: built
-created: 2026-11-22
+metadata:
+  role: sdm
+  status: built
+  created: 2026-11-22
+  output-schema: none
 ---
 
 # operational-health-review — ops health summary + remediation tickets
