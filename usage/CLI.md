@@ -11,6 +11,7 @@ Everything here runs locally. Nothing calls a network, Jira, Confluence or GitHu
 | `sdlc-squad prompt --role R --skill S` | prints one skill's full session load, in load order |
 | `... --org my-org.md` | loads your filled `my-org.md` in place of `shared/glossary-and-org.md`; the `EXAMPLE` file is refused |
 | `... --out FILE` | writes the load to `FILE` instead of stdout; never overwrites |
+| `sdlc-squad prompt --role R --skill S --example` | the load with the skill's fictional sample request appended: one paste for a first run |
 | `sdlc-squad example --role R --skill S` | prints the skill's sample input (fictional, from `usage/prompts-<role>.md`) to paste after the load |
 | `sdlc-squad init [DIR]` | creates `DIR/my-org.md` (a copy of the glossary template) and `DIR/output/`; never overwrites; refuses a folder inside the kit |
 | `sdlc-squad pack PATH... [--max-lines N] [--out FILE] [--allow-findings]` | packs local code for an SDE session (see below) |

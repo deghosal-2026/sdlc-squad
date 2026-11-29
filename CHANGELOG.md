@@ -21,6 +21,9 @@ metrics `Tier` header, and a response table in the survey read-back.
 
 ### Changed
 
+- **One-paste first run:** `sdlc-squad prompt … --example` appends the skill's sample request to the
+  load (its `[PASTE: …]` line removed). After `prompt`, the CLI prints a next-step line on stderr
+  (not copied with the load). README, USER-GUIDE quickstart, PKG-README, START-HERE and CLI.md use it.
 - **Where to start:** a "Start here" block at the top of the README (new user → Quick start and
   USER-GUIDE; known task → START-HERE; one run end to end → WALKTHROUGH). README status leads with
   "review every artifact" and the Sonnet/Haiku result, not the Haiku score alone. `Proposed:` is

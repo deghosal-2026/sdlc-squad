@@ -89,8 +89,8 @@ decision. The full matrix, all 30 artifacts by 8 roles, is in
 ## Quick start
 
 0. Install: `pipx install sdlc-squad` (or `pip install sdlc-squad` in a venv), or clone the repo.
-   To try a skill on its fictional sample: `sdlc-squad example --role sde --skill technical-design-and-breakdown`
-   prints a ready input to paste after the load.
+   First run, one paste: `sdlc-squad prompt --role sde --skill technical-design-and-breakdown --example | pbcopy`,
+   then paste into any chat. That is the load plus a fictional request; nothing else needed.
 1. Open any chat, including a local model (unverified — certify yours:
    [`docs/MODELS.md`](docs/MODELS.md)).
 2. Paste one session load: `sdlc-squad prompt --role sde --skill technical-design-and-breakdown`

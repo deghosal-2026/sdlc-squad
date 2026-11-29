@@ -265,6 +265,8 @@ def main(argv: list[str] | None = None) -> int:
     prompt.add_argument("--org", metavar="MY-ORG.md",
                         help="your filled my-org.md, loaded in place of shared/glossary-and-org.md")
     prompt.add_argument("--out", metavar="FILE", help="write the load to FILE (never overwrites)")
+    prompt.add_argument("--example", action="store_true",
+                        help="append the skill's fictional sample input, so one paste runs a trial")
 
     ex = sub.add_parser("example", help="print one skill's sample prompt (fictional input) to paste after the load")
     ex.add_argument("--role", required=True, choices=ROLES)
@@ -289,7 +291,15 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "prompt":
             validate_skill(args.role, args.skill)
             org = Path(args.org) if args.org else None
-            _write_or_print(assemble(args.role, args.skill, org=org), args.out)
+            text = assemble(args.role, args.skill, org=org)
+            if args.example:
+                sample = "\n".join(l for l in example(args.role, args.skill).splitlines()
+                                    if not l.strip().startswith("[PASTE"))
+                text += "\n\n---\n\n" + sample.strip() + "\n"
+            _write_or_print(text, args.out)
+            hint = ("paste it into your chat; the sample request is at the end." if args.example else
+                    f"paste it into your chat, then your own input (or try: sdlc-squad example --role {args.role} --skill {args.skill}).")
+            print(f"sdlc-squad: load ready ({len(text.splitlines())} lines) — {hint}", file=sys.stderr)
             return 0
         if args.cmd == "example":
             validate_skill(args.role, args.skill)

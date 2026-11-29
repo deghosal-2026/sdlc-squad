@@ -30,6 +30,21 @@ def all_skills():
 
 
 class PromptAssembly(unittest.TestCase):
+    def test_every_skill_has_a_sample(self):
+        for role, skill in all_skills():
+            sample = cli.example(role, skill)
+            self.assertGreater(len(sample.splitlines()), 1, f"{role}/{skill}")
+
+    def test_prompt_example_appends_sample_without_paste_line(self):
+        import io, contextlib
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = cli.main(["prompt", "--role", "sdm", "--skill", "sprint-planning-and-capacity", "--example"])
+        self.assertEqual(rc, 0)
+        self.assertIn("Plan Sprint 14", out.getvalue())
+        self.assertNotIn("[PASTE", out.getvalue().split("---")[-1])
+        self.assertIn("load ready", err.getvalue())
+
     def test_contains_canonical_files_in_order(self):
         out = cli.assemble("sdm", "sprint-planning-and-capacity", root=ROOT)
         positions = []

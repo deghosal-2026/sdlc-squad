@@ -549,3 +549,14 @@ or two sentences.
 - **How:** a newcomer test that installed and ran the CLI instead of reading the repo.
 - **Fix:** `make check-sync` in the gate fails when the copy is stale.
 - **Lesson:** test what the user installs, not the source tree.
+
+**L-55 · 2026-11-29 · relay (closes L-27)**
+- **Found:** L-27 said a chain of fixtures tests each hop against an ideal predecessor, not the
+  relay. The Kubernetes field test ran the relay for real: 15 skills, each fed the previous
+  skills' stored outputs.
+- **How:** `field-test/01-kubernetes/run-0.1.3/` and `run-0.1.3b/`; judges checked ID carry-over
+  hop to hop (`JUDGE.md`, `JUDGE-final.md`).
+- **Fix:** first chain lost `US-n`, `M-n` and `EV-n` in the design; the design skill now carries
+  them (Serves). On the rerun, release readiness caught a `DEP-n` mismatch between a roadmap and a
+  design from different runs and flagged it as blocking — the relay check working.
+- **Lesson:** test the relay by running it; fixtures stay per-hop tests by design.

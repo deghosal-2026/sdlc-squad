@@ -33,24 +33,17 @@ say "the glossary", that rule applies.
 The sample is fictional (Meridian Outfitters is invented), so a first run needs no real data.
 
 1. Install (above).
-2. Copy one skill's full session load to the clipboard and paste it into any AI chat:
+2. Copy one skill's session load **with its sample input** — one paste:
 
    ```bash
-   sdlc-squad prompt --role sdm --skill sprint-planning-and-capacity | pbcopy
+   sdlc-squad prompt --role sdm --skill sprint-planning-and-capacity --example | pbcopy
    ```
 
-   macOS shown; on Windows end with `| clip`, on Linux with `| xclip -sel c`. The output is
-   the five files in load order — `shared/system-conventions.md`, the glossary,
-   `roles/sdm.md`, `skills/sdm/sprint-planning-and-capacity/SKILL.md`, and the bound schema
-   `shared/output-schemas/sprint-plan-and-capacity.md`.
-3. Paste the sample input:
-
-   ```bash
-   sdlc-squad example --role sdm --skill sprint-planning-and-capacity | pbcopy
-   ```
-
-   (the same text as [`prompts-sdm.md`](prompts-sdm.md) §1). Delete its `[PASTE: …]` line —
-   the sample is self-contained.
+   macOS shown; on Windows end with `| clip`, on Linux with `| xclip -sel c`, or use
+   `--out load.md` and open the file. The paste is the five files in load order
+   (`shared/system-conventions.md`, the glossary, `roles/sdm.md`, the skill, its bound schema)
+   followed by the fictional request from [`prompts-sdm.md`](prompts-sdm.md) §1.
+3. Paste it into any AI chat and send.
 4. Answer the questions (see [Clarifying questions](#clarifying-questions)). On a first run the
    model may also ask once for your org facts (Jira key, sprint length); for the sample, say
    "use the sample". You get one

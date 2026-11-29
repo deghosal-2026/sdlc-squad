@@ -35,8 +35,8 @@ glossary **outside** the kit (`my-org.md`; see [`docs/UPGRADING.md`](https://git
    file (`roles/<role>.md`), the skill (`skills/<role>/<skill>/SKILL.md`), then the skill's bound
    schema (`shared/output-schemas/<schema>.md`, named in its frontmatter, when it declares one).
 3. Paste the skill's inputs — redact personal data first — and answer its ≤3 clarifying questions.
-   To try it first on fictional data: `sdlc-squad example --role <role> --skill <skill>` prints a
-   ready sample input. `sdlc-squad list` shows all 30 skills.
+   To try it first on fictional data, one paste: `sdlc-squad prompt --role <role> --skill <skill> --example`
+   prints the load plus a sample request. `sdlc-squad list` shows all 30 skills.
 4. Review the artifact: fill each `[CONFIRM: …]` (a missing fact) and accept or reject each
    `Proposed:` item (a suggestion). Then paste it where its **Import target** block says.
 
