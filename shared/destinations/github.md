@@ -7,14 +7,14 @@ additional post-processing and sanitization after GFM is converted to HTML.
 ## What a kit artifact lands as
 
 The kit's GitHub-bound artifacts (`sde/pr-plan-and-rollback-notes` PR descriptions,
-`SDE` sub-task/issue bodies, `design-and-code-reviews` checklists) are pasted into an issue
-or PR body. The schemas' Markdown is GFM-native, so it renders without conversion:
+`SDE` sub-task/issue bodies, `design-and-code-reviews` review findings) are pasted into an
+issue or PR body. **Observed:** an issue body (G3, X2). **PR-description paste is unobserved**
+`[CONFIRM: paste one PR description]`. The schemas' Markdown is GFM-native, so it renders without conversion:
 
 | Kit element | GFM feature (renders natively) |
 |---|---|
 | Header + alignment tables | Tables (extension §4.10) |
 | PR checklists, review checklists | Task list items `- [ ]` / `- [x]` (extension §5.3) |
-| `~~struck~~` change notes | Strikethrough (extension §6.5) |
 | Fenced code blocks with language | Fenced code blocks (§4.5) |
 | Bare issue/PR references, `@mentions` | Autolinks (extension §6.9); issue/PR autolinks |
 | Section links | Auto-generated heading anchors |
@@ -27,17 +27,17 @@ or PR body. The schemas' Markdown is GFM-native, so it renders without conversio
 - **Task lists:** `- [ ]` / `- [x]` for checklists (review, PR, release).
 - **Headings:** one `# ` title, `##` per section — matches GFM ATX headings and gives
   GitHub's auto-generated anchors.
-- **Alerts** (`> [!NOTE]`, `> [!WARNING]`, …) render — use sparingly, and only where the
-  schema calls for a callout.
+- **Alerts** (`> [!NOTE]`, `> [!WARNING]`, …) render, but no kit schema uses them; leave them
+  out of generated artifacts.
 
 ## Avoid
 
 - **Raw HTML** beyond GitHub's allowed subset — GitHub sanitizes raw HTML; the kit's
   no-HTML rule sidesteps the difference entirely.
-- **Emoji and collapsible sections in tables** — the kit's rule (`CONVENTIONS.md`) is
-  already GFM-safe; keep it.
-- **Relative links to non-existent paths** — they resolve on GitHub but break in a clone;
-  prefer stable links or plain text in generated artifacts.
+- **Emoji and collapsible sections anywhere** — the kit's rule (`shared/system-conventions.md`)
+  is already GFM-safe; keep it.
+- **Relative links** — they break wherever the target path does not exist (on GitHub and in a
+  clone alike); prefer absolute links or plain text in generated artifacts.
 
 ## Where it lands (skills)
 

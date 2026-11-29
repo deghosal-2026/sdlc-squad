@@ -114,6 +114,14 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
   (`shared/system-conventions.md` is their single home, now with "no HTML anywhere, no emoji,
   no collapsible sections" and the `P-n` prefix) and its layout lists the real tree.
   `AGENTS.md` and `.github/copilot-instructions.md` match.
+- **Destination contracts match the evidence (F14).** `shared/destinations/README.md` no longer
+  says "not yet instance-validated" above a ledger of observed rows; the ledger now records
+  exactly what each recorded paste saw — GitHub issue (not PR) bodies; Jira editor, where
+  inline code arrives as plain text; Jira CSV, where structure imports but field mapping is
+  manual and **a re-import duplicates**; Confluence, with styling confirmed visually on one
+  page. `jira.md` adds the duplicate-on-reimport and inline-code findings and closes the
+  answered priority question; `confluence.md` tags doc-derived claims; `github.md` drops
+  unused elements and states PR-description paste is unobserved.
 - **Prompt books** carry each skill's own import target; the PMT discovery and survey
   prompts ask for one run each.
 - `scripts/build-bundles.sh` now delegates to `scripts/build_bundles.py`, which reads the

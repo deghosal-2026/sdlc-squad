@@ -7,7 +7,9 @@ notes, launch checklists, retros. A kit artifact is **pasted into the page edito
 
 - **Confluence Cloud pastes Markdown.** Pasting plain-text Markdown into the editor
   converts it into Confluence formatting — headings, bold, inline code, bulleted/numbered
-  lists, tables. **After paste it is Confluence format**, no longer editable as Markdown.
+  lists, tables. **Observed:** headings, lists and tables (G3, 2026-11-23); bold, lists and
+  inline code confirmed visually on one page (X2, 2026-11-25). Numbered lists:
+  doc-derived. **After paste it is Confluence format**, no longer editable as Markdown.
 - **The legacy editor** inserts Markdown via **Insert → Markup → Markdown** (preview, then
   Insert).
 - **Under the hood** Confluence stores pages in the **storage format** — an XHTML-based XML
@@ -20,16 +22,15 @@ notes, launch checklists, retros. A kit artifact is **pasted into the page edito
 
 ### Do / Avoid (editor paste)
 
-- Keep the kit's paste-clean rules: header + alignment tables, **no HTML**, **no emoji in
-  tables**, **no collapsible sections** (`CONVENTIONS.md`) — these are exactly the
+- Keep the kit's paste-clean rules: header + alignment tables, **no HTML**, **no emoji**,
+  **no collapsible sections** (`shared/system-conventions.md`) — these are exactly the
   constructs most likely to convert poorly.
 - One artifact = one page. The schema's `# Title` becomes the page title; `##` sections
   become the page's sections.
 - Prefer plain Markdown tables over macro-based layouts; the schema's table columns are the
   contract.
 - The `[CONFIRM: ...]` markers paste as literal text — resolve them **before** pasting, or
-  keep them visible as deliberate open items (see `docs/REVIEWING-OUTPUT.md`, when it
-  ships).
+  keep them visible as deliberate open items (see `docs/REVIEWING-OUTPUT.md`).
 
 ### Callouts, status badges, code blocks (verify per instance)
 
@@ -39,10 +40,10 @@ These constructs are the ones most likely to differ between instances — treat 
 - **Code blocks** — `[CONFIRM: code-block paste unobserved]`. When an artifact needs code,
   prefer a fenced block and check how it renders after paste.
 - **Callouts / panels** — Confluence callouts are macro-based; a pasted Markdown blockquote
-  becomes a **quote**, not a callout. Keep to blockquotes and do not rely on macros.
+  becomes a **quote**, not a callout (doc-derived; unobserved). Keep to blockquotes and do not rely on macros.
 - **Status badges** — not Markdown. A plain `Status: On track` line is the paste-safe
   substitute for a badge.
-- Keep the `CONVENTIONS.md` rules either way: **no HTML**, **no emoji in tables**, **no
+- Keep the `shared/system-conventions.md` rules either way: **no HTML**, **no emoji**, **no
   collapsible sections**.
 
 ## Where it lands (skills)
@@ -52,7 +53,7 @@ These constructs are the ones most likely to differ between instances — treat 
 - `tpm/program-roadmap-and-deps`, `tpm/risk-raid-and-mitigations`,
   `tpm/release-readiness-check`, `tpm/program-status-review`
 - `sdm/*` (sprint note, decision log, ops doc, retro, standup)
-- `sde/technical-design-and-breakdown` (RFC), `sde/design-and-code-reviews` (standards),
+- `sde/technical-design-and-breakdown` (RFC), `sde/design-and-code-reviews` (design-doc review run),
   `sde/deploy-plan-and-release` (runbook)
 
 ## Sources (retrieved 2026-11-23)

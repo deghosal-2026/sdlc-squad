@@ -100,6 +100,8 @@ Rules from the owner's standing instructions (`~/AGENTS.md`):
   overrides the standing "no branches" rule for this release). It merges to `main` when
   the owner decides. No other branches.
 - **Commit and push only when the owner says so.** Nothing in this plan commits on its own.
+  Owner direction (2026-11-28): commit each finished step **locally**; push `vfeat-0.1.3`
+  **once, before the release steps**, when the owner says so — not step by step.
 - **One commit per tracker step**, or per phase where steps are trivial, with the step's
   CHANGELOG entry **in the same commit** (`AGENTS.md`, repo).
 - Commit messages name the plan item: `fix(F2): correct sprint-capacity arithmetic to 43.0`.

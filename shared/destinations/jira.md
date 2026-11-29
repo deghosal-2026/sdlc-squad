@@ -1,7 +1,8 @@
 # Destination contract — Jira (descriptions and bulk import)
 
 Jira has **two** distinct destinations, and a kit artifact uses one or the other — never
-both in one artifact (`shared/system-conventions.md`: one artifact, one import target).
+both in one run (`shared/system-conventions.md`: one primary import target; the stories
+schema makes the artifact name the one chosen).
 
 1. **Editor paste** — a ticket description or comment (a *paste destination*).
 2. **Bulk import (CSV)** — an epic + story set created in bulk (`pmt/slice-mvp-and-stories`).
@@ -22,6 +23,10 @@ both in one artifact (`shared/system-conventions.md`: one artifact, one import t
   pipe-tables converted into real editor tables — a 6-column table kept every column
   including empty cells (`tests/results/run-2026-11-23-g3-real-paste.md`). Data Center
   table paste remains unobserved.
+- **Inline code:** **observed 2026-11-25 (X2, Cloud):** headings, bold, lists and tables
+  rendered, but inline `code` arrived as **plain text** (no code formatting)
+  (`tests/results/run-2026-11-25-x2-real-paste.md`). Use a fenced block where code formatting
+  matters.
 
 ### Do / Avoid (editor paste)
 
@@ -53,16 +58,23 @@ is the source. As documented:
 
 - Header row + one row per work item; keep pipe `|` characters out of cell bodies (the
   `jira-epic-and-stories` schema already requires this).
-- Map `Summary`, `Issue Type`, `Priority`, `Size`/estimate, and any dependency/link columns
-  in the wizard — the kit's schema names matching columns so the mapping is mechanical.
+- Map `Summary`, the work type (the schema's `Type` column → Jira's *Issue Type*),
+  `Priority`, `Size`/estimate, and any dependency/link columns in the wizard. The schema's
+  column names are close to Jira's, not identical: the mapping is a manual step.
   **Observed 2026-11-23 (G3):** `Summary`/`Issue Type`/`Description` mapped cleanly (3/3
   stories landed; descriptions and `[CONFIRM: …]` literal). Two mapping findings:
   **Priority values must match the instance's scheme** — the kit's P1/P2 landed as
   Medium (Jira Cloud defaults are Highest/High/Medium/Low/Lowest; unmatched → default);
   **Size needs a custom-field target** — with none in the scratch project it landed in
   Labels, values intact (`tests/results/run-2026-11-23-g3-real-paste.md`).
-- Treat the CSV as **input to the wizard**, not a validated import file, until G3 observes a
-  real import.
+- **Not idempotent — observed 2026-11-25 (X2):** a second import of the same CSV
+  **duplicated** all 8 stories. To update instead of create, map an `Issue Key` column; never
+  re-run a create import.
+- **Priority:** in X2 the column was left unmapped, so Jira applied the default (`Medium`);
+  in G3 the kit's `P1`/`P2` did not match the instance's scheme and also landed as `Medium`.
+  Either way: put the instance's own priority names in the column, and map it.
+- Treat the CSV as **input to the wizard**, not a validated import file: structure imports
+  cleanly; field mapping is the step that fails.
 
 ## Where it lands (skills)
 
@@ -80,6 +92,5 @@ is the source. As documented:
   (`https://support.atlassian.com/jira-software-cloud/docs/…`)
 - Jira Data Center CSV import — "Importing data from CSV" (`https://confluence.atlassian.com/adminjiraserver/…`)
 - Jira text formatting notation (wiki markup) — `…/WikiRendererHelpAction.jspa?section=all`
-- **Open `[CONFIRM]`s:** Data Center paste behavior (the G3 spot check covered Cloud);
-  whether the Priority default came from an unmapped column or unmatched vocabulary;
-  the Map-step validation UX. All close with future v0.1.x pastes.
+- **Open `[CONFIRM]`s:** Data Center paste behavior (G3 and X2 covered Cloud only); the
+  Map-step validation UX. Both close with future recorded pastes.
