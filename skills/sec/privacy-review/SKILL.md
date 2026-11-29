@@ -59,7 +59,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
    remove names, emails, addresses, account IDs and hostnames (`docs/EXPORTS.md`
    §Redaction).
 1. **Pin the scope.** Name the change and the `REQ-n` it serves in the header.
-2. **Inventory.** One `PD-n` per data element the change collects, reads, stores, sends,
+2. **Inventory.** Personal data is data about an identifiable person. When the change handles
+   none (only system data: resource sizes, metrics, configuration), say so in one line, list
+   what was checked, and skip steps 3–6. Otherwise, one `PD-n` per data element the change collects, reads, stores, sends,
    logs or caches: where it goes, who can reach it, retention, source. Where it is stored or
    sent, and who can reach it, come from the input or are `[CONFIRM: storage]` /
    `[CONFIRM: access]`. *Personal data?* is

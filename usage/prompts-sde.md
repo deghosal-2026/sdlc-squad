@@ -8,7 +8,7 @@ paste once. By hand: `shared/system-conventions.md` → `shared/glossary-and-org
 **Redact personal data before pasting anything.** Every prompt below is a sample — swap in
 your real facts; anything you leave out comes back as `[CONFIRM: ...]`, never invented.
 The example paths are synthetic and every fact here is fictional, taken from the kit's
-canonical story ([`../docs/0.1.3-plans/14-canonical-story.md`](../docs/0.1.3-plans/14-canonical-story.md)).
+canonical story ([`../docs/0.1.3-plans/14-canonical-story.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/0.1.3-plans/14-canonical-story.md)).
 
 ## 1. technical-design-and-breakdown — RFC + Jira-ready sub-tasks
 

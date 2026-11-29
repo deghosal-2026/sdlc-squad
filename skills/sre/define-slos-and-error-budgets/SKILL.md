@@ -73,7 +73,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 6. **Write the burn-rate alerts.** Per SLO: long and short window, threshold, action, and
    the threshold source — the team's paging policy or `[CONFIRM]`. The formula is written
    either way.
-7. **Write the error-budget policy.** Per budget state: the action, who acts, who is
+7. **Write the error-budget policy.** First state which budget state each SLO is in now, from
+   step 5 (a budget consumed above 100% is spent: its policy applies today). Per budget state: the action, who acts, who is
    consulted (SDM for capacity). Actions not decided are `[CONFIRM: action]`.
 8. **List what is not an SLO.** Zero-tolerance guardrails (`M-n` threshold 0, an `FM-n` that
    must never happen) have no budget; name where each is enforced instead — from a supplied

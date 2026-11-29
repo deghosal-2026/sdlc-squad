@@ -32,6 +32,31 @@ class Scrub(unittest.TestCase):
         for rule, line in SEEDS.items():
             self.assertIn(rule, {f.rule for f in scrub.scan_all(line, ["Jordan Example"])}, rule)
 
+    def test_common_secret_shapes_are_caught(self):
+        # Built by concatenation so repo secret scanners do not flag the fakes.
+        cases = [
+            "AWS_SECRET_" + "ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCY" + "EXAMPLEKEY",
+            "DB_" + "PASSWORD=hunter2pass",
+            "password = \"hunter" + "2\"",
+            "GITHUB_" + "TOKEN=abcdefghijklmnop1234",
+            "client_" + "secret: 'p@ss/w0rd!longer#'",
+            "OPENAI_API_KEY=" + "sk-" + "proj-" + "a" * 30,
+            "key " + "sk-" + "ant-" + "api03-" + "b" * 30,
+            "sk_" + "live_" + "c" * 24,
+            "npm_" + "d" * 36,
+            "glpat-" + "e" * 20,
+            "Authorization: " + "Bearer " + "f" * 24,
+            "DATABASE_URL=postgres://admin:" + "hunter2pass@db.example.com/prod",
+            "-----BEGIN PGP " + "PRIVATE KEY BLOCK-----",
+        ]
+        for line in cases:
+            self.assertTrue(scrub.scan(line), line)
+
+    def test_placeholders_are_not_secrets(self):
+        for line in ["token: [CONFIRM: token]", "password = ${DB_PASSWORD}", "api_key: <redacted>",
+                     "secret: ***", "PASSWORD=", "the token is rotated weekly"]:
+            self.assertFalse(scrub.scan(line), line)
+
     def test_ordinary_artifact_text_is_clean(self):
         self.assertEqual(scrub.scan_all(CLEAN), [])
 

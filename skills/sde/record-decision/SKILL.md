@@ -75,7 +75,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 3. **Write the Context.** The forces: the requirement served, the constraints, the dates, and
    what forced a decision now. Each force names its source (`REQ-n`, the design, the
    roadmap, the paste). A force the input does not give is not written.
-4. **Write the Decision.** One or two sentences. The why lives in the Context, not here.
+4. **Write the Decision.** One or two sentences naming what was chosen over what. Restating
+   the goal is not a decision: if the input gives no choice between options, list the options
+   it implies as `Proposed:` alternatives and read "pending: the user decides". The why lives in the Context, not here.
 5. **Write the Consequences.** What becomes easier, what becomes harder, the follow-ups —
    only those the input supplies. Text the input gives verbatim (a design's Rollback, an
    upstream ID) is copied character for character. An open question that bears on the

@@ -6,8 +6,23 @@ mechanical review — the same discipline the kit applies to itself. Think of it
 
 ## 0. Run the linter (one command)
 
+Needs a clone of the repo (`git clone https://github.com/deghosal-2026/sdlc-squad`); the scripts
+are not in the pip package. Save the reply as `reply.md`, then from the clone:
+
 ```
 python3 scripts/lint-artifact.py reply.md --skill <role>/<skill>
+```
+
+A clean run prints only the marker count and exits 0:
+
+```
+reply.md:0: U-CONFIRM 5 [CONFIRM] marker(s)
+```
+
+A finding names the line and the rule, and exits 1:
+
+```
+reply.md:29: U-CONFIRM malformed marker: [slot: CONFIRM]
 ```
 
 It reports shape problems by line: chat text before the title or after the Import target,

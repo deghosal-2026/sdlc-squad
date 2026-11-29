@@ -21,6 +21,18 @@ metrics `Tier` header, and a response table in the survey read-back.
 
 ### Changed
 
+- **Expanded field test** (`tests/results/run-2026-11-29-v0.1.3-field-expanded.md`): Kubernetes
+  (15 skills, chained), Grafana (4), and 13 synthetic cases with planted traps for the skills
+  with no field data. Fixes from it: "Propose, don't blank" and "Ask once" rules; technical
+  design proposes without pasted code; roadmap, deploy-plan, decision-record, instrumentation,
+  metrics, privacy, prioritize-asks, survey and SLO skill fixes (see the run record).
+- **Secret scanner** (`sdlc_squad/scrub.py`): catches env-style names (`DB_PASSWORD`,
+  `AWS_SECRET_ACCESS_KEY`, `GITHUB_TOKEN`), short and quoted passwords, `sk-`/`sk-ant-`/`sk-proj-`,
+  Stripe, npm, GitLab and Bearer tokens, credentials in URLs, and PGP private keys; placeholders
+  are not flagged. Before this, `pack` passed them through.
+- Newcomer doc fixes: README terms and install step, linter needs a clone (with sample output),
+  walkthrough artifact labelled a reference answer, `init` in USER-GUIDE, canonical-story links
+  point to GitHub.
 - **Pre-release review** (four independent reviews, findings checked against the files):
   `## Handoff` added to the PR-plan, program-status and RAID fixtures and to `sde/record-decision`;
   reply-shape rules read "first non-blank line" (a PR description has no H1); `draft-prd` step 8

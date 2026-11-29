@@ -61,7 +61,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
    order numbers from any pasted export rows (`docs/EXPORTS.md` §Redaction).
 1. **List the measurement needs.** Per `M-n`: its numerator and its denominator, verbatim from
    the metrics block. Each is one need.
-2. **Map events to needs.** One `EV-n` per event; each with name (or
+2. **Map events to needs.** A measure may come from system metrics or logs (a counter, a
+   gauge, a status condition) rather than an analytics event; name the source type. One `EV-n` per event; each with name (or
    `[CONFIRM: event name]`), when it fires, properties, existence ("Yes" with its source, or
    "No — needs emitting"), the `M-n` it serves, and its emitting owner. A need with no event
    is named as a gap.

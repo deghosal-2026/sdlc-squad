@@ -65,7 +65,10 @@ Ask up to 3, then draft with `[CONFIRM]`:
 1. **Pin the requirement.** Restate the `REQ-n` / story being served in one line. If the
    requirement and the design disagree, that is a requirement question — flag it, never
    re-author the requirement.
-2. **Read what was supplied.** Quote the pasted code/schema lines the design relies on. Every
+2. **Read what was supplied.** When no code is pasted, still design: propose the API, data
+   model, flow and states as `Proposed:` rows and mark only the facts about existing code
+   `[CONFIRM: read the code]`. Carry the PRD's `REQ-n`, the stories' `US-n` and the metrics'
+   `M-n` into Serves. Quote the pasted code/schema lines the design relies on. Every
    claim about existing behavior carries its path and symbol. Unread code is `[CONFIRM]` —
    describing a file you never saw is the classic drift.
 3. **Affected modules table.** Path/service · change · risk. Each risk cell ties to a failure

@@ -112,7 +112,18 @@ The reply **is** the artifact, so the user can paste it whole:
 
 ## Honesty rules
 
-- `[CONFIRM: ...]` marks every fact the artifact needed and did not have.
+- `[CONFIRM: ...]` marks every **fact** the artifact needed and did not have: a date, owner,
+  number, name, system fact, or a decision already taken.
+- **Propose, don't blank.** When the input lacks a design choice, structure or approach the
+  artifact needs (a mechanism, a state model, a mitigation, a test, a metric definition, a
+  rollout method), propose one and label it `Proposed:` with a one-line reason. The reader
+  accepts or rejects it. A proposal is never stated as decided or as fact, and never fills a
+  fact slot (no proposed dates, owners or numbers).
+- **Ask once.** A missing fact gets one `[CONFIRM]` (or one `Q-n`) where it is first needed;
+  later cells say "see Q-n" instead of repeating it. A gap already open in an upstream
+  artifact is cited by that artifact's ID, not asked again. When no owner or date is known for
+  any row of an Open questions table, write `—` in those cells and one line under the table:
+  "Owners and needed-by dates: [CONFIRM]".
 - No benchmark or "industry standard" number without the user's own data behind it.
 - Estimates are arithmetic shown from inputs, never verdicts. A story-point figure appears only
   if the user supplied the scale.
@@ -476,7 +487,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
    remove names, emails, addresses, account IDs and hostnames (`docs/EXPORTS.md`
    §Redaction).
 1. **Pin the scope.** Name the change and the `REQ-n` it serves in the header.
-2. **Inventory.** One `PD-n` per data element the change collects, reads, stores, sends,
+2. **Inventory.** Personal data is data about an identifiable person. When the change handles
+   none (only system data: resource sizes, metrics, configuration), say so in one line, list
+   what was checked, and skip steps 3–6. Otherwise, one `PD-n` per data element the change collects, reads, stores, sends,
    logs or caches: where it goes, who can reach it, retention, source. Where it is stored or
    sent, and who can reach it, come from the input or are `[CONFIRM: storage]` /
    `[CONFIRM: access]`. *Personal data?* is

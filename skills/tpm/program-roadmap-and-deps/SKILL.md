@@ -54,7 +54,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 2. **Enumerate milestones.** `MS-n` from the PRD's phasing, per the schema's columns: milestone,
    target date, owning team, definition of done, source. A date with no team behind it
    is `[CONFIRM: date from <team>]`.
-3. **Build the dependency table.** `DEP-n` per the schema's columns: depends on · owning team
+3. **Build the dependency table.** A `DEP-n` is work owned by a team other than the one
+   delivering the milestone; the delivering team's own work is a milestone, not a dependency.
+   `DEP-n` per the schema's columns: depends on · owning team
    (team name or `[CONFIRM: team]`) · needed by (ISO date) · blocks (which `MS-n`) · status
    (`agreed / in-conversation / not-started`) · slack · notes. Every row an owner or
    `[CONFIRM]`; "TBD" is not a status.

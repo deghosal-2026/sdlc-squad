@@ -112,7 +112,18 @@ The reply **is** the artifact, so the user can paste it whole:
 
 ## Honesty rules
 
-- `[CONFIRM: ...]` marks every fact the artifact needed and did not have.
+- `[CONFIRM: ...]` marks every **fact** the artifact needed and did not have: a date, owner,
+  number, name, system fact, or a decision already taken.
+- **Propose, don't blank.** When the input lacks a design choice, structure or approach the
+  artifact needs (a mechanism, a state model, a mitigation, a test, a metric definition, a
+  rollout method), propose one and label it `Proposed:` with a one-line reason. The reader
+  accepts or rejects it. A proposal is never stated as decided or as fact, and never fills a
+  fact slot (no proposed dates, owners or numbers).
+- **Ask once.** A missing fact gets one `[CONFIRM]` (or one `Q-n`) where it is first needed;
+  later cells say "see Q-n" instead of repeating it. A gap already open in an upstream
+  artifact is cited by that artifact's ID, not asked again. When no owner or date is known for
+  any row of an Open questions table, write `—` in those cells and one line under the table:
+  "Owners and needed-by dates: [CONFIRM]".
 - No benchmark or "industry standard" number without the user's own data behind it.
 - Estimates are arithmetic shown from inputs, never verdicts. A story-point figure appears only
   if the user supplied the scale.
@@ -472,7 +483,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
    order numbers from any pasted export rows (`docs/EXPORTS.md` §Redaction).
 1. **List the measurement needs.** Per `M-n`: its numerator and its denominator, verbatim from
    the metrics block. Each is one need.
-2. **Map events to needs.** One `EV-n` per event; each with name (or
+2. **Map events to needs.** A measure may come from system metrics or logs (a counter, a
+   gauge, a status condition) rather than an analytics event; name the source type. One `EV-n` per event; each with name (or
    `[CONFIRM: event name]`), when it fires, properties, existence ("Yes" with its source, or
    "No — needs emitting"), the `M-n` it serves, and its emitting owner. A need with no event
    is named as a gap.

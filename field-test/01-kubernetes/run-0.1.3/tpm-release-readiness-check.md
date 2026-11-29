@@ -1,0 +1,82 @@
+# Go/no-go — In-place update of Pod resources, [CONFIRM: launch date]
+
+Kit 0.1.3 · Skill tpm/release-readiness-check · Schema none
+
+## Checklist
+| Section | Item | State | Evidence / source | Owner | By | Blocking? |
+|---|---|---|---|---|---|---|
+| Launch | What ships: in-place CPU and memory resize of a running container (REQ-1 to REQ-5). To whom: [CONFIRM: audience %, or cohort] | Open: audience not supplied; the design is still status Draft | Design "In-place update of Pod resources"; deploy plan §Rollout ladder | [CONFIRM: owner] | [CONFIRM: date] | yes |
+| Launch | Date constraints: launch date [CONFIRM: launch date]; freeze dates [CONFIRM: freeze dates]; deploy window [CONFIRM: deploy window]; sign-off deadlines [CONFIRM: sign-off deadlines] | Open: none supplied | Deploy plan §Window and gates | [CONFIRM: owner] | [CONFIRM: date] | yes |
+| Launch | Flag the launch sits behind: [CONFIRM: flag name] | Open: flag platform, name and phasing not supplied | Design T-10 and §Rollback; deploy plan §Deploy / release split | [CONFIRM: owner] | [CONFIRM: date] | yes |
+| Launch | Dependencies in place before the stage that needs them: DEP-1 (CRI query, T-1), DEP-2 (non-Linux runtime support, T-3), DEP-3 (actors decide on a failed resize, T-7). Needed-by dates and status: [CONFIRM: DEP-n dates and status from the program roadmap] | Open: roadmap lists owning team, needed-by date, status and slack as [CONFIRM] for all three | Program roadmap §Dependencies; RAID I-1 | [CONFIRM: owner] | [CONFIRM: date] | yes |
+| Flags | Default state of [CONFIRM: flag name]: 0% (dark) after the deploy; no resize is enabled until the flag is raised past 0% | Stated in the deploy plan; the platform that holds it is not supplied | Deploy plan §Deploy / release split | [CONFIRM: owner] | [CONFIRM: date] | no |
+| Flags | Flip plan, copied from the deploy plan: Deploy, flag at 0% (dark), bake [CONFIRM: bake], approver [CONFIRM: approver]; Canary, audience [CONFIRM: audience %, or cohort], bake [CONFIRM: bake]; further stages [CONFIRM: further stages, if any]; Full 100%. Promote criteria per stage as in the deploy plan | Open: no percentages, bakes or approvers supplied | Deploy plan §Rollout ladder | [CONFIRM: approver] | [CONFIRM: date] | yes |
+| Flags | Which components the flag can gate (T-1, T-3, T-5, T-8 are open in the deploy plan): [CONFIRM: flag scope] | Open | Deploy plan §Deploy / release split | [CONFIRM: owner] | [CONFIRM: date] | no |
+| Flags | Removal date: [CONFIRM: removal date]. Flagged as debt: none supplied | Debt | Deploy plan §Flag ledger; design T-10 | [CONFIRM: owner] | [CONFIRM: date] | no |
+| Flags | Both-states evidence: TC-27 (flag flipped mid-resize, both states) and the T-10 flag-on and flag-off run; environment [CONFIRM: environment where both states are run] | Not evidenced: TC-27 expected result is [CONFIRM: behavior], steps [CONFIRM: steps]; no run reported | Test plan TC-27; design T-10; deploy plan §Pre-deploy gates | [CONFIRM: owner] | [CONFIRM: date] | yes |
+| Migrations/backfill | Migration or backfill steps: none named in the design or the deploy plan. Whether a migration, API-version or CRI-version step ships: [CONFIRM: migrations in order, each with verification and reversibility] | Open: nothing verified; reversibility not stated | Design §Rollback; deploy plan §Pre-deploy gates | [CONFIRM: owner] | [CONFIRM: date] | no |
+| Migrations/backfill | Backwards compatibility with existing runtimes, kubelet versions and API clients: [CONFIRM: existing clients and runtimes] | Open: the design calls no change breaking or non-breaking | Design §Data model, Q-3 | [CONFIRM: owner] | [CONFIRM: date] | yes |
+| Monitoring/alerts | M-1 (north star, resource changes applied without a container restart): baseline [CONFIRM: baseline]; target [CONFIRM: target]; source [CONFIRM: source]; dashboard [CONFIRM: link]; alert [CONFIRM: alert or log] | Open: no baseline, target or source | Metrics block M-1; deploy plan §Rollout ladder | [CONFIRM: owner] | [CONFIRM: date] | yes |
+| Monitoring/alerts | M-2 (guardrail): [CONFIRM: guardrail, none named in the input or the PRD]; threshold [CONFIRM: threshold from M-2]; alert [CONFIRM: alert or log] | Open: the guardrail is not named, so no stage has a confirmed guardrail threshold | Metrics block M-2; deploy plan §Rollout ladder | [CONFIRM: owner] | [CONFIRM: date] | yes |
+| Monitoring/alerts | FM-1 (resize not possible): record [CONFIRM: metric or event that records a resize that could not be applied]; threshold [CONFIRM: threshold]; alert [CONFIRM: alert or log] | Open: detection is a task (T-8), not yet shown live | Design FM-1, T-8; deploy plan §Rollback triggers | [CONFIRM: owner] | [CONFIRM: date] | yes |
+| Monitoring/alerts | FM-2 (non-Linux runtime does not apply the update): alert [CONFIRM: alert or log]; threshold [CONFIRM: threshold] | Open | Design FM-2, T-8; deploy plan §Rollback triggers | [CONFIRM: owner] | [CONFIRM: date] | yes |
+| Monitoring/alerts | FM-3 (queried limits differ from applied, or query not implemented): metric [CONFIRM: metric or log that compares queried values with requested values]; threshold [CONFIRM: threshold] | Open | Design FM-3, T-8; deploy plan §Rollback triggers | [CONFIRM: owner] | [CONFIRM: date] | yes |
+| Monitoring/alerts | FM-4 (container restarts during a resize): metric [CONFIRM: metric or event]; threshold [CONFIRM: threshold] | Open | Design FM-4, T-8; deploy plan §Rollback triggers | [CONFIRM: owner] | [CONFIRM: date] | yes |
+| Monitoring/alerts | Engineering metric (latency, error rate): [CONFIRM: engineering metric]; threshold [CONFIRM: threshold]; dashboard [CONFIRM: link] | Open: the design supplied none | Design §Observability; metrics block | [CONFIRM: owner] | [CONFIRM: date] | yes |
+| Monitoring/alerts | SLO burn-rate alert: [CONFIRM: SLO-n from sre/define-slos-and-error-budgets]; threshold [CONFIRM: threshold] | Open: no SLO doc supplied | Deploy plan §Window and gates, §Rollback triggers | [CONFIRM: owner] | [CONFIRM: date] | yes |
+| Monitoring/alerts | FM-5 (resize against a container that does not allow it) and FM-6 (non-goal change submitted): detection [CONFIRM: metric, log or event]. FM-7 (scheduler race) is a PRD non-goal, effect not assessed | Open: the design gives no behavior or detection, and the deploy plan gives them no trigger | Design FM-5, FM-6, FM-7; deploy plan §Rollback triggers | [CONFIRM: owner] | [CONFIRM: date] | no |
+| Rollback | Rollback steps, copied verbatim from design §Rollback: 1. [CONFIRM: flag name, and the step that turns it off] 2. [CONFIRM: next undo step, in order] 3. [CONFIRM: further undo steps]. What rollback does not undo: [CONFIRM: data, state and consumers affected]. Resource values already changed on running Pods, and what the new CRI query reports for them after rollback, are [CONFIRM: effect on already-resized containers] | Not filled: the design names no flag platform, migration or deploy revert | Design §Rollback; deploy plan §Rollback triggers | [CONFIRM: owner] | [CONFIRM: date] | yes |
+| Rollback | Abort caller: [CONFIRM: name]. Last safe abort moment: [CONFIRM: last safe abort moment] | Open | Not supplied | [CONFIRM: name] | [CONFIRM: date] | yes |
+| Rollback | Who can flip the flag to 0% without the author: [CONFIRM: who can flip the flag]. Whether a trigger acts automatically: [CONFIRM: flag platform can act automatically]. Who decides a deploy rollback: [CONFIRM: who decides a deploy rollback] | Open | Deploy plan §On-call runbook order, §Rollback triggers | [CONFIRM: name] | [CONFIRM: date] | yes |
+| Support runbook | Runbook: [CONFIRM: RB-n from sre/write-runbook-and-handoff]. The deploy plan holds an on-call runbook order, not a runbook | Open: no runbook supplied | Deploy plan §On-call runbook order | [CONFIRM: owner] | [CONFIRM: date] | yes |
+| Support runbook | Who staffs the launch window and the rota: [CONFIRM: on-call rota]. Escalation path: [CONFIRM: escalation path] | Open | Not supplied | [CONFIRM: name] | [CONFIRM: date] | yes |
+| Comms | Owning teams of DEP-1, DEP-2 and DEP-3 told before the deploy and at each promote: channel [CONFIRM: channel]; sender [CONFIRM: sender]; teams [CONFIRM: team] | Open | Deploy plan §Comms | [CONFIRM: owner] | [CONFIRM: date] | no |
+| Comms | Support, stakeholders and customers (what they are told, when, by whom): [CONFIRM: who, channel, stage, sender] | Open | Deploy plan §Comms | [CONFIRM: owner] | [CONFIRM: date] | no |
+| Comms | Runtime implementers pointed to the documentation of expected runtime behavior (T-2, TC-17) at full: location [CONFIRM: owner] | Open | Design T-2; test plan TC-17 | [CONFIRM: owner] | [CONFIRM: date] | no |
+| Comms | Publishing the PRD and pages derived from it depends on A-3 (KEP-1287 license terms) | Open: verifier, method and date are [CONFIRM] in the RAID log | RAID A-3 | [CONFIRM: owner] | [CONFIRM: date] | no |
+| Sign-offs | SRE: SLOs, runbook, on-call | Not signed: none collected | User statement | [CONFIRM: name] | [CONFIRM: date] | yes |
+| Sign-offs | SEC: threat model. The review's own recommendation is "not ready to sign": TM-1 to TM-13 open or partly open | Not signed | Threat model §Sign-off, §Recommendation | [CONFIRM: name] | [CONFIRM: date] | yes |
+| Sign-offs | SEC: privacy review. The review's own recommendation is "not ready to sign": PD-1 to PD-4 unclassified | Not signed | Privacy review §Sign-off, §Recommendation | [CONFIRM: name] | [CONFIRM: date] | yes |
+| Verification | Smoke checks TC-18 to TC-22 and TC-27: see Verification below | Not run: automation surface and environment not named; Windows nodes and an end-to-end cluster may not be runnable as written (test plan: not verified) | Test plan §Coverage notes; deploy plan §Pre-deploy gates | [CONFIRM: owner] | [CONFIRM: date] | yes |
+
+## Sign-offs
+| Name | Role | Signs for | By | Written? |
+|---|---|---|---|---|
+| [CONFIRM: name] | SRE | SLOs, runbook, on-call | [CONFIRM: date] | No: none collected |
+| [CONFIRM: name] | SEC | Threat model (TM-1 to TM-13) and privacy review (PD-1 to PD-4) | [CONFIRM: date] | No: none collected |
+| [CONFIRM: name] | [CONFIRM: other required signers from the sign-off list] | [CONFIRM: scope of sign-off] | [CONFIRM: date] | No: none collected |
+
+## Verification
+| ID | Smoke check | Expected | Verification |
+|---|---|---|---|
+| TC-18 | smoke: a running Linux container's CPU request or limit can be changed in place | Container start time and restart count unchanged; new CPU value in effect (read through the CRI query) | automated: [CONFIRM: framework or job]; environment [CONFIRM: environment] |
+| TC-19 | smoke: a running Linux container's memory request or limit can be changed in place | Container start time and restart count unchanged; new memory value in effect (read through the CRI query) | automated: [CONFIRM: framework or job]; environment [CONFIRM: environment] |
+| TC-20 | smoke: in a two-container Pod, the resizable-marked container takes a resize without a restart | Marked container takes the change without a restart; the other follows its stated setting: [CONFIRM: what the unmarked container does, since the allowed settings are not supplied] | automated: [CONFIRM: framework or job]; allowed settings [CONFIRM: allowed settings] |
+| TC-21 | smoke: a resource update on a Windows node is applied and observable | Update applied and observable, as for a Linux container | manual: [CONFIRM: steps]; Windows node and runtimes [CONFIRM: runtimes] |
+| TC-22 | smoke: a resize that cannot be applied tells the initiating actor so it can decide how to proceed | The actor sees [CONFIRM: what the actor is told] | automated: [CONFIRM: framework or job]; what makes a resize not possible [CONFIRM: what makes a resize not possible] |
+| TC-27 | smoke: flip the feature flag mid-resize, then verify both flag states | Outcome with flag off and with flag on: [CONFIRM: behavior] | manual: [CONFIRM: steps]; environment [CONFIRM: environment where both states are run] |
+
+Recommendation: NO-GO
+
+Reasons, each from a blocking row above that is `[CONFIRM]` or a named gap:
+
+- Rollback: the design's §Rollback steps are unfilled, and the abort caller and last safe abort moment are not supplied.
+- Monitoring: no alert is defined with a threshold for M-1, M-2, FM-1, FM-2, FM-3, FM-4, the engineering metric or the SLO burn rate. M-2 is not even named.
+- Sign-offs: the SRE row and the SEC row are not signed (none collected). The SEC threat model and privacy review each state "not ready to sign".
+- Launch pin: the flag name, launch date, freeze dates and deploy window are not supplied, and the design is status Draft. Both-states flag evidence (TC-27) and the smoke checks TC-18 to TC-22 have no named automation or environment.
+- Support runbook: no `RB-n`, no named on-call for the launch window.
+
+Milestones the input puts at risk:
+
+- MS-2 (`UpdateContainerResources` for Windows and other non-Linux runtimes) with DEP-2: RAID R-1 says the runtimes in scope are not named, so MS-2 and DEP-2 have no owner to commit a date.
+- MS-3, MS-4 and MS-5: RAID R-2 says PRD questions Q-1 to Q-5 are unanswered, so their definitions of done stay open. MS-5 also depends on DEP-3 (actors decide on a failed resize); which milestone each of DEP-1, DEP-2 and DEP-3 blocks is not stated in the roadmap.
+- All of MS-1 to MS-5: RAID I-1 says no owning team and no date was supplied, so no slack can be computed and the critical path is not traceable.
+
+Date constraints: launch date, freeze dates, deploy window and sign-off deadlines are not supplied, so none can be checked against the recommendation. If the user moves to GO-WITH-CONDITIONS, the non-blocking gaps are the flag default and removal date, flag scope, the migration row, FM-5 to FM-7 detection and the comms rows, each with its owner and by-date still `[CONFIRM]`. The user decides.
+
+## Handoff
+To: sde/deploy-plan-and-release for the blocking gates (flag, ramp, rollback, alerts), sre/write-runbook-and-handoff and sec/threat-model-and-security-review and sec/privacy-review for the open sign-off rows · Carries: MS-2, MS-3, MS-4, MS-5, DEP-1, DEP-2, DEP-3, M-1, M-2, R-1, R-2, A-3, I-1, TC-18, TC-19, TC-20, TC-21, TC-22, TC-27, FM-1, FM-2, FM-3, FM-4, FM-5, FM-6, FM-7, TM-1 to TM-13, PD-1 to PD-4, T-10 · Open: [CONFIRM: launch date]; [CONFIRM: flag name]; [CONFIRM: flag name, and the step that turns it off]; [CONFIRM: next undo step, in order]; [CONFIRM: further undo steps]; [CONFIRM: data, state and consumers affected]; [CONFIRM: effect on already-resized containers]; [CONFIRM: name]; [CONFIRM: last safe abort moment]; [CONFIRM: who can flip the flag]; [CONFIRM: flag platform can act automatically]; [CONFIRM: who decides a deploy rollback]; [CONFIRM: baseline]; [CONFIRM: target]; [CONFIRM: source]; [CONFIRM: link]; [CONFIRM: guardrail, none named in the input or the PRD]; [CONFIRM: threshold from M-2]; [CONFIRM: threshold]; [CONFIRM: alert or log]; [CONFIRM: metric or event that records a resize that could not be applied]; [CONFIRM: metric or log that compares queried values with requested values]; [CONFIRM: metric or event]; [CONFIRM: engineering metric]; [CONFIRM: SLO-n from sre/define-slos-and-error-budgets]; [CONFIRM: RB-n from sre/write-runbook-and-handoff]; [CONFIRM: on-call rota]; [CONFIRM: escalation path]; [CONFIRM: other required signers from the sign-off list]; [CONFIRM: scope of sign-off]; [CONFIRM: audience %, or cohort]; [CONFIRM: freeze dates]; [CONFIRM: deploy window]; [CONFIRM: sign-off deadlines]; [CONFIRM: DEP-n dates and status from the program roadmap]; [CONFIRM: bake]; [CONFIRM: approver]; [CONFIRM: further stages, if any]; [CONFIRM: environment where both states are run]; [CONFIRM: environment]; [CONFIRM: behavior]; [CONFIRM: steps]; [CONFIRM: framework or job]; [CONFIRM: what the unmarked container does, since the allowed settings are not supplied]; [CONFIRM: allowed settings]; [CONFIRM: runtimes]; [CONFIRM: what the actor is told]; [CONFIRM: what makes a resize not possible]; [CONFIRM: existing clients and runtimes]; [CONFIRM: migrations in order, each with verification and reversibility]; [CONFIRM: flag scope]; [CONFIRM: removal date]; [CONFIRM: metric, log or event]; [CONFIRM: channel]; [CONFIRM: sender]; [CONFIRM: team]; [CONFIRM: who, channel, stage, sender]; [CONFIRM: owner]; [CONFIRM: date]
+
+## Import target
+Confluence — the launch doc.
+Also: the decision line and open blockers are copied to the Jira release ticket.

@@ -1,7 +1,8 @@
 # Start here — find your skill by task
 
 You arrive with a task, not a role. Find it below: **role → skill → minimum inputs →
-needs first → import target**. Rows are reshuffled from the [README skills table](../README.md)
+needs first → import target**. IDs in the table (`FM-n`, `T-n`, `MS-n`…) are listed in
+[`shared/system-conventions.md`](../shared/system-conventions.md#id-prefixes). Rows are reshuffled from the [README skills table](../README.md)
 and each `SKILL.md`'s **Inputs required** section; *Lands in* is the system named in each
 skill's own `## Import target`. Ready-to-paste prompts live in
 `usage/prompts-<role>.md` ([PMT](../usage/prompts-pmt.md) · [TPM](../usage/prompts-tpm.md) ·

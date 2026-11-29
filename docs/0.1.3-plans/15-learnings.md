@@ -519,3 +519,17 @@ or two sentences.
 - **Lesson:** the gate checks shape, so a green gate says nothing about whether a sentence is
   still true. Docs drift every time a count or status changes; review them as a reader before
   each release, not only by script.
+
+**L-52 · 2026-11-29 · product (the main finding)**
+- **Found:** on real material (Kubernetes KEP-1287) the kit invented nothing and carried IDs, but
+  did no design work and turned about half the output into repeated `[CONFIRM]` gaps. Judge: "for
+  a team starting from a KEP motivation section it saves little and reads as a questionnaire."
+  On rich synthetic input it caught 99.5 of 101 planted traps.
+- **How:** the field test extended to 32 skill runs with fresh sessions and held-back answer
+  keys (`tests/results/run-2026-11-29-v0.1.3-field-expanded.md`), after the owner asked whether any
+  real scenario had been tested. None had in 0.1.3.
+- **Fix:** "Propose, don't blank": proposals labelled `Proposed:`; `[CONFIRM]` for facts only;
+  "Ask once" for gaps.
+- **Lesson:** "never invent" protects facts, not thinking. A rule that forbids guessing a date
+  must not also forbid proposing a design. A day of lint and fixture grading found none of this;
+  one real input did.

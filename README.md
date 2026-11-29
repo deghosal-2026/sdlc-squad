@@ -19,7 +19,9 @@
 
 ## Status
 
-**v0.1.3 is the current release** ([changelog](CHANGELOG.md), [plan](docs/0.1.3-plans/README.md)). Latest full run, on Claude Haiku: 470 of 552 checks ([record](tests/results/run-2026-11-29-v0.1.3-full-haiku.md)).
+**v0.1.3 is the current release** ([changelog](CHANGELOG.md); plan in the repo: [`docs/0.1.3-plans/`](docs/0.1.3-plans/README.md)). Latest full run, on Claude Haiku: 470 of 552 checks, and 28 of 30 skills missed at least one
+([record](tests/results/run-2026-11-29-v0.1.3-full-haiku.md)). **Review every artifact before
+you use it** ([`docs/REVIEWING-OUTPUT.md`](docs/REVIEWING-OUTPUT.md)).
 Thirty skills: 24 built, 6 planned. The first 20 were built in v0.1.0
 ([`run-2026-11-22-v0.1.0.md`](tests/results/run-2026-11-22-v0.1.0.md)); their fixtures are
 rebuilt for the 0.1.3 schemas and re-run. Four roles join in 0.1.3 (UXD, SRE, SEC, DAT) with
@@ -49,8 +51,20 @@ into a hosted chat is governed by that provider (see [SECURITY.md §Data path](S
 | **SEC** — Security & Privacy (1 skill planned) | threat models, privacy review, security sign-off | design, PRD privacy requirements, data flows and sinks | threat model + privacy review → SDE proposals, TPM sign-off rows |
 | **DAT** — Data & Analytics (1 skill planned) | experiment design and read-back, instrumentation and dashboard specs | metrics block, baselines and traffic, experiment results | experiment → PMT decision; instrumentation spec → SDE event tasks |
 
+## Terms used below
+
+- **Skill** — one job (e.g. "draft a PRD"), with steps, questions and an output shape.
+- **Session load** — the files you paste into a chat before your request; a **bundle** is all of
+  them in one file.
+- **Schema** — the fixed sections and columns the artifact must follow.
+- **`[CONFIRM: …]`** — a fact the artifact needs and your input did not give. You fill it.
+- **Import target** — the last block of every artifact: where it goes (Confluence, Jira, GitHub).
+- **IDs** like `REQ-1`, `MS-2`, `DEP-1` — numbered items carried from one artifact to the next
+  ([list](shared/system-conventions.md#id-prefixes)).
+
 ## Quick start
 
+0. Install: `pipx install sdlc-squad` (or `pip install sdlc-squad` in a venv), or clone the repo.
 1. Open any chat, including a local model (unverified — certify yours:
    [`docs/MODELS.md`](docs/MODELS.md)).
 2. Paste one session load: `sdlc-squad prompt --role sde --skill technical-design-and-breakdown`
@@ -63,8 +77,7 @@ into a hosted chat is governed by that provider (see [SECURITY.md §Data path](S
 4. Get one Markdown contract, shaped by its output schema.
 5. Paste it into Jira / Confluence / GitHub yourself. The kit never pushes anything anywhere.
 
-Installing is optional: `pip install sdlc-squad` puts the kit on disk and `sdlc-squad` prints
-its path — see [`usage/USER-GUIDE.md`](usage/USER-GUIDE.md). Cloning works the same.
+The package only puts the kit on disk; `sdlc-squad` prints its path — see [`usage/USER-GUIDE.md`](usage/USER-GUIDE.md). Cloning works the same.
 
 ## Ways to run
 
@@ -74,7 +87,8 @@ its path — see [`usage/USER-GUIDE.md`](usage/USER-GUIDE.md). Cloning works the
    `usage/bundles/<role>-<skill>.md`, or paste the files by hand in that order.
 2. **A repo-reading agent** (git clone only). Open the repo in an agent that reads files (Claude
    Code, Cursor, Copilot, …) and ask — *"run sdm sprint-planning with this input."*
-   [`.github/copilot-instructions.md`](.github/copilot-instructions.md) points agents at
+   [`.github/copilot-instructions.md`](.github/copilot-instructions.md) (in the repo, not the
+   pip package) points agents at
    [`AGENTS.md`](AGENTS.md), which carries the load order.
 
 Full recipe: [`usage/USER-GUIDE.md`](usage/USER-GUIDE.md); CLI and offline tools:
@@ -83,15 +97,15 @@ Full recipe: [`usage/USER-GUIDE.md`](usage/USER-GUIDE.md); CLI and offline tools
 
 ## Why not just ask the chat directly?
 
-A general chat will helpfully guess. The kit won't:
+A general chat will helpfully guess. The kit instructs the model not to, and gives you the
+checks to catch it when it does:
 
 - **Unknowns are marked, never invented** — `[CONFIRM: ...]` wherever a source is missing.
 - **Bound to a schema** — fixed sections, columns, ID prefixes, ISO dates.
 - **One role per session** — no persona blending.
 - **Ends with an import-target block** — where the artifact is meant to land.
-- **Backed by evidence** — 20 fixtures and 97 recorded checks from the v0.1.0 run, and the
-  defects it caught ([`docs/EVIDENCE.md`](docs/EVIDENCE.md)). Those fixtures were rebuilt
-  for the 0.1.3 schemas and re-run (see [Status](#status)).
+- **Tested** — a worked example for every skill, and recorded runs that say what failed
+  ([`docs/EVIDENCE.md`](docs/EVIDENCE.md), [Status](#status)).
 
 ## The loop
 

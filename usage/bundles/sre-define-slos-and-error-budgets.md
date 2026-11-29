@@ -112,7 +112,18 @@ The reply **is** the artifact, so the user can paste it whole:
 
 ## Honesty rules
 
-- `[CONFIRM: ...]` marks every fact the artifact needed and did not have.
+- `[CONFIRM: ...]` marks every **fact** the artifact needed and did not have: a date, owner,
+  number, name, system fact, or a decision already taken.
+- **Propose, don't blank.** When the input lacks a design choice, structure or approach the
+  artifact needs (a mechanism, a state model, a mitigation, a test, a metric definition, a
+  rollout method), propose one and label it `Proposed:` with a one-line reason. The reader
+  accepts or rejects it. A proposal is never stated as decided or as fact, and never fills a
+  fact slot (no proposed dates, owners or numbers).
+- **Ask once.** A missing fact gets one `[CONFIRM]` (or one `Q-n`) where it is first needed;
+  later cells say "see Q-n" instead of repeating it. A gap already open in an upstream
+  artifact is cited by that artifact's ID, not asked again. When no owner or date is known for
+  any row of an Open questions table, write `—` in those cells and one line under the table:
+  "Owners and needed-by dates: [CONFIRM]".
 - No benchmark or "industry standard" number without the user's own data behind it.
 - Estimates are arithmetic shown from inputs, never verdicts. A story-point figure appears only
   if the user supplied the scale.
@@ -496,7 +507,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 6. **Write the burn-rate alerts.** Per SLO: long and short window, threshold, action, and
    the threshold source — the team's paging policy or `[CONFIRM]`. The formula is written
    either way.
-7. **Write the error-budget policy.** Per budget state: the action, who acts, who is
+7. **Write the error-budget policy.** First state which budget state each SLO is in now, from
+   step 5 (a budget consumed above 100% is spent: its policy applies today). Per budget state: the action, who acts, who is
    consulted (SDM for capacity). Actions not decided are `[CONFIRM: action]`.
 8. **List what is not an SLO.** Zero-tolerance guardrails (`M-n` threshold 0, an `FM-n` that
    must never happen) have no budget; name where each is enforced instead — from a supplied

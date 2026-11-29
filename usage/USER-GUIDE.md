@@ -19,8 +19,8 @@ To read or change the kit as a repo instead: `git clone https://github.com/degho
 ## Your org file, once
 
 Every load includes an org glossary — Jira key, sprint length, on-call, service names. For a
-trial, the shipped template `shared/glossary-and-org.md` is fine. For real work, keep a filled
-copy **outside the kit** (`my-org.md`) and **use your filled `my-org.md` in place of
+trial, the shipped template `shared/glossary-and-org.md` is fine. For real work, run `sdlc-squad init ~/my-sdlc`: it
+creates a `my-org.md` to fill in (and an `output/` folder) **outside the kit**. Keep that file and **use your filled `my-org.md` in place of
 `shared/glossary-and-org.md`** at every load; upgrades then never clobber it
 ([`../docs/UPGRADING.md`](../docs/UPGRADING.md)). Everywhere this guide or the prompt books
 say "the glossary", that rule applies.
@@ -46,7 +46,8 @@ The sample is fictional (Meridian Outfitters is invented), so a first run needs 
    sprint-plan artifact, ending with an **Import target** block.
 5. Resolve its `[CONFIRM]`s with real facts, then paste it where the Import target names.
 
-[`WALKTHROUGH.md`](WALKTHROUGH.md) shows this exact run, input to artifact.
+[`WALKTHROUGH.md`](WALKTHROUGH.md) shows this run, input to the reference artifact (what a good
+reply looks like; your chat's will differ).
 
 **Pre-flight for real runs:** the full load in order, schema included · your `my-org.md` in
 place of the template glossary · inputs redacted (recipe:
@@ -69,7 +70,8 @@ org slots it is missing (Jira key, sprint length…) — that is not one of the 
 
 ## Data path
 
-The kit transmits nothing and stores nothing: no network, no telemetry, no files written.
+The kit transmits nothing: no network, no telemetry. It writes files only when you ask
+(`init`, `--out`, `pack --out`).
 The **runtime is the chat you choose** — if it is a hosted service, that provider's data
 handling applies to whatever you paste. For sensitive input, use a fully local model, or
 redact first (recipe: [`../docs/EXPORTS.md`](../docs/EXPORTS.md) §Redaction). Rosters,

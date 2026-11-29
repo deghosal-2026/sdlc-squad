@@ -52,7 +52,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 1. **Pin the outcome.** Restate the PRD goal (`G-n`) the metrics serve — a metric without an
    outcome behind it is a vanity number waiting to happen.
-2. **Pick the north star.** One metric, `M-1`, its denominator stated ("[event] per
+2. **Pick the north star.** One metric, `M-1`, measuring the outcome itself, not restating the
+   feature ("X works" is a requirement, not a metric). Propose a definition (`Proposed:`) when
+   the input has none. Its denominator stated ("[event] per
    [denominator]", not bare counts), baseline from the user or `[CONFIRM: baseline]`, target
    from the user or `[CONFIRM: target]`.
 3. **Supporting metrics.** Up to three, `M-n`, each named with the north-star relationship it

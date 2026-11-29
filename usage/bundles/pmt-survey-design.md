@@ -112,7 +112,18 @@ The reply **is** the artifact, so the user can paste it whole:
 
 ## Honesty rules
 
-- `[CONFIRM: ...]` marks every fact the artifact needed and did not have.
+- `[CONFIRM: ...]` marks every **fact** the artifact needed and did not have: a date, owner,
+  number, name, system fact, or a decision already taken.
+- **Propose, don't blank.** When the input lacks a design choice, structure or approach the
+  artifact needs (a mechanism, a state model, a mitigation, a test, a metric definition, a
+  rollout method), propose one and label it `Proposed:` with a one-line reason. The reader
+  accepts or rejects it. A proposal is never stated as decided or as fact, and never fills a
+  fact slot (no proposed dates, owners or numbers).
+- **Ask once.** A missing fact gets one `[CONFIRM]` (or one `Q-n`) where it is first needed;
+  later cells say "see Q-n" instead of repeating it. A gap already open in an upstream
+  artifact is cited by that artifact's ID, not asked again. When no owner or date is known for
+  any row of an Open questions table, write `—` in those cells and one line under the table:
+  "Owners and needed-by dates: [CONFIRM]".
 - No benchmark or "industry standard" number without the user's own data behind it.
 - Estimates are arithmetic shown from inputs, never verdicts. A story-point figure appears only
   if the user supplied the scale.
@@ -492,7 +503,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
    ("[low endpoint] = …, [high endpoint] = …"). A question that asks about a time window
    ("last month", "in the past year") is flagged in its bias check as a recall-bias risk
    (respondents misremember over the window).
-4. **Order.** Screeners first, easy before sensitive, non-screening demographics last
+4. **Order.** Screeners first — when the objective names a target group and the input gives
+   no screener, write one (`Proposed:`) that admits only that group; easy before sensitive, non-screening demographics last
    (answers change once the respondent knows what the survey wants). A question used to cut
    the results (not to screen anyone out) is named a segmenting question, in those words.
 5. **Consent and length.** A consent/data-use line at the top — what is collected, who sees it,

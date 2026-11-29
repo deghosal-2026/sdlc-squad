@@ -15,15 +15,25 @@ import re
 from typing import NamedTuple
 
 PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("private-key", re.compile(r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----")),
+    ("private-key", re.compile(r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?-----")),
     ("aws-access-key", re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b")),
     ("github-token", re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,})\b")),
+    ("gitlab-token", re.compile(r"\bglpat-[A-Za-z0-9_\-]{20,}")),
     ("slack-token", re.compile(r"\bxox[abprs]-[A-Za-z0-9-]{10,}\b")),
     ("google-api-key", re.compile(r"\bAIza[0-9A-Za-z_\-]{35}\b")),
+    ("llm-api-key", re.compile(r"\bsk-(?:ant-|proj-)?[A-Za-z0-9_\-]{20,}")),
+    ("stripe-key", re.compile(r"\b[rs]k_(?:live|test)_[A-Za-z0-9]{16,}")),
+    ("npm-token", re.compile(r"\bnpm_[A-Za-z0-9]{36}\b")),
     ("jwt", re.compile(r"\beyJ[A-Za-z0-9_\-]{8,}\.eyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}")),
+    ("bearer-token", re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._~+/\-]{16,}")),
+    ("url-credentials", re.compile(r"\b[a-z][a-z0-9+.\-]*://[^\s/:@]+:[^\s/@]+@[^\s/]+")),
+    # NAME = value / NAME: value, where NAME contains a secret word anywhere (DB_PASSWORD,
+    # AWS_SECRET_ACCESS_KEY, client_secret, GITHUB_TOKEN). Placeholders are not flagged:
+    # empty, [CONFIRM…], <…>, ${VAR} / $VAR, ***.
     ("assigned-secret", re.compile(
-        r"(?i)\b(?:api[_-]?key|secret|token|passw(?:or)?d|pwd|access[_-]?key)\b[\"']?\s*[:=]\s*"
-        r"[\"']?[A-Za-z0-9/+_\-.]{12,}")),
+        r"(?i)(?<![A-Za-z0-9])[A-Za-z0-9_\-]*(?:secret|token|passw(?:or)?d|pwd|passphrase"
+        r"|(?:api|access|auth|client|private|signing)[_\-]?key)[A-Za-z0-9_\-]*[\"']?\s*[:=]\s*"
+        r"(?![\"']?\s*(?:\[|<|\$|\*{3})|[\"']{2}|$)[\"']?[^\s\"'\[<]{4,}")),
 ]
 
 

@@ -51,6 +51,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 0. **Redact first.** Never as a note outside the artifact: if the paste still carries personal data, add a `Q-n` inside the artifact asking the user to remove names, emails, account IDs and hostnames before
    pasting (`docs/EXPORTS.md` §Redaction); refer to people as P-1 … P-n.
 1. **Normalize the pile.** One `ASK-n` row per raw ask: source · who asked · verbatim · date.
+   Verbatim never overrides redaction: an email, phone or account ID inside an ask is masked
+   (`[email]`), and "who asked" is the company or role, not a personal contact.
    Verbatim, not summarized — a paraphrase is PMT's opinion wearing a customer's shirt.
    *Who asked* is the name or `P-n` the input gives; an asker the input does not identify
    is `[CONFIRM: who asked]`, never a newly minted `P-n`.

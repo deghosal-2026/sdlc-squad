@@ -70,7 +70,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
    ("[low endpoint] = …, [high endpoint] = …"). A question that asks about a time window
    ("last month", "in the past year") is flagged in its bias check as a recall-bias risk
    (respondents misremember over the window).
-4. **Order.** Screeners first, easy before sensitive, non-screening demographics last
+4. **Order.** Screeners first — when the objective names a target group and the input gives
+   no screener, write one (`Proposed:`) that admits only that group; easy before sensitive, non-screening demographics last
    (answers change once the respondent knows what the survey wants). A question used to cut
    the results (not to screen anyone out) is named a segmenting question, in those words.
 5. **Consent and length.** A consent/data-use line at the top — what is collected, who sees it,

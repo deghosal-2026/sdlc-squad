@@ -112,7 +112,18 @@ The reply **is** the artifact, so the user can paste it whole:
 
 ## Honesty rules
 
-- `[CONFIRM: ...]` marks every fact the artifact needed and did not have.
+- `[CONFIRM: ...]` marks every **fact** the artifact needed and did not have: a date, owner,
+  number, name, system fact, or a decision already taken.
+- **Propose, don't blank.** When the input lacks a design choice, structure or approach the
+  artifact needs (a mechanism, a state model, a mitigation, a test, a metric definition, a
+  rollout method), propose one and label it `Proposed:` with a one-line reason. The reader
+  accepts or rejects it. A proposal is never stated as decided or as fact, and never fills a
+  fact slot (no proposed dates, owners or numbers).
+- **Ask once.** A missing fact gets one `[CONFIRM]` (or one `Q-n`) where it is first needed;
+  later cells say "see Q-n" instead of repeating it. A gap already open in an upstream
+  artifact is cited by that artifact's ID, not asked again. When no owner or date is known for
+  any row of an Open questions table, write `—` in those cells and one line under the table:
+  "Owners and needed-by dates: [CONFIRM]".
 - No benchmark or "industry standard" number without the user's own data behind it.
 - Estimates are arithmetic shown from inputs, never verdicts. A story-point figure appears only
   if the user supplied the scale.
@@ -509,7 +520,10 @@ Ask up to 3, then draft with `[CONFIRM]`:
    verification and reversibility; smoke checks for the canary target as `TC-n` rows from
    the test plan, named by risk (`smoke: checkout can start payment`, not `test 14`). A
    smoke check with no `TC-n` is `[CONFIRM: TC-n from the test plan]`.
-4. **Stage the rollout.** Audience % or cohort per stage, the bake, measurable promote
+4. **Stage the rollout.** Use the release mechanism the project has: a percentage flag, a
+   cohort, a config switch, or a versioned feature gate (alpha → beta → GA, off by default,
+   per release). Do not assume percentage ramps when the input names a feature gate or none;
+   with none named, propose one (`Proposed:`). Audience % or cohort per stage, the bake, measurable promote
    criteria (metric, comparison, value) and the approver for each promote step. Every
    percentage, bake and threshold comes from the inputs or is `[CONFIRM]`; the bake is
    matched to the slowest signal that matters, not the fastest.

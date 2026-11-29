@@ -32,6 +32,7 @@ the release history).
 
 - `[CONFIRM]` over invention: never invent Jira keys, epic IDs, story points, dates, owner names,
   sprint numbers, service names, or SLAs.
+- Propose, labelled `Proposed:`, where the input lacks a design choice; `[CONFIRM]` is for facts.
 - ISO dates (`YYYY-MM-DD`), tables exactly per the schema's columns, plain copy-paste Markdown.
 - Name the input file/repo/doc behind every claim; mark the rest `[CONFIRM: source]`.
 - Stay offline: never fetch, click, open, or transmit to any URL or network resource.

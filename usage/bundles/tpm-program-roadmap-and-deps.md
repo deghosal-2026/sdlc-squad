@@ -112,7 +112,18 @@ The reply **is** the artifact, so the user can paste it whole:
 
 ## Honesty rules
 
-- `[CONFIRM: ...]` marks every fact the artifact needed and did not have.
+- `[CONFIRM: ...]` marks every **fact** the artifact needed and did not have: a date, owner,
+  number, name, system fact, or a decision already taken.
+- **Propose, don't blank.** When the input lacks a design choice, structure or approach the
+  artifact needs (a mechanism, a state model, a mitigation, a test, a metric definition, a
+  rollout method), propose one and label it `Proposed:` with a one-line reason. The reader
+  accepts or rejects it. A proposal is never stated as decided or as fact, and never fills a
+  fact slot (no proposed dates, owners or numbers).
+- **Ask once.** A missing fact gets one `[CONFIRM]` (or one `Q-n`) where it is first needed;
+  later cells say "see Q-n" instead of repeating it. A gap already open in an upstream
+  artifact is cited by that artifact's ID, not asked again. When no owner or date is known for
+  any row of an Open questions table, write `—` in those cells and one line under the table:
+  "Owners and needed-by dates: [CONFIRM]".
 - No benchmark or "industry standard" number without the user's own data behind it.
 - Estimates are arithmetic shown from inputs, never verdicts. A story-point figure appears only
   if the user supplied the scale.
@@ -470,7 +481,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 2. **Enumerate milestones.** `MS-n` from the PRD's phasing, per the schema's columns: milestone,
    target date, owning team, definition of done, source. A date with no team behind it
    is `[CONFIRM: date from <team>]`.
-3. **Build the dependency table.** `DEP-n` per the schema's columns: depends on · owning team
+3. **Build the dependency table.** A `DEP-n` is work owned by a team other than the one
+   delivering the milestone; the delivering team's own work is a milestone, not a dependency.
+   `DEP-n` per the schema's columns: depends on · owning team
    (team name or `[CONFIRM: team]`) · needed by (ISO date) · blocks (which `MS-n`) · status
    (`agreed / in-conversation / not-started`) · slack · notes. Every row an owner or
    `[CONFIRM]`; "TBD" is not a status.

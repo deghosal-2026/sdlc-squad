@@ -3,7 +3,7 @@
 One skill, end to end: the raw input → the load → the questions → the artifact → the
 `[CONFIRM]`s resolved → where it lands. The company (**Meridian Outfitters**) and every value
 below are **fictional**, taken from the kit's one canonical story
-([`../docs/0.1.3-plans/14-canonical-story.md`](../docs/0.1.3-plans/14-canonical-story.md),
+([`../docs/0.1.3-plans/14-canonical-story.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/0.1.3-plans/14-canonical-story.md),
 Sprint 14), the same story as the fixture
 [`../tests/sdm/sprint-planning-and-capacity/fixture.md`](../tests/sdm/sprint-planning-and-capacity/fixture.md).
 
@@ -60,6 +60,11 @@ thinner input, the skill asks these (its §Clarifying questions, up to 3), then 
 
 ## 4. The artifact
 
+This is the **reference answer**, the fixture's expected artifact, written by hand. It is not a
+model's reply. Your chat's output will differ: in the
+[full Haiku run](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md) this skill met 14 of 16
+checks. Compare yours against it with [`../docs/REVIEWING-OUTPUT.md`](../docs/REVIEWING-OUTPUT.md).
+
 ```markdown
 # Sprint 14 plan — Order-Status squad, 2026-12-07 to 2026-12-18
 Kit 0.1.3 · Skill sdm/sprint-planning-and-capacity · Schema sprint-plan-and-capacity@0.1.3
@@ -98,7 +103,7 @@ next, in backlog order; the rest stays open for [CONFIRM: next backlog items].
   cannot be checked; [CONFIRM: assignment].
 
 ## Handoff
-To: tpm/program-status-review · Carries: US-1, US-2, US-3 (referenced) · Open: [CONFIRM: US-2 estimate] · [CONFIRM: next backlog items] · [CONFIRM: assignment]
+To: tpm/program-status-review · Carries: US-1, US-2, US-3 (referenced) · Open: [CONFIRM: next backlog items] · [CONFIRM: assignment]
 
 ## Import target
 Confluence — the sprint planning note.
@@ -107,7 +112,9 @@ Also: the committed items move into the Jira sprint, by hand.
 
 Every number is either in the input or re-addable from it: the sprint number and dates, the
 six net-focus rows, both sums, and the 30.0-day remainder. Nothing computable is left as
-`[CONFIRM]`.
+`[CONFIRM]`. The plan commits only 15.0 of 45.0 days on purpose: the input names just five
+candidates, US-3 and US-2 are labelled "next in backlog", and the skill never invents work to
+fill a sprint.
 
 ## 5. Resolve the `[CONFIRM]`s
 

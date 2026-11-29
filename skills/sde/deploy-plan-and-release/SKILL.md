@@ -73,7 +73,10 @@ Ask up to 3, then draft with `[CONFIRM]`:
    verification and reversibility; smoke checks for the canary target as `TC-n` rows from
    the test plan, named by risk (`smoke: checkout can start payment`, not `test 14`). A
    smoke check with no `TC-n` is `[CONFIRM: TC-n from the test plan]`.
-4. **Stage the rollout.** Audience % or cohort per stage, the bake, measurable promote
+4. **Stage the rollout.** Use the release mechanism the project has: a percentage flag, a
+   cohort, a config switch, or a versioned feature gate (alpha → beta → GA, off by default,
+   per release). Do not assume percentage ramps when the input names a feature gate or none;
+   with none named, propose one (`Proposed:`). Audience % or cohort per stage, the bake, measurable promote
    criteria (metric, comparison, value) and the approver for each promote step. Every
    percentage, bake and threshold comes from the inputs or is `[CONFIRM]`; the bake is
    matched to the slowest signal that matters, not the fastest.

@@ -4,6 +4,14 @@ Honesty is the product, so the limits are stated as plainly as the strengths. Ev
 below is paired with the mitigation the kit ships; where there is no mitigation yet, it says
 so.
 
+## On real material
+
+In the [expanded field test](../tests/results/run-2026-11-29-v0.1.3-field-expanded.md), on a real
+Kubernetes proposal the kit invented nothing and kept IDs consistent, but proposed almost no
+design, and half its text was `[CONFIRM]` gaps. On rich synthetic input it caught 99.5 of 101
+planted traps. Rules added after that run ("Propose, don't blank", "Ask once") have not been
+re-run on the real material yet. No real team has used 0.1.3 on its own work.
+
 ## On a smaller model
 
 In the [full run on Claude Haiku](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md), 470 of
