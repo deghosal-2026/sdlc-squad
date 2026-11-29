@@ -17,11 +17,18 @@
 > clean Markdown contract — a PRD, a program roadmap, a sprint capacity plan, a technical design,
 > a test matrix, a PR description — copy-paste ready for **Confluence, Jira, and GitHub**.
 
+**Start here.**
+- New: [Quick start](#quick-start) below, then [`usage/USER-GUIDE.md`](usage/USER-GUIDE.md) for a
+  first run on sample data.
+- Know your task ("I need a sprint plan"): [`docs/START-HERE.md`](docs/START-HERE.md) finds the
+  role and skill.
+- Want to see one run end to end: [`usage/WALKTHROUGH.md`](usage/WALKTHROUGH.md).
+
 ## Status
 
-**v0.1.3 is the current release** ([changelog](CHANGELOG.md); plan, in the GitHub repo only: [`docs/0.1.3-plans/`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/0.1.3-plans/README.md)). Latest full run, on Claude Haiku: 470 of 552 checks, and 28 of 30 skills missed at least one
-([record](tests/results/run-2026-11-29-v0.1.3-full-haiku.md)). **Review every artifact before
-you use it** ([`docs/REVIEWING-OUTPUT.md`](docs/REVIEWING-OUTPUT.md)).
+**v0.1.3 is the current release** ([changelog](CHANGELOG.md); plan, in the GitHub repo only: [`docs/0.1.3-plans/`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/0.1.3-plans/README.md)). **Review every artifact before you use it** ([`docs/REVIEWING-OUTPUT.md`](docs/REVIEWING-OUTPUT.md)):
+each skill passed one judged run on Claude Sonnet, and smaller models do worse (on Claude Haiku
+28 of 30 skills missed at least one check; [record](tests/results/run-2026-11-29-v0.1.3-full-haiku.md)).
 Thirty skills, all built. Each was tested on 2026-11-29 on real open-source material (Kubernetes,
 Grafana) or a synthetic case with planted traps, judged against a held-back answer key
 ([field test](tests/results/run-2026-11-29-v0.1.3-field-final.md)). Four roles joined in 0.1.3
@@ -56,6 +63,8 @@ into a hosted chat is governed by that provider (see [SECURITY.md §Data path](S
   them in one file.
 - **Schema** — the fixed sections and columns the artifact must follow.
 - **`[CONFIRM: …]`** — a fact the artifact needs and your input did not give. You fill it.
+- **`Proposed:`** — a design choice the skill suggests where your input had none. You accept or
+  reject it; it is never a fact.
 - **Import target** — the last block of every artifact: where it goes (Confluence, Jira, GitHub).
 - **IDs** like `REQ-1`, `MS-2`, `DEP-1` — numbered items carried from one artifact to the next
   ([list](shared/system-conventions.md#id-prefixes)).

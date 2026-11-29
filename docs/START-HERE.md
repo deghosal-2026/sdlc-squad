@@ -10,7 +10,8 @@ skill's own `## Import target`. Ready-to-paste prompts live in
 [UXD](../usage/prompts-uxd.md) · [SRE](../usage/prompts-sre.md) ·
 [SEC](../usage/prompts-sec.md) · [DAT](../usage/prompts-dat.md)).
 
-All 30 skills are built; [`LIMITATIONS.md`](LIMITATIONS.md) says what their runs showed.
+All 30 skills are built; [`LIMITATIONS.md`](LIMITATIONS.md) says what their runs showed. To try
+any skill on fictional data first: `sdlc-squad example --role <role> --skill <skill>`.
 
 ## By task
 

@@ -35,7 +35,10 @@ glossary **outside** the kit (`my-org.md`; see [`docs/UPGRADING.md`](https://git
    file (`roles/<role>.md`), the skill (`skills/<role>/<skill>/SKILL.md`), then the skill's bound
    schema (`shared/output-schemas/<schema>.md`, named in its frontmatter, when it declares one).
 3. Paste the skill's inputs — redact personal data first — and answer its ≤3 clarifying questions.
-4. Take the one artifact and paste it where its **Import target** block says.
+   To try it first on fictional data: `sdlc-squad example --role <role> --skill <skill>` prints a
+   ready sample input. `sdlc-squad list` shows all 30 skills.
+4. Review the artifact: fill each `[CONFIRM: …]` (a missing fact) and accept or reject each
+   `Proposed:` item (a suggestion). Then paste it where its **Import target** block says.
 
 [`usage/WALKTHROUGH.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/WALKTHROUGH.md) — one full run, start to finish. `usage/prompts-<role>.md`
 ([PMT](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-pmt.md) · [TPM](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-tpm.md) · [SDM](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sdm.md) ·

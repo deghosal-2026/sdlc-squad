@@ -21,6 +21,11 @@ metrics `Tier` header, and a response table in the survey read-back.
 
 ### Changed
 
+- **Where to start:** a "Start here" block at the top of the README (new user → Quick start and
+  USER-GUIDE; known task → START-HERE; one run end to end → WALKTHROUGH). README status leads with
+  "review every artifact" and the Sonnet/Haiku result, not the Haiku score alone. `Proposed:` is
+  explained in the README terms, PKG-README (the PyPI page) and REVIEWING-OUTPUT §1b;
+  PKG-README and START-HERE mention `sdlc-squad example`.
 - **`make check-sync` in the gate:** fails when the local `sdlc_squad/kit/` copy is older than the
   sources, so a pip install of the checkout (or a build) cannot ship a stale kit. Found by a
   newcomer test: the installed kit still said 24 built. Doc fixes from the same test: kit-path

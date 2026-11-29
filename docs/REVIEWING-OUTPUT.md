@@ -51,6 +51,14 @@ over thin notes, not cleanliness itself. Ask one question: *did I paste the fact
 artifact claims?* If yes, clean is fine. If you pasted raw notes and still got zero markers,
 something was invented.
 
+## 1b. Accept or reject every `Proposed:` item
+
+Where your input had no design choice (a mechanism, a state, a metric definition, a rollout
+method), the skill proposes one and labels it `Proposed:` with a reason. Decide each: keep it
+(delete the label), change it, or remove it. Nothing labelled `Proposed:` is a fact or a
+decision until you make it one. If a proposal reads as fact anywhere else in the artifact,
+treat that as a defect.
+
 ## 2. Verify the high-impact facts
 
 Before pasting, check the cells that would hurt if wrong:
