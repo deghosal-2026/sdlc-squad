@@ -42,7 +42,8 @@ glossary **outside** the kit (`my-org.md`; see [`docs/UPGRADING.md`](https://git
 [SDE](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sde.md) ·
 [UXD](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-uxd.md) · [SRE](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sre.md) · [SEC](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sec.md) ·
 [DAT](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-dat.md)) — a ready-to-paste prompt for **every** skill (30: 20 built, 10
-planned — the planned ones have fixtures and a first run that none passed in full).
+planned — the planned ones have fixtures and are not promoted; see
+[`docs/LIMITATIONS.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/LIMITATIONS.md)).
 [`docs/START-HERE.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/START-HERE.md) — find your skill by task. [`docs/REVIEWING-OUTPUT.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/REVIEWING-OUTPUT.md) — the
 pre-paste checklist. [`docs/EVIDENCE.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/EVIDENCE.md) — how the kit catches itself.
 [`docs/LIMITATIONS.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/LIMITATIONS.md) — what it does not do. [`docs/PILOT.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/PILOT.md) — a 2-week trial.

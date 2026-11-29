@@ -6,9 +6,9 @@ artifact lands (*Lands in* is the system named in each skill's own `## Import ta
 The first 20 fixtures were recorded in the v0.1.0 run and predate the 0.1.3 schemas; they
 are being rebuilt and re-run in 0.1.3 ([`EVIDENCE.md`](EVIDENCE.md)). The last 9 belong to
 the four new roles' skills, which are `status: planned`: their fixtures are written on the
-canonical story; their first recorded run
-([`run-2026-11-28-v0.1.3`](../tests/results/run-2026-11-28-v0.1.3.md)) passed none of them in
-full.
+canonical story; in the latest recorded run
+([`run-2026-11-28-v0.1.3-r2`](../tests/results/run-2026-11-28-v0.1.3-r2.md)) four of the nine
+passed every check. `record-decision`, also planned, has no recorded run.
 
 | Role | Skill | Sample input | Artifact | Lands in |
 |---|---|---|---|---|
