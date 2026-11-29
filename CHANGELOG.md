@@ -136,6 +136,36 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
 - `sdlc-squad prompt` in a source checkout served the stale `make sync` build copy
   (`sdlc_squad/kit/`) whenever one existed. A checkout now always uses the live files.
 
+### Fixed — corrections to shipped claims (F19)
+
+- **PyPI 0.1.2 carries a retracted claim.** The package was built at `030fcdf`; two commits
+  after the `v0.1.2` tag (`a52e3f7`, `8b9db88`) retracted the field test's "Confluence drops
+  bold, bullet lists and inline code" finding — it was a PDF-export / extraction artifact, and
+  a visual check showed the page rendering cleanly
+  (`tests/results/run-2026-11-25-x2-real-paste.md`). 0.1.3 ships the corrected
+  `docs/LIMITATIONS.md`, README and destinations ledger.
+- **Capacity arithmetic.** The sprint-planning fixture's team total said 39.0 days while its
+  own rows sum to 43.0, and the v0.1.0 run recorded it as a pass; the WALKTHROUGH said 46.0.
+  0.1.3 rebuilds both on one story with script-checked sums (45.0 on the corrected input).
+- **"No schema, skill, or CLI behaviour changed"** in 0.1.2's `docs/UPGRADING.md` was false
+  (0.1.2 amended three schemas, added two, and changed three skills); corrected.
+- **Overstated statements** — "nothing leaves your machine", "deterministic Markdown", "a
+  fully local model works" — reworded to what is true; "13 defects" → 14.
+- **Field-test method.** Artifacts in field tests 01, 03 and 04 contain facts that exist only
+  in the held-back answer keys; the "answer key held back" method did not hold there.
+  Disclosed in `field-test/FINDINGS.md`.
+
+### Packaging & CI (F18)
+
+- The wheel ships **kit content only** (D15): no `docs/*-plans/`, no `field-test/`; `make
+  sync` now rebuilds its gitignored copy from scratch (an `rsync --delete` kept stale
+  directories). The README image now ships (`*.png`, `*.svg`); the unused `*.sql` glob is gone.
+- PEP 639 licence expression (`license = "MIT"`), Development Status and Python-version
+  classifiers; build backend `setuptools>=77`.
+- The sdist includes `scripts/`, so `make gate` works from it.
+- CI runs the gate on Python 3.9 (the declared floor) and the latest; the release pack runs
+  once per `v*` tag (it ran twice on tag + release). SHA-pinning the actions is still open.
+
 ### Tests
 
 - `tests/cli/test_prompt.py`: every skill's load carries its declared schema; the source
@@ -229,7 +259,8 @@ deliberate fence exception, like 0.1.1's G1 — schema-shape work would normally
   scope + release (`07`), the review reproduced and enumerated (`08`), the gaps the
   review left unnamed (`09`), and the sequenced implementation plan with a Done (Y/N)
   tracker (`10`). Every review idea is classified **0.1.2 (docs-only)** /
-  **0.2.0 (forward-pointer)** / **refused**, per `CONVENTIONS.md` — no schema, skill, or
+  **0.2.0 (forward-pointer)** / **refused**, per the plan's fence (`docs/0.1.2-plans/07`; the
+  rule was written into `CONVENTIONS.md` §Versioning only in 0.1.3) — no schema, skill, or
   CLI change is scheduled in the patch without a decision.
 
 ## [0.1.1] — 2026-11-23
@@ -266,7 +297,8 @@ deliberate fence exception, like 0.1.1's G1 — schema-shape work would normally
   use it** — no step or fixture changes.
 - `tests/results/run-2026-11-23-g3-real-paste.md` — the G3 real-destination spot check:
   GitHub issue paste, Jira Cloud editor paste, the Jira CSV bulk import, **and the
-  Confluence Cloud page paste all observed** — headings/tables/bold/lists convert,
+  Confluence Cloud page paste all observed** — headings/tables/lists convert (Confluence bold
+  was confirmed only later, visually, in the 0.1.2 field test),
   `[CONFIRM: …]` literal everywhere; CSV: 3/3 stories landed, priority values must match
   the instance's scheme (P1/P2 → Medium), Size needs a custom-field target (landed in
   Labels). `shared/destinations/github.md` / `jira.md` / `confluence.md` `[CONFIRM]`s
@@ -299,8 +331,9 @@ deliberate fence exception, like 0.1.1's G1 — schema-shape work would normally
   etiquette) and `deploy-plan-and-release` (deploy/release split, canary ladder,
   automatic-first rollback triggers, flag ledger).
 - `tests/`: 20 synthetic fixtures (input + expected artifact + checks list per skill) and
-  `tests/results/run-2026-11-22-v0.1.0.md` — 20/20 pass, 13 defects found and fixed in the
-  same pass, none shipped open. `tests/README.md` added.
+  `tests/results/run-2026-11-22-v0.1.0.md` — 20/20 pass, defects found and fixed in the
+  same pass, none shipped open (the log's summary says 13; its per-skill notes record 14 —
+  corrected in 0.1.3). `tests/README.md` added.
 - RACI: 19 → 21 decision rows (`Sprint retrospective & action items`;
   `Standup execution & blocker log`); mirrors verified in `shared/raci.md` and all four role
   files; every skill's `## RACI row` section bound to its row(s).
@@ -404,3 +437,8 @@ deliberate fence exception, like 0.1.1's G1 — schema-shape work would normally
   closed); SDE review/deploy routing, small-diffs + flag-loan lens, rehearsed-rollback drift
   correction, review/deploy produces.
 - README skills badge/table 12 → 18; ROADMAP v0.2.0 now lists all thirteen non-core skills.
+
+[Unreleased]: https://github.com/deghosal-2026/sdlc-squad/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/deghosal-2026/sdlc-squad/compare/v0.1.1...v0.1.2
+[0.1.1]: https://github.com/deghosal-2026/sdlc-squad/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/deghosal-2026/sdlc-squad/releases/tag/v0.1.0

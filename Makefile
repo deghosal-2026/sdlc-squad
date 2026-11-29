@@ -10,7 +10,6 @@ test:
 	python3 tests/docs/test_raci_mirror.py
 
 # gate: the release gate — bundles fresh, links resolve, frontmatter valid, tests pass.
-# Phase 7 adds the security scan and the packaging/upload steps on top of this.
 gate: check-bundles check-links check-frontmatter test
 
 # check-links: fail on any broken relative Markdown link (I7).
@@ -43,13 +42,15 @@ check-bundles:
 	 fi
 
 # sync: generate the package copy of the kit (build artifact, gitignored —
-# the repo root stays the single canonical copy; nothing is edited here)
+# the repo root stays the single canonical copy; nothing is edited here).
+# Ships kit content only (D15): no docs/*-plans/ release plans, no field-test/.
 # NOTE: no trailing slashes on the source dirs — rsync would flatten them.
 sync:
-	rsync -a --delete --exclude '.git/' \
+	rm -rf sdlc_squad/kit
+	rsync -a --delete --exclude '.git/' --exclude '*-plans/' --exclude '__pycache__/' \
 		README.md WHAT-THIS-IS.md AGENTS.md CONVENTIONS.md ROADMAP.md CHANGELOG.md \
 		CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md SUPPORT.md LICENSE \
-		usage docs roles skills shared tests field-test \
+		usage docs roles skills shared tests \
 		sdlc_squad/kit/
 
 # build: sync, then sdist + wheel

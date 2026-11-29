@@ -81,7 +81,7 @@ and end at CP4 with the release-readiness check.
 | 10l | 1b Full review | F15: usage guides + prompt books + my-org rule | [11](11-full-review.md) | `usage/*.md`, `sdlc_squad/cli.py:51`, `scripts/build-bundles.sh` | link check; walkthrough re-run | ❌ |
 | 10m | 1b Full review | F16: docs + root files | [11](11-full-review.md) | listed in F16 | link check · docs-index test | ❌ |
 | 10n | 1b Full review | F17: field test (banner, leakage disclosure, tracker truth, sample fixes, privacy) | [11](11-full-review.md) | `field-test/**`, `docs/0.1.2-plans/10-implementation-plan.md` | link check | ❌ |
-| 10o | 1b Full review | F18 + F19: packaging/CI; 0.1.3 changelog `Fixed` | [11](11-full-review.md) | `pyproject.toml`, `MANIFEST.in`, `.github/workflows/checks.yml`, `CHANGELOG.md` | `make check`; CI once per release | ❌ |
+| 10o | 1b Full review | F18 + F19: packaging/CI; 0.1.3 changelog `Fixed` | [11](11-full-review.md) | `pyproject.toml`, `MANIFEST.in`, `.github/workflows/checks.yml`, `CHANGELOG.md` | `make check`; CI once per release | ✅ (SHA-pinning open) |
 | 10p | 1b Full review | F20: status note or flips *(D20)* | [11](11-full-review.md) | `README.md`, `docs/EVIDENCE.md`, frontmatter | `make check-frontmatter` | ❌ |
 | 10q | 1c Pulled in | K1: RAID-log, program-status, PR-description schemas; rebind the 3 skills | [05](05-coverage.md) | `shared/output-schemas/{raid-log,program-status,pr-description}.md` *(new)*, 3 `SKILL.md`, `roles/tpm.md`, `roles/sde.md`, `docs/GITHUB-TEMPLATES.md` | fixture + recorded run per skill (with F4/E2) | ❌ |
 | 10r | 1c Pulled in | K3: ADR skill bound to `decision-record.md` | [05](05-coverage.md) | `skills/<role>/record-decision/SKILL.md` *(new)*, `shared/raci.md` row, role file(s), fixture | fixture + recorded run; L5 binding check | ❌ |
@@ -100,7 +100,7 @@ and end at CP4 with the release-readiness check.
 | 25d | 4 Distribute | U12: roadmap → `.ics` | [04](04-distribution.md) | `scripts/roadmap-to-ics.py` *(new)* | **new test**: `[CONFIRM]` rows skipped | ❌ |
 | 11 | 2 Code | E7: one load order | [01](01-evidence-repair.md) | `sdlc_squad/cli.py`, `tests/cli/test_load_order.py` *(new)* | **new test** | ✅ |
 | 12 | 2 Code | E10: `--skill` validation | [01](01-evidence-repair.md) | `sdlc_squad/cli.py`, `tests/cli/test_prompt.py` | **new tests** (`../x`, `a/b`, unknown) | ✅ |
-| 13 | 2 Code | E8: packaging + CI matrix + SHA pins | [01](01-evidence-repair.md) | `pyproject.toml`, `Makefile` (`sync` per D15), `.github/workflows/checks.yml` | `make check`; CI green on 3.9 + 3.x | ❌ |
+| 13 | 2 Code | E8: packaging + CI matrix + SHA pins | [01](01-evidence-repair.md) | `pyproject.toml`, `Makefile` (`sync` per D15), `.github/workflows/checks.yml` | `make check`; CI green on 3.9 + 3.x | ✅ (SHA-pinning open) |
 | 14 | 3 Enforce | L1: artifact linter, universal rules | [02](02-enforcement.md) | `scripts/lint-artifact.py` *(new)* | **new** `tests/lint/test_universal.py` (pass on fixtures, fail on seeded breaks) | ❌ |
 | 15 | 3 Enforce | L1: per-schema rule tables (7 schemas) | [02](02-enforcement.md) | `scripts/lint-artifact.py` | **new** `tests/lint/test_schemas.py` | ❌ |
 | 16 | 3 Enforce | L2: linter↔schema drift test | [02](02-enforcement.md) | `tests/lint/test_drift.py` *(new)* | **new test** (seeded header edit fails) | ❌ |

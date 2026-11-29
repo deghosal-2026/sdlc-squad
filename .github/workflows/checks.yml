@@ -1,7 +1,7 @@
 name: checks
 
 # Runs the kit's local gates on every commit (push / pull request) and builds the release
-# pack on a tag or a published release. **No `schedule`** — it runs only on those events.
+# pack on a `v*` tag (one trigger, so it runs once per release). **No `schedule`** — it runs only on those events.
 # First-party actions only; no secrets. The same checks run locally via `make gate` — CI is
 # the enforcement layer, not a second source of truth. Security scans (trufflehog +
 # gitleaks) stay a local release step: `make security`.
@@ -11,27 +11,29 @@ on:
     branches: [main]
     tags: ["v*"]
   pull_request:
-  release:
-    types: [published]
 
 permissions:
   contents: read
 
 jobs:
   gate:
-    name: gate (bundles · links · frontmatter · tests)
+    name: gate (bundles · links · frontmatter · tests) — Python ${{ matrix.python }}
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.x"]   # the declared floor and the latest
     steps:
+      # [CONFIRM: pin each action to a full commit SHA — D6 hardening follow-up]
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: ${{ matrix.python }}
       - run: pip install pyyaml
       - run: make gate
 
   release-pack:
     name: release pack (build + twine check)
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release'
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
