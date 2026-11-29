@@ -432,3 +432,12 @@ or two sentences.
 - **How:** the test compares against a whole-text match count, not `grep -c`.
 - **Fix:** the ledger matches over the whole text.
 - **Lesson:** an acceptance command that shares the tool's blind spot proves nothing.
+
+**L-42 · 2026-11-29 · design (L10)**
+- **Found:** the plan put the scrubber's customer-name deny-list in a `my-org.md` slot. Users
+  paste `my-org.md` into chat sessions, so the list of names to keep out of the model would
+  have been sent to it.
+- **How:** reading the load order before adding the slot.
+- **Fix:** the deny-list is a separate file (`--deny`), and the docs say to keep it out of
+  `my-org.md`. A departure from the plan for the owner to confirm.
+- **Lesson:** check where a config file travels before putting sensitive values in it.

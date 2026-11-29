@@ -25,12 +25,12 @@ test this plan adds.
   `sde/record-decision` (planned); K8 `## Handoff` in every schema, skeleton and fixture; K2
   design-led mode (docs); CLI `list`, `--org`, `--out`, `init`, `pack`; `calc-capacity.py`,
   `stories-to-csv.py`, `roadmap-to-ics.py`. Open: USER-GUIDE `--help` match, one real Jira CSV
-  import (25c), RICE/date calculators, L3/L4/L10–L15, distribution (U1 etc.), proof (P1–P9),
+  import (25c), RICE/date calculators, L3, L11–L15, distribution (U1 etc.), proof (P1–P9),
   release.
 - **Immediately next (owner to choose order):** (1) round-2 residue: the status-review
   over-correction, four fixture/skill disagreements and three smaller slips are fixed
   (2026-11-29; targeted Haiku check, four of seven shown); ID numbering across hops stays open; (2) the rest of
-  CP2 (L3 trace, L4 ledger, L10 scrubber, L11–L15); (3) distribution (U1 Agent Skills
+  CP2 (L3 trace, L11–L15); (3) distribution (U1 Agent Skills
   generator, U5 docs diet, P8 lite bundles); (4) proof (P1 benchmark, P9 dogfood, local-model run (harness `[CONFIRM: owner]`),
   owner spot-check of 8); (5) release, each step owner-approved.
 
@@ -140,7 +140,7 @@ and end at CP4 with the release-readiness check.
 | 22 | 3 Enforce | L7: pre-commit recipe | [02](02-enforcement.md) | `docs/REVIEWING-OUTPUT.md` | link check | ✅ 2026-11-29: recipe in `docs/REVIEWING-OUTPUT.md` (not run in a real repo) |
 | 23 | 3 Enforce | Update the stated limit | [02](02-enforcement.md) | `docs/LIMITATIONS.md` | link check | ❌ |
 | 23a | 3 Enforce | L9: `calc-capacity.py` (then RICE, dates) | [02](02-enforcement.md) | `scripts/calc-*.py` *(new)*, worked-example notes in the SDM/PMT skills' docs | **new** `tests/calc/`: reproduces fixture arithmetic; `[CONFIRM]` input yields no number | ✅ `scripts/calc-capacity.py` reproduces 45.0 exactly; RICE and dates still to do |
-| 23b | 3 Enforce | L10: input scrubber | [02](02-enforcement.md) | `scripts/scrub.py` *(new)*, `docs/EXPORTS.md`, `docs/REVIEWING-OUTPUT.md` | **new** `tests/scrub/`: seeded corpus all caught; fixtures clean | ❌ |
+| 23b | 3 Enforce | L10: input scrubber | [02](02-enforcement.md) | `scripts/scrub.py` *(new)*, `docs/EXPORTS.md`, `docs/REVIEWING-OUTPUT.md` | **new** `tests/scrub/`: seeded corpus all caught; fixtures clean | ✅ 2026-11-29: `scripts/scrub.py` + `tests/scrub/`; deny-list is its own file, not a `my-org.md` slot (L-42, owner to confirm) |
 | 23c | 3 Enforce | L11: schema version stamp *(if D17-a)* | [02](02-enforcement.md) | `shared/output-schemas/*.md`, `scripts/lint-artifact.py`, L5 bump check | **new test**: old-stamp artifact reported as older | ❌ |
 | 23d | 3 Enforce | L12: `trace.py --stale` | [02](02-enforcement.md) | `scripts/trace.py` | **new test**: edited + removed REQ reported | ❌ |
 | 23e | 3 Enforce | L13: `trace.py --mermaid` | [02](02-enforcement.md) | `scripts/trace.py` | **new test** + one GitHub render observation | ❌ |

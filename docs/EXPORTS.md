@@ -65,6 +65,17 @@ withhold rather than data you leaked:
   person.
 - If you would not paste it into an email to a vendor, redact it here.
 
+**Check before you paste (needs a clone of the kit).**
+
+```sh
+python3 scripts/scrub.py export.csv --deny names.txt
+```
+
+It reports secret-shaped strings, emails, phone numbers, IPv4 addresses, internal
+hostnames, the names in your deny-list and instruction-like or hidden text, by line. It never
+changes the input; `--redacted copy.md` writes a masked copy. Keep `names.txt` outside any
+chat, not in `my-org.md`. A clean result is not proof: it only knows shapes.
+
 ## Related
 
 - [`../shared/system-conventions.md`](../shared/system-conventions.md) — the source-of-truth

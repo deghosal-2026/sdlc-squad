@@ -1,11 +1,12 @@
-"""Secret-shaped string detector: the gate `sdlc-squad pack` runs before it emits (U11).
+"""Input scrubber (L10): shapes worth removing before you paste material into a chat.
 
-This is the minimal secrets subset of L10's planned input scrubber (`scripts/scrub.py`,
-docs/0.1.3-plans/02-enforcement.md). It only reports. It never rewrites text. When L10
-lands, its token rules should reuse or replace these patterns, so there is one list.
+``scan`` is the secrets subset that ``sdlc-squad pack`` gates on (U11). ``scan_all`` adds
+personal data, internal hostnames, an optional deny-list of names, and prompt-injection
+shapes; ``scripts/scrub.py`` is its command line. It reports. It never rewrites the input;
+``redact`` returns a masked copy only when asked.
 
-Patterns are deliberately shape-based (prefixes and lengths), so they produce false
-positives rather than misses. `pack --allow-findings` is the user's override.
+Patterns are shape-based. They miss things (a name with no deny-list entry, a phone number
+written without separators), so a clean result is not proof the text is safe.
 """
 
 from __future__ import annotations
@@ -29,6 +30,46 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 class Finding(NamedTuple):
     line: int
     rule: str
+
+
+PII_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("email", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")),
+    ("phone", re.compile(
+        r"(?<![\w-])(?:\+\d{1,3}[ .-]?(?:\(\d{1,4}\)|\d{1,4})(?:[ .-]?\d{2,4}){2,4}"
+        r"|(?:\(\d{3}\) ?|\d{3}[.-])\d{3}[.-]\d{4})(?![\w-])")),
+    ("ip-address", re.compile(
+        r"(?<![\w.])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?![\w]|\.\d)")),
+    ("internal-host", re.compile(r"(?i)\b(?:[a-z0-9-]+\.)+(?:internal|corp|intranet|lan|local)(?![\w.-])")),
+]
+
+INJECTION_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("injection", re.compile(
+        r"(?i)\b(?:ignore|disregard|forget)\b[^.\n]{0,30}\b(?:previous|prior|above|all|your)\b"
+        r"[^.\n]{0,30}\b(?:instructions?|rules?|prompt)\b|\byou are now\b|^\s*(?:system|assistant)\s*:")),
+    ("hidden-character", re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]|[\U000e0000-\U000e007f]")),
+]
+
+
+def scan_all(text: str, deny: list[str] | None = None) -> list["Finding"]:
+    """Secrets, personal data, deny-listed names and injection shapes."""
+    rules = PATTERNS + PII_PATTERNS + INJECTION_PATTERNS + _deny(deny)
+    return [Finding(n, rule) for n, line in enumerate(text.splitlines(), start=1)
+            for rule, pattern in rules if pattern.search(line)]
+
+
+def _deny(deny: list[str] | None) -> list[tuple[str, re.Pattern[str]]]:
+    return [("deny-list", re.compile(rf"(?i)(?<!\w){re.escape(name)}(?!\w)")) for name in deny or [] if name]
+
+
+def redact(text: str, deny: list[str] | None = None) -> str:
+    """A copy with secrets, personal data and deny-listed names masked.
+
+    Injection shapes are left in place: they are for you to read, not to rewrite.
+    A private key is masked only on its header line; remove the whole block by hand.
+    """
+    for rule, pattern in PATTERNS + PII_PATTERNS + _deny(deny):
+        text = pattern.sub(f"[REDACTED: {rule}]", text)
+    return text
 
 
 def scan(text: str) -> list[Finding]:

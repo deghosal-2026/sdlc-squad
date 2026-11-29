@@ -135,6 +135,9 @@ Each skill runs a **read-back pass** on itself before handing over — every num
 tables shaped, `[CONFIRM]`s placed. Your review is the second pass: the model checked
 itself against the schema; you check it against **your reality**.
 
+Before pasting source material *into* a chat, run the scrubber:
+[`EXPORTS.md`](EXPORTS.md) §Redaction.
+
 ## Optional: lint your saved artifacts before each commit
 
 If you keep artifacts in your own Git repo and have a clone of this kit, save this as

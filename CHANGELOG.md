@@ -37,6 +37,9 @@ Red rule, the status-code rule and the rounding rule showed no difference. Learn
 
 ### Added
 
+- `scripts/scrub.py` (L10): flags secrets, personal data, internal hostnames, deny-listed names and
+  prompt-injection shapes before you paste; never edits the input (`tests/scrub/`). `sdlc-squad pack`
+  still gates on the secrets subset only.
 - `scripts/check-kit.py` (L5), in `make gate`: a `built` skill needs a fixture and a run record that
   names it, and every schema needs a skill that binds it.
 - `docs/REVIEWING-OUTPUT.md`: an optional pre-commit recipe for your own repo (L7).
