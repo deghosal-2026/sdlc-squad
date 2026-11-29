@@ -33,9 +33,10 @@ win — named here rather than smoothed over (the kit's own rule, applied to the
 > schemas as they stood on 2026-11-22. 0.1.2 and 0.1.3 changed those schemas (Serves columns,
 > the ID registry with `MS-n`, mandatory Detection, one primary import target), so the
 > fixtures are being rebuilt and **re-run in 0.1.3** — in paste mode, with the emitted
-> artifacts stored beside the log ([`0.1.3-plans/`](0.1.3-plans/README.md)). Until
-> that run is recorded, read the table above as the v0.1.0 evidence, not as a check of today's
-> schemas.
+> artifacts stored beside the log ([`0.1.3-plans/`](0.1.3-plans/README.md)). The first such
+> run is [`run-2026-11-28-v0.1.3`](../tests/results/run-2026-11-28-v0.1.3.md): 420 of 488
+> checks pass, 2 of 29 skills pass every check. Read the table above as the v0.1.0 evidence,
+> and that run as the check of today's schemas.
 
 ## Caught in the field test (X2)
 

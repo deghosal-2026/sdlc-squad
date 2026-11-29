@@ -256,3 +256,58 @@ or two sentences.
   by naming the route's callers: the web page and the mobile app's order screen).
 - **Lesson:** when parallel authors extend a shared story, they propose and one person merges.
   Plausibility across sections is a check of its own.
+
+## The first stored run (F3, 2026-11-28)
+
+**L-23 · 2026-11-28 · output**
+- **Found:** all 29 replies wrapped the artifact in chat text (reminders, assumed answers,
+  questions before it; read-backs and next steps after it, in 14 of 29). Every skill says "one
+  artifact, ending with its Import target", yet no run obeyed it.
+- **How:** checkers flagged it per role; the orchestrator confirmed it by script over the 29
+  stored replies.
+- **Evidence:** `tests/results/run-2026-11-28-v0.1.3.md` §Method, §What failed.
+- **Lesson:** a model's helpfulness habits beat a per-skill format rule. Paste-clean output needs
+  a rule at the top of the load, plus a test that the reply begins at the title and ends at the
+  Import target.
+
+**L-24 · 2026-11-28 · honesty**
+- **Found:** across all eight roles, runs filled `[CONFIRM]` cells with plausible authored text:
+  inferred owners, HTTP 200, environments, event properties, "the purge cannot be undone". Fields
+  meant to be copied verbatim (the Import target, the design's rollback) got small edits.
+- **How:** eight independent checkers, one per role, found the same two patterns separately.
+- **Evidence:** the per-skill sheets under `tests/results/run-2026-11-28-v0.1.3/checks/`.
+- **Lesson:** "invent nothing" fails at the edges, not the core. Numbers were all correct, but
+  the gaps around them got filled. Test what the model was not told, not just what it was told.
+
+**L-25 · 2026-11-28 · dates**
+- **Found:** 5 of 29 replies stamped "Last updated: 2026-11-28", the run date, where no input
+  gives a date.
+- **How:** checkers flagged it; confirmed by grep over the stored replies.
+- **Lesson:** a model knows today's date and treats it as a fact. A skill that wants
+  `[CONFIRM: date]` has to say that today is not the artifact's date.
+
+**L-26 · 2026-11-28 · fixtures**
+- **Found:** five fixture checks failed correct or reasonable runs: a pinned sample size from
+  rounded z-values, pinned row counts, a check that the input cannot satisfy, and a check that
+  contradicts the skill's own example.
+- **How:** the checkers separated "the run broke the rule" from "the check pins a value".
+- **Evidence:** run record §Fixture defects.
+- **Lesson:** a check should state a rule ("rounded up from the formula shown"), not a literal
+  answer. Two independent fixture reviews missed this; only a real run exposed it.
+
+**L-27 · 2026-11-28 · relay**
+- **Found:** downstream fixtures copy derived IDs (FM-n, T-n, TC-n, M-n, REQ-n) from the
+  upstream fixture's *expected* artifact, but real runs number them differently (M-3 became
+  M-5, REQ-2 became REQ-4, TC-6 became TC-8). A relay of real runs would not match the
+  downstream fixtures.
+- **How:** the SDE and PMT checkers compared numbering across artifacts.
+- **Lesson:** a chain of fixtures tests each hop against an ideal predecessor. To test the
+  relay itself, feed hop n the stored output of hop n−1.
+
+**L-28 · 2026-11-28 · method**
+- **Found:** isolation was by instruction only. Each runner could have read the repo,
+  including the expected answers.
+- **How:** stated in the run record; each runner's tool log shows exactly 2 calls (read
+  packet, write reply), which is the evidence it did not.
+- **Lesson:** when isolation cannot be physical, record the evidence that it held (here, the
+  tool-call count), and say so in the run record rather than claiming isolation.

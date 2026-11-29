@@ -19,9 +19,12 @@ test this plan adds.
   (10u, 10v, 10y ✅; 10w, 10x landed, runs pending). 29 skills: 20 built, 9 planned. Owner to
   ratify D24 (role codes), D25 (RACI cells) and the canonical-story additions (Priya Nair,
   Avery Chen, the UX / reliability / security / data evidence).
-- **Immediately next:** F3 + E2, now over **29** skills (the 9 new ones flip to `built` only
-  when their run passes). The 20 paste packets prepared earlier predate the new roles and must
-  be rebuilt from the current bundles.
+- **F3 first pass done (2026-11-28):** 29 runs stored, 420/488 checks (86.1%), 2 skills pass
+  in full. See the run record for the six failure patterns and five fixture defects.
+- **Immediately next:** the fix pass the run calls for — (1) a kit-level output rule against
+  chat text around the artifact and against filling `[CONFIRM]` cells, (2) the five fixture
+  defects, (3) per-skill failures — then re-run the failing skills. Owner spot-check of 8 and
+  the oMLX run remain.
 - **Then, as before:** F3 + E2, the paste-mode re-runs of all 20 skills with each emitted artifact
   stored under `tests/results/run-<date>-v0.1.3/`.
   - Proposed defaults, not yet confirmed by the owner: fresh subagent sessions given only the
@@ -85,13 +88,13 @@ and end at CP4 with the release-readiness check.
 | 1 | 1 Evidence | E9: versioning section | [01](01-evidence-repair.md) | `CONVENTIONS.md` | link check | ✅ |
 | 2 | 1 Evidence | E3: `Serves` on design T-table | [01](01-evidence-repair.md) | `shared/output-schemas/technical-design-doc.md`, `skills/sde/technical-design-and-breakdown/SKILL.md` | `make check-bundles` | ✅ |
 | 3 | 1 Evidence | E4: label `decision-record.md` | [01](01-evidence-repair.md) | `shared/output-schemas/decision-record.md` | link check | ✅ |
-| 4 | 1 Evidence | E1: realign the 4 known fixtures | [01](01-evidence-repair.md) | `tests/pmt/draft-prd/`, `tests/pmt/slice-mvp-and-stories/`, `tests/tpm/program-roadmap-and-deps/`, `tests/sde/technical-design-and-breakdown/` | manual diff vs schema (L5 later) | ❌ |
-| 5 | 1 Evidence | E1: audit the other 16 fixtures | [01](01-evidence-repair.md) | `tests/*/*/fixture.md` | audit list in the run log | ❌ |
-| 6 | 1 Evidence | E2: re-run affected skills | [01](01-evidence-repair.md) | `tests/results/run-YYYY-MM-DD-v0.1.3.md` *(new)* | recorded run | ❌ |
-| 7 | 1 Evidence | E5: resolution banners | [01](01-evidence-repair.md) | `field-test/FINDINGS.md`, `field-test/0*/findings.md` | link check | ❌ |
-| 8 | 1 Evidence | E11: cross-reference in the 0.1.2 tracker | [01](01-evidence-repair.md) | `docs/0.1.2-plans/10-implementation-plan.md` | link check | ❌ |
-| 9 | 1 Evidence | E6: README status + layout | [01](01-evidence-repair.md) | `README.md` | link check | ❌ |
-| 10 | 1 Evidence | Phase verify | — | — | `make gate` | ❌ |
+| 4 | 1 Evidence | E1: realign the 4 known fixtures | [01](01-evidence-repair.md) | `tests/pmt/draft-prd/`, `tests/pmt/slice-mvp-and-stories/`, `tests/tpm/program-roadmap-and-deps/`, `tests/sde/technical-design-and-breakdown/` | manual diff vs schema (L5 later) | ✅ superseded by F4 (`36f87e0`): all fixtures rebuilt |
+| 5 | 1 Evidence | E1: audit the other 16 fixtures | [01](01-evidence-repair.md) | `tests/*/*/fixture.md` | audit list in the run log | ✅ superseded by F4 (`36f87e0`): two independent checks, [16](16-fixture-check.md) |
+| 6 | 1 Evidence | E2: re-run affected skills | [01](01-evidence-repair.md) | `tests/results/run-YYYY-MM-DD-v0.1.3.md` *(new)* | recorded run | ✅ 2026-11-28, [`run-2026-11-28-v0.1.3`](../../tests/results/run-2026-11-28-v0.1.3.md) (420/488) |
+| 7 | 1 Evidence | E5: resolution banners | [01](01-evidence-repair.md) | `field-test/FINDINGS.md`, `field-test/0*/findings.md` | link check | ✅ via F17 (`cd58f8c`): banner in `field-test/FINDINGS.md` and all 4 per-repo files |
+| 8 | 1 Evidence | E11: cross-reference in the 0.1.2 tracker | [01](01-evidence-repair.md) | `docs/0.1.2-plans/10-implementation-plan.md` | link check | ✅ 0.1.2 tracker cross-references `0.1.3-plans` (F17) |
+| 9 | 1 Evidence | E6: README status + layout | [01](01-evidence-repair.md) | `README.md` | link check | ✅ via F16 (`48a8468`) and NR10 (`ed90d56`) |
+| 10 | 1 Evidence | Phase verify | — | — | `make gate` | ✅ `make gate` green at `ed90d56` |
 | 10a | 1b Full review | F1: schema as load step 5 *(D22)* | [11](11-full-review.md) | `sdlc_squad/__init__.py`, `cli.py`, `scripts/build-bundles.sh`, `AGENTS.md`, `usage/USER-GUIDE.md`, `docs/TROUBLESHOOTING.md` | **new test**: each bundle and `prompt` output contains its bound schema | ✅ |
 | 10b | 1b Full review | F5: ID-prefix registry + who-mints-what | [11](11-full-review.md) | `shared/system-conventions.md`, `CONVENTIONS.md`, schemas, skills | L1 U-ID rule (later) | ✅ |
 | 10c | 1b Full review | F6: one-primary-import-target rule | [11](11-full-review.md) | `shared/system-conventions.md`, 6 schemas, skills | link check | ✅ |
@@ -100,14 +103,14 @@ and end at CP4 with the release-readiness check.
 | 10f | 1b Full review | F7 + F10 + F11: split two-artifact skills; per-skill body fixes; remove numeric seeds | [11](11-full-review.md) | 20 `SKILL.md`, `usage/prompts-pmt.md` | bundles regenerated | ✅ |
 | 10g | 1b Full review | F12: RACI + role-file fixes | [11](11-full-review.md) | `shared/raci.md`, `roles/*.md`, `skills/sdm/sprint-retro/SKILL.md` | L5 RACI check incl. SKILL rows | ✅ |
 | 10h | 1b Full review | F13 + F14: charter, conventions, agent files, destinations | [11](11-full-review.md) | `WHAT-THIS-IS.md`, `CONVENTIONS.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `shared/destinations/*` | link check | ✅ |
-| 10i | 1b Full review | F2: capacity arithmetic (fixture, walkthrough, SKILL, prompts, scope-cut) | [11](11-full-review.md) | listed in F2 | L9 `calc-capacity.py` reproduces it | ❌ |
+| 10i | 1b Full review | F2: capacity arithmetic (fixture, walkthrough, SKILL, prompts, scope-cut) | [11](11-full-review.md) | listed in F2 | L9 `calc-capacity.py` reproduces it | ⚠️ arithmetic fixed (45.0 everywhere, `2e8bd53`); `calc-capacity.py` (L9) still to do |
 | 10j | 1b Full review | F4: rebuild all 20 fixtures from one story (supersedes E1 scope) | [11](11-full-review.md) | `tests/*/*/fixture.md` | L5 fixture↔schema; L1 on expected artifacts | ✅ 2026-11-28 (two independent checks, [16](16-fixture-check.md)) |
-| 10k | 1b Full review | F3: run evidence (store artifacts; fix v0.1.0/v0.1.1/X2/v0.1.2 logs) | [11](11-full-review.md) | `tests/results/` | E2 re-run of **all 20**, paste mode, model named | ❌ |
+| 10k | 1b Full review | F3: run evidence (store artifacts; fix v0.1.0/v0.1.1/X2/v0.1.2 logs) | [11](11-full-review.md) | `tests/results/` | E2 re-run of **all 20**, paste mode, model named | ⚠️ all 29 run and stored 2026-11-28 (subagent harness, model named); old-log fixes, owner spot-check of 8 and the oMLX run still open |
 | 10l | 1b Full review | F15: usage guides + prompt books + my-org rule | [11](11-full-review.md) | `usage/*.md`, `sdlc_squad/cli.py:51`, `scripts/build-bundles.sh` | link check; walkthrough re-run | ✅ |
 | 10m | 1b Full review | F16: docs + root files | [11](11-full-review.md) | listed in F16 | link check · docs-index test | ✅ |
 | 10n | 1b Full review | F17: field test (banner, leakage disclosure, tracker truth, sample fixes, privacy) | [11](11-full-review.md) | `field-test/**`, `docs/0.1.2-plans/10-implementation-plan.md` | link check | ✅ |
 | 10o | 1b Full review | F18 + F19: packaging/CI; 0.1.3 changelog `Fixed` | [11](11-full-review.md) | `pyproject.toml`, `MANIFEST.in`, `.github/workflows/checks.yml`, `CHANGELOG.md` | `make check`; CI once per release | ✅ (SHA-pinning open) |
-| 10p | 1b Full review | F20: status note or flips *(D20)* | [11](11-full-review.md) | `README.md`, `docs/EVIDENCE.md`, frontmatter | `make check-frontmatter` | ❌ |
+| 10p | 1b Full review | F20: status note or flips *(D20)* | [11](11-full-review.md) | `README.md`, `docs/EVIDENCE.md`, frontmatter | `make check-frontmatter` | ✅ D20 note in `docs/EVIDENCE.md`, pointing to the stored run |
 | 10q | 1c Pulled in | K1: RAID-log, program-status, PR-description schemas; rebind the 3 skills | [05](05-coverage.md) | `shared/output-schemas/{raid-log,program-status,pr-description}.md` *(new)*, 3 `SKILL.md`, `roles/tpm.md`, `roles/sde.md`, `docs/GITHUB-TEMPLATES.md` | fixture + recorded run per skill (with F4/E2) | ❌ |
 | 10r | 1c Pulled in | K3: ADR skill bound to `decision-record.md` | [05](05-coverage.md) | `skills/<role>/record-decision/SKILL.md` *(new)*, `shared/raci.md` row, role file(s), fixture | fixture + recorded run; L5 binding check | ❌ |
 | 10s | 1c Pulled in | K8: `## Handoff` section in every schema | [05](05-coverage.md) | `shared/output-schemas/*.md`, `usage/RELAY.md` | L4 verifies "Carried open" | ❌ |

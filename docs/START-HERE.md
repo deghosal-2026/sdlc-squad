@@ -9,8 +9,8 @@ skill's own `## Import target`. Ready-to-paste prompts live in
 [UXD](../usage/prompts-uxd.md) · [SRE](../usage/prompts-sre.md) ·
 [SEC](../usage/prompts-sec.md) · [DAT](../usage/prompts-dat.md)).
 
-Skills marked **(planned)** have a prompt and a fixture but no recorded run yet
-(`metadata.status: planned`); they are not built.
+Skills marked **(planned)** have a prompt, a fixture and a first recorded run they did not
+pass in full (`metadata.status: planned`); they are not built.
 
 ## By task
 

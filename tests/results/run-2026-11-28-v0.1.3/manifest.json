@@ -1,0 +1,118 @@
+{
+ "dat/design-experiment-and-readback": {
+  "bundle_sha256": "74da62487b2ff5f4d505c7f6d877588f9359794e1120942ec8c90df129eb7b96",
+  "packet_sha256": "1db4e894ff088da550ae57eaec7b8ccb3a6b92994ec45cbcf1de3b91d760c7da"
+ },
+ "dat/instrumentation-and-dashboard-spec": {
+  "bundle_sha256": "d87b32d43587c4e1726f516f8471ffaecded0921a1f91c7751d7badd9179fd5e",
+  "packet_sha256": "f94770131a11a39007f31ecec73953602c5a2eb512ecd29f2379a90c56491914"
+ },
+ "pmt/customer-discovery-and-synthesis": {
+  "bundle_sha256": "5e8d32065201d8e564929fa3d402b57fa7a472990ca778bd151aaf322d0e90fe",
+  "packet_sha256": "1566b058efe783477b5debd0b40c62fc0e1afb5e07ee42093feebd29432070e0"
+ },
+ "pmt/define-success-metrics": {
+  "bundle_sha256": "11a1f8d2c14f09e97a8c5d58ba1da27c86107353e9a745a017718f0d8b849950",
+  "packet_sha256": "fb0c3a2ff5e7f35dd21024fbc851c438a3697ba1e37206d298099285bc051fdb"
+ },
+ "pmt/draft-prd": {
+  "bundle_sha256": "83c38d21b1da4a6129464ea1ed2010f1255519d2251848fc1c68e97d4e7dfedb",
+  "packet_sha256": "ddf0e153bf5b04801ff025a3f6c1362dbe618c7ea7bad8f04229d1919c959a61"
+ },
+ "pmt/prioritize-asks": {
+  "bundle_sha256": "cdc81757bc4cd135f62b4df37394de5e0a1c2c28ec045c50b8d355171428309e",
+  "packet_sha256": "ffb93d4b41fe060da0bf8f2b8f784205a3d9ba3e5d31098bd7619e0532f6109f"
+ },
+ "pmt/slice-mvp-and-stories": {
+  "bundle_sha256": "a17fdd4161471babc9ae450c07dc6af4bded6e962db12b173dc5754329ed441d",
+  "packet_sha256": "5cc00f4365d9ebc8dc1fbd368c08a27975c6ca849c3a7c14b6561bee215842fa"
+ },
+ "pmt/survey-design": {
+  "bundle_sha256": "680ab10f404a0a0394a1d5071d42b0cce321b2dacb6a6d86b3dde988b661e8f1",
+  "packet_sha256": "e3f11e8f68bbbd0022ba61b2c8e53953bbb1eadb470d731a3b85ff2887f8da45"
+ },
+ "sde/deploy-plan-and-release": {
+  "bundle_sha256": "79681ad38a36f28d92797caaafca231732fad5762daa61279f87dd141931345c",
+  "packet_sha256": "80da9ad0c89a161fc6260856370dfd2e10552f535778df367aded5e687862e0b"
+ },
+ "sde/design-and-code-reviews": {
+  "bundle_sha256": "5d09b8c35b77236f16fcb52d94065f84b151a89197da1cb33dfa302c6c98472a",
+  "packet_sha256": "256c06c3e654f0d45733838d5a721193c40858f39b7afc992ee938cd40908683"
+ },
+ "sde/generate-test-ideas-and-cases": {
+  "bundle_sha256": "a795c2c9beb21d99308b6a6c3d33d8df839891fdb67d2450fdc90a79199bf521",
+  "packet_sha256": "65118dcefd2c604eb67b525ed85ce28c8796feddf3cbee875746c9cf6886ac72"
+ },
+ "sde/pr-plan-and-rollback-notes": {
+  "bundle_sha256": "6093d56cacf4122d68852248321619262e67ededd8d049f491e9ef08d8e6c3ab",
+  "packet_sha256": "405701d2bdf72524cd67988a754df355f93a5af2b86d24c95770e44786659bca"
+ },
+ "sde/technical-design-and-breakdown": {
+  "bundle_sha256": "e03337a56eb5ea8291af3c9a77527f8478d44edb9e490262fd734eb54d79d0a4",
+  "packet_sha256": "5699eb0d4e2b1a0b8c4a123cfdf8148fa639744070cc9910cbf787917095c438"
+ },
+ "sdm/operational-health-review": {
+  "bundle_sha256": "6941cd315939cd7822d5dcfd44797f3e07c7a28e360e4493c6d358dfea4635eb",
+  "packet_sha256": "b70378c7aaa741709d0d06ef11a0964bab985000eea004c31123e809bd306404"
+ },
+ "sdm/scope-cut-and-tradeoffs": {
+  "bundle_sha256": "762dc5ba6cd2039047fbe9aa059a3fa32de60d6417bd9c06614ec82fe83c8fd8",
+  "packet_sha256": "d793b5af3181ff3dd689d831123f909b53528a24488e9bf505d110be1583a573"
+ },
+ "sdm/sprint-planning-and-capacity": {
+  "bundle_sha256": "10620c3b159936c3c63179dc422bef8803c8009fb3bec9d8771ce101fda1d02c",
+  "packet_sha256": "c18ac0b605554c291019eeef2f7ff72c3ef424d2b7736696b8dee237e723856f"
+ },
+ "sdm/sprint-retro": {
+  "bundle_sha256": "e5b51fea6ef93e7b9b76652689d0def86cd81a1db44289e23aa12e3e77626e13",
+  "packet_sha256": "935bfe85964ac24e4281fcf899b868174e984dc61681b713b56aaa70605a9869"
+ },
+ "sdm/standup-execution": {
+  "bundle_sha256": "86d650e622497898ec73e911794f15fd0a1ce0c3dc8df0daa08beb5882fa81df",
+  "packet_sha256": "d85f5abc9b716edbd3f91b74217db1e7f9f77f06f0d2b5e4bbc25bd8e6f3c263"
+ },
+ "sec/privacy-review": {
+  "bundle_sha256": "a5bea872eaaf14068e82accd742ee1825eb27e6d55c8909f60f3173b88386721",
+  "packet_sha256": "f4d427780ee1178e753418ae501ceec65c9be4897cd2c9b35142919ec504217e"
+ },
+ "sec/threat-model-and-security-review": {
+  "bundle_sha256": "5e8902954b1c802cb36c34ee2aaff9db5bc46bef8ca9f64504911cc3374c9607",
+  "packet_sha256": "d75f23483661e13b9476effbcd4ea235787e362625267f90ab744672f3deecb1"
+ },
+ "sre/define-slos-and-error-budgets": {
+  "bundle_sha256": "5219b9e7fc66b151ba8280b99c0ae1e7503f4166c7648810235bebdb6ea80791",
+  "packet_sha256": "36311f5d03913e6caeb3823a7f10332ce57338cec20040d016415c869af096b4"
+ },
+ "sre/incident-postmortem": {
+  "bundle_sha256": "a2b499442a68babe0ae4150555212ed8ebe98fd308535ab25fcf333673b2de69",
+  "packet_sha256": "74825d7c2736f3f5429b0b27b9b4fd7dd04881664dee32cd9dfb79b4ee86a06f"
+ },
+ "sre/write-runbook-and-handoff": {
+  "bundle_sha256": "aa3e610661f647fb947820caa0d6a4912efafebdd8bdbce2bac5c65c65f849be",
+  "packet_sha256": "f2b2f629fdca5260551baa449abc20726be6191c625d6f7d3827667895a2584f"
+ },
+ "tpm/program-roadmap-and-deps": {
+  "bundle_sha256": "7c64957dd54befd08ea73bf5ed722a9ae66a8859eef8435d39e090d4f15d2d0a",
+  "packet_sha256": "0e2a7dd68e39edbf404d4af158a3217ae9c019ca97793ce49a14335feef04e3d"
+ },
+ "tpm/program-status-review": {
+  "bundle_sha256": "64f49e04702d7096379d18a935052aa1cc9cfa75457830c7825a003aca974814",
+  "packet_sha256": "edddb844566db9bfc3ff8e9d319fa1a2b543ef93d662fd8df4aa3cc18c22a30d"
+ },
+ "tpm/release-readiness-check": {
+  "bundle_sha256": "7791f99bcf05cf9768c23d1623029952771bdfcdad03c6c7dded668979a492c6",
+  "packet_sha256": "b95a7eae5e449e79ce8ddb450e469509369d658d22669600be08dc6fc8de671e"
+ },
+ "tpm/risk-raid-and-mitigations": {
+  "bundle_sha256": "6115603688abe5c549fd71084d1b8dd557ba3a442b711cd9cc919d345f4e68d6",
+  "packet_sha256": "26a86100936c6c9df60cd555cbe6ca23c8779153684849c50a952bfd6a1317c6"
+ },
+ "uxd/design-flows-and-specs": {
+  "bundle_sha256": "7f9a9f0c092b9355506f0a29a637df14df1b837fe51b4e48dd36c14c01a95137",
+  "packet_sha256": "3d36f22b14f7e8f6a6c09f3e5b90ddfb0175f9b45697e8896b9438775bca3a32"
+ },
+ "uxd/plan-usability-test": {
+  "bundle_sha256": "e5161c30a3c8d5586b3dc978eedcc2124d3122648584dd2b6f258863c91df9ec",
+  "packet_sha256": "1345adb4889ca996eb24032318f46dc3568f449b5c61a3525656d984608509a9"
+ }
+}

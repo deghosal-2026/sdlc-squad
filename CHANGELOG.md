@@ -51,6 +51,14 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
   the tree (29 skills, 20 built and 9 planned; 8 roles; 30 RACI rows; 17 skills bound to a
   schema).
 
+- **First stored paste-mode run of all 29 skills (F3, E2):**
+  `tests/results/run-2026-11-28-v0.1.3.md`, with every emitted artifact, every check sheet
+  and a hash manifest under `tests/results/run-2026-11-28-v0.1.3/`. 420 of 488 checks pass
+  (86.1%); 2 of 29 skills pass every check. Failure patterns: chat text around every artifact,
+  `[CONFIRM]` cells filled with authored text, verbatim fields edited, the run date stamped,
+  added scope and ID drift. The 9 new-role skills stay `planned`. LIMITATIONS and the docs that
+  said "no recorded run" now point to this run.
+
 ### Changed
 
 - **The bound output schema is now part of every session load (F1).** Until now, paste

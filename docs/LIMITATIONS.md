@@ -68,10 +68,19 @@ the one-session self-check certifies *your* model, in *your* harness, before you
 ## Nine skills are planned, not built
 
 The four roles added in 0.1.3 (UXD, SRE, SEC, DAT) ship nine skills at `metadata.status:
-planned`: each has its steps, schema, prompt and fixture, and **no recorded run**. Nothing
-the kit records shows them producing a passing artifact yet. **Mitigation:** none until their
-runs are recorded; treat their output as a draft to review with
+planned`: each has its steps, schema, prompt and fixture. Their first recorded run
+([`run-2026-11-28-v0.1.3`](../tests/results/run-2026-11-28-v0.1.3.md)) passed none of the nine
+on every check. **Mitigation:** none until a run passes; treat their output as a draft to
+review with
 [`REVIEWING-OUTPUT.md`](REVIEWING-OUTPUT.md).
+
+## Replies carry chat text around the artifact
+
+In the 2026-11-28 run, all 29 replies put chat text (reminders, assumptions, questions) before
+the artifact, and about half put notes after its Import target block. Paste only the part from
+the artifact's `#` title down to its Import target block. Several replies also filled
+`[CONFIRM]` cells with plausible text or stamped the run date as "Last updated"; check those
+cells before importing. Details: [`run-2026-11-28-v0.1.3`](../tests/results/run-2026-11-28-v0.1.3.md).
 
 ## English only
 

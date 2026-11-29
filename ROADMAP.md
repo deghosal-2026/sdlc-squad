@@ -86,7 +86,7 @@ per-skill notes record 14):
       target, rebuilt fixtures re-run in paste mode) and four new roles: **eight roles, 30
       skills planned** (20 existing + the ADR skill + 9 for the new roles). Plan, tracker and
       release criteria: [`docs/0.1.3-plans/`](docs/0.1.3-plans/README.md).
-- [ ] Nine skills for the new roles — **`status: planned`**, no recorded run yet:
+- [ ] Nine skills for the new roles — **`status: planned`**; first run 2026-11-28, none passed every check:
   - UXD (2): design-flows-and-specs · plan-usability-test
   - SRE (3): define-slos-and-error-budgets · incident-postmortem · write-runbook-and-handoff
   - SEC (2): threat-model-and-security-review · privacy-review

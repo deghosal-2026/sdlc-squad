@@ -24,7 +24,7 @@ Twenty skills, each with a fixture and the v0.1.0 recorded run
 ([`run-2026-11-22-v0.1.0.md`](tests/results/run-2026-11-22-v0.1.0.md)); those fixtures are
 being rebuilt against the 0.1.3 schemas and re-run. Four roles join in 0.1.3 — UXD, SRE,
 SEC, DAT — with nine skills at `status: planned`: steps, schema, prompt and fixture written,
-no recorded run yet, so they are not built. History: [CHANGELOG](CHANGELOG.md).
+and a first recorded run that none of them passed in full, so they are not built. History: [CHANGELOG](CHANGELOG.md).
 
 ## What it does
 
