@@ -6,7 +6,13 @@ v0.1.0.
 
 ## [Unreleased]
 
-_Nothing unreleased — the current release is [0.1.2](https://pypi.org/project/sdlc-squad/0.1.2/)._
+Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/0.1.3-plans/README.md).
+
+### Added
+
+- `tests/results/run-2026-11-28-v0.1.3-baseline.md` — the pre-0.1.3 baseline (gate output,
+  bundle hashes, fixture Checks counts) that every 0.1.3 run is measured against (S-3).
+- `docs/README.md` — index row for `docs/0.1.3-plans/` (S-6).
 
 ## [0.1.2] — 2026-11-25
 

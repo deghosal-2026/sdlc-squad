@@ -23,6 +23,7 @@ Every page under `docs/`, by the question it answers. Task-first navigation live
 | [`COMPANION-SKILLS.md`](COMPANION-SKILLS.md) | How do I wrap other skill sets in the kit's rules? |
 | [`0.1.1-plans/`](0.1.1-plans/README.md) | The v0.1.1 patch plan |
 | [`0.1.2-plans/`](0.1.2-plans/README.md) | The v0.1.2 plan and implementation tracker |
+| [`0.1.3-plans/`](0.1.3-plans/README.md) | The v0.1.3 plan, the full-file review, and the implementation tracker |
 
 ## Related
 

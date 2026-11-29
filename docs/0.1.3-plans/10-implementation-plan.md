@@ -16,17 +16,18 @@ test this plan adds.
 |---|---|---|
 | S-1 | Every open decision in [06](06-open-decisions.md) has an outcome recorded (D1 remainder, D3, D9–D11, D13–D22) | ✅ 2026-11-28 |
 | S-2 | D16 answered with concrete models, harnesses and budget, so P1/E2/X2 can run | ⚠️ class chosen (daily model + one local); exact versions and harness `[CONFIRM: owner]` before Phase 5 |
-| S-3 | A **baseline snapshot** is recorded before any change: `make gate` output, the 20 current bundles' hashes, and the current fixture Checks counts. The fix pass then shows its own delta | ❌ |
+| S-3 | A **baseline snapshot** is recorded before any change: `make gate` output, the 20 current bundles' hashes, and the current fixture Checks counts. The fix pass then shows its own delta | ✅ `tests/results/run-2026-11-28-v0.1.3-baseline.md` |
 | S-4 | Phase sizes for CP1–CP4 are filled in by the owner, or left explicitly unsized | ❌ |
 | S-5 | The owner confirms the R3 spot-check sample size and who acts as the separate checker | ❌ |
-| S-6 | `docs/README.md` gets its index row for `0.1.3-plans/` as the first commit of the implementation (Seq 36 otherwise) | ❌ |
+| S-6 | `docs/README.md` gets its index row for `0.1.3-plans/` as the first commit of the implementation (Seq 36 otherwise) | ✅ |
 
 ## Standing rules (apply to every step; no tracker row)
 
 - **R3, quality protocol:** separate author and checker; arithmetic by script; lint before
   done; evidence stored; owner spot-check; same-change rule; checker findings logged
   ([12](12-release-plan.md)).
-- **R5, commit plan:** `main` only, no branches; commit and push only on the owner's word;
+- **R5, commit plan:** all work on `vfeat-0.1.3`, merged to `main` on the owner's word;
+  commit and push only on the owner's word;
   one commit per step with its CHANGELOG entry; release steps each approved.
 - **R7, success signals:** observed after release; targets are `[CONFIRM: owner]`.
 

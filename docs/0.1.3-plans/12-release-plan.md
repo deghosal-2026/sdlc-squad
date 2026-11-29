@@ -95,7 +95,9 @@ follow these rules so the fix pass does not repeat that:
 
 Rules from the owner's standing instructions (`~/AGENTS.md`):
 
-- **Work on `main`. Create no branches** unless the owner asks.
+- **All 0.1.3 work happens on the branch `vfeat-0.1.3`** (owner request, 2026-11-28; it
+  overrides the standing "no branches" rule for this release). It merges to `main` when
+  the owner decides. No other branches.
 - **Commit and push only when the owner says so.** Nothing in this plan commits on its own.
 - **One commit per tracker step**, or per phase where steps are trivial, with the step's
   CHANGELOG entry **in the same commit** (`AGENTS.md`, repo).
@@ -104,7 +106,7 @@ Rules from the owner's standing instructions (`~/AGENTS.md`):
   why (only during Phase 1b, before the new checks exist).
 - **No secrets, no `output/`, no `my-files/`** in any commit (repo `AGENTS.md` §Never).
 - Release-time steps (security scan, build, PyPI, tag, GitHub release) run only at the end,
-  each one explicitly approved by the owner.
+  **from `main` after the merge**, each one explicitly approved by the owner.
 
 ## R6 — Public corrections
 
