@@ -4,7 +4,7 @@ No network, no telemetry. The package puts the Markdown kit on disk, tells you w
 it landed, and can assemble one skill's session load for a single paste.
 """
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 
 from pathlib import Path
 

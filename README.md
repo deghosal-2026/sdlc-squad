@@ -3,8 +3,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![100% Markdown](https://img.shields.io/badge/100%25_Markdown-2ea44f)](#what-it-does)
 [![Privacy](https://img.shields.io/badge/Privacy-local_only,_no_telemetry-8b5cf6)](#what-it-does)
-[![Status: v0.1.2](https://img.shields.io/badge/status-v0.1.2_public-2ea44f)](#status)
-[![Changelog](https://img.shields.io/badge/changelog-0.1.2-2ea44f)](CHANGELOG.md)
+[![Status: v0.1.3](https://img.shields.io/badge/status-v0.1.3_public-2ea44f)](#status)
+[![Changelog](https://img.shields.io/badge/changelog-0.1.3-2ea44f)](CHANGELOG.md)
 [![PyPI](https://img.shields.io/pypi/v/sdlc-squad)](https://pypi.org/project/sdlc-squad/)
 [![Roles](https://img.shields.io/badge/roles-8-2ea44f)](#the-squad)
 [![Skills](https://img.shields.io/badge/skills-24_built,_6_planned-2ea44f)](#skills)
@@ -19,7 +19,7 @@
 
 ## Status
 
-**v0.1.2 is the current release; 0.1.3 is in progress** ([plan](docs/0.1.3-plans/README.md)).
+**v0.1.3 is the current release** ([changelog](CHANGELOG.md), [plan](docs/0.1.3-plans/README.md)). Latest full run, on Claude Haiku: 470 of 552 checks ([record](tests/results/run-2026-11-29-v0.1.3-full-haiku.md)).
 Thirty skills: 24 built, 6 planned. The first 20 were built in v0.1.0
 ([`run-2026-11-22-v0.1.0.md`](tests/results/run-2026-11-22-v0.1.0.md)); their fixtures are
 rebuilt for the 0.1.3 schemas and re-run. Four roles join in 0.1.3 (UXD, SRE, SEC, DAT) with

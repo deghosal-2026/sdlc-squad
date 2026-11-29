@@ -6,7 +6,9 @@ v0.1.0.
 
 ## [Unreleased]
 
-Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/0.1.3-plans/README.md).
+## [0.1.3] — 2026-11-29
+
+Built on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/0.1.3-plans/README.md).
 
 ### Changed
 
@@ -600,7 +602,8 @@ deliberate fence exception, like 0.1.1's G1 — schema-shape work would normally
   correction, review/deploy produces.
 - README skills badge/table 12 → 18; ROADMAP v0.2.0 now lists all thirteen non-core skills.
 
-[Unreleased]: https://github.com/deghosal-2026/sdlc-squad/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/deghosal-2026/sdlc-squad/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/deghosal-2026/sdlc-squad/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/deghosal-2026/sdlc-squad/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/deghosal-2026/sdlc-squad/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/deghosal-2026/sdlc-squad/releases/tag/v0.1.0

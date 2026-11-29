@@ -73,7 +73,7 @@ destination profiles are untouched (they live outside the kit), but **artifacts 
   clean-artifact rule, and a PII pre-paste check; `docs/MODELS.md` gains a 60-second
   benchmark and an evidence-gated failure table.
 
-## 0.1.3 (in progress)
+## 0.1.3 (2026-11-29)
 
 0.1.3 is not released yet. It changes more than 0.1.2 did — the session load gains the bound
 schema (load step 5), milestones become `MS-n`, IDs are registered and hyphenated, each

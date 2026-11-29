@@ -1,0 +1,2 @@
+# Fake key in the pack secret-gate test (tests/cli/test_pack.py), not a credential.
+cd5fa76a73fe972077e4a313c866eaa3de9cfcdb:tests/cli/test_pack.py:generic-api-key:56
