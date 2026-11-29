@@ -66,7 +66,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 3. **Write the diagnosis.** Ordered checks: what, where (link or `[CONFIRM: link]`), what bad
    looks like. A person who did not write the feature can follow it.
 4. **Write the mitigation.** Restore users first. Each step: the action, who can run it,
-   reversible or not — as the input states it, else `[CONFIRM: reversible?]`. Rollback copied verbatim from the design or deploy plan. Unknown
+   reversible or not — as the input states it, else `[CONFIRM: reversible?]`. When the input
+   names several steps but no order, the step number cell reads `[CONFIRM: order]`. Rollback copied verbatim from the design or deploy plan. Unknown
    commands are `[CONFIRM: command]`.
 5. **Write the escalation.** Condition, person or `[CONFIRM: name]`, channel or
    `[CONFIRM: channel]`.

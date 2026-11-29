@@ -79,7 +79,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
    pass. Design disagreements go in comments, not hidden inside a bot failure.
 6. **Every confusion is a finding.** "I don't understand this" is a real comment — it means
    the next owner won't either. Each finding cites file:line from the paste, or
-   `[CONFIRM: line]`. The file is always one in the paste (`router.py:[CONFIRM: line]`); a
+   `[CONFIRM: line]`. The file is one in the paste (`router.py:[CONFIRM: line]`), except a finding about a file
+   that is missing from it, such as absent tests, which cites `[CONFIRM: path]`; a
    gap in the PR description belongs in its Author gate row, not in Findings.
 7. **Label each finding blocking or nit.** Nits carry `nit:` — polish never blocks. Praise
    is never a finding or a nit: the Findings table holds only what should change. The

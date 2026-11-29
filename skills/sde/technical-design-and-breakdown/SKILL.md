@@ -101,7 +101,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
 12. **Sub-tasks.** `T-n`: task · scope (files/services) · DoD observable by someone other than
     the author · depends-on · serves (`US-n` / `REQ-n`, or `[CONFIRM: source]`) · owner (a name
     or `[CONFIRM: owner]`). A task whose done-ness only its author can check is not
-    done-defined. Every change in the design has a task (migration, flag, emitted event):
+    done-defined. A DoD states no status code, limit or value the inputs do not give. Every change in the design has a task (migration, flag, emitted event):
     one `T-n` for each event the input names as emitted, by the input's name.
 13. **Read-back pass.** Every existing-code claim quoted or `[CONFIRM]`; every `FM` has
     detection (a test is not detection); every `T` has a checkable DoD, a *Serves* and an

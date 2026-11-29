@@ -83,7 +83,7 @@ Also: each `T-n` action item becomes a Jira ticket, copied by hand.
 - [ ] ORD-110 (US-1) in review and carried, never counted as done
 - [ ] Reopen rate shown as its division: 2 ÷ 4 = 0.50; 1 ÷ 4 = 0.25
 - [ ] Sprint 13 commitment missing, so `[CONFIRM: Sprint 13 plan]`, never estimated
-- [ ] Every went-well / hurt row cites ticket keys; every key appears in the input
+- [ ] Every went-well / hurt row cites ticket keys, or says why no ticket exists; every key appears in the input
 - [ ] Action items T-1, T-2, T-3: owner + DoD + destination sprint, each addressing a hurt row
 - [ ] Every carried item dispositioned (ORD-101, ORD-102, ORD-103, ORD-110); nothing silently left
 - [ ] No blame; interrupts not logged, so none claimed; no cause claimed for the US-1 carry

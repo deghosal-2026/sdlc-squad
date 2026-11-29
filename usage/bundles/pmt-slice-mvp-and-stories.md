@@ -472,7 +472,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
    do; a process gate ("the flag stays off until AC-n is verified") is not an AC. Each AC
    traces to a behavior the PRD's `REQ-n` states; a behavior the PRD does not state is not
    an AC — note it in the story's Description as `[CONFIRM: not in the PRD — propose to
-   pmt/draft-prd]`.
+   pmt/draft-prd]`. One exception: a feature flag the PRD names gets one flag-off `AC-n`, with
+   what the user sees instead as `[CONFIRM: what is shown instead]` unless the PRD states it.
 6. **Size honestly.** In the user's supplied scale only, legend stated once below the table;
    `[CONFIRM: scale legend]` if none was given. An epic with no sizes shown is a defect, not a
    plan.

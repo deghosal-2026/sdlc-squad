@@ -479,7 +479,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
    mechanism (flag or otherwise), start date, and the planned analysis — each sourced or
    `[CONFIRM]`.
 5. **Compute the sample size.** Name the formula; list every input with its source; write the
-   computation step by step; give n per arm, the total, and the duration as arithmetic on
+   computation step by step, using the same z-values you state (same precision) and rounding
+   n up from that result; give n per arm, the total, and the duration as arithmetic on
    the traffic input. Any input missing → `[CONFIRM: sample size — needs the missing input]`, formula
    still shown.
 6. **Set stop rules.** A guardrail breach stops at once; the primary metric is read at the

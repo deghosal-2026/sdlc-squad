@@ -8,6 +8,15 @@ v0.1.0.
 
 Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/0.1.3-plans/README.md).
 
+### Fixed (round-2 residue; not re-run)
+
+- `tpm/program-status-review` and its schema: the "stays Yellow" rule covers risks only; an
+  overdue dependency or milestone is Red; a closed item reads `closed`.
+- Four places where a skill and its fixture check disagreed (design review, sprint retro, MVP
+  slicing, technical design).
+- Rules for three round-2 slips: sample size computed from the stated z-values; runbook step
+  order `[CONFIRM: order]` when none is given; no unsupplied value in a task's DoD.
+
 ### Added
 
 - `tests/results/run-2026-11-28-v0.1.3-baseline.md` — the pre-0.1.3 baseline (gate output,

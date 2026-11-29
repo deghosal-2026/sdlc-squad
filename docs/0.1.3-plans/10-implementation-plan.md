@@ -27,8 +27,9 @@ test this plan adds.
   `stories-to-csv.py`, `roadmap-to-ics.py`. Open: USER-GUIDE `--help` match, one real Jira CSV
   import (25c), RICE/date calculators, L3/L4/L10–L15, distribution (U1 etc.), proof (P1–P9),
   release.
-- **Immediately next (owner to choose order):** (1) the round-2 residue — the status-review
-  over-correction, ID numbering across hops, four fixture/skill disagreements; (2) the rest of
+- **Immediately next (owner to choose order):** (1) round-2 residue: the status-review
+  over-correction, four fixture/skill disagreements and three smaller slips are fixed
+  (2026-11-29, not re-run); ID numbering across hops stays open; (2) the rest of
   CP2 (L3 trace, L4 ledger, L10 scrubber, L11–L15); (3) distribution (U1 Agent Skills
   generator, U5 docs diet, P8 lite bundles); (4) proof (P1 benchmark, P9 dogfood, oMLX run,
   owner spot-check of 8); (5) release, each step owner-approved.

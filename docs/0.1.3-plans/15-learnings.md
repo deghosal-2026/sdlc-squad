@@ -367,3 +367,14 @@ or two sentences.
   CHANGELOG entry was in the same blocked command, so it was lost too.
 - **Lesson:** put file edits and the commit in separate steps, so a blocked commit doesn't
   take the edits with it.
+
+**L-35 · 2026-11-29 · skills vs fixtures**
+- **Found:** four round-2 failures were the skill and its fixture check asking for different
+  things (absent-tests file reference; a hurt row with no ticket; the flag-off AC; a task
+  with no `US-n`/`REQ-n` to serve).
+- **How:** the round-2 checkers named the skill step each failing output had followed
+  (`tests/results/run-2026-11-28-v0.1.3-r2/checks/`).
+- **Fix:** each pair now says one thing. Two skills moved (design review, MVP slicing), two
+  fixture checks moved (retro, technical design). Not re-run.
+- **Lesson:** a failed check is not always a failed output. Read the skill step beside the
+  check before editing either.
