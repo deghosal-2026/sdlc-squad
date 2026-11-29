@@ -83,7 +83,7 @@ and end at CP4 with the release-readiness check.
 | 10j | 1b Full review | F4: rebuild all 20 fixtures from one story (supersedes E1 scope) | [11](11-full-review.md) | `tests/*/*/fixture.md` | L5 fixture↔schema; L1 on expected artifacts | ❌ |
 | 10k | 1b Full review | F3: run evidence (store artifacts; fix v0.1.0/v0.1.1/X2/v0.1.2 logs) | [11](11-full-review.md) | `tests/results/` | E2 re-run of **all 20**, paste mode, model named | ❌ |
 | 10l | 1b Full review | F15: usage guides + prompt books + my-org rule | [11](11-full-review.md) | `usage/*.md`, `sdlc_squad/cli.py:51`, `scripts/build-bundles.sh` | link check; walkthrough re-run | ✅ |
-| 10m | 1b Full review | F16: docs + root files | [11](11-full-review.md) | listed in F16 | link check · docs-index test | ❌ |
+| 10m | 1b Full review | F16: docs + root files | [11](11-full-review.md) | listed in F16 | link check · docs-index test | ✅ |
 | 10n | 1b Full review | F17: field test (banner, leakage disclosure, tracker truth, sample fixes, privacy) | [11](11-full-review.md) | `field-test/**`, `docs/0.1.2-plans/10-implementation-plan.md` | link check | ❌ |
 | 10o | 1b Full review | F18 + F19: packaging/CI; 0.1.3 changelog `Fixed` | [11](11-full-review.md) | `pyproject.toml`, `MANIFEST.in`, `.github/workflows/checks.yml`, `CHANGELOG.md` | `make check`; CI once per release | ✅ (SHA-pinning open) |
 | 10p | 1b Full review | F20: status note or flips *(D20)* | [11](11-full-review.md) | `README.md`, `docs/EVIDENCE.md`, frontmatter | `make check-frontmatter` | ❌ |

@@ -27,8 +27,8 @@ other conduct which could reasonably be considered inappropriate in a profession
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the
-repository maintainer via a **private security advisory** (Repo → Security → Advisories) or a
-GitHub-internal message. All complaints will be reviewed and investigated promptly and fairly.
+repository maintainer: Report to `[CONFIRM: maintainer contact]`. All complaints will be
+reviewed and investigated promptly and fairly.
 
 All community members are subject to these rules in all repos and communication channels of this
 project. Attribution: this Code of Conduct adapts the

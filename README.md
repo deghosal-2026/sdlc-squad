@@ -18,27 +18,19 @@
 
 ## Status
 
-**v0.1.2 — the field-test response.** Twenty skills, each with
-its fixture (`tests/<role>/<skill>/fixture.md`) and its recorded run
-(`tests/results/run-2026-11-22-v0.1.0.md`). Since 0.1.0: a five-minute first run and a full
-[`WALKTHROUGH`](usage/WALKTHROUGH.md), one-paste session bundles (`make bundles`), the
-[`UPGRADING`](docs/UPGRADING.md) glossary discipline, the support/trust docs, per-destination
-contracts (`shared/destinations/`), the `sdlc-squad prompt` CLI, and a **real-paste spot
-check** — GitHub, Jira, and Confluence all observed
-([`tests/results/run-2026-11-23-g3-real-paste.md`](tests/results/run-2026-11-23-g3-real-paste.md)).
-**0.1.2** adds the **field test** — four real OSS features run end-to-end
-([`field-test/`](field-test/README.md)), with the real-paste results
-([`tests/results/run-2026-11-25-x2-real-paste.md`](tests/results/run-2026-11-25-x2-real-paste.md))
-— and folds the 11 gaps it surfaced into the schemas. Next per [ROADMAP](ROADMAP.md): the dev.to
-launch article.
+**v0.1.2 is the current release; 0.1.3 is in progress** ([plan](docs/0.1.3-plans/README.md)).
+Twenty skills, each with a fixture and the v0.1.0 recorded run
+([`run-2026-11-22-v0.1.0.md`](tests/results/run-2026-11-22-v0.1.0.md)); those fixtures are
+being rebuilt against the 0.1.3 schemas and re-run. History: [CHANGELOG](CHANGELOG.md).
 
 ## What it does
 
 GitHub holds code, Jira tracks work, Confluence stores documentation — and every AI helper wants to
 be an IDE plugin. sdlc-squad is harness-agnostic instead. The files are plain Markdown, so any
-runner — a CLI agent, an IDE chat, or a fully local model — loads a **role + shared context +
-skill** and emits deterministic Markdown you paste where the work already lives. No server, no
-daemon, no account, no API keys. Nothing leaves your machine.
+runner — a CLI agent, an IDE chat, or a local model — loads a **role + shared context +
+skill** (+ its bound schema) and emits schema-bound Markdown you paste where the work already
+lives. No server, no daemon, no account, no API keys. The kit sends nothing; what you paste
+into a hosted chat is governed by that provider (see [SECURITY.md §Data path](SECURITY.md#data-path)).
 
 ## The squad
 
@@ -51,7 +43,8 @@ daemon, no account, no API keys. Nothing leaves your machine.
 
 ## Quick start
 
-1. Open any AI chat — a fully local model works.
+1. Open any chat, including a local model (unverified — certify yours:
+   [`docs/MODELS.md`](docs/MODELS.md)).
 2. Paste one session load: `sdlc-squad prompt --role sde --skill technical-design-and-breakdown`
    (or its bundle in `usage/bundles/`). By hand it is, in order:
    `shared/system-conventions.md`, `shared/glossary-and-org.md` (or your own `my-org.md`),
@@ -65,17 +58,19 @@ daemon, no account, no API keys. Nothing leaves your machine.
 Installing is optional: `pip install sdlc-squad` puts the kit on disk and `sdlc-squad` prints
 its path — see [`usage/USER-GUIDE.md`](usage/USER-GUIDE.md). Cloning works the same.
 
-## Two ways to run
+## Ways to run
 
-1. **Any chat (paste).** Paste the session load in order (four files, plus the bound schema
-   when the skill declares one) — or one generated bundle — paste your inputs, answer ≤3 questions, get one artifact. Full
-   recipe: [`usage/USER-GUIDE.md`](usage/USER-GUIDE.md), one worked run in full:
-   [`usage/WALKTHROUGH.md`](usage/WALKTHROUGH.md).
-2. **A repo-reading agent.** Open this repo in an agent that reads repo files (Claude Code,
-   Cursor, Copilot, …) and just ask — *"run sdm sprint-planning with this input."* The
-   repo's own agent files carry the load order:
+1. **One paste.** `sdlc-squad prompt --role <role> --skill <skill>` prints the whole session
+   load (conventions, glossary, role, skill, and the skill's bound schema); paste it, then your
+   inputs, answer up to three questions, get one artifact. The same load ships pre-built in
+   `usage/bundles/<role>-<skill>.md`, or paste the files by hand in that order.
+2. **A repo-reading agent** (git clone only). Open the repo in an agent that reads files (Claude
+   Code, Cursor, Copilot, …) and ask — *"run sdm sprint-planning with this input."*
    [`.github/copilot-instructions.md`](.github/copilot-instructions.md) points agents at
-   [`AGENTS.md`](AGENTS.md).
+   [`AGENTS.md`](AGENTS.md), which carries the load order.
+
+Full recipe: [`usage/USER-GUIDE.md`](usage/USER-GUIDE.md); one worked run in full:
+[`usage/WALKTHROUGH.md`](usage/WALKTHROUGH.md).
 
 ## Why not just ask the chat directly?
 
@@ -85,8 +80,9 @@ A general chat will helpfully guess. The kit won't:
 - **Bound to a schema** — fixed sections, columns, ID prefixes, ISO dates.
 - **One role per session** — no persona blending.
 - **Ends with an import-target block** — where the artifact is meant to land.
-- **Backed by evidence** — 20 fixtures, 97 recorded checks, and the defects it caught
-  ([`docs/EVIDENCE.md`](docs/EVIDENCE.md)).
+- **Backed by evidence** — 20 fixtures and 97 recorded checks from the v0.1.0 run, and the
+  defects it caught ([`docs/EVIDENCE.md`](docs/EVIDENCE.md)). Those fixtures predate the 0.1.3
+  schemas and are being rebuilt and re-run in 0.1.3.
 
 ## The loop
 
@@ -102,10 +98,14 @@ One role per session; the artifact is the hand-off — see [`usage/RELAY.md`](us
 and the full chain in [`usage/FEATURE-RELAY.md`](usage/FEATURE-RELAY.md).
 
 > **Import target = paste destination.** Artifacts name where they are meant to be pasted
-> (a Jira issue, a Confluence page, a GitHub PR). **GitHub, the Jira editor, the Jira CSV
-> import, and Confluence are all paste-verified** (spot checks, Nov 2026 —
-> `tests/results/run-2026-11-23-g3-real-paste.md`, `run-2026-11-25-x2-real-paste.md`); see
-> [`shared/destinations/`](shared/destinations/) for the ledger.
+> (a Jira issue, a Confluence page, a GitHub PR). A GitHub issue body, the Jira editor, the
+> Jira CSV import, and a Confluence page have been pasted for real (spot checks, Nov 2026 —
+> [`run-2026-11-23-g3-real-paste.md`](tests/results/run-2026-11-23-g3-real-paste.md),
+> [`run-2026-11-25-x2-real-paste.md`](tests/results/run-2026-11-25-x2-real-paste.md)).
+> Caveats: Jira renders inline code as plain text (use a fenced block); a **GitHub PR
+> description paste is unobserved**; the Jira CSV field mapping is a manual wizard step, and a
+> re-import duplicates the stories. The ledger is
+> [`shared/destinations/README.md`](shared/destinations/README.md).
 
 ## Layout
 
@@ -121,55 +121,60 @@ sdlc-squad/
 ├── CODE_OF_CONDUCT.md
 ├── SECURITY.md
 ├── SUPPORT.md
+├── LICENSE                          # MIT
 ├── pyproject.toml                   # pip install sdlc-squad (a file distribution)
 ├── PKG-README.md                    # The PyPI-facing page
 ├── MANIFEST.in
-├── Makefile                         # build / check / upload (PyPI) · bundles / check-bundles
-├── scripts/                          # Build & check scripts
-│   ├── build-bundles.sh              # Generates usage/bundles/ (make bundles)
-│   ├── check-links.py                # Fails on a broken relative link (make check-links)
-│   └── check-frontmatter.py          # Validates roles/ + skills/ frontmatter
-├── sdlc_squad/                      # The Python package: kit location CLI only
-│   ├── __init__.py
-│   └── cli.py                       # `sdlc-squad` prints the kit path + load order
+├── Makefile                         # gate · test · security · bundles / check-bundles · build / check / upload (PyPI)
+├── scripts/                         # Build & check scripts
+│   ├── build-bundles.sh             # Generates usage/bundles/ (make bundles)
+│   ├── build_bundles.py             # The bundle builder the shell script calls
+│   ├── check-links.py               # Fails on a broken relative link (make check-links)
+│   └── check-frontmatter.py         # Validates roles/ + skills/ frontmatter
+├── sdlc_squad/                      # The Python package: kit location + session-load CLI
+│   ├── __init__.py                  # LOAD_ORDER — the five-step session load
+│   ├── cli.py                       # `sdlc-squad` prints the kit path; `sdlc-squad prompt` the load
+│   └── frontmatter.py               # Reads SKILL.md frontmatter (the schema binding)
 │       (kit/ — the package copy of the kit — generated by `make sync`, gitignored)
-├── usage/                            # How to run the kit
-│   ├── USER-GUIDE.md                 # The 60-second run sheet + five-minute first run
-│   ├── WALKTHROUGH.md                # One full run, start to finish
-│   ├── RELAY.md                      # Moving an artifact role to role
-│   ├── FEATURE-RELAY.md              # One feature across all four roles
-│   ├── prompts-pmt.md                # Ready-to-paste prompts, all 6 PMT skills
-│   ├── prompts-tpm.md                # Ready-to-paste prompts, all 4 TPM skills
-│   ├── prompts-sdm.md                # Ready-to-paste prompts, all 5 SDM skills
-│   ├── prompts-sde.md                # Ready-to-paste prompts, all 5 SDE skills
-│   └── bundles/                      # Generated session bundles (make bundles) — do not edit
+├── usage/                           # How to run the kit
+│   ├── USER-GUIDE.md                # Quickstart, ways to run, data path
+│   ├── WALKTHROUGH.md               # One full run, start to finish
+│   ├── RELAY.md                     # Moving an artifact role to role
+│   ├── FEATURE-RELAY.md             # One feature across all four roles
+│   ├── prompts-pmt.md               # Ready-to-paste prompts, all 6 PMT skills
+│   ├── prompts-tpm.md               # Ready-to-paste prompts, all 4 TPM skills
+│   ├── prompts-sdm.md               # Ready-to-paste prompts, all 5 SDM skills
+│   ├── prompts-sde.md               # Ready-to-paste prompts, all 5 SDE skills
+│   └── bundles/                     # Generated session bundles (make bundles) — do not edit
 ├── docs/
-│   ├── README.md                     # Index of every docs/ page
-│   ├── START-HERE.md                 # Find your skill by task + scenario recipes
-│   ├── REVIEWING-OUTPUT.md           # Pre-paste checklist, claim tags, PII check
-│   ├── ANTI-PATTERNS.md              # Failure modes + the rule that catches each
-│   ├── EXPORTS.md                    # Getting input in + the redaction recipe
-│   ├── TROUBLESHOOTING.md            # Recovery moves + the long-load recipe
-│   ├── MODELS.md                     # Certify your model; the 60-second benchmark
-│   ├── LIMITATIONS.md                # What the kit does not do
-│   ├── EVIDENCE.md                   # How the kit catches itself
-│   ├── EXAMPLES.md                   # All 20 fixtures + scenarios by company size
-│   ├── TOOLS.md                      # Supported & adaptable matrix
-│   ├── DESTINATION-PROFILES.md       # Map the kit to your Jira/Confluence/GitHub
-│   ├── GITHUB-TEMPLATES.md           # Ready-to-copy PR/issue templates
-│   ├── COMPANION-SKILLS.md           # Wrap other skill sets in kit conventions
-│   ├── UPGRADING.md                  # Your files vs the kit's: safe upgrades
-│   ├── PILOT.md                      # A 2-week, one-team trial
-│   ├── EXTENDING.md                  # How to expand/customize: org, skill, role, schema
-│   ├── 0.1.1-plans/                  # v0.1.1 patch plan, split by theme
-│   ├── 0.1.2-plans/                  # v0.1.2 plan + implementation tracker
-│   └── assets/                       # Repo social-preview card (social-preview.png + .svg)
-├── field-test/                       # X2 validation: 4 real OSS repos run through the kit
-│   ├── 01-kubernetes/                # kubernetes/kubernetes — platform
-│   ├── 02-grafana/                   # grafana/grafana — observability
-│   ├── 03-deno/                      # denoland/deno — runtime
-│   └── 04-rust/                      # rust-lang/rust — language
-├── LICENSE                           # MIT
+│   ├── README.md                    # Index of every docs/ page
+│   ├── START-HERE.md                # Find your skill by task + scenario recipes
+│   ├── REVIEWING-OUTPUT.md          # Pre-paste checklist, schema checks, claim tags, PII check
+│   ├── ANTI-PATTERNS.md             # Failure modes + the rule that catches each
+│   ├── EXPORTS.md                   # Getting input in + the redaction recipe
+│   ├── TROUBLESHOOTING.md           # Recovery moves + the long-load recipe
+│   ├── MODELS.md                    # Certify your model; the 60-second benchmark
+│   ├── LIMITATIONS.md               # What the kit does not do
+│   ├── EVIDENCE.md                  # How the kit catches itself
+│   ├── EXAMPLES.md                  # All 20 fixtures + scenarios by company size
+│   ├── TOOLS.md                     # Supported & adaptable matrix
+│   ├── DESTINATION-PROFILES.md      # Map the kit to your Jira/Confluence/GitHub
+│   ├── GITHUB-TEMPLATES.md          # Ready-to-copy PR/issue templates
+│   ├── COMPANION-SKILLS.md          # Wrap other skill sets in kit conventions
+│   ├── UPGRADING.md                 # Your files vs the kit's: safe upgrades
+│   ├── PILOT.md                     # A 2-week, one-team trial
+│   ├── EXTENDING.md                 # How to expand/customize: org, skill, role, schema
+│   ├── 0.1.1-plans/                 # v0.1.1 patch plan, split by theme
+│   ├── 0.1.2-plans/                 # v0.1.2 plan + implementation tracker
+│   ├── 0.1.3-plans/                 # v0.1.3 plan (in progress): review, release plan, new roles
+│   └── assets/                      # Repo social-preview card (social-preview.png + .svg)
+├── field-test/                      # X2 validation: 4 real OSS repos run through the kit
+│   ├── README.md                    # What was run and how
+│   ├── FINDINGS.md                  # The deep review: template (T-n) and RACI (R-n) findings
+│   ├── 01-kubernetes/               # kubernetes/kubernetes — platform
+│   ├── 02-grafana/                  # grafana/grafana — observability
+│   ├── 03-deno/                     # denoland/deno — runtime
+│   └── 04-rust/                     # rust-lang/rust — language
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
 │   ├── workflows/
@@ -177,11 +182,12 @@ sdlc-squad/
 │   ├── PULL_REQUEST_TEMPLATE.md
 │   └── copilot-instructions.md
 ├── shared/
-│   ├── system-conventions.md        # Tool mapping (GitHub/Jira/Confluence), MD standards
+│   ├── system-conventions.md        # Tool mapping, Markdown standards, the ID-prefix registry
 │   ├── glossary-and-org.md          # Domain terms + org placeholders ([CONFIRM])
 │   ├── glossary-and-org.EXAMPLE.md  # A filled example (fictional org) — never loaded
 │   ├── raci.md                      # Decision-rights matrix (each role mirrors its column)
 │   ├── destinations/                # Paste-destination contracts
+│   │   ├── README.md                # The validation ledger: what is observed vs doc-derived
 │   │   ├── github.md
 │   │   ├── jira.md
 │   │   └── confluence.md
@@ -191,48 +197,55 @@ sdlc-squad/
 │       ├── sprint-plan-and-capacity.md
 │       ├── technical-design-doc.md
 │       ├── test-plan-and-cases.md
-│       ├── program-roadmap.md        # 0.1.2 — the TPM program plan (milestones + DEP-n)
-│       └── decision-record.md        # 0.1.2 — a lightweight ADR
-├── roles/                            # Persona definitions (_TEMPLATE.md is the format)
+│       ├── program-roadmap.md       # 0.1.2 — the TPM program plan (milestones + DEP-n)
+│       └── decision-record.md       # 0.1.2 — a lightweight ADR
+├── roles/                           # Persona definitions
+│   ├── _TEMPLATE.md                 # The role stencil (new roles fill it)
 │   ├── pmt.md
 │   ├── tpm.md
 │   ├── sdm.md
 │   └── sde.md
-├── skills/                           # One folder per skill; SKILL.md is the playbook
-    ├── _TEMPLATE.md                  # The canonical skill stencil (new skills fill it)
-    ├── pmt/
-    │   ├── draft-prd/SKILL.md
-    │   ├── slice-mvp-and-stories/SKILL.md
-    │   ├── define-success-metrics/SKILL.md
-    │   ├── customer-discovery-and-synthesis/SKILL.md
-    │   ├── survey-design/SKILL.md
-    │   └── prioritize-asks/SKILL.md
-    ├── tpm/
-    │   ├── program-roadmap-and-deps/SKILL.md
-    │   ├── risk-raid-and-mitigations/SKILL.md
-    │   ├── release-readiness-check/SKILL.md
-    │   └── program-status-review/SKILL.md
-    ├── sdm/
-    │   ├── sprint-planning-and-capacity/SKILL.md
-    │   ├── standup-execution/SKILL.md
-    │   ├── scope-cut-and-tradeoffs/SKILL.md
-    │   ├── operational-health-review/SKILL.md
-    │   └── sprint-retro/SKILL.md
-    └── sde/
-        ├── technical-design-and-breakdown/SKILL.md
-        ├── generate-test-ideas-and-cases/SKILL.md
-        ├── pr-plan-and-rollback-notes/SKILL.md
-        ├── design-and-code-reviews/SKILL.md
-        └── deploy-plan-and-release/SKILL.md
-└── tests/                            # Kit evidence: fixtures + recorded runs + CLI test
+├── skills/                          # One folder per skill; SKILL.md is the playbook
+│   ├── _TEMPLATE.md                 # The canonical skill stencil (new skills fill it)
+│   ├── pmt/
+│   │   ├── draft-prd/SKILL.md
+│   │   ├── slice-mvp-and-stories/SKILL.md
+│   │   ├── define-success-metrics/SKILL.md
+│   │   ├── customer-discovery-and-synthesis/SKILL.md
+│   │   ├── survey-design/SKILL.md
+│   │   └── prioritize-asks/SKILL.md
+│   ├── tpm/
+│   │   ├── program-roadmap-and-deps/SKILL.md
+│   │   ├── risk-raid-and-mitigations/SKILL.md
+│   │   ├── release-readiness-check/SKILL.md
+│   │   └── program-status-review/SKILL.md
+│   ├── sdm/
+│   │   ├── sprint-planning-and-capacity/SKILL.md
+│   │   ├── standup-execution/SKILL.md
+│   │   ├── scope-cut-and-tradeoffs/SKILL.md
+│   │   ├── operational-health-review/SKILL.md
+│   │   └── sprint-retro/SKILL.md
+│   └── sde/
+│       ├── technical-design-and-breakdown/SKILL.md
+│       ├── generate-test-ideas-and-cases/SKILL.md
+│       ├── pr-plan-and-rollback-notes/SKILL.md
+│       ├── design-and-code-reviews/SKILL.md
+│       └── deploy-plan-and-release/SKILL.md
+└── tests/                           # Kit evidence: fixtures + recorded runs + CLI/doc tests
     ├── README.md
-    ├── pmt/<skill>/fixture.md        # one fixture per skill (20 total)
+    ├── pmt/<skill>/fixture.md       # one fixture per skill (20 total)
     ├── tpm/<skill>/fixture.md
     ├── sdm/<skill>/fixture.md
     ├── sde/<skill>/fixture.md
-    ├── cli/test_prompt.py            # the G1 CLI test
-    ├── docs/                         # doc-check + docs-index tests (make test)
-    └── results/                      # recorded runs: run-2026-11-22-v0.1.0.md · run-2026-11-23-g3-real-paste.md · run-2026-11-23-v0.1.1.md · run-2026-11-25-x2-real-paste.md
+    ├── cli/                         # test_prompt.py · test_load_order.py (make test)
+    ├── docs/                        # doc-check, docs-index, frontmatter-YAML, RACI-mirror tests
+    └── results/                     # recorded runs:
+        ├── run-2026-11-22-v0.1.0.md
+        ├── run-2026-11-23-g3-real-paste.md
+        ├── run-2026-11-23-v0.1.1.md
+        ├── run-2026-11-25-v0.1.2.md
+        ├── run-2026-11-25-x2-real-paste.md
+        └── run-2026-11-28-v0.1.3-baseline.md   # the pre-0.1.3 baseline
 ```
 
 ## Skills

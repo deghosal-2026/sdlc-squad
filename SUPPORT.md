@@ -2,8 +2,13 @@
 
 sdlc-squad is a free, MIT-licensed, Markdown-only kit maintained by one person, best effort.
 
-- **A bug or a broken artifact shape** — open an issue with the skill name, the input shape, and
-  what the artifact got wrong against its output schema.
+- **A run misbehaves** (wrong role, missing sections, invented values) — try the recovery moves
+  in [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) first.
+- **A bug or a broken artifact shape** — open an issue with the
+  [bug report template](.github/ISSUE_TEMPLATE/bug_report.md): the skill name, the input shape,
+  and what the artifact got wrong against its output schema.
+- **You ran the kit on real work** — tell us how it went with the
+  [field feedback template](.github/ISSUE_TEMPLATE/field-feedback.md).
 - **A new skill idea** — open an issue with: role, input, output contract, import target. See
   [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - **Security** — private vulnerability reporting only; see [`SECURITY.md`](SECURITY.md).

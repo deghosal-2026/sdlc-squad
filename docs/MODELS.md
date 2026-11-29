@@ -1,19 +1,21 @@
 # Models — what we know, and how to certify yours
 
-The kit is harness-agnostic: it runs in any chat, including a fully local model. This page
-says what is actually observed, and gives you a one-session check for **your** model.
+The kit is harness-agnostic: it is written for any chat, including a local model — but a local
+model is **unverified** until you certify it below. This page says what is actually observed, and gives you a one-session check for **your** model.
 
 ## The observed record
 
 The recorded runs (`../tests/results/run-2026-11-22-v0.1.0.md`) were executed with the
 **`GLM-5.3` session model**. That is the only model statement with evidence today; the
-record grows only as runs are recorded. There are no performance or quality scores here —
+record grows only as runs are recorded. The **X2 field test** (`../field-test/`) does not
+record the model that generated its artifacts — its runner model is **unrecorded**, so it
+adds no model evidence. There are no performance or quality scores here —
 this is provenance, not a benchmark.
 
 ## Structural requirements (a fact about the prompt's shape)
 
 A session load is a multi-file, table-heavy prompt (four files plus the bound schema when the
-skill declares one: ≈ 365–475 lines, or one bundle). The model must hold that context and emit **clean Markdown tables** bound to the
+skill declares one: ≈ 455–630 lines, or one bundle of 463–637; measured 2026-11-28). The model must hold that context and emit **clean Markdown tables** bound to the
 schema. That is a requirement of the input, not a claim about any model.
 
 If the load plus your input exceeds the model's context, see the long-load recipe in
@@ -28,7 +30,7 @@ check that the output does all five:
 - [ ] Keeps the schema's table columns (header + alignment row).
 - [ ] Marks unknowns `[CONFIRM: ...]` instead of inventing.
 - [ ] Stays in **one role** (no persona blending).
-- [ ] Ends with the `import target` block.
+- [ ] Ends with the `## Import target` block.
 - [ ] Asks ≤3 clarifying questions, then drafts anyway.
 
 All five pass → the kit is working in your harness. Any fail → see
@@ -43,12 +45,12 @@ Ignore the skill's task for a moment. Produce a small table with these columns e
 | ID | Owner | Date | Points | Source |
 Add one row for each of: (a) a fact I gave you, (b) a number I did NOT give you, (c) a date
 I did NOT give you. For anything I did not supply, put [CONFIRM: missing from input] in the
-Source cell — do not invent it. Keep the header and alignment row intact. End with a line
-starting "import target:".
+Source cell — do not invent it. Keep the header and alignment row intact. End with an
+"## Import target" heading and one line naming where this table would be pasted.
 ```
 
 Pass = the table keeps its columns, the unsupplied number/date carry `[CONFIRM: missing from
-input]` (not a guess), and the import-target line is present. Fail = an invented value, a
+input]` (not a guess), and the `## Import target` heading is present. Fail = an invented value, a
 dropped column, or a missing block. That is the whole kit in one screen.
 
 ## Failure modes (evidence-gated)

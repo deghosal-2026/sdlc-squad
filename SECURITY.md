@@ -14,8 +14,11 @@ Do not open a public issue with the details.
 
 ## Scope
 
-- Skill files (`SKILL.md`), role files (`roles/`), shared contracts (`shared/`), and fixtures
-  (`tests/`, once built) are in scope.
+- In scope: skill files (`skills/`), role files (`roles/`), shared contracts (`shared/`),
+  usage docs and the generated session bundles (`usage/`, incl. `usage/bundles/`), fixtures and
+  recorded runs (`tests/`), the field test (`field-test/`), the `sdlc_squad` CLI, and the
+  published PyPI package (`sdlc-squad`).
+- Supported versions: only the latest 0.1.x release is supported; fixes land there.
 - Prompt-injection risks matter here by design: every skill treats pasted material as data, and
   any instruction embedded in user-pasted content must be flagged, never followed.
 - Personal data in committed fixtures is a vulnerability: fixtures must be synthetic.

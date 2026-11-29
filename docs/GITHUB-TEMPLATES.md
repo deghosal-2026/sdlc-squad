@@ -10,12 +10,40 @@ to the kit, not for your project.
 
 ## `.github/PULL_REQUEST_TEMPLATE.md`
 
+The headings below are the same, in the same order, as the
+[`pr-plan-and-rollback-notes`](../skills/sde/pr-plan-and-rollback-notes/SKILL.md) Output
+skeleton, so a PR description the skill emits drops straight into this template. (The skill's
+artifact also ends with an `## Import target` block; that names the destination and is not
+part of the PR body.)
+
 ```markdown
 ## What this changes
 
-<!-- One change. Link the issue/story it closes. -->
+<!-- One change. Name what it serves and link the issue/story it closes. -->
 
+Serves: REQ-n · T-n
 Closes #
+Out of scope:
+
+## Implementation checklist (merge order)
+
+<!-- From pr-plan-and-rollback-notes: one line per task, in the order it merges. -->
+
+- [ ] T-n migration:
+- [ ] T-n code with its tests:
+- [ ] T-n flag wiring (default off):
+
+## Verification
+
+<!-- One row per check: the exact command and the output that means it passed. -->
+
+| TC-n | Command | Expected output | Where (local / CI / staging) |
+|---|---|---|---|
+|  |  |  |  |
+
+## Migration / backfill order
+
+<!-- Order, verification per step, reversibility — from the design; or "No data movement." -->
 
 ## Rollback
 

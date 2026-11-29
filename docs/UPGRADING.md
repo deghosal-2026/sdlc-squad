@@ -51,10 +51,20 @@ avoiding.
 - If you *do* customize more than the glossary (a schema, a role, a skill), you have a
   fork — and you own its upgrade and regression routine (EXTENDING Paths 2–4).
 
-## What 0.1.2 adds
+## What 0.1.2 changed
 
-Upgrading from 0.1.1 to 0.1.2 adds docs and tooling; **nothing of yours moves.**
+Upgrading from 0.1.1 to 0.1.2 changes **schemas** as well as docs; your `my-org.md` and any
+destination profiles are untouched (they live outside the kit), but **artifacts made under
+0.1.1 may not match** the 0.1.2 schemas:
 
+- **Schema changes** (the field-test fold-in):
+  - a **`Serves`** column — each story names the `REQ-n` it serves;
+  - the **stories table holds stories only** (an Epic goes in its own record);
+  - **`DEP-n` come from the TPM's program roadmap** — stories and designs reference them,
+    never mint them;
+  - **Detection is mandatory** for every failure-mode row in a design;
+  - two new schemas: `shared/output-schemas/program-roadmap.md` and
+    `shared/output-schemas/decision-record.md`.
 - New pages: [`LIMITATIONS.md`](LIMITATIONS.md), [`PILOT.md`](PILOT.md),
   [`DESTINATION-PROFILES.md`](DESTINATION-PROFILES.md),
   [`GITHUB-TEMPLATES.md`](GITHUB-TEMPLATES.md), [`ANTI-PATTERNS.md`](ANTI-PATTERNS.md), and
@@ -62,15 +72,24 @@ Upgrading from 0.1.1 to 0.1.2 adds docs and tooling; **nothing of yours moves.**
 - `docs/REVIEWING-OUTPUT.md` gains the claim tags, the assumption-vs-fact split, the
   clean-artifact rule, and a PII pre-paste check; `docs/MODELS.md` gains a 60-second
   benchmark and an evidence-gated failure table.
-- Your `my-org.md` — and any destination profiles — are **untouched** (they live outside the
-  kit). No schema, skill, or CLI behaviour changed.
+
+## 0.1.3 (in progress)
+
+0.1.3 is not released yet. It changes more than 0.1.2 did — the session load gains the bound
+schema (load step 5), milestones become `MS-n`, IDs are registered and hyphenated, each
+artifact has one primary import target, and several schemas gain columns. Every change that
+makes an existing artifact, custom skill or habit stop matching is listed, with its
+migration, in the breaking-changes ledger:
+[`0.1.3-plans/12-release-plan.md`](0.1.3-plans/12-release-plan.md) **R2**. Those rows become
+migration notes on this page when 0.1.3 ships.
 
 ## After an upgrade
 
 1. `sdlc-squad` — confirm the version and the new kit path.
 2. Confirm your `my-org.md` is intact and still pasted at load step 2.
-3. If you use session bundles, regenerate them from the new kit (`make bundles`) so they
-   are not stale.
+3. Session bundles: **pip users get them pre-built** — `usage/bundles/` ships in the
+   package, regenerated for that release. If you work from a **clone**, run `make bundles`
+   after pulling (and `make check-bundles` to confirm they are fresh).
 
 ## Team use (sharing one setup)
 
@@ -80,8 +99,8 @@ Upgrading from 0.1.1 to 0.1.2 adds docs and tooling; **nothing of yours moves.**
   record (Jira/Confluence/GitHub). Never commit real org data to the kit.
 - **Across people, not just sessions:** the relay (PMT → TPM → SDM → SDE) carries an
   artifact from one person's session to the next the same way it carries it between one
-  person's sessions — the artifact and the unresolved `[CONFIRM]`s (the relay recipe,
-  `usage/RELAY.md`, ships with the lifecycle items).
+  person's sessions — the artifact and the unresolved `[CONFIRM]`s (the relay recipe:
+  [`../usage/RELAY.md`](../usage/RELAY.md)).
 
 ## Related
 

@@ -11,14 +11,16 @@ skills, a real feature run end-to-end, then the rest. Each milestone lands befor
 - [x] `shared/system-conventions.md` + `shared/glossary-and-org.md`
 - [x] Five canonical output schemas in `shared/output-schemas/`
 - [x] Four role personas in `roles/`
-- [x] Eighteen skill skeletons in `skills/` (`status: planned`), each naming its `shared/raci.md` row
+- [x] Twelve skill skeletons in `skills/` (`status: planned`; expanded to eighteen in the research
+      pass), each naming its `shared/raci.md` row
 - [x] OSS-mandatory community files (CONTRIBUTING, SECURITY, SUPPORT, CODE_OF_CONDUCT, CHANGELOG)
 
 ### v0.1.0 — the full kit (all 20 skills) — DONE 2026-11-22
 
 Every skill shipped with its full step playbook, its fixture
 (`tests/<role>/<skill>/fixture.md`), and its recorded run
-(`tests/results/run-2026-11-22-v0.1.0.md` — 20/20 pass; 13 defects found and fixed in the pass):
+(`tests/results/run-2026-11-22-v0.1.0.md` — 20/20 pass; 14 defects found and fixed in the pass — the run log's summary said 13; its
+per-skill notes record 14):
 
 - [x] PMT (6): draft-prd · slice-mvp-and-stories · define-success-metrics ·
       customer-discovery-and-synthesis · survey-design · prioritize-asks
@@ -60,21 +62,30 @@ Every skill shipped with its full step playbook, its fixture
 - [x] **Real-paste half**: GitHub, Jira (editor + CSV), and Confluence observed —
       `tests/results/run-2026-11-25-x2-real-paste.md`
 - [x] The **11 kit gaps** folded in (0.1.2): `technical-design-doc`, `confluence-prd-or-rfc`,
-      and `jira-epic-and-stories` amended; **two new schemas** — `program-roadmap.md` (the sixth)
-      and `decision-record.md`; a **cross-team mode** in `usage/RELAY.md`
+      and `jira-epic-and-stories` amended; **two new schemas** — `program-roadmap.md` and `decision-record.md`
+      (the sixth and seventh schemas); a **cross-team mode** in `usage/RELAY.md`
 - [x] The trust & adoption docs from the external review (V2·V5·V7·V8·V9, W6·W7·W8,
       I1·I4·I5·I6·I7, R1·R2·R3·R5–R9, CI) — see `docs/0.1.2-plans/`
 - [x] `docs/0.1.2-plans/` — the plan with a living build status and the remediation tracker
 
-### v0.1.x — end-to-end validation — DONE 2026-11-25
+### v0.1.x — end-to-end validation — DONE 2026-11-25 (one destination open)
 
 - [x] Run one real feature/initiative through the core loop (PRD → roadmap → sprint plan → design
-      → tests), inspect every artifact against its import target (real Confluence page, real Jira
-      issue, real GitHub PR), and refine the schemas where they miss. — **Done at 4× scale in
-      v0.1.2**: the `field-test/` run (Kubernetes · Grafana · Deno · Rust) with the real-paste
-      observations (`tests/results/run-2026-11-25-x2-real-paste.md`) and the schema refinements
-      shipped in the release (the 11 field-test gaps; see
+      → tests) and refine the schemas where they miss — the `field-test/` run (Kubernetes ·
+      Grafana · Deno · Rust) and the 11 field-test gaps folded into the schemas in v0.1.2 (see
       [`docs/0.1.2-plans/`](docs/0.1.2-plans/README.md)).
+- [x] Real paste observed (`tests/results/run-2026-11-25-x2-real-paste.md`): field test **01**
+      into a GitHub issue, the Jira editor, the Jira CSV import, and Confluence; field test
+      **02** into Confluence. The other field-test pastes were owner-reported, not observed.
+- [ ] A real **GitHub PR description** paste — still unobserved
+      (`shared/destinations/README.md` ledger).
+
+### v0.1.3 — fixes, enforcement, eight roles — IN PROGRESS
+
+- [ ] The full review's fixes (bound schema in every load, ID registry, one primary import
+      target, rebuilt fixtures re-run in paste mode) and four new roles: **eight roles, 30
+      skills planned** (20 existing + the ADR skill + 9 for the new roles). Plan, tracker and
+      release criteria: [`docs/0.1.3-plans/`](docs/0.1.3-plans/README.md).
 
 ### Launch article — dev.to (open)
 

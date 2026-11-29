@@ -12,7 +12,7 @@ Paste-ready Markdown artifacts, with a `## Import target` block naming where the
 | Destination | What the kit emits |
 |---|---|
 | **GitHub** | Issue and PR bodies in GFM (tables, task lists, fenced code) — see [`../shared/destinations/github.md`](../shared/destinations/github.md) |
-| **Jira** | Ticket descriptions (Markdown paste) and the story table that is CSV-ready for bulk import — see [`../shared/destinations/jira.md`](../shared/destinations/jira.md) |
+| **Jira** | Ticket descriptions (Markdown paste) and a story table that is CSV-shaped for bulk import (structure imports; fields need mapping) — see [`../shared/destinations/jira.md`](../shared/destinations/jira.md) |
 | **Confluence** | PRD/RFC pages and status/retro pages (Markdown paste) — see [`../shared/destinations/confluence.md`](../shared/destinations/confluence.md) |
 
 ## Adaptable by editing Markdown
@@ -29,7 +29,7 @@ Paste-ready Markdown artifacts, with a `## Import target` block naming where the
 |---|---|
 | **A new artifact shape** | New schema in `shared/output-schemas/`, then bind the skill (`EXTENDING.md` Path 4). |
 | **A new role** | A new RACI column, mirrored across all role files (`EXTENDING.md` Path 3). |
-| **A Jira bulk-import CSV that maps to *your* fields** | The contract is **observed** (`run-2026-11-25-x2-real-paste.md`), but priority names and `Size` must map to your instance's scheme/fields — unmapped, priority defaults and `Size` lands in `Labels`. See [`../shared/destinations/jira.md`](../shared/destinations/jira.md). |
+| **A Jira bulk-import CSV that maps to *your* fields** | The contract is **observed** ([`run-2026-11-25-x2-real-paste.md`](../tests/results/run-2026-11-25-x2-real-paste.md)), but priority names and `Size` must map to your instance's scheme/fields — unmapped, priority defaults and `Size` lands in `Labels`; a re-import duplicates the stories. See [`../shared/destinations/jira.md`](../shared/destinations/jira.md). |
 
 ## Never (a hard boundary, not a gap)
 

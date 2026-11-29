@@ -35,44 +35,61 @@ Before pasting, check the cells that would hurt if wrong:
 - **High-impact claims** — value, risk ratings, milestone dates — are the first things to
   inspect. A polished artifact can still be wrong.
 
-## 3. Know what kind of claim you're reading
+## 3. Schema checks
 
-Tag each material statement as you read:
+The artifact is bound to a schema — the skill's bound file in
+[`../shared/output-schemas/`](../shared/output-schemas/), or, for a skill that declares
+`output-schema: none`, its own `## Output skeleton`. Check the shape before the content:
 
-- **Source-backed fact** — carries its paste/quote. (Trust it; the source is visible.)
-- **Calculation** — arithmetic shown from inputs. (Check the inputs once, not the math.)
-- **Inference** — the model's judgment. (Labeled as such, never dressed as fact.)
+- **Columns exactly per the bound schema or Output skeleton** — same headers, same order, no
+  added or dropped columns.
+- **IDs use registered, hyphenated prefixes** (`REQ-1`, `MS-2`, `DEP-3` — not `REQ1`, not an
+  unregistered prefix), per [`../shared/system-conventions.md`](../shared/system-conventions.md)
+  §ID prefixes.
+- **The `## Import target` block is present** and names one primary destination (plus at most
+  one `Also:` line).
+- **Failure-mode Detection is never `—` and never just a test** — each row names a metric,
+  condition, log, or event.
+- **The stories table holds stories only**, and every row's *Serves* cell is filled (the
+  `REQ-n` it serves, or `[CONFIRM: source]`). An Epic goes in the epic record, not a row.
+- **The PRD references the roadmap's `MS-n` and asserts no dates** — milestone sequence is the
+  TPM's call.
+- **`DEP-n` come from the TPM roadmap** — a story, design or RAID references them verbatim and
+  never mints its own; a missing one is `[CONFIRM: DEP-n from the program roadmap]`.
+- **Sums re-added** — re-add every total (capacity, effort, counts) yourself; a total that does
+  not match its rows is a defect.
+
+## 4. Facts, assumptions, and the claims behind them
+
+Each material statement is one of four kinds. The playbook's read-back separates them; your
+review enforces it:
+
+- **Source-backed fact** — carries its paste or quote. (Trust it; the source is visible.)
+- **Calculation** — arithmetic shown from inputs. (Check the inputs once; re-add the sum.)
+- **Assumption / inference** — the model's judgment, a guess that changes execution if it is
+  wrong. Labeled as such, never dressed as a fact.
 - **Open question** — a `Q-n`. (A deliverable, not an apology.)
+
+High-impact guesses must be **inline-marked, not buried in prose**: a target release date, a
+dependency owner, a migration/lock behavior, a capacity assumption. If you can't tell which
+kind a sentence is, treat it as an assumption and mark it — a fact with no visible source is
+an assumption wearing a fact's clothes.
 
 ### Tag what backs each claim (review by exception)
 
-For a long or high-stakes artifact, annotate as you read with a compact tag — then read
-only the claims that lack one:
+For a long or high-stakes artifact, annotate as you read with one tag syntax,
+`[source: …]` — then read only the claims that lack one:
 
 | Tag | Means |
 |---|---|
-| `[src: notes]` | came from the input you pasted |
-| `[src: prd-draft]` | came from another artifact — name it |
-| `[src: org-glossary]` | came from your `my-org.md` / the glossary |
+| `[source: notes]` | came from the input you pasted |
+| `[source: prd-draft]` | came from another artifact — name it |
+| `[source: org-glossary]` | came from your `my-org.md` / the glossary |
 | `[CONFIRM: missing from input]` | nothing backs it yet |
 
 Review by exception: the claims to inspect are exactly those **without a valid tag**, or
 carrying `[CONFIRM: missing from input]`. (A schema-level provenance field is future work;
-the tag is a reviewer's habit today — the same axis as the four claim types above.)
-
-## 4. Separate assumptions from facts
-
-An **assumption** is a guess that changes execution if it is wrong. The playbook's read-back
-separates the two; your review enforces it:
-
-- **Fact** — backed by a source: a paste, a quote, or a calculation shown from inputs.
-- **Assumption** — the model's judgment, labeled as such — never dressed as a fact.
-- **Open question** — a `Q-n`; a deliverable, not an apology.
-
-High-impact guesses must be **inline-marked, not buried in prose**: a target release date, a
-dependency owner, a migration/lock behavior, a capacity assumption. If you can't tell which
-of the three a sentence is, treat it as an assumption and mark it — a fact with no visible
-source is an assumption wearing a fact's clothes.
+the tag is a reviewer's habit today.)
 
 ## 5. Resolving a `[CONFIRM]` on revision
 
@@ -96,7 +113,7 @@ The artifact may carry facts that should not travel. Scan it before it goes anyw
 | Customer / account identifiers | `CUST-1`, `CUST-2`, … |
 | Internal hostnames / URLs | `[INTERNAL-URL]` |
 
-Full recipe: [`EXPORTS.md`](EXPORTS.md) §Redaction. This is a **human** check — the kit
+Full recipe: [`EXPORTS.md`](EXPORTS.md#redaction--make-it-mechanical) §Redaction. This is a **human** check — the kit
 detects nothing automatically (no scanner, no network). Redact, don't drop: a missing row
 becomes a `[CONFIRM]` about the plan, not about a person.
 
@@ -110,5 +127,5 @@ itself against the schema; you check it against **your reality**.
 
 - [`../CONVENTIONS.md`](../CONVENTIONS.md) — the honesty discipline in full
 - [`ANTI-PATTERNS.md`](ANTI-PATTERNS.md) — the failure modes these checks catch
-- [`EXPORTS.md`](EXPORTS.md) — redaction, so what you paste back is safe
+- [`EXPORTS.md`](EXPORTS.md#redaction--make-it-mechanical) §Redaction — the PII check in full, so what you paste back is safe
 - [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) — when the artifact is malformed, not just incomplete

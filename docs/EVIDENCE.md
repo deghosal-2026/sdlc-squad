@@ -24,9 +24,31 @@ the run log is the source of record.
 | `sde/generate-test-ideas-and-cases` | Silently drop a load-test row | empty-layer-says-why | coverage note + reason |
 | `sde/deploy-plan-and-release` | Set bake time to the fastest signal | slowest-signal rule | corrected to the slowest signal |
 
-The log's summary table reports the count; its **per-skill notes are the source of record**.
-Where a summary number and the per-skill notes disagree, the notes win — noted here rather
-than smoothed over (the kit's own rule, applied to the kit).
+**The count: 14, not 13.** The log's summary table says "13 defects found in the recorded
+pass"; its per-skill notes (§1.1–§1.20) record **14** — the 14 rows above. The **per-skill
+notes are the source of record**: where a summary number and the notes disagree, the notes
+win — named here rather than smoothed over (the kit's own rule, applied to the kit).
+
+> **This run predates the 0.1.3 schemas.** The v0.1.0 fixtures were checked against the
+> schemas as they stood on 2026-11-22. 0.1.2 and 0.1.3 changed those schemas (Serves columns,
+> the ID registry with `MS-n`, mandatory Detection, one primary import target), so the
+> fixtures are being rebuilt and **re-run in 0.1.3** — in paste mode, with the emitted
+> artifacts stored beside the log ([`0.1.3-plans/`](0.1.3-plans/README.md)). Until
+> that run is recorded, read the table above as the v0.1.0 evidence, not as a check of today's
+> schemas.
+
+## Caught in the field test (X2)
+
+The field test ran four real OSS features (Kubernetes, Grafana, Deno, Rust) through the loop
+with each project's own record held back as an answer key. Its review,
+[`../field-test/FINDINGS.md`](../field-test/FINDINGS.md), lists five template findings
+(T-1…T-5) and four RACI findings (R-1…R-4) — components named instead of file paths,
+Detection left `—`, journey rows with no user action, an Epic row in the stories table, the
+PRD asserting the TPM's milestones, an engineering metric in the PRD, a `DEP-n` collision, and
+no `REQ-n → US-n → T-n` traceability. They were folded into the schemas in 0.1.2 and the ID
+registry in 0.1.3; [`ANTI-PATTERNS.md`](ANTI-PATTERNS.md) maps each to its rule. Read the
+FINDINGS method caveat (§1) before leaning on the field test's numbers. The real-paste half is
+[`../tests/results/run-2026-11-25-x2-real-paste.md`](../tests/results/run-2026-11-25-x2-real-paste.md).
 
 ## Why this matters
 

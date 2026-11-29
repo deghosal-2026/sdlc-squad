@@ -41,7 +41,7 @@ current artifact, and continue — still one role. Long sessions drift; a clean 
 cheaper than nursing one.
 
 **When the load itself is too big (the long-load recipe).** A full load is four files plus
-the bound schema ≈ 365–475 lines, or one bundle. If that plus your input exceeds the model's context, drop in
+the bound schema — ≈ 455–630 lines (one bundle: 463–637; measured 2026-11-28). If that plus your input exceeds the model's context, drop in
 this order — **never the last two**:
 
 | Drop first | Keep always |
@@ -59,7 +59,7 @@ the skill only the part this artifact needs, and keep the rest for the next.
 
 **Recovery:** paste the load (or bundle) + the emitted artifact + the feedback, and ask
 for the revision bound to the same schema. Never re-explain from scratch. Record resolved
-`[CONFIRM]`s per [`REVIEWING-OUTPUT.md`](REVIEWING-OUTPUT.md) §4.
+`[CONFIRM]`s per [`REVIEWING-OUTPUT.md`](REVIEWING-OUTPUT.md#5-resolving-a-confirm-on-revision) §5.
 
 ## 6. You're not sure it's working at all
 

@@ -26,13 +26,23 @@ what you paste in. **Mitigation:** session bundles and `sdlc-squad prompt` cut t
 [`../usage/RELAY.md`](../usage/RELAY.md) and [`../usage/FEATURE-RELAY.md`](../usage/FEATURE-RELAY.md)
 make the carry explicit.
 
-## Destination fit is largely observed
+## Destination fit is partly observed
 
 Import behavior varies by instance. The observed/unobserved state is recorded in the
-[`../shared/destinations/`](../shared/destinations/) ledger. **GitHub, the Jira editor, the Jira
-CSV import, and Confluence are all paste-verified** (Nov 2026); Jira Data Center and
-Confluence's storage-format and code-block paths remain unvalidated. **Mitigation:** the
-ledger marks each unobserved path `[CONFIRM]`; test against your own instance first.
+[`../shared/destinations/`](../shared/destinations/README.md) ledger. A GitHub issue body, the
+Jira Cloud editor, the Jira CSV import, and a Confluence Cloud page have been pasted for real
+(Nov 2026). The caveats those pastes found, and the paths still open:
+
+- **Jira inline code arrives as plain text** — the editor keeps headings, bold, lists and
+  tables but drops inline `code` formatting. Use a fenced block where code formatting matters.
+- **A GitHub PR description paste is unobserved** — only an issue body was pasted, so the PR
+  path (`sde/pr-plan-and-rollback-notes`) is doc-derived.
+- **The Jira CSV maps fields by hand** — structure imports, but priority, size and
+  dependency columns need mapping in the wizard, and a re-import **duplicates** the stories.
+- Jira Data Center and Confluence's storage-format and code-block paths remain unvalidated.
+
+**Mitigation:** the ledger marks each unobserved path `[CONFIRM]`; test against your own
+instance first.
 
 ## Static artifacts drift from live systems
 
@@ -41,11 +51,18 @@ unplanned PTO. The kit drafts the artifact; it does not keep it in sync. **Mitig
 revision path ([`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) §5) and re-running the skill on
 fresh exports; a diff-aware update mode is future work (0.2.0).
 
-## One recorded runner
+## One recorded runner, and the paste path is unevidenced
 
 The recorded runs were produced with the model named in
-[`MODELS.md`](MODELS.md) — the only model statement with evidence. **Mitigation:** the
-one-session self-check certifies *your* model before you trust it.
+[`MODELS.md`](MODELS.md) — the only model statement with evidence. The run log names the
+runner as "the kit's target harness (any AI chat)" but does **not** record what was in the
+session: whether the bound schema files were loaded alongside the skill. Until 0.1.3 the
+paste load (bundles and `sdlc-squad prompt`) did not include any schema, so a paste chat
+could not have followed one — the paste path most users take is therefore not what the
+recorded checks show. 0.1.3 re-runs the skills **in paste mode** (a fresh chat with the
+bundle, schema included) and records the mode and model of every run
+([`0.1.3-plans/12-release-plan.md`](0.1.3-plans/12-release-plan.md) R1, X2). **Mitigation:**
+the one-session self-check certifies *your* model, in *your* harness, before you trust it.
 
 ## English only
 

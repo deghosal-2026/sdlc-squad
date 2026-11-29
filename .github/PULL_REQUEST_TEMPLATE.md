@@ -19,5 +19,6 @@
 - [ ] `status` frontmatter matches reality (`planned` stays `planned` unless this PR exercises it)
 - [ ] `CHANGELOG.md` entry added in this same PR
 - [ ] ROADMAP checkbox updated only if acceptance was actually exercised here
+- [ ] `make gate` green (bundles regenerated if a skill/role/shared file changed)
 
 Closes #

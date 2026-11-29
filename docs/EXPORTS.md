@@ -1,12 +1,11 @@
 # Getting input into a session — exports and redaction
 
 Every skill asks for inputs. This is how to get them **out** of the systems the kit writes
-toward and into a pastable form — user-operated, offline (the inbound mirror of the
-import-target story: the kit never fetches; you paste).
+toward and into a pastable form. The kit never fetches; you paste.
 
 **No puller ships.** The kit includes no script that calls `gh`, Jira, Confluence, or any API
-on your behalf. Every step below is something **you** run and paste — the manual path is the
-only path, by design (`../WHAT-THIS-IS.md`, `../SECURITY.md`).
+on your behalf. Every step below is something **you** run and paste, by design
+([`../WHAT-THIS-IS.md`](../WHAT-THIS-IS.md), [`../SECURITY.md`](../SECURITY.md)).
 
 ## From the three systems
 
@@ -37,7 +36,7 @@ Center differ.]`
 ### Confluence → pasteable text
 
 - **A prior PRD / status page / runbook** → select the page content and copy; or **⋯ →
-  Export** if you need the whole page. Feeds `draft-prd` revision and
+  Export** if you need the whole page. Feeds `pmt/draft-prd` revision and
   `tpm/program-status-review`.
 
 ## Working data that is not in those three

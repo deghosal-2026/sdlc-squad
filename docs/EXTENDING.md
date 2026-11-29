@@ -45,10 +45,12 @@ The fastest path: fill the placeholders and rename nothing.
 The contribution path. In one commit:
 
 1. **Stencil it.** `cp skills/_TEMPLATE.md skills/<role>/<new-skill>/SKILL.md` — frontmatter
-   per `CONVENTIONS.md` §Frontmatter (`name`, `description` — harnesses route on it — and
-   under `metadata:` `role`, `status: planned`, `created`, `output-schema`), then fill every
-   section: what it produces, RACI row, inputs, ≤3
-   clarifying questions, steps, output binding, import target.
+   per [`CONVENTIONS.md`](../CONVENTIONS.md) §Frontmatter: top-level `name` (equals the
+   folder) and `description` (harnesses route on it; must carry a "Use when …" clause), and
+   under `metadata:` `role`, `status: planned`, `created`, `output-schema`. Frontmatter starts
+   on line 1; the template's instruction comment sits **below** it — delete that comment block,
+   then fill every section: what it produces, RACI row, inputs, ≤3 clarifying questions,
+   steps, output binding (or Output skeleton), import target.
 2. **RACI first, skill second.** If the skill introduces a *new decision*, add the
    row to `shared/raci.md` (exactly one **A** — the owning role), and mirror the row
    into **all four** role files' `## Decision rights (RACI)` tables in the same commit.
@@ -66,6 +68,15 @@ The contribution path. In one commit:
    expected artifact + the checks list), walk the playbook against it, record the run
    under `tests/results/run-<date>-<slug>.md`, then — and only then — flip
    `status: planned → built`. Add the row to the README skills table and the CHANGELOG.
+6. **Update every place the skill count appears.** The number is hard-coded in: the README
+   (the `skills-N_built` badge, the Status block, the Skills table, the Layout tree's
+   `EXAMPLES.md` and fixture comments); `PKG-README.md` (the prompts line and the footer);
+   `docs/EXAMPLES.md` (title and a row per fixture); and `docs/README.md` (the `EXAMPLES.md`
+   row). `docs/START-HERE.md` has no number but needs a row for the new skill. `AGENTS.md` no
+   longer carries a count.
+7. **Pass CI.** Run `make bundles && make gate` — `make bundles` generates the new skill's
+   session bundle, and `make gate` (bundles fresh · links · frontmatter · tests) is what CI
+   runs on the PR. A PR that fails the gate is not mergeable.
 
 ## Path 3 — Add a role (say, QA Lead, Architect, Support Engineer)
 
@@ -96,8 +107,10 @@ Bigger: a new column, not just a row.
 3. **Additive where possible.** A new column beats a renamed one — importers
    (Jira CSV, Confluence paste) break on renames. Deprecate with a note in the schema
    ("deprecated field, kept for import compatibility") rather than a delete.
-4. **Bump sensibly.** Schema-shape changes are at least a minor version; README tree
-   and CHANGELOG in the same commit.
+4. **Bump sensibly.** Schema-shape changes are normally a minor version (see
+   [`CONVENTIONS.md`](../CONVENTIONS.md) §Versioning; the owner may pull one into a patch as
+   a recorded fence exception, as 0.1.2 did). README tree and CHANGELOG in the same commit.
+5. **Pass CI.** Regenerate the bundles that carry the schema: `make bundles && make gate`.
 
 ## What not to do
 
@@ -117,4 +130,4 @@ Bigger: a new column, not just a row.
 - [`usage/USER-GUIDE.md`](../usage/USER-GUIDE.md) — how a session runs
 - [`../CONTRIBUTING.md`](../CONTRIBUTING.md) — PR mechanics (one skill per PR, etc.)
 - [`../ROADMAP.md`](../ROADMAP.md) — what's open
-- `tests/README.md` — what a fixture and a recorded run look like
+- [`../tests/README.md`](../tests/README.md) — what a fixture and a recorded run look like

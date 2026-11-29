@@ -12,15 +12,15 @@ replaces the kit's files; a `git pull` conflicts with edited tracked files. A pr
 **outside** the kit survives both. And, like the glossary, it holds **names and mappings
 only — no credentials or tokens** (`../SECURITY.md`; [`TOOLS.md`](TOOLS.md) §Never).
 
-Nothing loads a profile automatically: no skill, role, or CLI reads it, and `LOAD_ORDER` is
-untouched. You paste it alongside your `my-org.md` at load step 2.
+Nothing loads a profile automatically: no skill, role, or CLI reads it, and the session load
+does not change. You paste it alongside your `my-org.md` at load step 2.
 
 ## What a profile maps
 
 | What | Why it matters | Example |
 |---|---|---|
-| **Priority names** | Jira's P1/P2 may not exist — the G3 check saw P1/P2 coerce to **Medium** | `P1 → Blocker` |
-| **Estimate unit** | Story points, t-shirt sizes, or engineering days — and whether it is a custom field or description text (the G3 check saw Size land in **Labels**) | `Size → Story Points field` |
+| **Priority names** | Jira's P1/P2 may not exist — a real CSV import ([spot check of 2026-11-23](../tests/results/run-2026-11-23-g3-real-paste.md)) saw P1/P2 coerce to **Medium** | `P1 → Blocker` |
+| **Estimate unit** | Story points, t-shirt sizes, or engineering days — and whether it is a custom field or description text (the same [spot check of 2026-11-23](../tests/results/run-2026-11-23-g3-real-paste.md) saw Size land in **Labels**) | `Size → Story Points field` |
 | **Issue types** | The names your project actually uses | `Story`, `Task`, `Bug` |
 | **Formatting rules** | What renders vs. breaks on paste | avoid nested tables / raw HTML |
 

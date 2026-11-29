@@ -18,33 +18,39 @@ sdlc-squad
 ```
 
 The package is a **file distribution**: `pip install` puts the whole kit on disk, and
-`sdlc-squad` prints where it landed plus the per-session load order. That is the entire CLI —
-no server, no code path beyond locating the files, no telemetry. Upgrade with
+`sdlc-squad` prints where it landed plus the per-session load order;
+`sdlc-squad prompt --role <role> --skill <skill>` prints one skill's whole session load,
+ready to paste. Nothing else — no server, no network call, no telemetry. Upgrade with
 `pip install --upgrade sdlc-squad`, or skip the package entirely and clone the repo: the kit
 is the Markdown, not the install. Upgrades replace the kit files — keep your filled org
-glossary **outside** the kit (`my-org.md`; see `docs/UPGRADING.md`) so it survives.
+glossary **outside** the kit (`my-org.md`; see [`docs/UPGRADING.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/UPGRADING.md)) so it survives.
 
 ## Run a session
 
-1. Open any AI chat — a fully local model works.
+1. Open any chat, including a local model (unverified — certify yours: [`docs/MODELS.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/MODELS.md)).
 2. Paste one session load: `sdlc-squad prompt --role <role> --skill <skill>` prints it. By hand:
-   `shared/system-conventions.md`, `shared/glossary-and-org.md` (fill your org's slots), the role
+   `shared/system-conventions.md`, your own `my-org.md` kept outside the kit (or the shipped
+   `shared/glossary-and-org.md` template), the role
    file (`roles/<role>.md`), the skill (`skills/<role>/<skill>/SKILL.md`), then the skill's bound
    schema (`shared/output-schemas/<schema>.md`, named in its frontmatter, when it declares one).
 3. Paste the skill's inputs — redact personal data first — and answer its ≤3 clarifying questions.
 4. Take the one artifact and paste it where its **Import target** block says.
 
-`usage/WALKTHROUGH.md` — one full run, start to finish. `usage/prompts-<role>.md` — a
-ready-to-paste prompt for **every** skill (20). `docs/START-HERE.md` — find your skill by
-task. `docs/REVIEWING-OUTPUT.md` — the pre-paste checklist. `docs/EVIDENCE.md` — how the kit
-catches itself. `docs/LIMITATIONS.md` — what it does not do. `docs/PILOT.md` — a 2-week trial.
-`docs/EXTENDING.md` — customize for your org, add skills, roles, and schemas. Upgrade safely:
-`docs/UPGRADING.md`. The field test — four real projects run end-to-end — is `field-test/`.
+[`usage/WALKTHROUGH.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/WALKTHROUGH.md) — one full run, start to finish. `usage/prompts-<role>.md`
+([PMT](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-pmt.md) · [TPM](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-tpm.md) · [SDM](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sdm.md) ·
+[SDE](https://github.com/deghosal-2026/sdlc-squad/blob/main/usage/prompts-sde.md)) — a ready-to-paste prompt for **every** skill (20).
+[`docs/START-HERE.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/START-HERE.md) — find your skill by task. [`docs/REVIEWING-OUTPUT.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/REVIEWING-OUTPUT.md) — the
+pre-paste checklist. [`docs/EVIDENCE.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/EVIDENCE.md) — how the kit catches itself.
+[`docs/LIMITATIONS.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/LIMITATIONS.md) — what it does not do. [`docs/PILOT.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/PILOT.md) — a 2-week trial.
+[`docs/EXTENDING.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/EXTENDING.md) — customize for your org, add skills, roles, and schemas. Upgrade
+safely: [`docs/UPGRADING.md`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/UPGRADING.md). The field test — four real projects run end-to-end — is
+[`field-test/`](https://github.com/deghosal-2026/sdlc-squad/tree/main/field-test).
 
 ## What it never does
 
 - Never pushes to Jira, Confluence, or GitHub — you import the Markdown.
 - Never invents ticket keys, dates, or owner names — unknowns are `[CONFIRM: ...]`.
-- Never fetches, calls, or transmits anything — offline by design.
+- Never fetches, calls, or transmits anything — the kit sends nothing; what you paste into a
+  hosted chat is governed by that provider ([SECURITY.md §Data path](https://github.com/deghosal-2026/sdlc-squad/blob/main/SECURITY.md#data-path)).
 
 20 skills · 4 roles · 21 RACI rows · MIT — [github.com/deghosal-2026/sdlc-squad](https://github.com/deghosal-2026/sdlc-squad)

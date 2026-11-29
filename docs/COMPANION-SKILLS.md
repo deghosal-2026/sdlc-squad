@@ -1,8 +1,10 @@
 # Companion skills — wrapping other skill sets in kit conventions
 
 The kit is not the only skill collection. **Matt Pocock's `mattpocock/skills`**
-(https://github.com/mattpocock/skills, MIT © 2026 Matt Pocock) is the most-installed
-engineering/PM set on the Agent Skills registry. You can use it **with** the kit: load the
+(https://github.com/mattpocock/skills; MIT, copyright 2026 Matt Pocock per its LICENSE file,
+checked 2026-11-23) was the most-installed engineering/PM set on the skills.sh all-time
+leaderboard when checked (retrieved 2026-11-23; the counts are in the plan linked at the
+bottom). You can use it **with** the kit: load the
 kit's conventions *around* his skills, and his outputs inherit the kit's contracts —
 `[CONFIRM]` discipline, ID prefixes, ISO dates, paste-clean tables, and an import-target
 block.
@@ -15,6 +17,7 @@ you how to wrap them.
 His README asks you to pick **one** distribution per agent (a self-updating plugin *or*
 the registry's editable files — installing both gives you every skill twice), then run his
 `/setup-matt-pocock-skills` once per repo (issue tracker, triage labels, doc locations).
+(per its README, checked 2026-11-23 — `[CONFIRM: verify against the current README]`).
 That setup is his, in your repo — it is not part of the kit.
 
 ## 2. The wrap pattern (the point)
@@ -27,11 +30,14 @@ skills:
 3. *his* skill
 
 Then add one instruction: *"Follow the conventions above — mark every unknown
-`[CONFIRM: ...]`, use ISO dates, keep tables paste-clean, and end with an `import target`
+`[CONFIRM: ...]`, use ISO dates, keep tables paste-clean, and end with an `## Import target`
 block."* His skill does the work; the kit's rules shape the output so it lands where your
 work lives.
 
 ## 3. Which of his pairs with which of ours
+
+His skill names below are per his README and the skills.sh listing, checked 2026-11-23;
+they may have changed since — `[CONFIRM: verify against the current README]`.
 
 | His skill | Kit role to wrap with | What the wrap adds |
 |---|---|---|
@@ -56,5 +62,6 @@ disciplined prompts minus tracker integration.
 
 ## Related (in the kit's plan)
 
-- `docs/0.1.1-plans/09-external-skills-mattpocock.md` — the full analysis (license,
-  three tracks, copyright mechanics)
+- [`0.1.1-plans/09-external-skills-mattpocock.md`](0.1.1-plans/09-external-skills-mattpocock.md)
+  — the full analysis (license, leaderboard counts, three tracks, copyright mechanics; all
+  retrieved 2026-11-23)
