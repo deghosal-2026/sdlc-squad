@@ -68,6 +68,24 @@ to `built` requires the skill's fixtures/examples to exist and to have been exer
   personal data before pasting.
 - Generated artifacts are the user's to save; the kit keeps nothing, sends nothing.
 
+## Versioning
+
+The kit versions as a whole (`pyproject.toml` / `sdlc_squad/__init__.py`), never per file.
+
+- **Patch (0.1.x):** documentation, generated artifacts (bundles), repo presentation, and
+  offline tooling that checks the kit (scripts, gates, tests). It changes no schema, no
+  `SKILL.md` step, and no CLI behaviour.
+- **Minor (0.x.0):** anything that changes what a session emits or how it is loaded: a
+  schema's sections or columns, a skill's steps, a new skill or role, the load order, or
+  CLI behaviour.
+- **Fence exception:** the owner may pull minor-class work into a patch. The exception is
+  recorded in that release's plan (`docs/<version>-plans/`) and in its CHANGELOG entry,
+  with the reason. Precedents: 0.1.1 (the `prompt` CLI), 0.1.2 (the field-test schema
+  fold-in), 0.1.3 (fixes, enforcement, and pulled-in skills, schemas and CLI verbs:
+  `docs/0.1.3-plans/06-open-decisions.md` D8).
+- Every schema or skill change, in any release class, re-runs the affected skills'
+  fixtures and records the run in the same change (`WHAT-THIS-IS.md` contract point 6).
+
 ## Testing
 
 - Every built skill ships with fixtures: representative inputs and expected artifact shapes

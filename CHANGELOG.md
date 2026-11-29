@@ -13,6 +13,9 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
 - `tests/results/run-2026-11-28-v0.1.3-baseline.md` — the pre-0.1.3 baseline (gate output,
   bundle hashes, fixture Checks counts) that every 0.1.3 run is measured against (S-3).
 - `docs/README.md` — index row for `docs/0.1.3-plans/` (S-6).
+- `CONVENTIONS.md` §Versioning — the patch / minor rule and how a fence exception is
+  recorded. The 0.1.2 plans cited this rule to `CONVENTIONS.md`, but it was never written
+  there (E9).
 
 ## [0.1.2] — 2026-11-25
 

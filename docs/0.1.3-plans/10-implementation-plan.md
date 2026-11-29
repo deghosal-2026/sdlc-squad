@@ -57,7 +57,7 @@ and end at CP4 with the release-readiness check.
 | 0c | 0 Decide | D10: script vs CLI | [06](06-open-decisions.md) | — | — | ✅ |
 | 0d | 0 Decide | D11: reopen G4 | [06](06-open-decisions.md) | — | — | ✅ |
 | 0e | 0 Decide | D12–D22 | [06](06-open-decisions.md) | — | — | ✅ |
-| 1 | 1 Evidence | E9: versioning section | [01](01-evidence-repair.md) | `CONVENTIONS.md` | link check | ❌ |
+| 1 | 1 Evidence | E9: versioning section | [01](01-evidence-repair.md) | `CONVENTIONS.md` | link check | ✅ |
 | 2 | 1 Evidence | E3: `Serves` on design T-table | [01](01-evidence-repair.md) | `shared/output-schemas/technical-design-doc.md`, `skills/sde/technical-design-and-breakdown/SKILL.md` | `make check-bundles` | ❌ |
 | 3 | 1 Evidence | E4: label `decision-record.md` | [01](01-evidence-repair.md) | `shared/output-schemas/decision-record.md` | link check | ❌ |
 | 4 | 1 Evidence | E1: realign the 4 known fixtures | [01](01-evidence-repair.md) | `tests/pmt/draft-prd/`, `tests/pmt/slice-mvp-and-stories/`, `tests/tpm/program-roadmap-and-deps/`, `tests/sde/technical-design-and-breakdown/` | manual diff vs schema (L5 later) | ❌ |
