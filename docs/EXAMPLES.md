@@ -5,9 +5,9 @@ Every skill ships a worked example (synthetic input + expected artifact + checks
 artifact lands (*Lands in* is the system named in each skill's own `## Import target`).
 The first 20 skills' fixtures were rebuilt for the 0.1.3 schemas and re-run
 ([`EVIDENCE.md`](EVIDENCE.md)). The last 9 belong to
-the four new roles' skills, written on the canonical story; in the latest recorded run
-([`run-2026-11-28-v0.1.3-r2`](../tests/results/run-2026-11-28-v0.1.3-r2.md)) four of the nine
-passed every check and are built. Rows marked are not.
+the four new roles' skills and the ADR skill, written on the canonical story. All 30 are built and
+passed the [field test](../tests/results/run-2026-11-29-v0.1.3-field-final.md) on real and
+synthetic input.
 
 | Role | Skill | Sample input | Artifact | Lands in |
 |---|---|---|---|---|

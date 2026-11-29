@@ -6,18 +6,21 @@ so.
 
 ## On real material
 
-In the [expanded field test](../tests/results/run-2026-11-29-v0.1.3-field-expanded.md), on a real
-Kubernetes proposal the kit invented nothing and kept IDs consistent, but proposed almost no
-design, and half its text was `[CONFIRM]` gaps. On rich synthetic input it caught 99.5 of 101
-planted traps. Rules added after that run ("Propose, don't blank", "Ask once") have not been
-re-run on the real material yet. No real team has used 0.1.3 on its own work.
+In the [final field test](../tests/results/run-2026-11-29-v0.1.3-field-final.md) every skill
+worked as claimed on a real Kubernetes or Grafana proposal or a synthetic case, on Claude Sonnet
+and on [Claude Haiku](../tests/results/run-2026-11-29-v0.1.3-field-haiku.md). On a thin input the
+design proposes the core mechanism (labelled `Proposed:`) but not every detail the real project
+built: the Kubernetes design missed the `/resize` subresource, the allocated state and the
+retry-later state. Expect to fill design detail yourself. No real team has used 0.1.3 on its own
+work yet.
 
 ## On a smaller model
 
-In the [full run on Claude Haiku](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md), 470 of
-552 checks passed and 28 of 30 skills failed at least one, including 22 of the 24 built ones.
-Failures include an ID that was not in the input, a freeze date left out and template text left
-in the reply. A clean lint does not mean the content is right: read the artifact before using it.
+On Claude Haiku, 25 of 30 skills passed on the first field-test pass and all 30 after five rule
+fixes ([record](../tests/results/run-2026-11-29-v0.1.3-field-haiku.md)); an earlier fixture run
+before the "Propose" rules passed 2 of 30 in full
+([record](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md)). Smaller local models are not
+recorded. A clean lint does not mean the content is right: read the artifact before using it.
 
 ## Enforcement is a prompt convention, not a program
 
@@ -88,9 +91,9 @@ on real open-source material or a synthetic case
 `sec/privacy-review`, `dat/design-experiment-and-readback`, `sde/record-decision`) rest on that
 one run. **Mitigation:** review every artifact with [`REVIEWING-OUTPUT.md`](REVIEWING-OUTPUT.md).
 
-## Most skills do not yet pass every check
+## Fixture runs are stricter than the field test
 
-The latest full run, on Claude Haiku, passed 470 of 552 checks, and 2 of 30 skills passed every
+The fixture run on Claude Haiku (before the "Propose" rules), passed 470 of 552 checks, and 2 of 30 skills passed every
 one ([`run-2026-11-29-v0.1.3-full-haiku`](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md)).
 The best run on `claude-opus-5-5`, before the Handoff section, passed 451 of 483, 12 of 29
 ([`round 2`](../tests/results/run-2026-11-28-v0.1.3-r2.md)). Each was one run per skill, scored

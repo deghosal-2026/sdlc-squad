@@ -42,6 +42,11 @@ win — named here rather than smoothed over (the kit's own rule, applied to the
 >
 > A later [full run on Claude Haiku](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md), on a
 > smaller model and so not comparable with round 2: 470 of 552 checks, 2 of 30 skills in full.
+>
+> The [final field test](../tests/results/run-2026-11-29-v0.1.3-field-final.md) is the evidence
+> behind `built`: every skill worked as claimed on real open-source material (Kubernetes, Grafana)
+> or a synthetic case with planted traps (101 of 101 caught), judged against held-back answer
+> keys, on Claude Sonnet and [Claude Haiku](../tests/results/run-2026-11-29-v0.1.3-field-haiku.md).
 
 ## Caught in the field test (X2)
 

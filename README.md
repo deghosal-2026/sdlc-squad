@@ -232,7 +232,7 @@ sdlc-squad/
 │   ├── 0.1.2-plans/                 # v0.1.2 plan + implementation tracker
 │   ├── 0.1.3-plans/                 # v0.1.3 plan: review, release plan, new roles
 │   └── assets/                      # Repo social-preview card (social-preview.png + .svg)
-├── field-test/                      # X2 validation: 4 real OSS repos run through the kit
+├── field-test/                      # real OSS cases (Kubernetes, Grafana, Deno, Rust) + synthetic/ (13 trap cases)
 │   ├── README.md                    # What was run and how
 │   ├── FINDINGS.md                  # The deep review: template (T-n) and RACI (R-n) findings
 │   ├── 01-kubernetes/               # kubernetes/kubernetes — platform
@@ -344,7 +344,9 @@ sdlc-squad/
         ├── run-2026-11-28-v0.1.3.md / -r2.md   # 0.1.3 runs on claude-opus-5-5
         ├── run-2026-11-29-v0.1.3-fix-verify.md # fix checks on Claude Haiku
         ├── run-2026-11-29-v0.1.3-full-haiku.md # all 30 skills on Claude Haiku
-        └── run-2026-11-29-v0.1.3-fix2-haiku.md # rule fixes rerun
+        ├── run-2026-11-29-v0.1.3-fix2-haiku.md # rule fixes rerun
+        ├── run-2026-11-29-v0.1.3-field-final.md # all 30 on real + synthetic input (Sonnet)
+        └── run-2026-11-29-v0.1.3-field-haiku.md # the same on Claude Haiku
 ```
 
 ## Skills

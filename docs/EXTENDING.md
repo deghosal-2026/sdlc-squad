@@ -16,6 +16,8 @@ govern every path below.
    org-agnostic on purpose; your fork fills the org glossary — keep your filled copy
    **outside the kit** (`my-org.md`; see [`UPGRADING.md`](UPGRADING.md)) — not the
    skills.
+   Where the input lacks a design choice, a skill proposes one labelled `Proposed:` (see
+   `shared/system-conventions.md` §Honesty rules); `[CONFIRM]` is for facts.
 4. **Statuses stay honest.** `status: planned` means skeleton; `built` means the fixture
    exists **and** the run is recorded under `tests/results/`. Never flip a status on
    intention.

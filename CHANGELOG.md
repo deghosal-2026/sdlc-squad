@@ -21,6 +21,8 @@ metrics `Tier` header, and a response table in the survey read-back.
 
 ### Changed
 
+- Docs point to the final field tests (Sonnet and Haiku) as the evidence behind `built`: LIMITATIONS,
+  EVIDENCE, EXAMPLES, README results tree; EXTENDING states the `Proposed:` rule for skill authors.
 - **All 30 skills pass on Claude Haiku** (`tests/results/run-2026-11-29-v0.1.3-field-haiku.md`):
   25 of 30 on the first pass, 30 after five rule fixes (deploy gating, experiment formula, scope-cut
   arithmetic and ranking, postmortem factor evidence, program status tables every item).
