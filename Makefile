@@ -1,4 +1,4 @@
-.PHONY: lint sync bundles check-bundles check-links check-frontmatter test security gate build upload check clean
+.PHONY: lint sync bundles check-bundles check-links check-frontmatter check-kit test security gate build upload check clean
 
 # test: the CLI test + the doc tests.
 test:
@@ -11,11 +11,16 @@ test:
 	python3 tests/docs/test_docs_index.py
 	python3 tests/docs/test_frontmatter_yaml.py
 	python3 tests/docs/test_raci_mirror.py
+	python3 tests/docs/test_kit_checks.py
 	python3 tests/lint/test_lint.py
 	python3 tests/lint/test_ledger.py
 
 # gate: the release gate — bundles fresh, links resolve, frontmatter valid, tests pass.
-gate: check-bundles check-links check-frontmatter test
+gate: check-bundles check-links check-frontmatter check-kit test
+
+# check-kit: built skills have evidence; every schema is bound (L5).
+check-kit:
+	python3 scripts/check-kit.py
 
 # lint: check an artifact's shape (L1). Usage: make lint FILE=reply.md SKILL=sdm/standup-execution
 lint:

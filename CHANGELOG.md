@@ -37,6 +37,9 @@ Red rule, the status-code rule and the rounding rule showed no difference. Learn
 
 ### Added
 
+- `scripts/check-kit.py` (L5), in `make gate`: a `built` skill needs a fixture and a run record that
+  names it, and every schema needs a skill that binds it.
+- `docs/REVIEWING-OUTPUT.md`: an optional pre-commit recipe for your own repo (L7).
 - `scripts/confirm-ledger.py` (L4): every `[CONFIRM]` in a file or folder as a table, owner/date/dependency
   cells first (`tests/lint/test_ledger.py`).
 - `tests/results/run-2026-11-28-v0.1.3-baseline.md` — the pre-0.1.3 baseline (gate output,

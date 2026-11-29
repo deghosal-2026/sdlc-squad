@@ -135,6 +135,23 @@ Each skill runs a **read-back pass** on itself before handing over — every num
 tables shaped, `[CONFIRM]`s placed. Your review is the second pass: the model checked
 itself against the schema; you check it against **your reality**.
 
+## Optional: lint your saved artifacts before each commit
+
+If you keep artifacts in your own Git repo and have a clone of this kit, save this as
+`.git/hooks/pre-commit` in **your** repo, make it executable, and edit the three values. The
+kit installs nothing.
+
+```sh
+#!/bin/sh
+KIT=$HOME/sdlc-squad                      # your clone of the kit
+FILE=docs/standup.md                      # the artifact you keep
+SKILL=sdm/standup-execution               # the skill that produced it
+python3 "$KIT/scripts/lint-artifact.py" "$FILE" --skill "$SKILL" --quiet
+```
+
+A finding stops the commit. The linter checks shape only, not whether a number is right.
+`python3 "$KIT/scripts/confirm-ledger.py" docs/` lists what is still `[CONFIRM]`.
+
 ## Related
 
 - [`../CONVENTIONS.md`](../CONVENTIONS.md) — the honesty discipline in full
