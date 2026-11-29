@@ -6,6 +6,11 @@ v0.1.0.
 
 ## [Unreleased]
 
+### Removed
+
+- The social-preview card (`docs/assets/social-preview.png` and `.svg`), its image in the README
+  and its line in the README layout tree.
+
 ## [0.1.3] — 2026-11-29
 
 Built on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/0.1.3-plans/README.md).

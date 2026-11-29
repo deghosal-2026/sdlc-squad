@@ -9,8 +9,6 @@
 [![Roles](https://img.shields.io/badge/roles-8-2ea44f)](#the-squad)
 [![Skills](https://img.shields.io/badge/skills-30_built-2ea44f)](#skills)
 
-![sdlc-squad — a software team in a box](docs/assets/social-preview.png)
-
 > A software team in a box. Eight AI personas — **PMT (Product Manager, Technical), TPM, SDM, SDE**,
 > plus **UXD, SRE, SEC, DAT** (new in 0.1.3) — each with a playbook of skills,
 > loaded into any AI chat. Each skill turns fuzzy input into one
@@ -230,8 +228,7 @@ sdlc-squad/
 │   ├── EXTENDING.md                 # How to expand/customize: org, skill, role, schema
 │   ├── 0.1.1-plans/                 # v0.1.1 patch plan, split by theme
 │   ├── 0.1.2-plans/                 # v0.1.2 plan + implementation tracker
-│   ├── 0.1.3-plans/                 # v0.1.3 plan: review, release plan, new roles
-│   └── assets/                      # Repo social-preview card (social-preview.png + .svg)
+│   └── 0.1.3-plans/                 # v0.1.3 plan: review, release plan, new roles
 ├── field-test/                      # real OSS cases (Kubernetes, Grafana, Deno, Rust) + synthetic/ (13 trap cases)
 │   ├── README.md                    # What was run and how
 │   ├── FINDINGS.md                  # The deep review: template (T-n) and RACI (R-n) findings
