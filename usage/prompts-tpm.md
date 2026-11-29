@@ -59,8 +59,8 @@ PMT, SDM, legal. Name the last safe abort moment.
 
 ```
 Produce this month's program status report. Cadence: monthly. Report against:
-the program milestones and the G1 objective. This month's Jira paste:
-M1 done 2026-12-11 tagged release-14; M2 legal review scheduled; new dependency
+the program milestones and the G-1 objective. This month's Jira paste:
+MS-1 done 2026-12-11 tagged release-14; MS-2 legal review scheduled; new dependency
 DEP-3 on translations. Last month's report attached — show deltas, not a re-run.
 No status without its evidence; every ask needs an owner and a by-when.
 

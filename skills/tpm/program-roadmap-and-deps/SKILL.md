@@ -39,14 +39,14 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 1. **Pin the initiative.** Name it from the PRD; list participating teams. If teams are
    unknown, ask before drafting — the whole artifact is team-shaped.
-2. **Enumerate milestones.** `M-n` from the PRD's phasing, each with: definition of done for
+2. **Enumerate milestones.** `MS-n` from the PRD's phasing, each with: definition of done for
    the milestone, target date, and the team that owns the date. A date with no team behind it
    is `[CONFIRM: date from <team>]`.
 3. **Build the dependency table.** `DEP-n`: what · from (team, named owner or `[CONFIRM]`) ·
-   blocks (which `M-n`) · target date · status (`agreed / in-conversation / not-started`).
+   blocks (which `MS-n`) · target date · status (`agreed / in-conversation / not-started`).
    Every row an owner or `[CONFIRM]`; "TBD" is not a status.
 4. **Trace the critical path.** The longest dependent chain through the milestones. Name it
-   end to end (`M1 → M2 → M3`), and say what it blocks.
+   end to end (`MS-1 → MS-2 → MS-3`), and say what it blocks.
 5. **Compute slack per link.** For each milestone: days between its earliest-possible finish
    and its target. Zero-slack links are flagged in the plan, every time — silently accepting
    zero slack is the classic drift.
@@ -78,9 +78,9 @@ Input: "PRD accepted. Checkout owns status events, Notifications owns the guest
 email template. Launch before the Dec-15 freeze."
 
 → # Program: order-status self-service
-  ## Milestones — M1 status events (Checkout, [CONFIRM: date]) → M2 guest email
-     template (Notifications, [CONFIRM: date]) → M3 launch ([CONFIRM: freeze-adjacent])
-  ## Dependencies — DEP-1 status events · from Checkout · blocks M2 · owner [CONFIRM]
-  ## Critical path — M1 → M2 → M3; zero-slack link M2 → M3 — flagged
+  ## Milestones — MS-1 status events (Checkout, [CONFIRM: date]) → MS-2 guest email
+     template (Notifications, [CONFIRM: date]) → MS-3 launch ([CONFIRM: freeze-adjacent])
+  ## Dependencies — DEP-1 status events · from Checkout · blocks MS-2 · owner [CONFIRM]
+  ## Critical path — MS-1 → MS-2 → MS-3; zero-slack link MS-2 → MS-3 — flagged
   ## Import target — Confluence program page; Jira dependency links
 ```

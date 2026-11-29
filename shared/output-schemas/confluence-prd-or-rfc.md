@@ -60,9 +60,9 @@ Confluence — the PRD/RFC page for this initiative.
 - "Goals" name outcomes; "Non-goals" are first-class content, not a courtesy section.
 - Edge cases are required, not optional: an artifact with none has not been thought through.
 - **Journey rows require a user action.** A row whose *User action* cell is `—` is a system
-  note — move it to a **System flow** paragraph (T-4).
-- **Milestones are TPM-owned (R-1).** The Rollout section **references** the program roadmap; it
+  note — move it to a **System flow** paragraph.
+- **Milestones are TPM-owned.** The Rollout section **references** the program roadmap; it
   does not assert release dates (RACI: *Program roadmap & milestone sequence* is **TPM A/R**).
-- **The metric is the product outcome (R-2).** The engineering metric lives in the design's
+- **The metric is the product outcome.** The engineering metric lives in the design's
   Observability section; the PRD carries the user/outcome metric (RACI: *Success metrics &
   guardrails* is **PMT A/R**).

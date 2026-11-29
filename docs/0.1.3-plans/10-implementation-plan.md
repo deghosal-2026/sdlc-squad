@@ -68,7 +68,7 @@ and end at CP4 with the release-readiness check.
 | 9 | 1 Evidence | E6: README status + layout | [01](01-evidence-repair.md) | `README.md` | link check | ❌ |
 | 10 | 1 Evidence | Phase verify | — | — | `make gate` | ❌ |
 | 10a | 1b Full review | F1: schema as load step 5 *(D22)* | [11](11-full-review.md) | `sdlc_squad/__init__.py`, `cli.py`, `scripts/build-bundles.sh`, `AGENTS.md`, `usage/USER-GUIDE.md`, `docs/TROUBLESHOOTING.md` | **new test**: each bundle and `prompt` output contains its bound schema | ✅ |
-| 10b | 1b Full review | F5: ID-prefix registry + who-mints-what | [11](11-full-review.md) | `shared/system-conventions.md`, `CONVENTIONS.md`, schemas, skills | L1 U-ID rule (later) | ❌ |
+| 10b | 1b Full review | F5: ID-prefix registry + who-mints-what | [11](11-full-review.md) | `shared/system-conventions.md`, `CONVENTIONS.md`, schemas, skills | L1 U-ID rule (later) | ✅ |
 | 10c | 1b Full review | F6: one-primary-import-target rule | [11](11-full-review.md) | `shared/system-conventions.md`, 6 schemas, skills | link check | ❌ |
 | 10d | 1b Full review | F8: schema fixes (design T-table Serves+Owner, roadmap, test plan, sprint plan, scope-cut rebind) | [11](11-full-review.md) | `shared/output-schemas/*.md`, `roles/sdm.md` | bundles regenerated | ❌ |
 | 10e | 1b Full review | F9: skill template + frontmatter *(D21)* + 20 descriptions | [11](11-full-review.md) | `skills/_TEMPLATE.md`, `skills/*/*/SKILL.md`, `scripts/check-frontmatter.py` | `make check-frontmatter`; **new test** for `metadata:` parsing | ❌ |

@@ -42,7 +42,7 @@ riskiest assumption ships first.
 **Paste with:** `skills/pmt/define-success-metrics/SKILL.md`
 
 ```
-Define success metrics for the order-status PRD. Goal G1: order-status tickets −50%
+Define success metrics for the order-status PRD. Goal G-1: order-status tickets −50%
 in 2 months (baseline 412/mo). Dashboards we already have: support queue volume, web
 latency. Guardrail concern: tracking p95 latency must not degrade.
 

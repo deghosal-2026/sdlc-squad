@@ -62,8 +62,8 @@ to `built` requires the skill's fixtures/examples to exist and to have been exer
 
 - One artifact per skill run. The artifact ends with an **Import target** block.
 - Headings, tables, and ID prefixes come from the bound schema in `shared/output-schemas/`.
-- Common ID prefixes: requirements `REQ-n`, acceptance criteria `AC-n`, stories `US-n`, tasks
-  `T-n`, risks `R-n`, dependencies `DEP-n`, metrics `M-n`, test cases `TC-n`.
+- ID prefixes, and which artifact mints each: `shared/system-conventions.md` §ID prefixes
+  (the file every session loads, so it is the single home).
 - Acceptance criteria are Given/When/Then. Dates are ISO `YYYY-MM-DD`. Owner cells hold real
   names or `[CONFIRM: owner]` — never role titles presented as people.
 - No HTML, no emoji in tables, no collapsible sections — Confluence and Jira paste must be clean.

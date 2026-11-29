@@ -89,7 +89,7 @@ Input: "Support gets ~400 where-is-my-order tickets/month. Tracking page exists,
 → # PRD: order-status self-service
   ## Problem & context — 400/month [CONFIRM: queue export]; verbatim ticket quotes
   ## Non-goals — chatbot (marketing ask, parked this phase); carrier chat
-  ## Goals — G1 status tickets −50% in 2 months [baseline: 400/month]
+  ## Goals — G-1 status tickets −50% in 2 months [baseline: 400/month]
   ## Requirements — REQ-1 status via signed link, no login · REQ-2 no PII unauthenticated
   ## Edge cases — EC-1 order > 90 days → archived message
   ## Import target — Confluence PRD page

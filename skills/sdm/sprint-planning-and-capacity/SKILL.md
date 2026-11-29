@@ -77,11 +77,11 @@ Confluence — the sprint planning note. Jira — the sprint backlog after groom
 ```markdown
 Input: "6 engineers, 2-week sprint (10 working days). One on PTO Thu–Fri.
 Ceremonies+meetings ~6h/wk each. Weekly on-call rotation. 3 stories carried over.
-Candidates: order-status M1 (est. 8d), flaky-test fix (est. 2d)."
+Candidates: order-status MS-1 (est. 8d), flaky-test fix (est. 2d)."
 
 → # Sprint 14 plan — Team [CONFIRM: name], 2026-12-07 → 2026-12-18
   ## Capacity — Eng A: 10 − 0 − 1.5 − 0.5 = 8 net focus days (PTO-row: Eng D 10−2−1.5−0.5=6)
-  ## Commitment — Carry-over 3 stories [CONFIRM: sizes] · Core: M1 order-status · Debt: flaky fix
-  ## Flagged risks — 1 candidate unestimated; Eng D at 10−... = 6d and M1-touching
+  ## Commitment — Carry-over 3 stories [CONFIRM: sizes] · Core: MS-1 order-status · Debt: flaky fix
+  ## Flagged risks — 1 candidate unestimated; Eng D at 10−... = 6d and MS-1-touching
   ## Import target — Confluence sprint note; Jira sprint backlog
 ```

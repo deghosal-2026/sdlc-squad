@@ -32,6 +32,16 @@ Work toward **0.1.3** on branch `vfeat-0.1.3`. Plan: [`docs/0.1.3-plans/`](docs/
   the name and description limits, and that a declared schema exists; `CONVENTIONS.md`
   §Frontmatter, `skills/_TEMPLATE.md` (comment now below the frontmatter, so a copied
   template passes), `docs/EXTENDING.md` and `.github/copilot-instructions.md` updated.
+- **One ID-prefix registry (F5).** `shared/system-conventions.md` §ID prefixes now lists every
+  prefix, what it means, which skill **mints** it and which artifacts **reference** it. The
+  old list defined `M-n` as metrics while four skills and the TPM role used it for
+  milestones; milestones are now **`MS-n`** (renamed in the skills, `roles/tpm.md` and the
+  usage files) and `M-n` means metrics only. Newly registered: `G-n EC-n Q-n MS-n A-n I-n
+  FM-n ASK-n TH-n QT-n SQ-n`. IDs are always hyphenated (`G-1`, not `G1`). The rule
+  "numbered within one artifact" becomes "minted in one artifact type, referenced verbatim
+  downstream". `CONVENTIONS.md` points to the registry instead of keeping a second list.
+  Leftover field-test finding codes (`(T-4)`, `(R-1)` …) are removed from the PRD and
+  stories schema rules, where a model could read them as task or risk IDs.
 - `scripts/build-bundles.sh` now delegates to `scripts/build_bundles.py`, which reads the
   same load order as the CLI, and refuses to clean an output directory holding anything it
   did not generate (it used to `rm -rf` any directory passed in).

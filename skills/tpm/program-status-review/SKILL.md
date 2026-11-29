@@ -48,9 +48,9 @@ A status without its evidence is a placeholder, and the report says so.
 
 1. **Pin the cadence and window.** Review date, the period covered, and the objectives
    reported against. An item with no objective to roll up to is not in scope — say so.
-2. **Table every item.** Per item: `M-n`/epic/`DEP-n`/`R-n` · owner (or `[CONFIRM]`) · status
+2. **Table every item.** Per item: `MS-n`/epic/`DEP-n`/`R-n` · owner (or `[CONFIRM]`) · status
    (R/Y/G per the fixed definitions above) · **evidence** (the fact that makes the status
-   true — "M2 done 2026-12-11, tagged release-14") · delta since last review.
+   true — "MS-2 done 2026-12-11, tagged release-14") · delta since last review.
 3. **Never status without evidence.** Every R/Y/G cell carries its evidence in the same row.
    A status with no evidence is written as `[CONFIRM: evidence]` and called out in the
    report's header — not smoothed to green.
@@ -58,7 +58,7 @@ A status without its evidence is a placeholder, and the report says so.
    new items, items closed. A report that re-states last month with no deltas says so in
    its header.
 5. **Write the asks.** The decisions this review must make, each with its owner and the
-   cost of not deciding ("yellow M2 → needs the staff call by Fri or M3 slips").
+   cost of not deciding ("yellow MS-2 → needs the staff call by Fri or MS-3 slips").
 6. **Roll up honestly.** An overall program status exists only if the org's convention asks
    for one — and it is never greener than its reddest critical-path item.
 7. **Read-back pass.** Every status has evidence; every delta traces to the last report or

@@ -19,7 +19,7 @@ pip install sdlc-squad && sdlc-squad   # prints the kit path + load order
 I'm an SDM planning Sprint 14 (2026-12-07 → 2026-12-18, 10 working days). Six engineers
 (A–F). D is on PTO Thu–Fri. Ceremonies + standing meetings run ~6h/week each. Weekly
 on-call rotation, ~0.5 day load. Support/interrupt buffer ~0.5 day each. Three stories
-carried over (2d + 2d + 1d). Candidates: order-status M1 (est. 8d), flaky-test fix (2d),
+carried over (2d + 2d + 1d). Candidates: order-status MS-1 (est. 8d), flaky-test fix (2d),
 dark mode (no estimate — flag it). Show all arithmetic; commit ≤ net focus.
 
 ## 2. The load (five files, in order)
@@ -56,7 +56,7 @@ dark mode (no estimate — flag it). Show all arithmetic; commit ≤ net focus.
 | Bucket | Items | Net focus days |
 |---|---|---|
 | Carry-over | 3 stories (2d+2d+1d) | 5.0 |
-| Core / milestone work | order-status M1 (est. 8d) | 8.0 |
+| Core / milestone work | order-status MS-1 (est. 8d) | 8.0 |
 | Tech debt / reliability / buffer | flaky-test fix (est. 2d) | 2.0 |
 | **Total committed** | | 15.0 ≤ 46.0 |
 

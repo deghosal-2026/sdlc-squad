@@ -37,7 +37,7 @@ Each story names the **requirement (`REQ-n`)** it serves.]
 ## Dependencies
 
 [**Reference the TPM's `DEP-n`** from the program roadmap (`program-roadmap.md`) — do not mint
-new dependency IDs here. *Cross-team dependency commitments* are **TPM A/R** (R-3).]
+new dependency IDs here. *Cross-team dependency commitments* are **TPM A/R**.]
 
 | ID | On what | From | Blocks | Status |
 |---|---|---|---|---|
@@ -55,9 +55,9 @@ description.
 - Every dependency row names the team/person or `[CONFIRM]`.
 - CSV-ready: keep pipe characters out of cell bodies, or export the story table as CSV on
   request.
-- **Stories table holds stories only (T-5).** An `Epic` (or any non-story) goes in its own epic
+- **Stories table holds stories only.** An `Epic` (or any non-story) goes in its own epic
   record, never a row here — it breaks the schema and the CSV import.
-- **Reference the TPM's `DEP-n` (R-3).** Dependencies point at the program roadmap's IDs; do not
+- **Reference the TPM's `DEP-n`.** Dependencies point at the program roadmap's IDs; do not
   mint new ones here (*Cross-team dependency commitments* are **TPM A/R**).
-- **Traceability (R-4).** Every story names the requirement (`REQ-n`) it serves in the *Serves*
+- **Traceability.** Every story names the requirement (`REQ-n`) it serves in the *Serves*
   column, so `REQ-n → US-n → T-n` is followable.

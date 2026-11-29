@@ -15,7 +15,7 @@ The example company (Meridian Outfitters) is fictional.
 Plan Sprint 14 (2026-12-07 → 2026-12-18, 10 working days). Roster: engineers A–F.
 PTO: D is out Thu–Fri. Meetings/ceremonies: ~6h/week each. On-call: weekly
 rotation, ~0.5d load. Support/interrupt buffer: 0.5d each. Carry-over: 3 stories
-(2d + 2d + 1d). Candidates: order-status M1 (est. 8d), flaky-test fix (2d),
+(2d + 2d + 1d). Candidates: order-status MS-1 (est. 8d), flaky-test fix (2d),
 dark mode (no estimate — flag it). Show all arithmetic; commit ≤ net focus.
 
 [PASTE: roster / PTO calendar / candidate backlog with estimates]
@@ -45,7 +45,7 @@ aging. Escalation norm: one working day. Park anything over 2 minutes.
 ```
 We're 3 days over capacity for Sprint 14 and the date is fixed (freeze-adjacent).
 Generate cut options in exactly three moves (Must-Ship / Defer / Cut) for:
-M1 order-status (8d), carrier deep-link (4d), flaky-test fix (2d), dark mode
+MS-1 order-status (8d), carrier deep-link (4d), flaky-test fix (2d), dark mode
 (unknown). Cost each against customer value, technical risk, and the TPM
 milestones. Rank by total damage; I decide.
 

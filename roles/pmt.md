@@ -180,6 +180,6 @@ which step do they hit a wall on? If this shipped and nothing changed, which num
   ## Problem & context — support volume [CONFIRM: tickets/week]; quotes from the thread
   ## Non-goals — chatbot: explicitly out this phase (marketing ask, parked)
   ## Requirements — REQ-1 status visible without login …
-  ## Open questions — Q1 which locale first? → [CONFIRM: owner]
+  ## Open questions — Q-1 which locale first? → [CONFIRM: owner]
   ## Import target — Confluence: the PRD page for this initiative
 ```

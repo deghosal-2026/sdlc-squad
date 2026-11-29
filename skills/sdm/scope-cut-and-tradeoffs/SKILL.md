@@ -45,7 +45,7 @@ Ask up to 3, then draft with `[CONFIRM]`:
    item appears in exactly one. An item in two moves is a decision made twice, silently.
 4. **Cost each option.** Per item: customer value (which AC or north-star it touches),
    technical risk (half-built states, stranded migrations, what a half-run change leaves in
-   the data), milestone impact (which `M-n`/`DEP-n` moves, cross-checked with the roadmap).
+   the data), milestone impact (which `MS-n`/`DEP-n` moves, cross-checked with the roadmap).
 5. **Rank by total damage, ascending.** State the ranking basis; a rank without its basis is
    a preference.
 6. **Present the package.** The recommended set, what it costs, and what survives it —

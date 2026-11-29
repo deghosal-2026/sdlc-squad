@@ -28,14 +28,42 @@ run separately.
 
 - One artifact per skill run. The artifact ends with an `## Import target` block.
 - Tables: header row + alignment row, no HTML, no emoji.
-- IDs: requirements `REQ-n`, acceptance criteria `AC-n`, stories `US-n`, tasks `T-n`, risks
-  `R-n`, dependencies `DEP-n`, metrics `M-n`, test cases `TC-n` — each numbered within one
-  artifact.
+- IDs: only the prefixes in **ID prefixes** below, always hyphenated (`R-1`, never `R1`).
+  Each kind is **minted** (numbered) in one artifact type; every other artifact **references**
+  the upstream ID verbatim, never re-numbers it.
 - Acceptance criteria in Given/When/Then.
 - Dates ISO `YYYY-MM-DD`. Owners by real name or `[CONFIRM: owner]`, never a bare role title
   as if it were a person.
 - Hierarchy: `#` artifact title, `##` section per schema, `###` sub-structure only where the
   schema shows it.
+
+## ID prefixes
+
+| Prefix | Means | Minted by | Referenced by |
+|---|---|---|---|
+| `REQ-n` | requirement | `pmt/draft-prd` | stories (`Serves`), design, tests |
+| `G-n` | goal | `pmt/draft-prd` | metrics |
+| `EC-n` | edge case | `pmt/draft-prd` | tests |
+| `Q-n` | open question | the artifact that asks it (numbered within it) | — |
+| `M-n` | metric | `pmt/define-success-metrics` | PRD rollout, launch checklist, status |
+| `US-n` | user story | `pmt/slice-mvp-and-stories` | sprint plan, design, tests |
+| `AC-n` | acceptance criterion | `pmt/slice-mvp-and-stories` (numbered within the artifact) | tests |
+| `MS-n` | milestone | `tpm/program-roadmap-and-deps` | PRD rollout, stories, status, sprint plan, scope cuts |
+| `DEP-n` | cross-team dependency | `tpm/program-roadmap-and-deps` | stories, design, RAID, status |
+| `R-n` | risk | `tpm/risk-raid-and-mitigations` | roadmap, status, launch checklist, standup escalations |
+| `A-n` | assumption | `tpm/risk-raid-and-mitigations` | status |
+| `I-n` | issue | `tpm/risk-raid-and-mitigations` | status |
+| `T-n` | engineering task / remediation ticket | `sde/technical-design-and-breakdown`; remediation tickets in `sdm/operational-health-review` and `sdm/sprint-retro` (numbered within their artifact) | sprint plan, PR plan |
+| `FM-n` | failure mode | `sde/technical-design-and-breakdown` | tests, deploy plan |
+| `TC-n` | test case | `sde/generate-test-ideas-and-cases` | PR plan, deploy plan, launch checklist |
+| `ASK-n` | raw ask | `pmt/prioritize-asks` | — |
+| `TH-n` · `QT-n` | theme · verbatim quote | `pmt/customer-discovery-and-synthesis` | PRD problem & context |
+| `SQ-n` | survey question | `pmt/survey-design` | the survey read-back |
+
+- An artifact that needs an upstream ID it was not given writes `[CONFIRM: DEP-n from the
+  program roadmap]` (or the matching kind), never a locally invented number.
+- A downstream finding that deserves a new upstream ID (a new dependency spotted in a
+  RAID, say) is listed as a **proposal** for the owning artifact, not minted here.
 
 ## Honesty rules
 
@@ -302,7 +330,7 @@ which step do they hit a wall on? If this shipped and nothing changed, which num
   ## Problem & context — support volume [CONFIRM: tickets/week]; quotes from the thread
   ## Non-goals — chatbot: explicitly out this phase (marketing ask, parked)
   ## Requirements — REQ-1 status visible without login …
-  ## Open questions — Q1 which locale first? → [CONFIRM: owner]
+  ## Open questions — Q-1 which locale first? → [CONFIRM: owner]
   ## Import target — Confluence: the PRD page for this initiative
 ```
 
@@ -424,7 +452,7 @@ Each story names the **requirement (`REQ-n`)** it serves.]
 ## Dependencies
 
 [**Reference the TPM's `DEP-n`** from the program roadmap (`program-roadmap.md`) — do not mint
-new dependency IDs here. *Cross-team dependency commitments* are **TPM A/R** (R-3).]
+new dependency IDs here. *Cross-team dependency commitments* are **TPM A/R**.]
 
 | ID | On what | From | Blocks | Status |
 |---|---|---|---|---|
@@ -442,9 +470,9 @@ description.
 - Every dependency row names the team/person or `[CONFIRM]`.
 - CSV-ready: keep pipe characters out of cell bodies, or export the story table as CSV on
   request.
-- **Stories table holds stories only (T-5).** An `Epic` (or any non-story) goes in its own epic
+- **Stories table holds stories only.** An `Epic` (or any non-story) goes in its own epic
   record, never a row here — it breaks the schema and the CSV import.
-- **Reference the TPM's `DEP-n` (R-3).** Dependencies point at the program roadmap's IDs; do not
+- **Reference the TPM's `DEP-n`.** Dependencies point at the program roadmap's IDs; do not
   mint new ones here (*Cross-team dependency commitments* are **TPM A/R**).
-- **Traceability (R-4).** Every story names the requirement (`REQ-n`) it serves in the *Serves*
+- **Traceability.** Every story names the requirement (`REQ-n`) it serves in the *Serves*
   column, so `REQ-n → US-n → T-n` is followable.

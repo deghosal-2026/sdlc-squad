@@ -171,9 +171,9 @@ Questions (3): Which move must land first, and who owns it? Where is the slack �
 is there none? What date has Checkout itself committed to?
 
 → # Program: order-status self-service
-  ## Milestones — M1 status events [CONFIRM: Checkout date] → M2 email template
-     [CONFIRM: Notifications date] → M3 launch [CONFIRM: freeze-adjacent date]
-  ## Dependencies — DEP-1 status events · from Checkout · blocks M2 · owner [CONFIRM]
-  ## Critical path — M1 → M2 → M3; zero-slack link M2 → flagged
+  ## Milestones — MS-1 status events [CONFIRM: Checkout date] → MS-2 email template
+     [CONFIRM: Notifications date] → MS-3 launch [CONFIRM: freeze-adjacent date]
+  ## Dependencies — DEP-1 status events · from Checkout · blocks MS-2 · owner [CONFIRM]
+  ## Critical path — MS-1 → MS-2 → MS-3; zero-slack link MS-2 → flagged
   ## Import target — Confluence program page; Jira dependency links on the epic
 ```

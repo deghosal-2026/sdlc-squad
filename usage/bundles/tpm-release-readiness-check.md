@@ -28,14 +28,42 @@ run separately.
 
 - One artifact per skill run. The artifact ends with an `## Import target` block.
 - Tables: header row + alignment row, no HTML, no emoji.
-- IDs: requirements `REQ-n`, acceptance criteria `AC-n`, stories `US-n`, tasks `T-n`, risks
-  `R-n`, dependencies `DEP-n`, metrics `M-n`, test cases `TC-n` — each numbered within one
-  artifact.
+- IDs: only the prefixes in **ID prefixes** below, always hyphenated (`R-1`, never `R1`).
+  Each kind is **minted** (numbered) in one artifact type; every other artifact **references**
+  the upstream ID verbatim, never re-numbers it.
 - Acceptance criteria in Given/When/Then.
 - Dates ISO `YYYY-MM-DD`. Owners by real name or `[CONFIRM: owner]`, never a bare role title
   as if it were a person.
 - Hierarchy: `#` artifact title, `##` section per schema, `###` sub-structure only where the
   schema shows it.
+
+## ID prefixes
+
+| Prefix | Means | Minted by | Referenced by |
+|---|---|---|---|
+| `REQ-n` | requirement | `pmt/draft-prd` | stories (`Serves`), design, tests |
+| `G-n` | goal | `pmt/draft-prd` | metrics |
+| `EC-n` | edge case | `pmt/draft-prd` | tests |
+| `Q-n` | open question | the artifact that asks it (numbered within it) | — |
+| `M-n` | metric | `pmt/define-success-metrics` | PRD rollout, launch checklist, status |
+| `US-n` | user story | `pmt/slice-mvp-and-stories` | sprint plan, design, tests |
+| `AC-n` | acceptance criterion | `pmt/slice-mvp-and-stories` (numbered within the artifact) | tests |
+| `MS-n` | milestone | `tpm/program-roadmap-and-deps` | PRD rollout, stories, status, sprint plan, scope cuts |
+| `DEP-n` | cross-team dependency | `tpm/program-roadmap-and-deps` | stories, design, RAID, status |
+| `R-n` | risk | `tpm/risk-raid-and-mitigations` | roadmap, status, launch checklist, standup escalations |
+| `A-n` | assumption | `tpm/risk-raid-and-mitigations` | status |
+| `I-n` | issue | `tpm/risk-raid-and-mitigations` | status |
+| `T-n` | engineering task / remediation ticket | `sde/technical-design-and-breakdown`; remediation tickets in `sdm/operational-health-review` and `sdm/sprint-retro` (numbered within their artifact) | sprint plan, PR plan |
+| `FM-n` | failure mode | `sde/technical-design-and-breakdown` | tests, deploy plan |
+| `TC-n` | test case | `sde/generate-test-ideas-and-cases` | PR plan, deploy plan, launch checklist |
+| `ASK-n` | raw ask | `pmt/prioritize-asks` | — |
+| `TH-n` · `QT-n` | theme · verbatim quote | `pmt/customer-discovery-and-synthesis` | PRD problem & context |
+| `SQ-n` | survey question | `pmt/survey-design` | the survey read-back |
+
+- An artifact that needs an upstream ID it was not given writes `[CONFIRM: DEP-n from the
+  program roadmap]` (or the matching kind), never a locally invented number.
+- A downstream finding that deserves a new upstream ID (a new dependency spotted in a
+  RAID, say) is listed as a **proposal** for the owning artifact, not minted here.
 
 ## Honesty rules
 
@@ -293,10 +321,10 @@ Questions (3): Which move must land first, and who owns it? Where is the slack �
 is there none? What date has Checkout itself committed to?
 
 → # Program: order-status self-service
-  ## Milestones — M1 status events [CONFIRM: Checkout date] → M2 email template
-     [CONFIRM: Notifications date] → M3 launch [CONFIRM: freeze-adjacent date]
-  ## Dependencies — DEP-1 status events · from Checkout · blocks M2 · owner [CONFIRM]
-  ## Critical path — M1 → M2 → M3; zero-slack link M2 → flagged
+  ## Milestones — MS-1 status events [CONFIRM: Checkout date] → MS-2 email template
+     [CONFIRM: Notifications date] → MS-3 launch [CONFIRM: freeze-adjacent date]
+  ## Dependencies — DEP-1 status events · from Checkout · blocks MS-2 · owner [CONFIRM]
+  ## Critical path — MS-1 → MS-2 → MS-3; zero-slack link MS-2 → flagged
   ## Import target — Confluence program page; Jira dependency links on the epic
 ```
 
