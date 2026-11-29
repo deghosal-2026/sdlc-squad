@@ -513,6 +513,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 
 1. **Split deploy from release.** What ships in the deploy dark behind a flag; what the flag
    exposes. Deploy ≠ release — the artifact states which is which for every change.
+   A change's dark/released cells come from the design's flag or gate rows; when the design
+   does not say whether a change is gated, write `[CONFIRM: gated or not]` — never state
+   "not flag-gated", "inert" or any behaviour at rest the input does not give.
 2. **Pin the window and the gates.** The deploy window inside the freeze calendar (or
    `[CONFIRM: deploy window]`), and which blocking rows of the TPM go/no-go checklist must be
    green before each stage, named as the checklist names them.

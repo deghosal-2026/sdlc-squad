@@ -80,7 +80,8 @@ the one-session self-check certifies *your* model, in *your* harness, before you
 
 ## Each skill passed on one run
 
-All 30 skills are built. Each passed one judged run on 2026-11-29, on one model (Claude Sonnet),
+All 30 skills are built. Each passed one judged run on 2026-11-29 on Claude Sonnet and on Claude
+Haiku ([Haiku record](../tests/results/run-2026-11-29-v0.1.3-field-haiku.md)),
 on real open-source material or a synthetic case
 ([field test](../tests/results/run-2026-11-29-v0.1.3-field-final.md)). The six promoted that day
 (`uxd/design-flows-and-specs`, `uxd/plan-usability-test`, `sre/write-runbook-and-handoff`,

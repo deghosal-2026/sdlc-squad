@@ -501,7 +501,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
    → acknowledge: every interval the timeline supports gets a row.
 4. **State the impact.** Supplied counts with their source. A measure not counted is
    `not measured` and becomes an open question or an action item.
-5. **Name the contributing factors.** System and process conditions, each with its evidence.
+5. **Name the contributing factors.** System and process conditions, each with its evidence:
+   the Evidence cell quotes a record line that states the condition. A condition inferred from
+   one remark, or one another record line contradicts, goes to Open questions, not Factors.
    Never a person. A missing signal that would have detected it sooner is a factor.
 6. **Rule out, with the record.** Each hypothesis raised in chat, and what the logs show; a
    hypothesis nothing settles goes to Open questions. Only hypotheses the record shows were

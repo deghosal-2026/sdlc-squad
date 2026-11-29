@@ -27,8 +27,8 @@
 ## Status
 
 **v0.1.3 is the current release** ([changelog](CHANGELOG.md); plan, in the GitHub repo only: [`docs/0.1.3-plans/`](https://github.com/deghosal-2026/sdlc-squad/blob/main/docs/0.1.3-plans/README.md)). **Review every artifact before you use it** ([`docs/REVIEWING-OUTPUT.md`](docs/REVIEWING-OUTPUT.md)):
-each skill passed one judged run on Claude Sonnet, and smaller models do worse (on Claude Haiku
-28 of 30 skills missed at least one check; [record](tests/results/run-2026-11-29-v0.1.3-full-haiku.md)).
+each skill passed one judged run on Claude Sonnet and on Claude Haiku
+([Sonnet](tests/results/run-2026-11-29-v0.1.3-field-final.md), [Haiku](tests/results/run-2026-11-29-v0.1.3-field-haiku.md)).
 Thirty skills, all built. Each was tested on 2026-11-29 on real open-source material (Kubernetes,
 Grafana) or a synthetic case with planted traps, judged against a held-back answer key
 ([field test](tests/results/run-2026-11-29-v0.1.3-field-final.md)). Four roles joined in 0.1.3

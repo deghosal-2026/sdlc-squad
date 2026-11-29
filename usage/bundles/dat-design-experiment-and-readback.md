@@ -502,7 +502,8 @@ Ask up to 3, then draft with `[CONFIRM]`:
 4. **Fix the design.** Unit of randomization, arms and split, eligibility, the exposure
    mechanism (flag or otherwise), start date, and the planned analysis — each sourced or
    `[CONFIRM]`.
-5. **Compute the sample size.** Name the formula; list every input with its source; write the
+5. **Compute the sample size.** For two proportions use n per arm = (z₁₋α/₂ + z₁₋β)² ×
+   [p1(1−p1) + p2(1−p2)] / (p1 − p2)², unless the user names another formula; name it; list every input with its source; write the
    computation step by step, using the same z-values you state (same precision) and rounding
    n up from that result; give n per arm, the total, and the duration as arithmetic on
    the traffic input. Any input missing → `[CONFIRM: sample size — needs the missing input]`, formula

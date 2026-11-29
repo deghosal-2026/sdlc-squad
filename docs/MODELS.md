@@ -67,7 +67,7 @@ as working (or failing) without evidence.
 
 | Model | Failure observed | Evidence |
 |---|---|---|
-| Claude Haiku | Template text left in the reply; a freeze date from the input left out; "not supplied" written as "has no"; a rollback step with data effects given no condition. Fixed by rule changes and rerun | [`full-haiku`](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md), [`fix2-haiku`](../tests/results/run-2026-11-29-v0.1.3-fix2-haiku.md) |
+| Claude Haiku | 2026-11-29 field test: 25 of 30 first pass, 30 of 30 after five rule fixes ([record](../tests/results/run-2026-11-29-v0.1.3-field-haiku.md)). Earlier: template text left in the reply; a freeze date from the input left out; "not supplied" written as "has no"; a rollback step with data effects given no condition. Fixed by rule changes and rerun | [`full-haiku`](../tests/results/run-2026-11-29-v0.1.3-full-haiku.md), [`fix2-haiku`](../tests/results/run-2026-11-29-v0.1.3-fix2-haiku.md) |
 | `claude-opus-5-5` | An overdue dependency rated Yellow; one arithmetic slip in a sample size | [`r2`](../tests/results/run-2026-11-28-v0.1.3-r2.md) |
 
 ## Report what you observed

@@ -21,6 +21,9 @@ metrics `Tier` header, and a response table in the survey read-back.
 
 ### Changed
 
+- **All 30 skills pass on Claude Haiku** (`tests/results/run-2026-11-29-v0.1.3-field-haiku.md`):
+  25 of 30 on the first pass, 30 after five rule fixes (deploy gating, experiment formula, scope-cut
+  arithmetic and ranking, postmortem factor evidence, program status tables every item).
 - **One-paste first run:** `sdlc-squad prompt … --example` appends the skill's sample request to the
   load (its `[PASTE: …]` line removed). After `prompt`, the CLI prints a next-step line on stderr
   (not copied with the load). README, USER-GUIDE quickstart, PKG-README, START-HERE and CLI.md use it.

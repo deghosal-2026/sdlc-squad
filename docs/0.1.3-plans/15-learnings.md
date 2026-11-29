@@ -560,3 +560,11 @@ or two sentences.
   them (Serves). On the rerun, release readiness caught a `DEP-n` mismatch between a roadmap and a
   design from different runs and flagged it as blocking — the relay check working.
 - **Lesson:** test the relay by running it; fixtures stay per-hop tests by design.
+
+**L-56 · 2026-11-29 · evidence (closes L-43)**
+- **Found:** with the same rules and inputs, Claude Haiku passed 25 of 30 skills on real and
+  synthetic material, against 2 of 30 on the earlier fixture run. Its 5 misses were new ones, not
+  Sonnet's; each closed with one rule and passed on one rerun.
+- **How:** `tests/results/run-2026-11-29-v0.1.3-field-haiku.md`, Sonnet judges with answer keys.
+- **Lesson:** the small model finds the rules that are only implied (a formula left unnamed, a
+  scope rule read too widely). Run the small model; its failures are the cheapest rule audit.

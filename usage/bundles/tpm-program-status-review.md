@@ -476,7 +476,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
 ## Steps
 
 1. **Pin the cadence and window.** Review date, the period covered, and the objectives
-   reported against. An item with no objective to roll up to is not in scope — say so.
+   reported against. An epic or ticket with no objective to roll up to is not in scope — say so. Every `MS-n`,
+   `DEP-n`, `R-n` and `I-n` in the input is tabled and rated, with `[CONFIRM: objective]` when
+   none is named.
 2. **Rate against the fixed definitions.** Not vibes:
    - **Green** — on track against the baseline: milestone met, or no slip to the date.
    - **Yellow** — a named risk to date or scope exists; mitigation open, mitigation owner

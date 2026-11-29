@@ -509,7 +509,9 @@ Ask up to 3, then draft with `[CONFIRM]`:
    "pending: the user decides". The user decides; SDM prices.
 8. **Read-back pass.** No silent cuts; no "small" trim that is not in a move; every item in
    exactly one move; every moved item names all three costs or says which does not apply;
-   days freed re-added and compared with the gap. Plus: every number sourced or
+   days freed re-added and compared with the gap; each option says "short by N" or "over by N"
+   against the gap; every statement about what a plan includes traces to the input or reads
+   `[CONFIRM]`; a Rank that contradicts the stated order is moved, not explained. Plus: every number sourced or
    `[CONFIRM]`; ISO dates; owners and deciders are people or `[CONFIRM: owner]`; only the
    registered ID prefixes (`shared/system-conventions.md` §ID prefixes); every table per
    the Output skeleton.
